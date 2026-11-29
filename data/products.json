@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-29T07:28:52Z",
+  "fetched_at": "2026-11-29T09:29:37Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -401,6 +401,23 @@
       "price_per_wh": 0.19,
       "url": "https://www.litime.com/products/24v-230ah-self-heating-truck-lithium-battery",
       "variant_id": 52271257190620,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "v-times-ah"
+    },
+    {
+      "brand": "LiTime",
+      "title": "LiTime LiHeat\u00ae 24V 230Ah Dual-Mode Self Heating Lithium Battery for RV and Off-Grid \u2014 1 Pack",
+      "type": "bare-battery",
+      "wh": 5888,
+      "voltage": 25.6,
+      "ah": 230.0,
+      "price": 1119.99,
+      "compare_at": 1699.99,
+      "available": false,
+      "price_per_wh": 0.19,
+      "url": "https://www.litime.com/products/24v-230ah-smart-self-heating-lithium-battery",
+      "variant_id": 47213945127132,
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "v-times-ah"
@@ -1184,23 +1201,6 @@
       "url": "https://www.sungoldpower.com/products/corex-5-pro-server-rack-48v-100ah-residential-energy-storage-battery-pack",
       "variant_id": 46126850343049,
       "source_store": "https://www.sungoldpower.com",
-      "image": null,
-      "wh_method": "v-times-ah"
-    },
-    {
-      "brand": "LiTime",
-      "title": "LiTime LiHeat\u00ae 24V 230Ah Dual-Mode Self Heating Lithium Battery for RV and Off-Grid \u2014 1 Pack + 40A Charger",
-      "type": "bare-battery",
-      "wh": 5888,
-      "voltage": 25.6,
-      "ah": 230.0,
-      "price": 1328.98,
-      "compare_at": 1999.99,
-      "available": true,
-      "price_per_wh": 0.226,
-      "url": "https://www.litime.com/products/24v-230ah-smart-self-heating-lithium-battery",
-      "variant_id": 52520380956892,
-      "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "v-times-ah"
     },
