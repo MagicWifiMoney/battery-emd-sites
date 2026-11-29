@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-29T09:29:37Z",
+  "fetched_at": "2026-11-29T20:32:22Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -414,7 +414,7 @@
       "ah": 230.0,
       "price": 1119.99,
       "compare_at": 1699.99,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.19,
       "url": "https://www.litime.com/products/24v-230ah-smart-self-heating-lithium-battery",
       "variant_id": 47213945127132,
@@ -431,7 +431,7 @@
       "ah": 230.0,
       "price": 1119.99,
       "compare_at": 1699.99,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.19,
       "url": "https://www.litime.com/products/litime-smart-self-heating-lithium-battery-for-winter",
       "variant_id": 47539464470748,
@@ -797,6 +797,23 @@
       "wh_method": "v-times-ah"
     },
     {
+      "brand": "LiTime",
+      "title": "LiTime LiHeat\u00ae 12V 320Ah Mini Dual-Mode Self Heating Smart Lithium Battery for Truck \u2014 2 Pack",
+      "type": "bare-battery",
+      "wh": 8192,
+      "voltage": 12.8,
+      "ah": 320.0,
+      "price": 1668.38,
+      "compare_at": 2199.99,
+      "available": true,
+      "price_per_wh": 0.204,
+      "url": "https://www.litime.com/products/12v-320ah-mini-self-heating-truck-lithium-battery",
+      "variant_id": 51980669780188,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "v-times-ah"
+    },
+    {
       "brand": "SunGoldPower",
       "title": "4 X 12V 100AH LiFePO4 Deep Cycle Lithium Battery / Bluetooth /Self-heating / IP65",
       "type": "bare-battery",
@@ -948,23 +965,6 @@
       "source_store": "https://www.sungoldpower.com",
       "image": null,
       "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "LiTime",
-      "title": "LiTime LiHeat\u00ae 12V 320Ah Mini Dual-Mode Self Heating Smart Lithium Battery for Truck \u2014 1 Pack",
-      "type": "bare-battery",
-      "wh": 4096,
-      "voltage": 12.8,
-      "ah": 320.0,
-      "price": 859.99,
-      "compare_at": 1099.99,
-      "available": true,
-      "price_per_wh": 0.21,
-      "url": "https://www.litime.com/products/12v-320ah-mini-self-heating-truck-lithium-battery",
-      "variant_id": 51980669747420,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "v-times-ah"
     },
     {
       "brand": "LiTime",
@@ -1478,23 +1478,6 @@
     },
     {
       "brand": "LiTime",
-      "title": "LiTime LiHeat\u00ae 12V 165Ah Dual-Mode Self Heating Lithium Battery \u2014 3 Pack",
-      "type": "bare-battery",
-      "wh": 6336,
-      "voltage": 12.8,
-      "ah": 165.0,
-      "price": 1532.49,
-      "compare_at": 2099.97,
-      "available": true,
-      "price_per_wh": 0.242,
-      "url": "https://www.litime.com/products/12v-165ah-smart-self-heating-lithium-battery",
-      "variant_id": 47080923594972,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "v-times-ah"
-    },
-    {
-      "brand": "LiTime",
       "title": "LiTime 36V 100Ah Compact Bluetooth Lithium Battery for Trolling Motors & Electric Outboards \u2014 1 Pack 36V 100Ah Compact",
       "type": "bare-battery",
       "wh": 3840,
@@ -1526,6 +1509,23 @@
       "source_store": "https://www.renogy.com",
       "image": null,
       "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "LiTime",
+      "title": "LiTime LiHeat\u00ae 12V 165Ah Dual-Mode Self Heating Lithium Battery \u2014 1 Pack",
+      "type": "bare-battery",
+      "wh": 2112,
+      "voltage": 12.8,
+      "ah": 165.0,
+      "price": 515.99,
+      "compare_at": 699.99,
+      "available": true,
+      "price_per_wh": 0.244,
+      "url": "https://www.litime.com/products/12v-165ah-smart-self-heating-lithium-battery",
+      "variant_id": 47080923529436,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "v-times-ah"
     },
     {
       "brand": "LiTime",
