@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-29T21:28:27Z",
+  "fetched_at": "2026-11-30T08:25:01Z",
   "total_kept": 471,
   "stores": [
     {
@@ -164,9 +164,9 @@
       "base_url": "https://www.renogy.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 272,
+      "raw_products": 263,
       "kept": 58,
-      "skipped_irrelevant": 225,
+      "skipped_irrelevant": 216,
       "skipped_refurb": 16,
       "skipped_unparsed": 3,
       "dropped_guard": 2,
@@ -186,9 +186,9 @@
       "base_url": "https://www.sungoldpower.com",
       "enabled": true,
       "pages": 1,
-      "raw_products": 135,
+      "raw_products": 134,
       "kept": 23,
-      "skipped_irrelevant": 112,
+      "skipped_irrelevant": 111,
       "skipped_refurb": 0,
       "skipped_unparsed": 1,
       "dropped_guard": 0,
