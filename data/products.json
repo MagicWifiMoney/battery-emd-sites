@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-12-01T02:37:22Z",
+  "fetched_at": "2026-12-01T04:16:22Z",
   "stores": [
     {
       "store": "EcoFlow",
       "enabled": true,
-      "kept": 64
+      "kept": 65
     },
     {
       "store": "EcoFlow US (duplicate)",
@@ -2786,6 +2786,23 @@
       "wh_method": "variant-ah-x-title-v"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 2 Max Smart Extra Battery \u2014 (Members-only) DELTA 2 Max Smart Extra Battery",
+      "type": "expansion",
+      "wh": 2048,
+      "voltage": null,
+      "ah": null,
+      "price": 664.0,
+      "compare_at": 799.0,
+      "available": false,
+      "price_per_wh": 0.324,
+      "url": "https://ecoflow.com/products/delta-2-max-smart-extra-battery-flash-sales",
+      "variant_id": 54796383977545,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
+    },
+    {
       "brand": "LiTime",
       "title": "LiTime 12V 50Ah Lithium Battery for RV, Marine and Fish Finder \u2014 1 Pack 12V 50Ah",
       "type": "bare-battery",
@@ -3491,7 +3508,7 @@
       "ah": null,
       "price": 899.0,
       "compare_at": null,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.439,
       "url": "https://ecoflow.com/products/delta-2-max-smart-extra-battery",
       "variant_id": 40954813448265,
