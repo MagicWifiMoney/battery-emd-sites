@@ -20,8 +20,8 @@
 - Brand applications (Advertisers → Join Programs), each with a tailored message naming all four trackers:
   - Dakota Lithium (79634) — SUBMITTED, pending approval. 7% / 30-day cookie, ~$1,000 AOV, no product feed. Contact bjohnson@dakotalithium.com.
   - Vatrer (119703) — JOINED (auto-accepted on application). Tracking link: https://www.awin1.com/cread.php?awinmid=119703&awinaffid=3113529 (deep links append &ued=<url-encoded target>). Product feed = Yes — future path to automate Vatrer prices instead of manual re-pulls.
-  - BLUETTI US (59271) — SUBMITTED, pending approval. Tiered 5–10%, 30-day cookie, data feed. Terms bar TM bidding (consistent with our no-brand-bidding stance).
-  - EcoFlow (59181) — SUBMITTED, pending approval. 5–8%, covers the US store.
+  - BLUETTI US (59271) — APPROVED 2026-11-24 (Awin welcome email). Tiered 5–10%, 30-day cookie, data feed. Terms bar TM bidding (consistent with our no-brand-bidding stance). Deep links LIVE in `config/affiliate_links.json` (status `joined`) since 2026-11-30, redirect-verified with Awin tracking (awc) attached.
+  - EcoFlow (59181) — APPROVED by email 2026-11-29; VERIFIED in Awin 2026-11-30: membership is Joined BUT the program's Link status is OFFLINE at the advertiser level (no creatives), so deep links redirect to `awin1.com/closedMerchant.html?mid=59181`. Held at `pending` in `config/affiliate_links.json` until Awin shows links Online; fallback route is EcoFlow on Impact. 5–8% (Awin shows a 7-day cookie), covers the US store.
   - Jackery US (59183) — SUBMITTED, pending approval.
   - Redodo Power (97969) — SUBMITTED, pending approval. 5–8%, 30-day cookie. Redodo is not yet in the catalog; the application asks to add its 12V/24V lineup.
   - Eco-Worthy (73461) — SUBMITTED, pending approval. Product feed = Yes.
@@ -32,7 +32,7 @@
 ### Awin — battery-leftover sweep, 2026-11-21 evening (Jay's ask)
 - Directory searched for every catalog brand + adjacent brands (battery, solar, Renogy, LiTime, Anker, Battle Born, BougeRV, Rich Solar, WindyNation, HQST, SunGoldPower, Goal Zero, Victron, Ruixu, EG4).
 - NEW applications filed, all SUBMITTED / pending approval:
-  - LiTime (82429, US) — directory: 12.21% conv, 86.27% approval, USD 1.28 EPC, 72-day payment, product feed = No. Already in the catalog; on approval, swap its product links to Awin deep links. Contact aptshopmkt02@amperetime.com. (A second "litime" program for another region, feed = Yes, also exists.)
+  - LiTime (82429, US) — APPROVED 2026-11-23 (Awin: "You are now approved onto the LiTime Affiliate program"). Directory: 12.21% conv, 86.27% approval, USD 1.28 EPC, 72-day payment, product feed = No. Deep links LIVE in `config/affiliate_links.json` (status `joined`) since 2026-11-30, redirect-verified with Awin tracking (awc) attached. Contact aptshopmkt02@amperetime.com. (A second "litime" program for another region, feed = Yes, also exists.)
   - Powerurus (79302) — 7% / 30-day cookie, product feed = Yes, 50% conv, 100% approval, USD 13.30 EPC. Not in the catalog yet; application offered to add its lineup via the feed.
   - BougeRV (52765) — 6–10% / 30-day cookie, ~$500 AOV, product feed = Yes, 2.48% conv, USD 0.53 EPC. Not in the catalog yet; RV/trolling-motor fit. Contact affiliate@bougerv.com.
   - Sun Gold Power Co.,Ltd (66184) — 6%, ~$1,000 AOV, product feed = No, 2.12% conv, USD 2.20 EPC. Already in the catalog (SG48200T); on approval, swap links to deep links.
