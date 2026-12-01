@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-01T04:16:22Z",
+  "fetched_at": "2026-12-01T15:54:57Z",
   "total_kept": 471,
   "stores": [
     {
@@ -7,9 +7,9 @@
       "base_url": "https://ecoflow.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 313,
+      "raw_products": 314,
       "kept": 65,
-      "skipped_irrelevant": 213,
+      "skipped_irrelevant": 214,
       "skipped_refurb": 29,
       "skipped_unparsed": 8,
       "dropped_guard": 2,
@@ -83,16 +83,14 @@
       "base_url": "https://www.jackery.com",
       "enabled": true,
       "pages": 1,
-      "raw_products": 177,
+      "raw_products": 175,
       "kept": 58,
       "skipped_irrelevant": 77,
       "skipped_refurb": 27,
-      "skipped_unparsed": 19,
+      "skipped_unparsed": 17,
       "dropped_guard": 0,
       "errors": [],
       "unparsed_samples": [
-        "2-year Extended Warranty Fee for Explorer 5000 Plus -gift :: no Wh/Ah capacity parsed",
-        "2-year Extended Warranty Fee for HomePower 3600 Plus-gift :: no Wh/Ah capacity parsed",
         "Jackery HomePower  1000 Plus v2 Red Cross Edition :: no Wh/Ah capacity parsed",
         "Explorer 5000 Plus Series :: no Wh/Ah capacity parsed",
         "Solar Generator 240 v2 Series :: no Wh/Ah capacity parsed",
@@ -155,8 +153,8 @@
         "ECO-WORTHY RACK6 V2.1 I 6-Layer Rack With 600A Busbar| For Server Rack Battery All Versions :: no Wh/Ah capacity parsed"
       ],
       "guard_samples": [
-        "ECO-WORTHY WALLBANK S100 48V 100AH Wall-Mount Lithium Battery| Bluetooth & WiFi | 10 Years Warranty :: wh=5120.0 price=69.99 ppw=0.014 via v-times-ah",
-        "ECO-WORTHY Cubix100 48V 600AH (6Pack 48V 100AH) Lithium Lifepo4 Battery With RACK6 V3 Server Rack Battery Cabinet :: wh=184320.0 price=5299.0 ppw=0.029 via v-times-ah"
+        "ECO-WORTHY WALLBANK S100 48V 100AH Wall-Mount Lithium Battery| Bluetooth & WiFi | 10 Years Warranty :: wh=5120.0 price=69.0 ppw=0.013 via v-times-ah",
+        "ECO-WORTHY Cubix100 48V 600AH (6Pack 48V 100AH) Lithium Lifepo4 Battery With RACK6 V3 Server Rack Battery Cabinet :: wh=184320.0 price=5599.0 ppw=0.03 via v-times-ah"
       ]
     },
     {
