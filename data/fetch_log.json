@@ -1,15 +1,15 @@
 {
-  "fetched_at": "2026-11-30T10:39:44Z",
-  "total_kept": 471,
+  "fetched_at": "2026-12-01T02:06:07Z",
+  "total_kept": 470,
   "stores": [
     {
       "store": "EcoFlow",
       "base_url": "https://ecoflow.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 319,
-      "kept": 65,
-      "skipped_irrelevant": 219,
+      "raw_products": 312,
+      "kept": 64,
+      "skipped_irrelevant": 213,
       "skipped_refurb": 29,
       "skipped_unparsed": 8,
       "dropped_guard": 2,

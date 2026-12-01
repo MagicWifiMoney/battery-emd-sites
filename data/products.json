@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-11-30T10:39:44Z",
+  "fetched_at": "2026-12-01T02:06:07Z",
   "stores": [
     {
       "store": "EcoFlow",
       "enabled": true,
-      "kept": 65
+      "kept": 64
     },
     {
       "store": "EcoFlow US (duplicate)",
@@ -968,23 +968,6 @@
     },
     {
       "brand": "LiTime",
-      "title": "LiTime LiHeat\u00ae 12V 320Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Camping  and Off-Grid \u2014 1 Pack",
-      "type": "bare-battery",
-      "wh": 4096,
-      "voltage": 12.8,
-      "ah": 320.0,
-      "price": 859.99,
-      "compare_at": 1099.99,
-      "available": true,
-      "price_per_wh": 0.21,
-      "url": "https://www.litime.com/products/12v-320ah-mini-smart-self-heating-lithium-battery",
-      "variant_id": 47394940125404,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "v-times-ah"
-    },
-    {
-      "brand": "LiTime",
       "title": "LiTime 24V 100Ah Bluetooth Lithium Battery with Low-Temp Cut-Off Protection, for Trolling Motors, RVs, Marine and Off-Grid \u2014 1 Pack 24V 100Ah Bluetooth",
       "type": "bare-battery",
       "wh": 2560,
@@ -1869,6 +1852,23 @@
     },
     {
       "brand": "LiTime",
+      "title": "LiTime LiHeat\u00ae 12V 320Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Camping  and Off-Grid \u2014 1 Pack + 60A Charger (Save 5%)",
+      "type": "bare-battery",
+      "wh": 4096,
+      "voltage": 12.8,
+      "ah": 320.0,
+      "price": 1078.48,
+      "compare_at": 1499.99,
+      "available": true,
+      "price_per_wh": 0.263,
+      "url": "https://www.litime.com/products/12v-320ah-mini-smart-self-heating-lithium-battery",
+      "variant_id": 52520301297884,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "v-times-ah"
+    },
+    {
+      "brand": "LiTime",
       "title": "LiTime 12V 200Ah Xtra Mini Group 31 Bluetooth Lithium Battery for Truck \u2014 1 Pack",
       "type": "bare-battery",
       "wh": 2560,
@@ -2539,7 +2539,7 @@
       "ah": null,
       "price": 1791.84,
       "compare_at": 1999.99,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.299,
       "url": "https://www.litime.com/products/rv-power-solution",
       "variant_id": 46574071054556,
@@ -2733,23 +2733,6 @@
       "source_store": "https://www.renogy.com",
       "image": null,
       "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "LiTime",
-      "title": "LiTime LiHeat\u00ae 12V 100Ah Group 24 Dual-Mode Self Heating Lithium Battery \u2014 1 PACK",
-      "type": "bare-battery",
-      "wh": 1280,
-      "voltage": 12.8,
-      "ah": 100.0,
-      "price": 409.99,
-      "compare_at": 479.99,
-      "available": true,
-      "price_per_wh": 0.32,
-      "url": "https://www.litime.com/products/12v-100ah-group-24-bluetooth-self-heating-battery",
-      "variant_id": 45633130692828,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "v-times-ah"
     },
     {
       "brand": "LiTime",
@@ -3092,23 +3075,6 @@
       "wh_method": "override-curated"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA Pro Ultra Series Smart Extra Battery (Recommended Accessory) \u2014 DELTA Pro Ultra Series Smart Extra Series Battery",
-      "type": "expansion",
-      "wh": 6144,
-      "voltage": null,
-      "ah": null,
-      "price": 2299.0,
-      "compare_at": null,
-      "available": true,
-      "price_per_wh": 0.374,
-      "url": "https://ecoflow.com/products/ecoflow-delta-pro-ultra-battery-recommended-accessory",
-      "variant_id": 55490187001929,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
-    },
-    {
       "brand": "LiTime",
       "title": "LiTime 12V 50Ah Lithium Battery for Trolling Motor with Bluetooth \u2014 1 Pack 12V 50Ah TM Bluetooth",
       "type": "bare-battery",
@@ -3228,6 +3194,23 @@
       "wh_method": "explicit-wh"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA Pro Ultra Series Smart Extra Battery (Recommended Accessory) \u2014 DELTA Pro Ultra Series Smart Extra Series Battery",
+      "type": "expansion",
+      "wh": 6144,
+      "voltage": null,
+      "ah": null,
+      "price": 2399.0,
+      "compare_at": null,
+      "available": true,
+      "price_per_wh": 0.39,
+      "url": "https://ecoflow.com/products/ecoflow-delta-pro-ultra-battery-recommended-accessory",
+      "variant_id": 55490187001929,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
+    },
+    {
       "brand": "Renogy",
       "title": "12V 200Ah Smart LiFePO4 Battery w/ Bluetooth & Self-Heating | Pro Series \u2014 2.4 kWh (1\u00d72.4kWh)",
       "type": "bare-battery",
@@ -3311,6 +3294,23 @@
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "LiTime",
+      "title": "LiTime LiHeat\u00ae 12V 100Ah Group 24 Dual-Mode Self Heating Lithium Battery \u2014 12V 100Ah HBT Kit",
+      "type": "bare-battery",
+      "wh": 1280,
+      "voltage": 12.8,
+      "ah": 100.0,
+      "price": 540.46,
+      "compare_at": 689.99,
+      "available": true,
+      "price_per_wh": 0.422,
+      "url": "https://www.litime.com/products/12v-100ah-group-24-bluetooth-self-heating-battery",
+      "variant_id": 46884814946524,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "variant-ah-x-title-v"
     },
     {
       "brand": "EcoFlow",
@@ -3729,7 +3729,7 @@
       "ah": null,
       "price": 1839.0,
       "compare_at": 1839.0,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.46,
       "url": "https://www.jackery.com/products/jackery-homepower-2000-plus-v2-4kwh",
       "variant_id": 44331223122007,
@@ -4809,6 +4809,23 @@
       "wh_method": "explicit-wh"
     },
     {
+      "brand": "Jackery",
+      "title": "HomePower 2000 Plus v2",
+      "type": "station",
+      "wh": 2048,
+      "voltage": null,
+      "ah": null,
+      "price": 1199.0,
+      "compare_at": 1199.0,
+      "available": true,
+      "price_per_wh": 0.585,
+      "url": "https://www.jackery.com/products/homepower-2000-plus-v2",
+      "variant_id": 43957143240791,
+      "source_store": "https://www.jackery.com",
+      "image": null,
+      "wh_method": "body-wh-before-capacity-label"
+    },
+    {
       "brand": "BLUETTI",
       "title": "BLUETTI AC200MAX Expandable Power Station \u2014 AC200MAX | 2,200W 2,048Wh",
       "type": "station",
@@ -5276,7 +5293,7 @@
       "ah": null,
       "price": 1299.0,
       "compare_at": 1299.0,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.634,
       "url": "https://www.jackery.com/products/jackery-homepower-2000-plus-v2-red-cross-edition",
       "variant_id": 44267003150423,
@@ -6373,23 +6390,6 @@
       "wh_method": "explicit-wh"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Series Solar Generator (PV160W) \u2014 DELTA 3 Plus + 160W Solar Panel",
-      "type": "station",
-      "wh": 1024,
-      "voltage": null,
-      "ah": null,
-      "price": 819.0,
-      "compare_at": null,
-      "available": false,
-      "price_per_wh": 0.8,
-      "url": "https://ecoflow.com/products/delta-3-series-solar-generator-pv160w",
-      "variant_id": 41826188820553,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
-    },
-    {
       "brand": "BLUETTI",
       "title": "BLUETTI EP800 + B500 Home Battery Backup \u2014 EP800+3*B500 | 7600W , 14880Wh Off-grid Home Power",
       "type": "station",
@@ -6425,7 +6425,7 @@
     },
     {
       "brand": "Jackery",
-      "title": "Jackery Solar Generator  2000 v2 \u2014 Explorer 2000 v2 + SolarSaga 200W x 2",
+      "title": "Jackery Solar Generator  2000 v2 \u2014 Explorer 2000 v2 + SolarSaga 200W(Dune White) x 2",
       "type": "station",
       "wh": 2040,
       "voltage": null,
@@ -6435,7 +6435,7 @@
       "available": true,
       "price_per_wh": 0.808,
       "url": "https://www.jackery.com/products/jackery-solar-generator-2000-v2",
-      "variant_id": 41264595861591,
+      "variant_id": 44698376011863,
       "source_store": "https://www.jackery.com",
       "image": null,
       "wh_method": "override-curated"
@@ -6883,40 +6883,6 @@
       "wh_method": "override-curated"
     },
     {
-      "brand": "Jackery",
-      "title": "HomePower 2000 Plus v2 \u2014 HomePower 2000 Plus v2 + 200W \u00d7 2",
-      "type": "station",
-      "wh": 2048,
-      "voltage": null,
-      "ah": null,
-      "price": 1839.0,
-      "compare_at": 1839.0,
-      "available": true,
-      "price_per_wh": 0.898,
-      "url": "https://www.jackery.com/products/homepower-2000-plus-v2",
-      "variant_id": 43957143273559,
-      "source_store": "https://www.jackery.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
-    },
-    {
-      "brand": "Jackery",
-      "title": "Jackery HomePower 2000 Plus v2 \u2014 HomePower 2000 Plus v2 + 200W \u00d7 2",
-      "type": "station",
-      "wh": 2048,
-      "voltage": null,
-      "ah": null,
-      "price": 1839.0,
-      "compare_at": 1839.0,
-      "available": true,
-      "price_per_wh": 0.898,
-      "url": "https://www.jackery.com/products/jackery-homepower-2000-plus-v2",
-      "variant_id": 43933829070935,
-      "source_store": "https://www.jackery.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
-    },
-    {
       "brand": "BLUETTI",
       "title": "Apex 300 + 500W",
       "type": "station",
@@ -7085,6 +7051,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "Jackery",
+      "title": "Solar Generator HomePower 2000 Plus v2 \u2014 HomePower 2000 Plus v2 + 500W",
+      "type": "station",
+      "wh": 2048,
+      "voltage": null,
+      "ah": null,
+      "price": 1889.0,
+      "compare_at": 1889.0,
+      "available": true,
+      "price_per_wh": 0.922,
+      "url": "https://www.jackery.com/products/solar-generator-homepower-2000-plus-v2",
+      "variant_id": 43966478745687,
+      "source_store": "https://www.jackery.com",
+      "image": null,
+      "wh_method": "body-wh-before-capacity-label"
     },
     {
       "brand": "BLUETTI",
@@ -7410,6 +7393,23 @@
       "wh_method": "explicit-wh"
     },
     {
+      "brand": "Jackery",
+      "title": "Jackery Solar Generator  1500 Ultra \u2014 Explorer 1500 Ultra + SolarSaga 100 Prime  x 2",
+      "type": "station",
+      "wh": 1536,
+      "voltage": null,
+      "ah": null,
+      "price": 1579.0,
+      "compare_at": 1579.0,
+      "available": false,
+      "price_per_wh": 1.028,
+      "url": "https://www.jackery.com/products/jackery-solar-generator-1500-ultra",
+      "variant_id": 42447259140183,
+      "source_store": "https://www.jackery.com",
+      "image": null,
+      "wh_method": "body-mode-wh"
+    },
+    {
       "brand": "BLUETTI",
       "title": "BLUETTI AC500+B300K+2*200W Solar+RV Cable  (Free P090D-P150D Cable) | Home Battery Backup \u2014 AC500+B300K+2*200W Solar+RV Cable (Free P090D-P150D Cable) | 5000W, 2764.8Wh, 400W Solar Kit",
       "type": "station",
@@ -7627,23 +7627,6 @@
       "url": "https://www.bluettipower.com/products/apex-300-2-500w",
       "variant_id": 49046586491099,
       "source_store": "https://www.bluettipower.com",
-      "image": null,
-      "wh_method": "body-mode-wh"
-    },
-    {
-      "brand": "Jackery",
-      "title": "Jackery Solar Generator  1500 Ultra \u2014 Explorer 1500 Ultra + SolarSaga 200W x 2",
-      "type": "station",
-      "wh": 1536,
-      "voltage": null,
-      "ah": null,
-      "price": 1849.0,
-      "compare_at": 1849.0,
-      "available": true,
-      "price_per_wh": 1.204,
-      "url": "https://www.jackery.com/products/jackery-solar-generator-1500-ultra",
-      "variant_id": 42447259107415,
-      "source_store": "https://www.jackery.com",
       "image": null,
       "wh_method": "body-mode-wh"
     },
