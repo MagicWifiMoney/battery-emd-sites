@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-01T15:54:57Z",
+  "fetched_at": "2026-12-02T02:33:31Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -34,7 +34,7 @@
     {
       "store": "Eco-Worthy",
       "enabled": true,
-      "kept": 12
+      "kept": 13
     },
     {
       "store": "Renogy",
@@ -453,6 +453,23 @@
       "url": "https://www.litime.com/products/12v-320ah-mini-smart-self-heating-lithium-battery",
       "variant_id": 47394940125404,
       "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "v-times-ah"
+    },
+    {
+      "brand": "Eco-Worthy",
+      "title": "ECO-WORTHY Cubix100 Pro V3 48V 100Ah Self-Heating Server Rack Battery | Active Balancing | Low-Temp Charge | 10 Years Warranty | UL1973 \u2014 1 Pack",
+      "type": "rack-battery",
+      "wh": 5120,
+      "voltage": 51.2,
+      "ah": 100.0,
+      "price": 970.0,
+      "compare_at": 1299.99,
+      "available": true,
+      "price_per_wh": 0.189,
+      "url": "https://www.eco-worthy.com/products/eco-worthy-cubix100-pro-v3-48v-100ah-self-heating-server-rack-battery-active-balancing-low-temp-charge-10-years-warranty-ul1973",
+      "variant_id": 47275101585657,
+      "source_store": "https://www.eco-worthy.com",
       "image": null,
       "wh_method": "v-times-ah"
     },
