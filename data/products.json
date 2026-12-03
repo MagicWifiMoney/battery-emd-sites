@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-03T07:23:29Z",
+  "fetched_at": "2026-12-03T09:28:58Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -2906,14 +2906,14 @@
     },
     {
       "brand": "Renogy",
-      "title": "Pro S1 12V 120Ah / 240Ah LiFePO4 Battery \u2014 240Ah (Pre-order\uff5cShips 10th-Jan) / 1 Only",
+      "title": "Pro S1 12V 120Ah / 240Ah LiFePO4 Battery \u2014 240Ah / 1 Only",
       "type": "bare-battery",
       "wh": 3072,
       "voltage": 12.8,
       "ah": 240.0,
       "price": 1069.99,
       "compare_at": 1069.99,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.348,
       "url": "https://www.renogy.com/products/pro-s1-12v-120ah-240ah-lifepo4-battery?variant=43990047719539",
       "variant_id": 43990047719539,
@@ -4640,23 +4640,6 @@
     },
     {
       "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Max Plus Portable Power Station (2048Wh)",
-      "type": "station",
-      "wh": 2048,
-      "voltage": null,
-      "ah": null,
-      "price": 1149.0,
-      "compare_at": 1599.0,
-      "available": true,
-      "price_per_wh": 0.561,
-      "url": "https://ecoflow.com/products/ecoflow-delta-3-max-plus-portable-power-station-2048wh",
-      "variant_id": 55917273448521,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "EcoFlow",
       "title": "EcoFlow DELTA 3 Portable Power Station \u2014 (Members-only) DELTA 3 + Free 65W Charger",
       "type": "station",
       "wh": 1024,
@@ -4771,6 +4754,23 @@
       "url": "https://www.litime.com/products/rv-power-solution",
       "variant_id": 46574070989020,
       "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Max Plus Portable Power Station (2048Wh)",
+      "type": "station",
+      "wh": 2048,
+      "voltage": null,
+      "ah": null,
+      "price": 1199.0,
+      "compare_at": 1599.0,
+      "available": true,
+      "price_per_wh": 0.585,
+      "url": "https://ecoflow.com/products/ecoflow-delta-3-max-plus-portable-power-station-2048wh",
+      "variant_id": 55917273448521,
+      "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "explicit-wh"
     },
