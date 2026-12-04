@@ -1,14 +1,14 @@
 {
-  "fetched_at": "2026-12-03T09:28:58Z",
-  "total_kept": 472,
+  "fetched_at": "2026-12-04T07:56:58Z",
+  "total_kept": 471,
   "stores": [
     {
       "store": "EcoFlow",
       "base_url": "https://ecoflow.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 318,
-      "kept": 65,
+      "raw_products": 317,
+      "kept": 64,
       "skipped_irrelevant": 218,
       "skipped_refurb": 29,
       "skipped_unparsed": 8,
@@ -164,12 +164,12 @@
       "base_url": "https://www.renogy.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 260,
+      "raw_products": 261,
       "kept": 58,
       "skipped_irrelevant": 213,
       "skipped_refurb": 16,
       "skipped_unparsed": 3,
-      "dropped_guard": 2,
+      "dropped_guard": 3,
       "errors": [],
       "unparsed_samples": [
         "220W Portable Solar Panel with Universal 5-in-1 Compatibility  Connector Cable to Power Station :: no Wh/Ah capacity parsed",
@@ -177,6 +177,7 @@
         "Package Bag for Renogy Portable Power Station 200 :: no Wh/Ah capacity parsed"
       ],
       "guard_samples": [
+        "\u3010Back Order 12/20\u30112-in-1 Smart PowerMax 1280Wh DC Portable Power Station & 12V 100Ah LiFePO4 Battery :: wh=1280.0 price=49.99 ppw=0.039 via explicit-wh",
         "Renogy Mounting Brackets for 12V 100Ah Pro LiFePO4 Batteries (Set of 4) :: wh=1280.0 price=12.99 ppw=0.01 via v-times-ah",
         "Renogy Mounting Brackets for 12V 200Ah Pro LiFePO4 Batteries (Set of 4) :: wh=2560.0 price=14.99 ppw=0.006 via v-times-ah"
       ]
@@ -186,9 +187,9 @@
       "base_url": "https://www.sungoldpower.com",
       "enabled": true,
       "pages": 1,
-      "raw_products": 134,
+      "raw_products": 133,
       "kept": 23,
-      "skipped_irrelevant": 111,
+      "skipped_irrelevant": 110,
       "skipped_refurb": 0,
       "skipped_unparsed": 1,
       "dropped_guard": 0,

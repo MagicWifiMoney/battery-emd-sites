@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-12-03T09:28:58Z",
+  "fetched_at": "2026-12-04T07:56:58Z",
   "stores": [
     {
       "store": "EcoFlow",
       "enabled": true,
-      "kept": 65
+      "kept": 64
     },
     {
       "store": "EcoFlow US (duplicate)",
@@ -1426,6 +1426,23 @@
       "wh_method": "variant-ah-x-title-v"
     },
     {
+      "brand": "LiTime",
+      "title": "LiTime 24V 60Ah Group 24 LiFePO4 Trolling Motor Battery with Bluetooth \u2014 1 Pack",
+      "type": "bare-battery",
+      "wh": 1536,
+      "voltage": 25.6,
+      "ah": 60.0,
+      "price": 350.99,
+      "compare_at": 529.99,
+      "available": true,
+      "price_per_wh": 0.229,
+      "url": "https://www.litime.com/products/24v-60ah-trolling-motor-battery-with-bluetooth",
+      "variant_id": 67637625585884,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "v-times-ah"
+    },
+    {
       "brand": "Renogy",
       "title": "Renogy Core Mini - LiFePO4 12.8V  300/200/100Ah Lithium Batteries \u2014 \ud83d\udd25300Ah Mini / 1 Pack",
       "type": "bare-battery",
@@ -1585,7 +1602,7 @@
       "wh": 2560,
       "voltage": 25.6,
       "ah": 100.0,
-      "price": 620.98,
+      "price": 620.99,
       "compare_at": 929.99,
       "available": true,
       "price_per_wh": 0.243,
@@ -1781,23 +1798,6 @@
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "variant-ah-x-title-v"
-    },
-    {
-      "brand": "LiTime",
-      "title": "LiTime 24V 60Ah Group 24 LiFePO4 Trolling Motor Battery with Bluetooth \u2014 1 Pack",
-      "type": "bare-battery",
-      "wh": 1536,
-      "voltage": 25.6,
-      "ah": 60.0,
-      "price": 389.99,
-      "compare_at": 529.99,
-      "available": true,
-      "price_per_wh": 0.254,
-      "url": "https://www.litime.com/products/24v-60ah-trolling-motor-battery-with-bluetooth",
-      "variant_id": 67637625585884,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "v-times-ah"
     },
     {
       "brand": "Eco-Worthy",
@@ -2182,7 +2182,7 @@
       "ah": 30.0,
       "price": 409.99,
       "compare_at": 999.99,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.267,
       "url": "https://www.litime.com/products/48v-30ah-lithium-marine-battery",
       "variant_id": 50629088379100,
@@ -4724,23 +4724,6 @@
       "wh_method": "body-wh-before-capacity-label"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Max Series Solar Generator (PV220W) \u2014 D3M + 220W Solar Panel",
-      "type": "station",
-      "wh": 2000,
-      "voltage": null,
-      "ah": null,
-      "price": 1149.0,
-      "compare_at": 1099.0,
-      "available": false,
-      "price_per_wh": 0.575,
-      "url": "https://ecoflow.com/products/delta-3-max-solar-series-generator-pv220w",
-      "variant_id": 54718307008585,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "body-mode-wh"
-    },
-    {
       "brand": "LiTime",
       "title": "LiTime RV Lithium Battery Conversion Kits \u2014 2\u20132.5 kWh/day (12V System) - No Bluetooth",
       "type": "bare-battery",
@@ -4766,7 +4749,7 @@
       "ah": null,
       "price": 1199.0,
       "compare_at": 1599.0,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.585,
       "url": "https://ecoflow.com/products/ecoflow-delta-3-max-plus-portable-power-station-2048wh",
       "variant_id": 55917273448521,
