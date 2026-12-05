@@ -41,8 +41,9 @@
         "ecoflow.com"
       ],
       "template": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3113529&ued={url}",
-      "status": "pending",
-      "note": "VERIFIED in Awin 2026-11-30: membership is Joined (advertiser ID 59181 correct) BUT the program's Link status is OFFLINE at the advertiser level and it has no creatives — deep links redirect to awin1.com/closedMerchant.html. Keep status pending here (builder only rewrites joined programs) until Awin shows EcoFlow links Online; re-test then. Fallback route: EcoFlow on Impact."
+      "status": "joined",
+      "joined": "2026-12-05",
+      "note": "Membership Joined since 2026-11-29/30 but Link status was OFFLINE (deep links hit closedMerchant.html). RE-VERIFIED 2026-12-05 (weekly Awin check): EcoFlow appears in the dashboard Joined list AND a test deep link now 302s to ecoflow.com with an awc parameter — links are Online, so flipped to joined. The 2026-12-05 flip date is the links-online date, not the membership date."
     },
     {
       "brand": "Jackery",
@@ -62,7 +63,9 @@
         "redodopower.com"
       ],
       "template": "https://www.awin1.com/cread.php?awinmid=97969&awinaffid=3113529&ued={url}",
-      "status": "pending"
+      "status": "joined",
+      "joined": "2026-12-02",
+      "note": "Accepted per Awin Activity Stream 2026-12-02 ('Redodo Power accepted MN Cannabis Hub on to the Redodo Power programme'); verified in the dashboard Joined list + deep link 302s to redodopower.com with awc on 2026-12-05. NOTE: Redodo has no products in the catalog yet, so no live page serves its links until the catalog adds its lineup."
     },
     {
       "brand": "Eco-Worthy",

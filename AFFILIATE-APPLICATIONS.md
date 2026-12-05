@@ -21,9 +21,9 @@
   - Dakota Lithium (79634) — SUBMITTED, pending approval. 7% / 30-day cookie, ~$1,000 AOV, no product feed. Contact bjohnson@dakotalithium.com.
   - Vatrer (119703) — JOINED (auto-accepted on application). Tracking link: https://www.awin1.com/cread.php?awinmid=119703&awinaffid=3113529 (deep links append &ued=<url-encoded target>). Product feed = Yes — future path to automate Vatrer prices instead of manual re-pulls.
   - BLUETTI US (59271) — APPROVED 2026-11-24 (Awin welcome email). Tiered 5–10%, 30-day cookie, data feed. Terms bar TM bidding (consistent with our no-brand-bidding stance). Deep links LIVE in `config/affiliate_links.json` (status `joined`) since 2026-11-30, redirect-verified with Awin tracking (awc) attached.
-  - EcoFlow (59181) — APPROVED by email 2026-11-29; VERIFIED in Awin 2026-11-30: membership is Joined BUT the program's Link status is OFFLINE at the advertiser level (no creatives), so deep links redirect to `awin1.com/closedMerchant.html?mid=59181`. Held at `pending` in `config/affiliate_links.json` until Awin shows links Online; fallback route is EcoFlow on Impact. 5–8% (Awin shows a 7-day cookie), covers the US store.
+  - EcoFlow (59181) — APPROVED by email 2026-11-29; VERIFIED in Awin 2026-11-30: membership is Joined BUT the program's Link status is OFFLINE at the advertiser level (no creatives), so deep links redirect to `awin1.com/closedMerchant.html?mid=59181`. Held at `pending` in `config/affiliate_links.json` until Awin shows links Online; fallback route is EcoFlow on Impact. 5–8% (Awin shows a 7-day cookie), covers the US store. **UPDATE 2026-12-05: links are now ONLINE — dashboard Joined list confirmed + test deep link 302s to ecoflow.com with `awc`; flipped to `joined` in `config/affiliate_links.json` (joined date 2026-12-05 = links-online date).**
   - Jackery US (59183) — SUBMITTED, pending approval.
-  - Redodo Power (97969) — SUBMITTED, pending approval. 5–8%, 30-day cookie. Redodo is not yet in the catalog; the application asks to add its 12V/24V lineup.
+  - Redodo Power (97969) — **APPROVED 2026-12-02** (Awin Activity Stream: "Redodo Power accepted MN Cannabis Hub on to the Redodo Power programme"); verified in the dashboard Joined list 2026-12-05 + deep link 302s to redodopower.com with `awc`; flipped to `joined` in `config/affiliate_links.json`. 5–8%, 30-day cookie. Redodo is not yet in the catalog, so no live page serves its links until its 12V/24V lineup is added.
   - Eco-Worthy (73461) — SUBMITTED, pending approval. Product feed = Yes.
 - Join-dialog note: the Promotion dropdown cannot be set via automation; applications were filed under the default "Content" with the four sites named in the message.
 - Payout setup (W-9/tax, bank) is Jay-only and still open.
@@ -42,6 +42,10 @@
 
 ### Amazon Associates — blocked on Jay
 - magicwifimoney@gmail.com has no Amazon account; Jay must create it himself, then the Associates application runs from oldie. Stop at the tax interview and bank details.
+
+## Awin status check log (weekly check, Jay-approved 2026-12-05)
+
+- **2026-12-05 (baseline run; last prior verified read 2026-11-30):** Signed into Awin on oldie (publisher 3113529) and read My Programs directly. **Joined (5): Vatrer, BLUETTI US, LiTime, Redodo Power (NEW — accepted 2026-12-02), EcoFlow.** EcoFlow's links, OFFLINE on 2026-11-30, are now Online (test deep link 302s to ecoflow.com with `awc`). Both flips applied to `config/affiliate_links.json` this run. **Still pending (6 battery): Dakota Lithium, Jackery US, Eco-Worthy, Powerurus, BougeRV, Sun Gold Power** (+ ZenBusiness, a non-battery program on the shared publisher account). No declines. Caution logged: Eco-Worthy, BougeRV and Sun Gold Power deep links ALSO redirect to the merchant with `awc` while their membership is still Pending in the dashboard — a live deep link alone is NOT proof of approval; the dashboard membership read governs flips. EcoFlow-on-Impact fallback check skipped (only required while EcoFlow-Awin is offline; it no longer is).
 
 ## Promotional method (paste-ready)
 "Price-comparison / price-tracking websites. We collect prices directly from
