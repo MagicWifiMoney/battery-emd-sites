@@ -1,0 +1,77 @@
+# Gotchas — battery EMD sites
+
+Every entry cost real time once. Dated, with the evidence.
+
+## Deploy / Vercel
+- **Vercel Hobby author block (learned 2026-10-15):** team giebz
+  blocks any git deployment whose commit author is not the team
+  owner (MagicWifiMoney / Jaycub Giebel <magicwifimoney@gmail.com>)
+  — blocked pre-build, no build logs. Every commit meant to deploy
+  here, human or automation, must use that author AND committer
+  identity. The refresh workflow already sets it; copy that, never
+  improvise an identity.
+- **NO REDIRECTS on EMDs — universal (Jay, confirmed 2026-11-19):**
+  every exact-match domain gets its own built-out site,
+  cross-linked to siblings, never 301/308'd away. The only allowed
+  redirect is www → apex.
+- **This repo direct-pushes to main by design** (the automation
+  flow). The dated-batch-branch → one-PR rule applies to
+  data-sites, NOT here. Don't "fix" the refresh workflow into a PR
+  flow.
+- **GitHub silently drops scheduled workflow runs** (~2 of 4/day
+  landed 2026-11-21..24). That is why refresh.yml carries TWO
+  offset cron slots. Don't simplify it back to one.
+- **Stale prices hide themselves:** pages suppress numeric prices
+  once the snapshot is >48h old. If prices look "missing," check
+  the refresh watchdog / `data/fetch_log.json` before debugging
+  the builder.
+
+## Awin link status (both traps proven live)
+- **Joined ≠ links live (EcoFlow, 2026-11-29 → 2026-12-05):**
+  membership showed Joined while the program's link status was
+  OFFLINE at the advertiser level — deep links redirected to
+  `closedMerchant.html`. Links only verified Online on 2026-12-05.
+  Never flip a config entry on the membership email alone.
+- **A live deep link is NOT proof of approval (2026-12-05 check):**
+  Eco-Worthy, BougeRV, and SunGoldPower deep links ALSO redirect
+  to the merchant with tracking attached while their membership is
+  still Pending in the dashboard. The dashboard membership read
+  governs flips; the deep-link test only confirms link mechanics.
+  Correct flip test: dashboard says Joined AND one deep link 302s
+  to the merchant with the tracking parameter.
+- **Account traps:** use Jay's existing Awin publisher account
+  (login jake.giebel@gmail.com). Do NOT use the duplicate
+  magicwifimoney signup. The Awin password in the Secure Vault is
+  STALE — the current one is the saved password in oldie's Chrome.
+  The Awin web session expires within hours; expect to sign in
+  again on every check.
+
+## Catalog / data
+- **Never rewrite a product's catalog `url`.** It is the product's
+  identity (slugs, price history, dedupe). Affiliate wrapping
+  happens only at build time from `config/affiliate_links.json`.
+- **EG4 has NO scrapeable live price** — never invent one. (This
+  also gates comparison pages that would need EG4 data.)
+- **Vatrer prices are manual browser pulls (4 rack models, in
+  `config/manual_products.json`) until its feed automation is
+  switched on.
+- **Renogy's 51.2V listing ships variant rows on one URL** — the
+  builder dedupes by URL; don't "fix" the duplicates in the feed.
+- **BLUETTI's main domain has no product JSON** (it is a Hydrogen
+  storefront). The fetcher polls its Shopify shop domain for the
+  feed while product links display the main domain. Detail in
+  `../README.md`.
+- **Anker SOLIX is absent from the catalog** — no public feed and
+  JS-loaded prices; it only enters via a network catalog feed.
+
+## Records
+- **Amazon Associates record conflict (found 2026-12-05):**
+  `../PROGRAMS.md` says Associates is not started (Jay-gated, no
+  account for the portfolio login), while
+  `config/affiliate_links.json` records an Associates tag added
+  2026-11-24 under Jay's personal account, used on product pages'
+  check-price links. Which record governs is not recorded —
+  reconcile before changing any Amazon link behavior.
+- **This repo is public.** Keep credential values out of it and
+  out of these docs; refer to where a credential is stored
+  instead of copying it.
