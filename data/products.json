@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-05T18:22:22Z",
+  "fetched_at": "2026-12-05T19:51:11Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -5677,23 +5677,6 @@
     },
     {
       "brand": "Jackery",
-      "title": "Jackery Solar Generator  2000 v2 \u2014 Explorer 2000 v2 + 100W air x2",
-      "type": "station",
-      "wh": 2040,
-      "voltage": null,
-      "ah": null,
-      "price": 1379.0,
-      "compare_at": 1379.0,
-      "available": true,
-      "price_per_wh": 0.676,
-      "url": "https://www.jackery.com/products/jackery-solar-generator-2000-v2",
-      "variant_id": 44024540561495,
-      "source_store": "https://www.jackery.com",
-      "image": null,
-      "wh_method": "override-curated"
-    },
-    {
-      "brand": "Jackery",
       "title": "Solar Generator 2000 v2\uff08100 Mini\uff09 \u2014 Explorer 2000 v2 + SolarSaga 100W Mini x 2",
       "type": "station",
       "wh": 2040,
@@ -6388,6 +6371,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "Jackery",
+      "title": "Jackery Solar Generator  2000 v2 \u2014 Explorer 2000 v2 + SolarSaga 200W(Dune White) x 2",
+      "type": "station",
+      "wh": 2040,
+      "voltage": null,
+      "ah": null,
+      "price": 1649.0,
+      "compare_at": 1649.0,
+      "available": true,
+      "price_per_wh": 0.808,
+      "url": "https://www.jackery.com/products/jackery-solar-generator-2000-v2",
+      "variant_id": 44698376011863,
+      "source_store": "https://www.jackery.com",
+      "image": null,
+      "wh_method": "override-curated"
     },
     {
       "brand": "EcoFlow",
