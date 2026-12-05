@@ -1,5 +1,5 @@
 {
-  "comment": "Outbound affiliate link map, applied at build time by pipeline/build_sites.py (affiliate_url). Only entries with status \"joined\" are used; every other row keeps its plain maker link. The product's catalog `url` is NEVER rewritten (it is the product's identity for slugs, price history and dedupe) - only the outbound Buy/View deal hrefs change. On an approval: set that entry's status to \"joined\" and add the date. {url} is the URL-encoded maker product link (Awin deep-link `ued` parameter).",
+  "comment": "Outbound affiliate link map, applied at build time by pipeline/build_sites.py (affiliate_url + out). LINK POLICY (Jay, 2026-12-05): outbound Buy/View hrefs go ONLY to a status \"joined\" program's tracked deep link, or to Amazon with the Associates tag below. A product with no joined program renders the Amazon search link, never its plain maker link; when a pending brand flips to \"joined\", its pages automatically return to tracked maker deep links on the next build. The product's catalog `url` is NEVER rewritten (it is the product's identity for slugs, price history and dedupe) - only the outbound Buy/View deal hrefs change. On an approval: set that entry's status to \"joined\" and add the date. {url} is the URL-encoded maker product link (Awin deep-link `ued` parameter).",
   "programs": [
     {
       "brand": "Vatrer",
@@ -65,7 +65,7 @@
       "template": "https://www.awin1.com/cread.php?awinmid=97969&awinaffid=3113529&ued={url}",
       "status": "joined",
       "joined": "2026-12-02",
-      "note": "Accepted per Awin Activity Stream 2026-12-02 ('Redodo Power accepted MN Cannabis Hub on to the Redodo Power programme'); verified in the dashboard Joined list + deep link 302s to redodopower.com with awc on 2026-12-05. NOTE: Redodo has no products in the catalog yet, so no live page serves its links until the catalog adds its lineup."
+      "note": "Accepted per Awin Activity Stream 2026-12-02 ('Redodo Power accepted MN Cannabis Hub on to the Redodo Power programme'); verified in the dashboard Joined list + deep link 302s to redodopower.com with awc on 2026-12-05. Full lineup added to the catalog 2026-12-05 (13 products in config/manual_products.json, pulled live from redodopower.com), so live pages on the 12V/24V/48V sites now serve its awinmid=97969 deep links."
     },
     {
       "brand": "Eco-Worthy",
@@ -123,6 +123,6 @@
     "tag": "jacobgiebel-20",
     "account": "Jay's personal Amazon Associates account",
     "added": "2026-11-24",
-    "usage": "Product pages: 'Check price on Amazon' search link (no Amazon price shown). Required disclosure is in every footer and on /about/."
+    "usage": "Since 2026-12-05 (link policy): the primary Buy/View link for every product whose brand has no joined affiliate program, plus a secondary 'Check price on Amazon' link on joined partners' product pages. Search link only, no Amazon price shown. Required disclosure is in every footer and on /about/."
   }
 }

@@ -246,6 +246,12 @@ def esc(s): return html.escape(str(s), quote=True)
 # config/affiliate_links.json maps maker hosts to network deep-link
 # templates. Only status "joined" programs apply. The catalog url stays the
 # product's identity (slugs, history, dedupe); only outbound hrefs change.
+# LINK POLICY (Jay, 2026-12-05): outbound Buy/View hrefs go ONLY to a
+# joined affiliate partner's tracked deep link, or to Amazon with the
+# Associates tag. A product with no joined program never renders its plain
+# maker URL as a buy link - it renders the Amazon search link instead.
+# When a pending brand flips to "joined", its pages automatically return
+# to tracked maker deep links on the next build.
 from urllib.parse import quote as _quote, urlparse as _urlparse
 _AFF = None
 
@@ -263,7 +269,16 @@ def affiliate_url(url):
             return prog["template"].replace("{url}", _quote(url, safe=""))
     return url
 
-def out(p): return affiliate_url(p["url"])
+def out(p):
+    """The product's outbound Buy/View href under the link policy: the
+    joined partner's tracked deep link when affiliate_url rewrote the
+    catalog url; otherwise the Amazon search link (Associates tag, no
+    Amazon price shown); the plain maker URL only if no Amazon tag is
+    configured at all."""
+    aff = affiliate_url(p["url"])
+    if aff != p["url"]:
+        return aff
+    return amazon_url(p) or p["url"]
 
 def amazon_url(p):
     """Amazon search link (no price shown - Amazon only permits prices from
@@ -1803,7 +1818,7 @@ def build():
                                 f"${med:.3f}/Wh — {abs(pct):.0f}% above this model's $/Wh.</p>")
                 else:
                     cheap = cc["cheap"]
-                    rankline = (f"<p>Cheapest in class: <a href=\"{esc(PROD_URL.get((segment(cheap), cheap['url']), cheap['url']))}\">"
+                    rankline = (f"<p>Cheapest in class: <a href=\"{esc(PROD_URL.get((segment(cheap), cheap['url']), out(cheap)))}\">"
                                 f"{esc(cheap['title'])}</a> at ${ppw(cheap):.3f}/Wh ({money(cheap['price'])}). "
                                 f"This model sits {abs(pct):.0f}% {'below' if pct < 0 else 'above'} "
                                 f"the class median of ${med:.3f}/Wh.</p>")
@@ -1822,6 +1837,14 @@ def build():
                 note = WH_METHOD_NOTES.get(p.get("wh_method"),
                                            "Capacity from the maker's own listing.")
                 store_host = re.sub(r"^https?://", "", p.get("source_store", "")).rstrip("/")
+                out_href = out(p)
+                amz_href = amazon_url(p)
+                on_amazon = bool(amz_href) and out_href == amz_href
+                buy_label = ("View on Amazon" if on_amazon
+                             else f"View at {p['brand']}'s store")
+                buy_note = ("The buy link above goes to Amazon; the price shown "
+                            "is the maker's own store price." if on_amazon
+                            else "The buy link above goes to the maker's product page.")
                 v = volts(p)
                 cap_detail = f"{p['wh']:,.0f}Wh" + (f" at {v}V nominal" if v else "")
                 pbody = (f'<h1>{esc(p["title"])}</h1>'
@@ -1834,8 +1857,8 @@ def build():
                          + f'<div class="stat"><b>{esc(cap_label(p))}</b><span>rated capacity</span></div></div>'
                          + (f'<p class="pricedata">Maker\'s list price: <span class="was">{money(p["compare_at"])}</span> — a struck-through price appears only when the maker\'s own store lists one.</p>'
                             if p.get("compare_at") and p["compare_at"] > p["price"] else "")
-                         + f'<p><a class="buy" href="{esc(out(p))}" rel="nofollow sponsored noopener" target="_blank">View at {esc(p["brand"])}\'s store</a>'
-                         + (f' <a href="{esc(amazon_url(p))}" rel="nofollow sponsored noopener" target="_blank">Check price on Amazon</a>' if amazon_url(p) else '')
+                         + f'<p><a class="buy" href="{esc(out_href)}" rel="nofollow sponsored noopener" target="_blank">{esc(buy_label)}</a>'
+                         + (f' <a href="{esc(amz_href)}" rel="nofollow sponsored noopener" target="_blank">Check price on Amazon</a>' if amz_href and not on_amazon else '')
                          + '</p>'
                          + trend_html(p, site)
                          + f'<h2>Where it ranks in its class</h2>{rankline}'
@@ -1843,7 +1866,7 @@ def build():
                          + '<h2>Details from the maker\'s listing</h2><div class="prose">'
                          + f'<p><b>Capacity:</b> {esc(cap_label(p))} ({cap_detail}). {esc(note)}</p>'
                          + f'<p><b>Availability:</b> {avail_txt}</p>'
-                         + f'<p><b>Seller:</b> {esc(p["brand"])}\'s own store ({esc(store_host)}). The buy link above goes to the maker\'s product page.</p></div>'
+                         + f'<p><b>Seller:</b> {esc(p["brand"])}\'s own store ({esc(store_host)}). {esc(buy_note)}</p></div>'
                          + f'<h2>Keep comparing</h2><ul class="links">{"".join(rel)}</ul>'
                          + faq_html(product_faqs(p, cc, site, date_str)))
                 pd = root / "product" / slug

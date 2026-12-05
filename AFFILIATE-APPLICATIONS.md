@@ -23,7 +23,7 @@
   - BLUETTI US (59271) — APPROVED 2026-11-24 (Awin welcome email). Tiered 5–10%, 30-day cookie, data feed. Terms bar TM bidding (consistent with our no-brand-bidding stance). Deep links LIVE in `config/affiliate_links.json` (status `joined`) since 2026-11-30, redirect-verified with Awin tracking (awc) attached.
   - EcoFlow (59181) — APPROVED by email 2026-11-29; VERIFIED in Awin 2026-11-30: membership is Joined BUT the program's Link status is OFFLINE at the advertiser level (no creatives), so deep links redirect to `awin1.com/closedMerchant.html?mid=59181`. Held at `pending` in `config/affiliate_links.json` until Awin shows links Online; fallback route is EcoFlow on Impact. 5–8% (Awin shows a 7-day cookie), covers the US store. **UPDATE 2026-12-05: links are now ONLINE — dashboard Joined list confirmed + test deep link 302s to ecoflow.com with `awc`; flipped to `joined` in `config/affiliate_links.json` (joined date 2026-12-05 = links-online date).**
   - Jackery US (59183) — SUBMITTED, pending approval.
-  - Redodo Power (97969) — **APPROVED 2026-12-02** (Awin Activity Stream: "Redodo Power accepted MN Cannabis Hub on to the Redodo Power programme"); verified in the dashboard Joined list 2026-12-05 + deep link 302s to redodopower.com with `awc`; flipped to `joined` in `config/affiliate_links.json`. 5–8%, 30-day cookie. Redodo is not yet in the catalog, so no live page serves its links until its 12V/24V lineup is added.
+  - Redodo Power (97969) — **APPROVED 2026-12-02** (Awin Activity Stream: "Redodo Power accepted MN Cannabis Hub on to the Redodo Power programme"); verified in the dashboard Joined list 2026-12-05 + deep link 302s to redodopower.com with `awc`; flipped to `joined` in `config/affiliate_links.json`. 5–8%, 30-day cookie. **Full lineup added to the catalog 2026-12-05: 13 products live** (8 on the 12V site, 4 on 24V, 1 on 48V; the 12V 300Ah is recorded available=false — Redodo lists it sold out / being phased out), so live pages now serve its `awinmid=97969` deep links.
   - Eco-Worthy (73461) — SUBMITTED, pending approval. Product feed = Yes.
 - Join-dialog note: the Promotion dropdown cannot be set via automation; applications were filed under the default "Content" with the four sites named in the message.
 - Payout setup (W-9/tax, bank) is Jay-only and still open.
@@ -42,6 +42,11 @@
 
 ### Amazon Associates — blocked on Jay
 - magicwifimoney@gmail.com has no Amazon account; Jay must create it himself, then the Associates application runs from oldie. Stop at the tax interview and bank details.
+
+## Link policy + Redodo catalog (2026-12-05)
+
+- **Link policy (Jay, 2026-12-05):** outbound links go only to joined affiliate partners; everything else routes to Amazon with tag jacobgiebel-20. When a pending brand approves, the weekly Awin check flips it to joined and its pages automatically return to tracked maker deep links. Implemented in `pipeline/build_sites.py` (`out()`); 61 distinct catalog products switched to Amazon links at the first policy build. Full text in `PROGRAMS.md` → Link policy.
+- **Redodo catalog add (2026-12-05):** 13 products added to `config/manual_products.json` from live redodopower.com `.js` pulls (prices re-pulled at build time; the draft's Self-Heating price was stale — live $251.99, not $279.99). 12V ×8, 24V ×4, 48V ×1 (the 51.2V 100Ah is an ABS drop-in, typed bare-battery so it lands on the 48V site, not server rack).
 
 ## Awin status check log (weekly check, Jay-approved 2026-12-05)
 
