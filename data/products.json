@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-07T00:42:29Z",
+  "fetched_at": "2026-12-07T01:51:24Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -4282,40 +4282,6 @@
       "wh_method": "explicit-wh-variant-bundle-sum"
     },
     {
-      "brand": "Jackery",
-      "title": "HomePower 3600 Plus",
-      "type": "station",
-      "wh": 3584,
-      "voltage": null,
-      "ah": null,
-      "price": 1899.0,
-      "compare_at": 1899.0,
-      "available": false,
-      "price_per_wh": 0.53,
-      "url": "https://www.jackery.com/products/homepower-3600-plus",
-      "variant_id": 41988733599831,
-      "source_store": "https://www.jackery.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
-    },
-    {
-      "brand": "Jackery",
-      "title": "Jackery Solar Generator HomePower 3600 Plus \u2014 HomePower 3600 Plus (solar panel not included)",
-      "type": "station",
-      "wh": 3584,
-      "voltage": null,
-      "ah": null,
-      "price": 1899.0,
-      "compare_at": 1899.0,
-      "available": false,
-      "price_per_wh": 0.53,
-      "url": "https://www.jackery.com/products/jackery-solar-generator-homepower-3600-plus",
-      "variant_id": 41939887521879,
-      "source_store": "https://www.jackery.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
-    },
-    {
       "brand": "LiTime",
       "title": "LiFePO4 Marine House Battery Kits for Boat Onboard Power \u2014 2\u00d712V 165Ah Shore Power Charging Kit",
       "type": "bare-battery",
@@ -5912,6 +5878,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
+    },
+    {
+      "brand": "Jackery",
+      "title": "HomePower 3600 Plus \u2014 HomePower 3600 Plus + SolarSaga 200W x 2",
+      "type": "station",
+      "wh": 3584,
+      "voltage": null,
+      "ah": null,
+      "price": 2549.0,
+      "compare_at": 2549.0,
+      "available": true,
+      "price_per_wh": 0.711,
+      "url": "https://www.jackery.com/products/homepower-3600-plus",
+      "variant_id": 42066664915031,
+      "source_store": "https://www.jackery.com",
+      "image": null,
+      "wh_method": "body-wh-before-capacity-label"
     },
     {
       "brand": "Jackery",
