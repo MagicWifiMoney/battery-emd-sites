@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-12-07T01:51:24Z",
+  "fetched_at": "2026-12-07T06:40:38Z",
   "stores": [
     {
       "store": "EcoFlow",
       "enabled": true,
-      "kept": 64
+      "kept": 63
     },
     {
       "store": "EcoFlow US (duplicate)",
@@ -19,7 +19,7 @@
     {
       "store": "Jackery",
       "enabled": true,
-      "kept": 58
+      "kept": 57
     },
     {
       "store": "Anker SOLIX",
@@ -115,6 +115,23 @@
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "variant-ah-x-title-v"
+    },
+    {
+      "brand": "Eco-Worthy",
+      "title": "ECO-WORTHY PowerMega 314 | 51.2V 314AH Lithium Battery 16kWh | Active Balance | UL1973 \u2014 1 Pack",
+      "type": "bare-battery",
+      "wh": 16000,
+      "voltage": null,
+      "ah": null,
+      "price": 2460.0,
+      "compare_at": 2999.0,
+      "available": true,
+      "price_per_wh": 0.154,
+      "url": "https://www.eco-worthy.com/products/eco-worthy-48v-314ah-lifepo4-battery-solar-battery-backup-for-home-wall-mount",
+      "variant_id": 47059697664249,
+      "source_store": "https://www.eco-worthy.com",
+      "image": null,
+      "wh_method": "explicit-wh"
     },
     {
       "brand": "Eco-Worthy",
@@ -251,23 +268,6 @@
       "source_store": "https://www.eco-worthy.com",
       "image": null,
       "wh_method": "v-times-ah"
-    },
-    {
-      "brand": "Eco-Worthy",
-      "title": "ECO-WORTHY PowerMega 314 | 51.2V 314AH Lithium Battery 16kWh | Active Balance | UL1973 \u2014 1 Pack",
-      "type": "bare-battery",
-      "wh": 16000,
-      "voltage": null,
-      "ah": null,
-      "price": 2800.0,
-      "compare_at": 2999.0,
-      "available": true,
-      "price_per_wh": 0.175,
-      "url": "https://www.eco-worthy.com/products/eco-worthy-48v-314ah-lifepo4-battery-solar-battery-backup-for-home-wall-mount",
-      "variant_id": 47059697664249,
-      "source_store": "https://www.eco-worthy.com",
-      "image": null,
-      "wh_method": "explicit-wh"
     },
     {
       "brand": "LiTime",
@@ -669,7 +669,7 @@
       "ah": 200.0,
       "price": 519.99,
       "compare_at": 629.99,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.203,
       "url": "https://www.litime.com/products/12v-200ah-bluetooth-lithium-battery",
       "variant_id": 45632552435932,
@@ -2956,6 +2956,23 @@
       "wh_method": "explicit-wh"
     },
     {
+      "brand": "BLUETTI",
+      "title": "BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W",
+      "type": "station",
+      "wh": 3840,
+      "voltage": null,
+      "ah": null,
+      "price": 1399.0,
+      "compare_at": 1499.0,
+      "available": true,
+      "price_per_wh": 0.364,
+      "url": "https://www.bluettipower.com/products/elite-400-portable-power-station",
+      "variant_id": 47915195498715,
+      "source_store": "https://www.bluettipower.com",
+      "image": null,
+      "wh_method": "explicit-wh"
+    },
+    {
       "brand": "Renogy",
       "title": "12V 200Ah Smart LiFePO4 Battery w/ Bluetooth & Self-Heating | Pro Series \u2014 \ud83d\udd254.8 kWh (2\u00d72.4kWh)",
       "type": "bare-battery",
@@ -3141,23 +3158,6 @@
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "override-curated"
-    },
-    {
-      "brand": "BLUETTI",
-      "title": "BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W",
-      "type": "station",
-      "wh": 3840,
-      "voltage": null,
-      "ah": null,
-      "price": 1499.0,
-      "compare_at": 1399.0,
-      "available": true,
-      "price_per_wh": 0.39,
-      "url": "https://www.bluettipower.com/products/elite-400-portable-power-station",
-      "variant_id": 47915195498715,
-      "source_store": "https://www.bluettipower.com",
-      "image": null,
-      "wh_method": "explicit-wh"
     },
     {
       "brand": "EcoFlow",
@@ -3563,23 +3563,6 @@
       "price_per_wh": 0.446,
       "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh",
       "variant_id": 55609357140041,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Ultra Series Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra (3072Wh) / DELTA 3 Ultra (3072Wh) Portable Power Station",
-      "type": "station",
-      "wh": 3072,
-      "voltage": null,
-      "ah": null,
-      "price": 1369.0,
-      "compare_at": 1599.0,
-      "available": true,
-      "price_per_wh": 0.446,
-      "url": "https://ecoflow.com/products/delta-3-ultra-series-portable-power-station",
-      "variant_id": 54692148871241,
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "explicit-wh"
@@ -4214,6 +4197,23 @@
       "wh_method": "body-mode-wh"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Ultra Plus Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra Plus (3072Wh)",
+      "type": "station",
+      "wh": 3072,
+      "voltage": null,
+      "ah": null,
+      "price": 1599.0,
+      "compare_at": 2199.0,
+      "available": true,
+      "price_per_wh": 0.521,
+      "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-plus-portable-power-station-3072wh",
+      "variant_id": 55612118532169,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "explicit-wh"
+    },
+    {
       "brand": "Jackery",
       "title": "Jackery Portable Power Station  Explorer 1000 v2 \u2014 Explorer 1000 v2 Portable Power Station",
       "type": "station",
@@ -4623,23 +4623,6 @@
     },
     {
       "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Portable Power Station \u2014 (Members-only) DELTA 3 + Free 65W Charger",
-      "type": "station",
-      "wh": 1024,
-      "voltage": null,
-      "ah": null,
-      "price": 579.0,
-      "compare_at": 699.0,
-      "available": true,
-      "price_per_wh": 0.565,
-      "url": "https://ecoflow.com/products/delta-3-portable-power-station",
-      "variant_id": 54643535708233,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
-    },
-    {
-      "brand": "EcoFlow",
       "title": "EcoFlow TRAIL Series DC Portable Power Station \u2014 TRAIL 200 DC (192Wh)",
       "type": "station",
       "wh": 192,
@@ -4739,6 +4722,23 @@
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Portable Power Station",
+      "type": "station",
+      "wh": 1024,
+      "voltage": null,
+      "ah": null,
+      "price": 599.0,
+      "compare_at": 699.0,
+      "available": true,
+      "price_per_wh": 0.585,
+      "url": "https://ecoflow.com/products/delta-3-portable-power-station",
+      "variant_id": 42015827492937,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
     },
     {
       "brand": "EcoFlow",
@@ -5982,23 +5982,6 @@
       "wh_method": "override-curated"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Ultra Plus Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra Plus (3072Wh) + Smart Generator 3000 (Dual Fuel)",
-      "type": "station",
-      "wh": 3072,
-      "voltage": null,
-      "ah": null,
-      "price": 2199.0,
-      "compare_at": 2948.0,
-      "available": true,
-      "price_per_wh": 0.716,
-      "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-plus-portable-power-station-3072wh",
-      "variant_id": 55902352965705,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "explicit-wh-variant-bundle-sum"
-    },
-    {
       "brand": "BLUETTI",
       "title": "Apex 300+B300K+2*350W",
       "type": "station",
@@ -7102,23 +7085,6 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "Jackery",
-      "title": "Jackery Explorer 1000 Plus  + Creality Ender-3 V3 Plus 3D Printer",
-      "type": "station",
-      "wh": 1264,
-      "voltage": null,
-      "ah": null,
-      "price": 1199.0,
-      "compare_at": 1678.0,
-      "available": false,
-      "price_per_wh": 0.949,
-      "url": "https://www.jackery.com/products/jackery-explorer-1000-plus-creality-ender-3-v3-plus-3d-printer",
-      "variant_id": 41176761761879,
-      "source_store": "https://www.jackery.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
     },
     {
       "brand": "BLUETTI",
