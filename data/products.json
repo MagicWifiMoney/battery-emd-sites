@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-07T07:50:34Z",
+  "fetched_at": "2026-12-07T12:27:48Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -89,7 +89,7 @@
       "wh": 4019,
       "voltage": 12.8,
       "ah": 314.0,
-      "price": 519.0,
+      "price": 520.0,
       "compare_at": 629.0,
       "available": true,
       "price_per_wh": 0.129,

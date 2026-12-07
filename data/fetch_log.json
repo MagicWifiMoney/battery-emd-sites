@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-07T07:50:34Z",
+  "fetched_at": "2026-12-07T12:27:48Z",
   "total_kept": 469,
   "stores": [
     {
@@ -164,9 +164,9 @@
       "base_url": "https://www.renogy.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 264,
+      "raw_products": 263,
       "kept": 58,
-      "skipped_irrelevant": 214,
+      "skipped_irrelevant": 213,
       "skipped_refurb": 18,
       "skipped_unparsed": 3,
       "dropped_guard": 3,
