@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-08T06:30:53Z",
+  "fetched_at": "2026-12-08T07:51:12Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -14,7 +14,7 @@
     {
       "store": "BLUETTI",
       "enabled": true,
-      "kept": 169
+      "kept": 170
     },
     {
       "store": "Jackery",
@@ -3294,6 +3294,23 @@
       "source_store": "https://www.jackery.com",
       "image": null,
       "wh_method": "body-wh-before-capacity-label"
+    },
+    {
+      "brand": "BLUETTI",
+      "title": "BLUETTI Elite 200 mini Portable Power Station | 2,009.6Wh 1,500W",
+      "type": "station",
+      "wh": 2010,
+      "voltage": null,
+      "ah": null,
+      "price": 849.0,
+      "compare_at": 899.0,
+      "available": false,
+      "price_per_wh": 0.422,
+      "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station",
+      "variant_id": 51070774477019,
+      "source_store": "https://www.bluettipower.com",
+      "image": null,
+      "wh_method": "explicit-wh"
     },
     {
       "brand": "EcoFlow",
