@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-08T07:51:12Z",
-  "total_kept": 470,
+  "fetched_at": "2026-12-08T12:27:41Z",
+  "total_kept": 469,
   "stores": [
     {
       "store": "EcoFlow",
@@ -41,18 +41,14 @@
       "base_url": "https://checkout.bluettipower.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 446,
-      "kept": 170,
-      "skipped_irrelevant": 193,
+      "raw_products": 437,
+      "kept": 169,
+      "skipped_irrelevant": 189,
       "skipped_refurb": 0,
-      "skipped_unparsed": 92,
+      "skipped_unparsed": 88,
       "dropped_guard": 5,
       "errors": [],
       "unparsed_samples": [
-        "Elite 200 mini + 500W :: no Wh/Ah capacity parsed",
-        "Elite 200 mini + 350W :: no Wh/Ah capacity parsed",
-        "Elite 200 mini + 2 \u00d7 200W :: no Wh/Ah capacity parsed",
-        "Elite 200 mini + 200W :: no Wh/Ah capacity parsed",
         "Apex 200 + 200W :: no Wh/Ah capacity parsed",
         "Apex 200 + 2 x 200W :: no Wh/Ah capacity parsed",
         "Apex 200 + B300K + 2 x 200W :: no Wh/Ah capacity parsed",
@@ -68,7 +64,11 @@
         "Elite 30 mini + 100W :: no Wh/Ah capacity parsed",
         "Elite 30 mini + 60W :: no Wh/Ah capacity parsed",
         "Apex 300 + B500K + Foldable Trolley 2 :: no Wh/Ah capacity parsed",
-        "Elite 100 mini + 200W :: no Wh/Ah capacity parsed"
+        "Elite 100 mini + 200W :: no Wh/Ah capacity parsed",
+        "Elite 100 mini + 350W :: no Wh/Ah capacity parsed",
+        "Elite 100 mini + 100W :: no Wh/Ah capacity parsed",
+        "BLUETTI Elite 200 V2+2*200W Solar :: no Wh/Ah capacity parsed",
+        "B70 Modular Battery Pack :: no Wh/Ah capacity parsed"
       ],
       "guard_samples": [
         "BLUETTI EP900 + 4*B500 Home Battery Backup :: wh=19840.0 price=17298.0 ppw=0.872 via explicit-wh-variant-bundle-sum",

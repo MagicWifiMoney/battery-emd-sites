@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-08T07:51:12Z",
+  "fetched_at": "2026-12-08T12:27:41Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -14,7 +14,7 @@
     {
       "store": "BLUETTI",
       "enabled": true,
-      "kept": 170
+      "kept": 169
     },
     {
       "store": "Jackery",
@@ -3297,40 +3297,6 @@
     },
     {
       "brand": "BLUETTI",
-      "title": "BLUETTI Elite 200 mini Portable Power Station | 2,009.6Wh 1,500W",
-      "type": "station",
-      "wh": 2010,
-      "voltage": null,
-      "ah": null,
-      "price": 849.0,
-      "compare_at": 899.0,
-      "available": false,
-      "price_per_wh": 0.422,
-      "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station",
-      "variant_id": 51070774477019,
-      "source_store": "https://www.bluettipower.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3800 Gen4 Portable Power Station",
-      "type": "station",
-      "wh": 4000,
-      "voltage": null,
-      "ah": null,
-      "price": 1699.0,
-      "compare_at": 2199.0,
-      "available": true,
-      "price_per_wh": 0.425,
-      "url": "https://ecoflow.com/products/delta-3800-gen4",
-      "variant_id": 67641627803721,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
-    },
-    {
-      "brand": "BLUETTI",
       "title": "BLUETTI Elite 300 Portable Power Station | 2,400W, 3,014Wh",
       "type": "station",
       "wh": 3014,
@@ -3345,23 +3311,6 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3000 Gen4 Portable Power Station",
-      "type": "station",
-      "wh": 3000,
-      "voltage": null,
-      "ah": null,
-      "price": 1299.0,
-      "compare_at": 1699.0,
-      "available": true,
-      "price_per_wh": 0.433,
-      "url": "https://ecoflow.com/products/delta-3000-gen4",
-      "variant_id": 67651080061001,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
     },
     {
       "brand": "BLUETTI",
@@ -3563,23 +3512,6 @@
       "price_per_wh": 0.439,
       "url": "https://ecoflow.com/products/delta-3-max-series-portable-power-station",
       "variant_id": 54692162764873,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh)",
-      "type": "station",
-      "wh": 3072,
-      "voltage": null,
-      "ah": null,
-      "price": 1369.0,
-      "compare_at": 1599.0,
-      "available": true,
-      "price_per_wh": 0.446,
-      "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh",
-      "variant_id": 55609357140041,
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "explicit-wh"
@@ -3892,6 +3824,23 @@
     },
     {
       "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3800 Gen4 Portable Power Station",
+      "type": "station",
+      "wh": 4000,
+      "voltage": null,
+      "ah": null,
+      "price": 1899.0,
+      "compare_at": 2199.0,
+      "available": true,
+      "price_per_wh": 0.475,
+      "url": "https://ecoflow.com/products/delta-3800-gen4",
+      "variant_id": 67641627803721,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "body-wh-before-capacity-label"
+    },
+    {
+      "brand": "EcoFlow",
       "title": "EcoFlow RIVER 2 Pro Portable Power Station",
       "type": "station",
       "wh": 768,
@@ -3938,6 +3887,23 @@
       "url": "https://www.bluettipower.com/products/b230-battery-pack",
       "variant_id": 44466852823259,
       "source_store": "https://www.bluettipower.com",
+      "image": null,
+      "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh)",
+      "type": "station",
+      "wh": 3072,
+      "voltage": null,
+      "ah": null,
+      "price": 1499.0,
+      "compare_at": 1599.0,
+      "available": true,
+      "price_per_wh": 0.488,
+      "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh",
+      "variant_id": 55609357140041,
+      "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "explicit-wh"
     },
@@ -4079,20 +4045,20 @@
     },
     {
       "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 2 Max Portable Power Station",
+      "title": "EcoFlow DELTA 3000 Gen4 Portable Power Station",
       "type": "station",
-      "wh": 2048,
+      "wh": 3000,
       "voltage": null,
       "ah": null,
-      "price": 1029.0,
-      "compare_at": 1299.0,
+      "price": 1499.0,
+      "compare_at": 1699.0,
       "available": true,
-      "price_per_wh": 0.502,
-      "url": "https://ecoflow.com/products/delta-2-max-portable-power-station",
-      "variant_id": 54615943512137,
+      "price_per_wh": 0.5,
+      "url": "https://ecoflow.com/products/delta-3000-gen4",
+      "variant_id": 67651080061001,
       "source_store": "https://ecoflow.com",
       "image": null,
-      "wh_method": "override-curated"
+      "wh_method": "body-wh-before-capacity-label"
     },
     {
       "brand": "BLUETTI",
@@ -4129,6 +4095,23 @@
       "wh_method": "body-mode-wh"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 2 Max Portable Power Station",
+      "type": "station",
+      "wh": 2048,
+      "voltage": null,
+      "ah": null,
+      "price": 1049.0,
+      "compare_at": 1299.0,
+      "available": false,
+      "price_per_wh": 0.512,
+      "url": "https://ecoflow.com/products/delta-2-max-portable-power-station",
+      "variant_id": 54615943512137,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
+    },
+    {
       "brand": "BLUETTI",
       "title": "BLUETTI AC300+3*B300K| Home Battery Backup \u2014 AC300+3*B300K | 3000W, 8294.4Wh",
       "type": "station",
@@ -4144,6 +4127,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow TRAIL Series DC Portable Power Station \u2014 TRAIL 200 DC (192Wh)",
+      "type": "station",
+      "wh": 192,
+      "voltage": null,
+      "ah": null,
+      "price": 99.0,
+      "compare_at": null,
+      "available": false,
+      "price_per_wh": 0.516,
+      "url": "https://ecoflow.com/products/trail-series",
+      "variant_id": 54553979682889,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "explicit-wh"
     },
     {
       "brand": "EcoFlow",
@@ -4214,23 +4214,6 @@
       "wh_method": "body-mode-wh"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Ultra Plus Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra Plus (3072Wh)",
-      "type": "station",
-      "wh": 3072,
-      "voltage": null,
-      "ah": null,
-      "price": 1599.0,
-      "compare_at": 2199.0,
-      "available": true,
-      "price_per_wh": 0.521,
-      "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-plus-portable-power-station-3072wh",
-      "variant_id": 55612118532169,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
       "brand": "Jackery",
       "title": "Jackery Portable Power Station  Explorer 1000 v2 \u2014 Explorer 1000 v2 Portable Power Station",
       "type": "station",
@@ -4239,7 +4222,7 @@
       "ah": null,
       "price": 559.0,
       "compare_at": 559.0,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.522,
       "url": "https://www.jackery.com/products/explorer-1000-portable-power-station",
       "variant_id": 41195739086935,
@@ -4256,7 +4239,7 @@
       "ah": null,
       "price": 559.0,
       "compare_at": 559.0,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.522,
       "url": "https://www.jackery.com/products/jackery-solar-generator-1000-v2",
       "variant_id": 41738389749847,
@@ -4435,23 +4418,6 @@
       "wh_method": "explicit-wh"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Max Solar Generator \u2014 With 100W Flexible Solar Panel",
-      "type": "station",
-      "wh": 2000,
-      "voltage": null,
-      "ah": null,
-      "price": 1089.0,
-      "compare_at": null,
-      "available": true,
-      "price_per_wh": 0.544,
-      "url": "https://ecoflow.com/products/ecoflow-delta-3-max-solar-generator",
-      "variant_id": 67921221353545,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "body-mode-wh"
-    },
-    {
       "brand": "LiTime",
       "title": "LiTime LiHeat\u00ae Dual-Mode Self Heating Best Lithium Battery for Winter \u2014 12V 30Ah Self Heating",
       "type": "bare-battery",
@@ -4554,6 +4520,23 @@
       "wh_method": "body-wh-before-capacity-label"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Ultra Plus Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra Plus (3072Wh)",
+      "type": "station",
+      "wh": 3072,
+      "voltage": null,
+      "ah": null,
+      "price": 1699.0,
+      "compare_at": 2199.0,
+      "available": true,
+      "price_per_wh": 0.553,
+      "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-plus-portable-power-station-3072wh",
+      "variant_id": 55612118532169,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "explicit-wh"
+    },
+    {
       "brand": "Jackery",
       "title": "Jackery Portable Power Station  Explorer 1000 Plus \u2014 Explorer 1000 Plus Portable Power Station",
       "type": "station",
@@ -4639,23 +4622,6 @@
       "wh_method": "explicit-wh"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow TRAIL Series DC Portable Power Station \u2014 TRAIL 200 DC (192Wh)",
-      "type": "station",
-      "wh": 192,
-      "voltage": null,
-      "ah": null,
-      "price": 109.0,
-      "compare_at": null,
-      "available": false,
-      "price_per_wh": 0.568,
-      "url": "https://ecoflow.com/products/trail-series",
-      "variant_id": 54553979682889,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
       "brand": "BLUETTI",
       "title": "10kWh RV Kit \u2014 RV5+2*B4810+Epanel+Epad",
       "type": "station",
@@ -4708,20 +4674,20 @@
     },
     {
       "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3800 Gen4 Solar Generator \u2014 DELTA 3800 Gen4 + 400W Solar Panel",
+      "title": "EcoFlow DELTA 3 Max Solar Generator \u2014 With 100W Flexible Solar Panel",
       "type": "station",
-      "wh": 4000,
+      "wh": 2000,
       "voltage": null,
       "ah": null,
-      "price": 2299.0,
-      "compare_at": 2899.0,
+      "price": 1149.0,
+      "compare_at": null,
       "available": true,
       "price_per_wh": 0.575,
-      "url": "https://ecoflow.com/products/ecoflow-delta-3800-gen4-solar-generator",
-      "variant_id": 67651083567177,
+      "url": "https://ecoflow.com/products/ecoflow-delta-3-max-solar-generator",
+      "variant_id": 67921221353545,
       "source_store": "https://ecoflow.com",
       "image": null,
-      "wh_method": "body-wh-before-capacity-label"
+      "wh_method": "body-mode-wh"
     },
     {
       "brand": "LiTime",
@@ -4739,23 +4705,6 @@
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Portable Power Station",
-      "type": "station",
-      "wh": 1024,
-      "voltage": null,
-      "ah": null,
-      "price": 599.0,
-      "compare_at": 699.0,
-      "available": true,
-      "price_per_wh": 0.585,
-      "url": "https://ecoflow.com/products/delta-3-portable-power-station",
-      "variant_id": 42015827492937,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
     },
     {
       "brand": "EcoFlow",
@@ -4868,7 +4817,7 @@
       "ah": null,
       "price": 1209.0,
       "compare_at": null,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.59,
       "url": "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator",
       "variant_id": 67921222107209,
@@ -4979,23 +4928,6 @@
       "wh_method": "explicit-wh"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow RIVER 2 Max 500 Portable Power Station",
-      "type": "station",
-      "wh": 512,
-      "voltage": null,
-      "ah": null,
-      "price": 309.0,
-      "compare_at": null,
-      "available": false,
-      "price_per_wh": 0.604,
-      "url": "https://ecoflow.com/products/river-2-max-500-portable-power-station",
-      "variant_id": 40956039004233,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
-    },
-    {
       "brand": "BLUETTI",
       "title": "BLUETTI AC200P L Portable Power Station | 2,400W 2,304Wh \u2014 AC200P L | 2,400W,2,304Wh,Power Station",
       "type": "station",
@@ -5011,6 +4943,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Portable Power Station",
+      "type": "station",
+      "wh": 1024,
+      "voltage": null,
+      "ah": null,
+      "price": 629.0,
+      "compare_at": 699.0,
+      "available": true,
+      "price_per_wh": 0.614,
+      "url": "https://ecoflow.com/products/delta-3-portable-power-station",
+      "variant_id": 42015827492937,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
     },
     {
       "brand": "BLUETTI",
@@ -5149,6 +5098,23 @@
       "wh_method": "explicit-wh"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow RIVER 2 Max 500 Portable Power Station",
+      "type": "station",
+      "wh": 512,
+      "voltage": null,
+      "ah": null,
+      "price": 319.0,
+      "compare_at": null,
+      "available": false,
+      "price_per_wh": 0.623,
+      "url": "https://ecoflow.com/products/river-2-max-500-portable-power-station",
+      "variant_id": 40956039004233,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
+    },
+    {
       "brand": "BLUETTI",
       "title": "BLUETTI AC500+2*B300K | Solar Generator \u2014 AC500+2*B300K+Home integration Kit (120V) (Free P090D-P150D Cable) | 5000W, 5529.6Wh Power Kit",
       "type": "station",
@@ -5183,6 +5149,23 @@
       "wh_method": "explicit-wh-variant-bundle-sum"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3800 Gen4 Solar Generator \u2014 DELTA 3800 Gen4 + 400W Solar Panel",
+      "type": "station",
+      "wh": 4000,
+      "voltage": null,
+      "ah": null,
+      "price": 2499.0,
+      "compare_at": 2899.0,
+      "available": true,
+      "price_per_wh": 0.625,
+      "url": "https://ecoflow.com/products/ecoflow-delta-3800-gen4-solar-generator",
+      "variant_id": 67651083567177,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "body-wh-before-capacity-label"
+    },
+    {
       "brand": "BLUETTI",
       "title": "Apex 300+B300K+2*200W",
       "type": "station",
@@ -5215,23 +5198,6 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3000 Gen4 Solar Generator \u2014 DELTA 3000 Gen4 + 400W Solar Panel",
-      "type": "station",
-      "wh": 3000,
-      "voltage": null,
-      "ah": null,
-      "price": 1899.0,
-      "compare_at": 2299.0,
-      "available": true,
-      "price_per_wh": 0.633,
-      "url": "https://ecoflow.com/products/ecoflow-delta-3000-gen4-solar-generator",
-      "variant_id": 67651090055241,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
     },
     {
       "brand": "Jackery",
@@ -5351,23 +5317,6 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Classic Solar Generator \u2014 With 160W Solar Panel",
-      "type": "station",
-      "wh": 1024,
-      "voltage": null,
-      "ah": null,
-      "price": 669.0,
-      "compare_at": null,
-      "available": false,
-      "price_per_wh": 0.653,
-      "url": "https://ecoflow.com/products/ecoflow-delta-3-classic-solar-generator",
-      "variant_id": 55487954452553,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
     },
     {
       "brand": "Renogy",
@@ -5693,23 +5642,6 @@
       "wh_method": "override-curated"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Classic Solar Generator (PV220W) \u2014 DELTA 3 Classic + 220W Solar Panel",
-      "type": "station",
-      "wh": 1024,
-      "voltage": null,
-      "ah": null,
-      "price": 699.0,
-      "compare_at": null,
-      "available": false,
-      "price_per_wh": 0.683,
-      "url": "https://ecoflow.com/products/delta-3-classic-solar-generator-pv220w",
-      "variant_id": 54718176723017,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
-    },
-    {
       "brand": "BLUETTI",
       "title": "BLUETTI EP500 Solar Power Station | 2,000W  5,120Wh \u2014 2*EP500 | 4000W, 10240Wh Power Station",
       "type": "station",
@@ -5844,6 +5776,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3000 Gen4 Solar Generator \u2014 DELTA 3000 Gen4 + 400W Solar Panel",
+      "type": "station",
+      "wh": 3000,
+      "voltage": null,
+      "ah": null,
+      "price": 2099.0,
+      "compare_at": 2299.0,
+      "available": true,
+      "price_per_wh": 0.7,
+      "url": "https://ecoflow.com/products/ecoflow-delta-3000-gen4-solar-generator",
+      "variant_id": 67651090055241,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "body-wh-before-capacity-label"
     },
     {
       "brand": "EcoFlow",
@@ -5994,6 +5943,23 @@
       "price_per_wh": 0.716,
       "url": "https://ecoflow.com/products/delta-pro-ultra",
       "variant_id": 40758830071881,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Classic Solar Generator \u2014 With 110W Solar Panel",
+      "type": "station",
+      "wh": 1024,
+      "voltage": null,
+      "ah": null,
+      "price": 739.0,
+      "compare_at": null,
+      "available": false,
+      "price_per_wh": 0.722,
+      "url": "https://ecoflow.com/products/ecoflow-delta-3-classic-solar-generator",
+      "variant_id": 55487957958729,
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "override-curated"
@@ -6220,6 +6186,23 @@
       "wh_method": "override-curated"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Classic Solar Generator (PV220W) \u2014 DELTA 3 Classic + 220W Solar Panel",
+      "type": "station",
+      "wh": 1024,
+      "voltage": null,
+      "ah": null,
+      "price": 799.0,
+      "compare_at": null,
+      "available": false,
+      "price_per_wh": 0.78,
+      "url": "https://ecoflow.com/products/delta-3-classic-solar-generator-pv220w",
+      "variant_id": 54718176723017,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
+    },
+    {
       "brand": "BLUETTI",
       "title": "2*B500K for Apex 300/200",
       "type": "expansion",
@@ -6235,23 +6218,6 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "body-mode-wh"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA Pro Ultra Solar Generator (PV400W) \u2014 DELTA Pro Ultra + 400W Portable Solar Panel",
-      "type": "station",
-      "wh": 6144,
-      "voltage": null,
-      "ah": null,
-      "price": 4799.0,
-      "compare_at": null,
-      "available": false,
-      "price_per_wh": 0.781,
-      "url": "https://ecoflow.com/products/ecoflow-delta-pro-ultra-400w-portable-solar-panel",
-      "variant_id": 54308404854857,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
     },
     {
       "brand": "EcoFlow",
@@ -6388,6 +6354,23 @@
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA Pro Ultra Solar Generator (PV400W) \u2014 DELTA Pro Ultra + 400W Portable Solar Panel",
+      "type": "station",
+      "wh": 6144,
+      "voltage": null,
+      "ah": null,
+      "price": 4999.0,
+      "compare_at": null,
+      "available": false,
+      "price_per_wh": 0.814,
+      "url": "https://ecoflow.com/products/ecoflow-delta-pro-ultra-400w-portable-solar-panel",
+      "variant_id": 54308404854857,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
     },
     {
       "brand": "BLUETTI",
