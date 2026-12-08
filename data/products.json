@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-08T01:50:35Z",
+  "fetched_at": "2026-12-08T06:30:53Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -2956,23 +2956,6 @@
       "wh_method": "explicit-wh"
     },
     {
-      "brand": "BLUETTI",
-      "title": "BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W",
-      "type": "station",
-      "wh": 3840,
-      "voltage": null,
-      "ah": null,
-      "price": 1399.0,
-      "compare_at": 1499.0,
-      "available": true,
-      "price_per_wh": 0.364,
-      "url": "https://www.bluettipower.com/products/elite-400-portable-power-station",
-      "variant_id": 47915195498715,
-      "source_store": "https://www.bluettipower.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
       "brand": "Renogy",
       "title": "12V 200Ah Smart LiFePO4 Battery w/ Bluetooth & Self-Heating | Pro Series \u2014 \ud83d\udd254.8 kWh (2\u00d72.4kWh)",
       "type": "bare-battery",
@@ -3158,6 +3141,23 @@
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "override-curated"
+    },
+    {
+      "brand": "BLUETTI",
+      "title": "BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W",
+      "type": "station",
+      "wh": 3840,
+      "voltage": null,
+      "ah": null,
+      "price": 1499.0,
+      "compare_at": 1499.0,
+      "available": true,
+      "price_per_wh": 0.39,
+      "url": "https://www.bluettipower.com/products/elite-400-portable-power-station",
+      "variant_id": 47915195498715,
+      "source_store": "https://www.bluettipower.com",
+      "image": null,
+      "wh_method": "explicit-wh"
     },
     {
       "brand": "EcoFlow",
