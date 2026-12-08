@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-08T12:27:41Z",
+  "fetched_at": "2026-12-08T13:50:33Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -2022,6 +2022,23 @@
     },
     {
       "brand": "LiTime",
+      "title": "LiTime Deep Cycle Lithium Batteries for Marine, Solar & RV \u2014 12V 100Ah Outboard Trolling Motor",
+      "type": "bare-battery",
+      "wh": 1280,
+      "voltage": 12.8,
+      "ah": 100.0,
+      "price": 338.39,
+      "compare_at": 429.99,
+      "available": true,
+      "price_per_wh": 0.264,
+      "url": "https://www.litime.com/products/litime-lithium-deep-cycle-batteries?variant=47026837356764",
+      "variant_id": 47026837356764,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "variant-ah-x-title-v"
+    },
+    {
+      "brand": "LiTime",
       "title": "LiTime 12V 100Ah OBM Lithium Marine Battery for Electric Outboard Motors \u2014 1 Pack 12V 100Ah OBM",
       "type": "bare-battery",
       "wh": 1280,
@@ -2082,7 +2099,7 @@
       "compare_at": 919.99,
       "available": true,
       "price_per_wh": 0.266,
-      "url": "https://www.litime.com/products/litime-lithium-deep-cycle-batteries?variant=47026837422300",
+      "url": "https://www.litime.com/products/litime-lithium-deep-cycle-batteries",
       "variant_id": 47026837422300,
       "source_store": "https://www.litime.com",
       "image": null,
@@ -2493,23 +2510,6 @@
       "url": "https://www.renogy.com/products/reserve-mini-smart-12v-200ah-300ah-lifepo4-battery",
       "variant_id": 45494887055475,
       "source_store": "https://www.renogy.com",
-      "image": null,
-      "wh_method": "variant-ah-x-title-v"
-    },
-    {
-      "brand": "LiTime",
-      "title": "LiTime Deep Cycle Lithium Batteries for Marine, Solar & RV \u2014 12V 100Ah Outboard Trolling Motor",
-      "type": "bare-battery",
-      "wh": 1280,
-      "voltage": 12.8,
-      "ah": 100.0,
-      "price": 375.99,
-      "compare_at": 429.99,
-      "available": true,
-      "price_per_wh": 0.294,
-      "url": "https://www.litime.com/products/litime-lithium-deep-cycle-batteries",
-      "variant_id": 47026837356764,
-      "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "variant-ah-x-title-v"
     },
