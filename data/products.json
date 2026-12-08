@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-08T13:50:33Z",
+  "fetched_at": "2026-12-08T18:24:42Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3423,7 +3423,7 @@
       "ah": null,
       "price": 899.0,
       "compare_at": null,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.439,
       "url": "https://ecoflow.com/products/delta-2-max-smart-extra-battery",
       "variant_id": 40954813448265,
@@ -4528,7 +4528,7 @@
       "ah": null,
       "price": 1699.0,
       "compare_at": 2199.0,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.553,
       "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-plus-portable-power-station-3072wh",
       "variant_id": 55612118532169,
