@@ -1793,7 +1793,8 @@ def gen_alt_guides(site, pool, date_str):
                          f"self-heating line ({heated_b} tracked here).")
         if bt_b:
             stick.append(f"Your monitoring is built around its app "
-                         f"({bt_b} tracked models list Bluetooth).")
+                         f"({bt_b} tracked model{'s list' if bt_b != 1 else ' lists'} "
+                         f"Bluetooth).")
         stick.append("You value its warranty and support channel &mdash; the one thing "
                      "listing data cannot price. Check the maker's own page before "
                      "switching brands over a few cents per watt-hour.")
@@ -1819,7 +1820,8 @@ def gen_alt_guides(site, pool, date_str):
              f"{heated_all} tracked alternatives list self-heating and {bt_all} list "
              f"Bluetooth across this page's table &mdash; the product names call both "
              f"out where a maker offers them. {esc(brand)} itself tracks "
-             f"{heated_b} self-heating and {bt_b} Bluetooth models here."),
+             f"{heated_b} self-heating and {bt_b} Bluetooth model"
+             f"{'s' if bt_b != 1 else ''} here."),
         ]
         slug = f"{brand_slug(brand)}-alternatives"
         out.append({
