@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-09T01:51:11Z",
+  "fetched_at": "2026-12-09T06:37:13Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3236,7 +3236,7 @@
       "ah": null,
       "price": 799.0,
       "compare_at": 899.0,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.398,
       "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station",
       "variant_id": 51070774477019,
@@ -3512,23 +3512,6 @@
       "price_per_wh": 0.439,
       "url": "https://ecoflow.com/products/delta-3-max-series-portable-power-station",
       "variant_id": 54692162764873,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Classic Portable Power Station (1024Wh) \u2014 DELTA 3 Classic + Bag",
-      "type": "station",
-      "wh": 1024,
-      "voltage": null,
-      "ah": null,
-      "price": 459.0,
-      "compare_at": 599.0,
-      "available": true,
-      "price_per_wh": 0.448,
-      "url": "https://ecoflow.com/products/delta-3-classic-portable-power-station",
-      "variant_id": 67639241736265,
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "explicit-wh"
@@ -3855,6 +3838,23 @@
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "body-wh-before-capacity-label"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Classic Portable Power Station (1024Wh) \u2014 DELTA 3 Classic + 20W Charger",
+      "type": "station",
+      "wh": 1024,
+      "voltage": null,
+      "ah": null,
+      "price": 499.0,
+      "compare_at": 749.0,
+      "available": true,
+      "price_per_wh": 0.487,
+      "url": "https://ecoflow.com/products/delta-3-classic-portable-power-station",
+      "variant_id": 55808520650825,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "explicit-wh"
     },
     {
       "brand": "Jackery",
