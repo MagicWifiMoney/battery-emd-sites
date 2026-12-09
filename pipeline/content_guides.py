@@ -29,6 +29,7 @@ GUIDES = {
 "48vlifepo4battery.com": [
     {
         "slug": "home-battery-system",
+        "updated": "2026-12-08",
         "title": "Home Battery System Cost: DIY 48V vs Installed, Priced per kWh",
         "desc": "What a home battery system actually costs in {date}: a DIY 48V LiFePO4 build priced live per kWh from makers' stores, vs installed-system quotes of $10,000–$25,000.",
         "h1": "Home Battery System Costs: The DIY 48V Build vs the Installed Quote",
@@ -74,6 +75,7 @@ GUIDES = {
     },
     {
         "slug": "10kwh-battery",
+        "updated": "2026-12-08",
         "title": "10kWh Battery: Three Ways to Build It, Priced Live by $/Wh",
         "desc": "Three real ways to get a 10kWh battery — one 48V 200Ah unit, two server rack modules, or a wall-mount — each priced from live maker-store data, refreshed {date}.",
         "h1": "A 10kWh Battery, Three Ways — Each Priced from Live Listings",
@@ -108,6 +110,7 @@ GUIDES = {
     },
     {
         "slug": "48v-200ah-lifepo4-battery",
+        "updated": "2026-12-08",
         "title": "48V 200Ah LiFePO4 Battery Prices: The Single-Case ~10kWh Class by $/Wh",
         "desc": "The 48V 200Ah LiFePO4 class priced live by $/Wh: exactly one direct maker listing today, the variant-selector reality behind the label, and the 9.6 vs 10.24kWh trap. Refreshed {date}.",
         "h1": "48V 200Ah LiFePO4 Batteries: ~10kWh in One Case, Priced per Watt-Hour",
@@ -158,6 +161,7 @@ GUIDES = {
     },
     {
         "slug": "5kwh-battery",
+        "updated": "2026-12-08",
         "title": "5kWh Battery Cost: The First Step of the Ladder, Priced Live by $/Wh",
         "desc": "A 5kWh battery in 48V LiFePO4 terms is one 100Ah module (5.12kWh). Live prices for every model in the band, what it runs, and what the next steps up cost. Refreshed {date}.",
         "h1": "The 5kWh Battery: One Module, Priced Live — and the Ladder Above It",
@@ -207,6 +211,7 @@ GUIDES = {
     },
     {
         "slug": "price-per-watt-hour",
+        "updated": "2026-12-08",
         "title": "Price per Watt-Hour: The Only Fair Way to Compare Battery Prices",
         "desc": "Why $/Wh beats sticker price and amp-hours when comparing batteries — the method behind every table on this site, with worked examples from live listings.",
         "h1": "Price per Watt-Hour, Explained with Live Numbers",
@@ -245,6 +250,7 @@ GUIDES = {
     },
     {
         "slug": "whole-home-battery-backup",
+        "updated": "2026-12-08",
         "title": "Whole-Home Battery Backup: How Much Storage a House Really Needs",
         "desc": "Whole-home backup is a loads problem, not a product: runtime math for 10, 20 and 30kWh banks, what stays on, and what the batteries cost at live $/Wh.",
         "h1": "Whole-Home Battery Backup, Priced and Sized Honestly",
@@ -280,6 +286,7 @@ GUIDES = {
     },
     {
         "slug": "48v-314ah-lifepo4-battery",
+        "updated": "2026-12-08",
         "title": "48V 314Ah LiFePO4 Batteries: 16kWh in One Case, Priced by $/Wh",
         "desc": "The 314Ah class stores ~16kWh in a single 48V battery and holds the portfolio's lowest $/Wh. Live prices for every 48V 280–330Ah model, refreshed {date}.",
         "h1": "48V 314Ah LiFePO4: The Biggest Single-Case Value in 48V",
@@ -314,6 +321,7 @@ GUIDES = {
     },
     {
         "slug": "off-grid-48v-battery-bank",
+        "updated": "2026-12-08",
         "title": "Off-Grid 48V Battery Bank Sizing: Daily Cycles, Autonomy Days, Live Costs",
         "desc": "Off-grid banks are sized to daily consumption and cloudy-day autonomy, not outage hours. The method, a sizing table, and live 48V prices — refreshed {date}.",
         "h1": "Building an Off-Grid 48V Battery Bank That Survives November",
@@ -348,6 +356,7 @@ GUIDES = {
     },
     {
         "slug": "how-to-charge-48v-lifepo4-battery",
+        "updated": "2026-12-08",
         "title": "How to Charge a 48V LiFePO4 Battery: 58.4V Settings, Closed-Loop, Mistakes",
         "desc": "The correct charge profile for a 51.2V LiFePO4 pack: 58.4V absorption, no equalization, when closed-loop comms matter, and the charger mistakes that shorten battery life.",
         "h1": "Charging a 48V LiFePO4 Battery: The 58.4V Rule",
@@ -364,6 +373,7 @@ GUIDES = {
                 "<tr><td>Charge current</td><td>0.2–0.5C typical (20–50A per 100Ah)</td><td>Check the model's max; slower is gentler</td></tr>"
                 "</tbody></table>",
                 "<p>If your battery talks to your inverter (CAN/RS485 closed-loop), the BMS sets these values itself and the table becomes a cross-check rather than an input — one reason rack modules, which almost all have comms, are forgiving in inverter systems. The <a href=\"/server-rack-batteries/\">rack-format page</a> covers that class.</p>",
+                "<p>To check a charge from the meter, compare against the <a href=\"/48v-lifepo4-voltage-chart/\">48V LiFePO4 voltage chart</a>: it lists full charge, absorption and float alongside the rested voltage at every 10% of charge, so you can tell a pack sitting at 58.4V on the charger from one resting full at about 54V.</p>",
             ]),
             ("The three charging mistakes that actually hurt", [
                 "<ul><li><b>The lead-acid charger with equalization:</b> a 48V golf-cart or forklift charger that runs an automatic equalize cycle will push the pack over-voltage until the BMS disconnects — repeatedly, every charge. If the charger can't disable equalization, it can't charge lithium.</li><li><b>Charging below freezing:</b> lithium plates permanently when charged under 0°C. Unheated garage installs need a BMS with low-temp cutoff (verify it — not all have it) or a self-heating model.</li><li><b>Bank charging with mixed states of charge:</b> paralleling a full module with an empty one creates a large equalizing current between them. Bring modules to a similar voltage before connecting, and charge the bank as one battery thereafter.</li></ul>",
@@ -382,6 +392,7 @@ GUIDES = {
     },
     {
         "slug": "eco-worthy-vs-litime-48v",
+        "updated": "2026-12-08",
         "title": "Eco-Worthy vs LiTime 48V LiFePO4: Rack, Golf Cart and 16kWh, Live $/Wh",
         "desc": "Two different 48V catalogs: Eco-Worthy's {eco_worthy_n} tracked models (rack module, 16kWh floor battery, backup kit) vs LiTime's {litime_n} across golf cart, floor and rack — live $/Wh, refreshed {date}.",
         "h1": "Eco-Worthy vs LiTime 48V: Concentrated vs Everywhere",
@@ -417,6 +428,7 @@ GUIDES = {
     },
     {
         "slug": "48v-lifepo4-series-parallel-guide",
+        "updated": "2026-12-08",
         "title": "48V LiFePO4 in Series & Parallel: Why Parallel Is the Only Move",
         "desc": "Series-wiring 48V LiFePO4 would make a 102.4V battery almost no inverter accepts — and most makers prohibit it. Parallel is the scaling path: bank sizes priced live, busbar current math, and the expansion rules.",
         "h1": "48V LiFePO4 in Series and Parallel: Parallel Is the Whole Game",
@@ -467,6 +479,7 @@ GUIDES = {
     },
     {
         "slug": "golf-cart-lithium-conversion-mistakes",
+        "updated": "2026-12-08",
         "title": "Golf Cart Lithium Conversion Mistakes: The 7 That Cost Money",
         "desc": "Most failed 48V golf cart lithium conversions are not battery failures — they are charger, current-rating and wiring mistakes made before the pack ever turns a wheel. The seven, priced against live packs.",
         "h1": "Golf Cart Lithium Conversion Mistakes: The Pack Is Rarely the Problem",
@@ -495,7 +508,7 @@ GUIDES = {
                 "<tr><td>One chemistry</td><td>All lead-acid out; bank is a single brand and model</td></tr>"
                 "<tr><td>Cold plan</td><td>Low-temp charge protection verified, or charging happens somewhere above freezing</td></tr>"
                 "</tbody></table>",
-                "<p>Run those six and the remaining decision is the pleasant one: which row of the table. The <a href=\"/golf-cart-batteries/\">golf cart table</a> carries the same packs with the full buying notes, and the <a href=\"/eco-worthy-vs-litime-48v/\">Eco-Worthy vs LiTime 48V comparison</a> covers the two brands that dominate this catalog if your cart build grows into a storage build.</p>",
+                "<p>Run those six and the remaining decision is the pleasant one: which row of the table. The <a href=\"/golf-cart-batteries/\">48V LiFePO4 golf cart batteries</a> table carries the same packs with the full buying notes, and the <a href=\"/eco-worthy-vs-litime-48v/\">Eco-Worthy vs LiTime 48V comparison</a> covers the two brands that dominate this catalog if your cart build grows into a storage build.</p>",
             ]),
         ],
         "faqs": [
@@ -510,6 +523,7 @@ GUIDES = {
     },
     {
         "slug": "48v-vs-12v-for-solar",
+        "updated": "2026-12-08",
         "title": "48V vs 12V for Solar: Current, Cable Loss and Inverter Classes Decide It",
         "desc": "For solar, voltage is a current decision: the same 3,000W inverter draws ~234A at 12V and ~59A at 48V. The cable-loss math, the size thresholds, and live 48V prices — refreshed {date}.",
         "h1": "48V vs 12V for Solar: The Same Watts, a Quarter of the Current",
@@ -554,7 +568,7 @@ GUIDES = {
 "12vlifepo4battery.com": [
     {
         "slug": "100ah-lifepo4-battery",
-        "updated": "2026-11-24",
+        "updated": "2026-12-08",
         "title": "100Ah LiFePO4 Battery: 12V, 24V and 48V Compared by $/Wh",
         "desc": "A 100Ah LiFePO4 battery is three different products depending on voltage — 1,280Wh, 2,560Wh or 5,120Wh. Live 12V prices ranked by $/Wh, refreshed {date}.",
         "h1": "100Ah LiFePO4 Batteries: Voltage Changes Everything",
@@ -588,7 +602,7 @@ GUIDES = {
     },
     {
         "slug": "litime-vs-renogy-12v-100ah",
-        "updated": "2026-11-24",
+        "updated": "2026-12-08",
         "title": "LiTime vs Renogy 12V 100Ah: Live Prices, Lineup Depth, $/Wh",
         "desc": "The two deepest 12V catalogs head to head in the 100Ah class — live $/Wh, cheapest models and lineup depth from maker-store prices, refreshed {date}.",
         "h1": "LiTime vs Renogy: The 12V 100Ah Price Fight, Live",
@@ -618,7 +632,7 @@ GUIDES = {
     },
     {
         "slug": "12v-lifepo4-battery-for-solar",
-        "updated": "2026-11-24",
+        "updated": "2026-12-08",
         "title": "12V LiFePO4 Batteries for Solar: Panel-to-Battery Sizing, Live Prices",
         "desc": "Which 12V LiFePO4 batteries makers sell for solar, how much panel a 100Ah battery can absorb, and live $/Wh prices — refreshed {date}.",
         "h1": "12V LiFePO4 for Solar: Sized Right, Priced by $/Wh",
@@ -652,7 +666,7 @@ GUIDES = {
     },
     {
         "slug": "how-long-will-12v-100ah-run-a-fridge",
-        "updated": "2026-11-24",
+        "updated": "2026-12-08",
         "title": "How Long Will a 12V 100Ah Battery Run a Fridge? The Honest Math",
         "desc": "Runtime depends on the fridge, not the battery: duty-cycle math for home fridges, 12V compressor fridges and mini fridges on 1,280Wh — plus the batteries, priced live.",
         "h1": "How Long a 12V 100Ah Battery Runs a Fridge (It's the Fridge's Fault)",
@@ -699,7 +713,7 @@ GUIDES = {
     },
     {
         "slug": "12v-lifepo4-charging-guide",
-        "updated": "2026-11-24",
+        "updated": "2026-12-08",
         "title": "12V LiFePO4 Charging Guide: 14.4V Profile, Charge Times, Cold Rules",
         "desc": "How to charge a 12V LiFePO4 battery correctly: 14.2–14.6V absorption, no float requirement, no equalization — plus charge-time math by charger size.",
         "h1": "Charging a 12V LiFePO4 Battery: The 14.4V Profile",
@@ -756,6 +770,7 @@ GUIDES = {
     },
     {
         "slug": "eco-worthy-vs-litime-12v",
+        "updated": "2026-12-08",
         "title": "Eco-Worthy vs LiTime 12V LiFePO4: Depth vs the $/Wh Floor, Live Prices",
         "desc": "Eco-Worthy tracks {eco_worthy_n} 12V models; LiTime tracks {litime_n}. The head-to-head on live $/Wh, the two capacity classes they share, and what lineup depth is worth — refreshed {date}.",
         "h1": "Eco-Worthy vs LiTime 12V: A Short Catalog Against a Deep One",
@@ -790,7 +805,7 @@ GUIDES = {
     },
     {
         "slug": "12v-lifepo4-series-parallel-guide",
-        "updated": "2026-11-24",
+        "updated": "2026-12-08",
         "title": "12V LiFePO4 in Series & Parallel: The 4-in-Series Ceiling, Wiring, Matching Rules",
         "desc": "How series and parallel wiring actually work for 12V LiFePO4: series adds volts (four 12V packs = a 48V system), parallel adds amp-hours, the 4-in-series ceiling most models carry, and the matching rules that keep a bank balanced.",
         "h1": "12V LiFePO4 in Series and Parallel: Volts Up or Amp-Hours Up",
@@ -835,7 +850,7 @@ GUIDES = {
     },
     {
         "slug": "lifepo4-vs-lead-acid-cost",
-        "updated": "2026-11-24",
+        "updated": "2026-12-08",
         "title": "LiFePO4 vs Lead-Acid Cost: Cost per Delivered kWh, Not Sticker Price",
         "desc": "The lead-acid battery is cheaper to buy and roughly ten times more expensive to use. Cost-per-cycle math for a 12V 100Ah swap, with the LiFePO4 side priced live — refreshed {date}.",
         "h1": "LiFePO4 vs Lead-Acid: The Sticker Lies, the Cycle Count Doesn't",
@@ -876,7 +891,7 @@ GUIDES = {
     },
     {
         "slug": "12v-battery-for-cpap",
-        "updated": "2026-11-24",
+        "updated": "2026-12-08",
         "title": "12V Battery for CPAP Camping: Nights per Charge, by Humidifier Setting",
         "desc": "A CPAP's battery appetite is set by its heater, not its motor: runtime tables for therapy-only, humidifier and heated-tube settings on 100Ah and 200Ah, priced live.",
         "h1": "A 12V Battery for CPAP Camping: The Heater Decides Your Nights",
@@ -923,6 +938,7 @@ GUIDES = {
     },
     {
         "slug": "ice-fishing-battery-guide",
+        "updated": "2026-12-08",
         "title": "LiFePO4 Battery for Ice Fishing: Cold Rules, Sonar Loads, Shuttle Sizes",
         "desc": "Ice fishing runs on small batteries in deep cold: what a flasher, a forward-facing sonar and shanty lights actually draw per day, which pack size covers it, and the below-freezing charging rule.",
         "h1": "Ice Fishing with LiFePO4: Small Packs, Deep Cold, Honest Runtime",
@@ -965,7 +981,7 @@ GUIDES = {
     },
     {
         "slug": "van-life-battery-sizing",
-        "updated": "2026-11-24",
+        "updated": "2026-12-08",
         "title": "Van Life Battery Sizing: The Load-Audit Worksheet, Worked in Amp-Hours",
         "desc": "Van battery sizing fails on guessed loads, not bad batteries: audit a day's real watt-hours, divide by usable capacity, land on 100Ah, 200Ah or 314Ah — priced live, refreshed {date}.",
         "h1": "Van Life Battery Sizing: Audit the Day Before You Buy the Battery",
@@ -1013,6 +1029,7 @@ GUIDES = {
 "serverrackbatteries.com": [
     {
         "slug": "eco-worthy-cubix100-vs-litime-comflex",
+        "updated": "2026-12-08",
         "title": "Eco-Worthy Cubix100 vs LiTime ComFlex vs SunGoldPower: Rack Prices by $/Wh",
         "desc": "The three value rack modules compared on live maker prices: Cubix100, SunGoldPower SG48100P and LiTime ComFlex — $860-class storage ranked by $/Wh, refreshed {date}.",
         "h1": "Cubix100 vs ComFlex — with SunGoldPower Spoiling the Fight",
@@ -1041,6 +1058,7 @@ GUIDES = {
     },
     {
         "slug": "server-rack-battery-price-per-kwh",
+        "updated": "2026-12-08",
         "title": "Server Rack Battery Price per kWh: The Live League Table",
         "desc": "What a kWh of server rack storage costs right now, brand by brand — the $/kWh ranking the editorial listicles don't publish, refreshed {date}.",
         "h1": "Server Rack Battery Price per kWh, Ranked Live",
@@ -1070,6 +1088,7 @@ GUIDES = {
     },
     {
         "slug": "server-rack-battery-vs-powerwall-cost",
+        "updated": "2026-12-08",
         "title": "Server Rack Bank vs Powerwall: A Line-by-Line Cost Breakdown",
         "desc": "What 15kWh of storage costs as a DIY rack bank vs an installed wall battery — every line item, with the rack side priced live from maker stores.",
         "h1": "Rack Bank vs Installed Wall Battery: Where the Money Actually Goes",
@@ -1106,6 +1125,7 @@ GUIDES = {
     },
     {
         "slug": "server-rack-battery-for-off-grid-solar",
+        "updated": "2026-12-08",
         "title": "Server Rack Batteries for Off-Grid Solar: Sizing from Winter Sun, Priced Live",
         "desc": "Off-grid rack banks are sized from daily use, autonomy days and the worst month's sun — not outage hours. Module counts and live battery costs, refreshed {date}.",
         "h1": "Server Rack Batteries for Off-Grid Solar: The Bank Is Only Half the System",
@@ -1142,6 +1162,7 @@ GUIDES = {
     },
     {
         "slug": "rack-battery-winter-heating-guide",
+        "updated": "2026-12-08",
         "title": "Heated Server Rack Batteries: When Self-Heating Is Worth the Premium",
         "desc": "A rack battery can discharge in deep cold but must never charge below freezing. Which installs actually need a self-heating module, what the heater costs in $/Wh, and the free alternatives — priced live.",
         "h1": "Heated Server Rack Batteries: Pay for the Heater Only If Your Bank Gets Cold",
@@ -1182,6 +1203,7 @@ GUIDES = {
 "24vlifepo4battery.com": [
     {
         "slug": "price-per-watt-hour",
+        "updated": "2026-12-08",
         "title": "Price per Watt-Hour ($/Wh) Explained: Comparing 24V Batteries Honestly",
         "desc": "Why $/Wh is the only fair way to compare 24V LiFePO4 batteries of different sizes — with the live 24V table as the worked example, refreshed {date}.",
         "h1": "Price per Watt-Hour: The One Number That Compares 24V Batteries Fairly",
@@ -1214,6 +1236,7 @@ GUIDES = {
     },
     {
         "slug": "how-to-choose-24v-lifepo4-battery",
+        "updated": "2026-12-08",
         "title": "How to Choose a 24V LiFePO4 Battery: Size, BMS, Cold Weather, $/Wh",
         "desc": "A decision-order guide to buying a 24V LiFePO4 battery: confirm 24V is your voltage, size in watt-hours, check the BMS rating, then let $/Wh rank the survivors.",
         "h1": "How to Choose a 24V LiFePO4 Battery",
@@ -1248,6 +1271,7 @@ GUIDES = {
     },
     {
         "slug": "charging-24v-lifepo4-battery",
+        "updated": "2026-12-08",
         "title": "Charging a 24V LiFePO4 Battery: Voltages, Chargers & Solar Settings",
         "desc": "The charge profile a 25.6V LiFePO4 pack actually wants — 29.2V absorption, no equalization — and which chargers deliver it: dedicated 24V, MPPT solar, DC-DC and onboard marine.",
         "h1": "Charging a 24V LiFePO4 Battery, Correctly",
@@ -1286,6 +1310,7 @@ GUIDES = {
     },
     {
         "slug": "series-vs-native-24v",
+        "updated": "2026-12-08",
         "title": "Native 24V Battery vs Two 12V in Series: Which 24V Setup Is Better?",
         "desc": "One 25.6V pack with one BMS, or two 12.8V packs wired in series? Balance, charging, cost and failure modes compared — with live prices for the native 100Ah class.",
         "h1": "24V Two Ways: One Native Battery, or Two 12V Batteries in Series?",
@@ -1324,13 +1349,13 @@ GUIDES = {
     },
     {
         "slug": "litime-vs-eco-worthy-24v",
+        "updated": "2026-12-08",
         "title": "LiTime vs Eco-Worthy 24V 100Ah LiFePO4: Matched Pair, Live $/Wh",
         "desc": "The same 2,560Wh from both brands: LiTime's {litime_n} tracked 24V 100Ah models vs Eco-Worthy's {eco_worthy_n} — maker-verified dimensions, BMS and cold-weather specs, priced live by $/Wh, refreshed {date}.",
         "h1": "LiTime vs Eco-Worthy 24V 100Ah: Same Energy, Different Bets",
         "blurb": "Both brands sell a 24V 100Ah / 2,560Wh battery. Eco-Worthy prices the energy lower; LiTime fields the deeper feature bench. Maker specs and live $/Wh settle it.",
         "lede": "This is the cleanest comparison in the 24V catalog: both brands sell a <b>24V 100Ah battery storing exactly 2,560Wh</b>, so price per watt-hour is a pure price fight — and right now it is not close. Eco-Worthy's 100Ah models start at <b>${eco_worthy_min_ppw}/Wh</b> ({eco_worthy_min_price}); LiTime's start at <b>${litime_min_ppw}/Wh</b> ({litime_min_price}). What LiTime's premium buys is choice: {litime_n} tracked 100Ah variants (base, Bluetooth, Victron-ready ComFlex, Group 31 drop-ins) against Eco-Worthy's {eco_worthy_n}. We sell neither brand; the specs below are from the makers' own product pages, checked November 22, 2026, and every price is the live feed, refreshed {date}.",
         "filter": "brand:LiTime+Eco-Worthy@ah90_115_native",
-        "updated": "2026-11-22",
         "table_heading": "LiTime and Eco-Worthy 24V 100Ah batteries, ranked by $/Wh",
         "sections": [
             ("The matched pair, maker specs side by side", [
@@ -1390,7 +1415,7 @@ _VCHART_SRC = ("<p class='note'>Source: Renogy's published LiFePO4 voltage chart
 GUIDES["12vlifepo4battery.com"] += [
     {
         "slug": "12v-lifepo4-voltage-chart",
-        "updated": "2026-11-25",
+        "updated": "2026-12-08",
         "title": "12V LiFePO4 Voltage Chart: State of Charge from 13.6V Full to 10V Empty",
         "desc": "A 12V LiFePO4 voltage chart from a maker's published figures: rested voltage at every 10% of charge, why the middle of the curve is flat, and what to trust instead of a meter. Prices refreshed {date}.",
         "h1": "12V LiFePO4 Voltage Chart: What Each Reading Means for State of Charge",
@@ -1444,7 +1469,7 @@ GUIDES["12vlifepo4battery.com"] += [
     },
     {
         "slug": "what-size-inverter-for-12v-lifepo4-battery",
-        "updated": "2026-11-25",
+        "updated": "2026-12-08",
         "title": "What Size Inverter for a 12V LiFePO4 Battery? The BMS Amp Rule",
         "desc": "How to size an inverter for a 12V LiFePO4 battery: the BMS continuous current times 12.8V sets the ceiling, plus surge, cable and the point where 12V stops making sense. Live 12V prices refreshed {date}.",
         "h1": "What Size Inverter Can a 12V LiFePO4 Battery Run?",
@@ -1490,7 +1515,7 @@ GUIDES["12vlifepo4battery.com"] += [
 GUIDES["24vlifepo4battery.com"] += [
     {
         "slug": "24v-lifepo4-voltage-chart",
-        "updated": "2026-11-25",
+        "updated": "2026-12-08",
         "title": "24V LiFePO4 Voltage Chart: State of Charge from 27.2V Full to 20V Empty",
         "desc": "A 24V LiFePO4 voltage chart from a maker's published figures: rested voltage at every 10% of charge for an eight-cell pack, how to read a 12V series pair, and what to trust instead of a meter. Prices refreshed {date}.",
         "h1": "24V LiFePO4 Voltage Chart: What Each Reading Means for State of Charge",
@@ -1543,7 +1568,7 @@ GUIDES["24vlifepo4battery.com"] += [
     },
     {
         "slug": "what-size-inverter-for-24v-lifepo4-battery",
-        "updated": "2026-11-25",
+        "updated": "2026-12-08",
         "title": "What Size Inverter for a 24V LiFePO4 Battery? The BMS Amp Rule at 25.6V",
         "desc": "How to size an inverter for a 24V LiFePO4 battery: BMS continuous amps times 25.6V sets the ceiling, plus series pairs, surge, cable and when to step up to 48V. Live 24V prices refreshed {date}.",
         "h1": "What Size Inverter Can a 24V LiFePO4 Battery Run?",
@@ -1587,12 +1612,12 @@ GUIDES["24vlifepo4battery.com"] += [
 GUIDES["48vlifepo4battery.com"] += [
     {
         "slug": "48v-lifepo4-voltage-chart",
-        "updated": "2026-11-25",
-        "title": "48V LiFePO4 Voltage Chart: State of Charge from 54.4V Full to 40V Empty",
-        "desc": "A 48V (51.2V) LiFePO4 voltage chart from a maker's published figures: rested voltage at every 10% of charge for a 16-cell pack, why 48V on the meter means nearly empty, and what to trust instead. Prices refreshed {date}.",
-        "h1": "48V LiFePO4 Voltage Chart: What Each Reading Means for State of Charge",
+        "updated": "2026-12-08",
+        "title": "48V LiFePO4 Voltage Chart: Full Charge 58.4V, Absorption & Float Settings",
+        "desc": "A 48V (51.2V) LiFePO4 voltage chart: full charge 58.4V on the charger, absorption 56.8–58.4V, float 54.0–54.4V, and rested voltage at every 10% of charge for a 16-cell pack — plus why 48V on the meter means nearly empty. Prices refreshed {date}.",
+        "h1": "48V LiFePO4 Voltage Chart: Full Charge, Absorption and Float",
         "blurb": "Rested voltage at every 10% of charge for a 16-cell, 51.2V pack, and why a reading of 48V means the battery is nearly empty.",
-        "lede": "A rested 48V LiFePO4 battery reads about <b>54.4V when full</b>, about <b>52.2V at half</b> and <b>40.0V when empty</b>, per Renogy's published chart for a 16-cell pack. Two things surprise people: the middle of the curve is flat (70% to 30% spans only 1.3V), and a reading of <b>48V means about 10% left</b>, not a healthy nominal battery. The full chart is below, then how to read it, then every 48V model we track ({n} today), ranked by price per watt-hour.",
+        "lede": "A rested 48V LiFePO4 battery reads about <b>54.4V when full</b>, about <b>52.2V at half</b> and <b>40.0V when empty</b>, per Renogy's published chart for a 16-cell pack. Two things surprise people: the middle of the curve is flat (70% to 30% spans only 1.3V), and a reading of <b>48V means about 10% left</b>, not a healthy nominal battery. On the charger the numbers are different: <b>full charge is 58.4V</b> (3.65V per cell), absorption sits at 56.8–58.4V and float at 54.0–54.4V. The state-of-charge chart is below, then the charging voltages, then how to read both, then every 48V model we track ({n} today), ranked by price per watt-hour.",
         "filter": "all",
         "table_heading": "Every 48V LiFePO4 battery we track, ranked by $/Wh",
         "sections": [
@@ -1613,6 +1638,17 @@ GUIDES["48vlifepo4battery.com"] += [
                 "</tbody></table>",
                 _VCHART_SRC,
                 "<p>&quot;48V&quot; and &quot;51.2V&quot; batteries are the same 16-cell pack; 51.2V is its true nominal voltage and 48V is the system class it plugs into. Server rack modules, wall batteries and golf cart packs all follow this chart. LiTime's chart (November 2026) draws the top a little lower, with a full cell resting around 3.35V, about 53.6V for the pack, so a just-charged battery resting at 53.5V to 54.4V is full. The charge settings are on our <a href=\"/how-to-charge-48v-lifepo4-battery/\">48V charging guide</a>.</p>",
+            ]),
+            ("Charging voltages: full charge, absorption, float", [
+                "<p>The chart above is rested voltage, what the pack reads with nothing connected. The voltages a charger, inverter or solar controller is set to are a separate list, and mixing the two up is the most common reason a 48V LiFePO4 bank looks &quot;overcharged&quot; or &quot;never full&quot;.</p>",
+                "<table><thead><tr><th>Setting or reading</th><th>48V pack (16 cells)</th><th>Per cell</th></tr></thead><tbody>"
+                "<tr><td>Full charge (on the charger)</td><td class='num'>58.4V</td><td class='num'>3.65V</td></tr>"
+                "<tr><td>Absorption range</td><td class='num'>56.8–58.4V</td><td class='num'>3.55–3.65V</td></tr>"
+                "<tr><td>Float</td><td class='num'>54.0–54.4V, or off</td><td class='num'>3.38–3.40V</td></tr>"
+                "<tr><td>Rested full (charger off)</td><td class='num'>~53.6–54.4V</td><td class='num'>~3.35–3.40V</td></tr>"
+                "<tr><td>Low-voltage cutoff</td><td class='num'>~48V</td><td class='num'>~3.00V</td></tr>"
+                "</tbody></table>",
+                "<p><b>Absorption</b> is the voltage the charger holds once the pack is nearly full. Most LiFePO4 chargers and lithium profiles use 58.4V; some makers specify a lower target inside the 56.8–58.4V window, and the battery's manual wins wherever it differs. LiFePO4 needs only a short absorption hold, minutes rather than the hours lead-acid wants. <b>Float</b> keeps a standby bank topped up at 54.0–54.4V; daily-cycling solar banks can turn float off. <b>Equalization is never used</b> on LiFePO4. The low-voltage cutoff is the 10% row of the chart above, set on the inverter or controller so it stops before the BMS has to. The full settings table, with charge current and cold-weather limits, is in the <a href=\"/how-to-charge-48v-lifepo4-battery/\">48V charging guide</a>.</p>",
             ]),
             ("Why 48V on the meter means nearly empty", [
                 "<p>On the chart, the nameplate 51.2V is the 20% row and 48.0V is the 10% row. Anyone used to lead-acid, where 48V reads as a normal mid-charge bank, will misread a LiFePO4 pack sitting at 48V as fine when it has about a tenth of its energy left. Below that the curve falls fast toward 40.0V, which is where voltage becomes a useful warning.</p>",
@@ -1635,12 +1671,16 @@ GUIDES["48vlifepo4battery.com"] += [
              "About 52.2V at rest, per Renogy's chart, with 60% at 52.3V and 40% at 52.0V. Voltage can't separate mid-range charge levels on LiFePO4; the BMS's own state-of-charge reading, through an app or a closed-loop inverter, can."),
             ("Is 48 volts low for a 48V lithium battery?",
              "Yes. On a rested 16-cell LiFePO4 pack, 48.0V is about 10% charge and the nameplate 51.2V is about 20%, per Renogy's chart. Empty is 40.0V. Recharge soon, and set your inverter or controller to cut off around 48V."),
+            ("What is the absorption voltage for a 48V LiFePO4 battery?",
+             "56.8–58.4V for a 16-cell (51.2V) pack, and most lithium chargers and LiFePO4 profiles use 58.4V (3.65V per cell). Hold it briefly: LiFePO4 needs only a short absorption stage, not the long soak lead-acid uses. If the battery's manual specifies a lower target, use that."),
+            ("What is the full charge voltage of a 48V LiFePO4 battery?",
+             "58.4V while it is on the charger. Once the charger stops and the pack rests, it settles to about 53.6–54.4V, which is still full. A rested reading in that range after a complete charge means the battery is at 100%."),
         ],
         "related": ["how-to-charge-48v-lifepo4-battery", "how-to-choose", "48v-lifepo4-series-parallel-guide"],
     },
     {
         "slug": "what-size-inverter-for-48v-battery-bank",
-        "updated": "2026-11-25",
+        "updated": "2026-12-08",
         "title": "What Size Inverter for a 48V Battery Bank? Matching Inverter kW to Modules",
         "desc": "How many 48V LiFePO4 modules a 3kW to 12kW inverter needs: BMS continuous amps times 51.2V per module, the energy vs power split, and the discharge-current setting. Live 48V prices refreshed {date}.",
         "h1": "What Size Inverter Can a 48V Battery Bank Run?",
@@ -1683,7 +1723,7 @@ GUIDES["48vlifepo4battery.com"] += [
 GUIDES["serverrackbatteries.com"] += [
     {
         "slug": "server-rack-battery-setup-guide",
-        "updated": "2026-11-25",
+        "updated": "2026-12-08",
         "title": "How to Set Up Server Rack Batteries: Addresses, Comms Cables, Busbar, First Power-Up",
         "desc": "Setting up a server rack battery bank in the order that avoids errors: match the modules, set DIP-switch addresses, run the comms cables, wire the busbar, then the first power-up checklist. Live rack prices refreshed {date}.",
         "h1": "How to Set Up a Server Rack Battery Bank",
@@ -1731,7 +1771,7 @@ GUIDES["serverrackbatteries.com"] += [
     },
     {
         "slug": "server-rack-battery-ul-listing",
-        "updated": "2026-11-25",
+        "updated": "2026-12-08",
         "title": "UL1973, UL9540 and UL9540A: What a Server Rack Battery's Listing Means",
         "desc": "What UL 1973, UL 9540 and UL 9540A each cover for a server rack battery, why inspectors ask for UL 9540, and how to check a listing claim yourself. Live rack prices refreshed {date}.",
         "h1": "UL1973, UL9540, UL9540A: What a Server Rack Battery's Listing Means",
@@ -2063,5 +2103,163 @@ GUIDES["serverrackbatteries.com"] += [
              "Many EG4 inverters accept third-party batteries over CAN/RS485 or by voltage-based settings, but the listed pairings and warranty posture are EG4's call. Check the inverter manual's battery list and, for a permitted install, your inspector's expectations before mixing brands."),
         ],
         "related": ["cheapest-server-rack-battery", "server-rack-battery-price-per-kwh", "server-rack-battery-ul-listing"],
+    },
+]
+
+# ---------- GSC gap wave (2026-12-08) ----------
+# Pages for query clusters that GSC shows landing on the wrong page:
+# 48V wholesale/vendor queries (homepage) and the rack "what is" / "used"
+# queries (/about/). Plan: research/gsc-gap-content-plan-2026-12-08.md.
+# Numbers are live placeholders only; no brand placeholders on purpose, so a
+# brand leaving the catalog can never leave a block unformatted.
+
+GUIDES["48vlifepo4battery.com"] += [
+    {
+        "slug": "wholesale-48v-lifepo4-batteries",
+        "updated": "2026-12-08",
+        "title": "Wholesale 48V LiFePO4 Batteries: Bulk Prices per kWh, Vendor Math",
+        "desc": "What a fair wholesale price for a 48V LiFePO4 battery looks like: the live maker-direct floor (${minppw}/Wh) and median (${medppw}/Wh) across {n} models, a bulk ladder from 5kWh to 51kWh, and how to check a vendor quote. Refreshed {date}.",
+        "h1": "Wholesale 48V LiFePO4 Batteries: Bulk Prices per kWh and the Vendor Math",
+        "blurb": "Most 48V brands sell maker-direct, so the maker-store $/Wh is the wholesale benchmark: the live floor, a bulk ladder to 51kWh, and how to check any vendor's quote.",
+        "lede": "For 48V LiFePO4 batteries, &quot;wholesale&quot; mostly means the maker's own price: the brands tracked here sell direct from their own stores, so there is usually no distributor markup to strip out. That makes the live maker-store price per watt-hour the benchmark any bulk or vendor quote has to beat. Today it runs from <b>${minppw}/Wh</b> at the floor to <b>${medppw}/Wh</b> at the median across the {n} models below, so a 10.24kWh pair costs {low10k} at the floor and {med10k} at the median. The bulk ladder, the vendor checklist and the cases where a quote beats the store follow.",
+        "filter": "all",
+        "table_heading": "Every 48V LiFePO4 battery we track — the wholesale benchmark, ranked by $/Wh",
+        "sections": [
+            ('What "wholesale" actually means for 48V LiFePO4', [
+                "<p>In most product categories a wholesale price is the distributor's price, a step below retail. For 48V LiFePO4 batteries the chain is shorter: the brands in this tracker build or source the packs and sell them from their own web stores, often with free shipping and the same price an installer pays for a single unit. The maker-store price is already close to the bottom of the chain.</p>",
+                "<p>So the honest wholesale benchmark is this page's live table, read in $/Wh. The floor today is <b>${minppw}/Wh</b> (the {cheap_title} at {cheap_price}) and the median across {n} models is <b>${medppw}/Wh</b>, every figure read from the makers' own stores on {date}. A supplier offering &quot;wholesale&quot; pricing above the median is offering retail with a different label; one beating the floor by a wide margin deserves the checks further down. Why $/Wh is the unit is shown step by step on the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page.</p>",
+            ]),
+            ("The bulk ladder: 5kWh to 51kWh at floor vs median", [
+                "<p>Bulk buying for 48V storage is usually counted in 5.12kWh steps, the energy of one 48V 100Ah module. Here is what each rung costs at the live floor and median $/Wh, batteries only:</p>",
+                "<table><thead><tr><th>Bank size</th><th>Modules (48V 100Ah)</th><th>At the floor (${minppw}/Wh)</th><th>At the median (${medppw}/Wh)</th></tr></thead><tbody>"
+                "<tr><td>5.12kWh</td><td class='num'>1</td><td class='num'>{low5k}</td><td class='num'>{med5k}</td></tr>"
+                "<tr><td>10.24kWh</td><td class='num'>2</td><td class='num'>{low10k}</td><td class='num'>{med10k}</td></tr>"
+                "<tr><td>20.48kWh</td><td class='num'>4</td><td class='num'>2× the 10.24kWh row</td><td class='num'>2× the 10.24kWh row</td></tr>"
+                "<tr><td>51.2kWh</td><td class='num'>10</td><td class='num'>5× the 10.24kWh row</td><td class='num'>5× the 10.24kWh row</td></tr>"
+                "</tbody></table>",
+                "<p>The gap between the two columns is the money at stake when choosing a supplier. On a single module it is a few hundred dollars; at 51.2kWh it is five times the 10.24kWh gap, often the price of extra modules. The ladder uses one $/Wh across every rung on purpose: a maker-store price does not fall with quantity unless someone gives you a quote that says so. The single-module step is priced on its own on the <a href=\"/48v-100ah-lifepo4-battery/\">48V 100Ah page</a>.</p>",
+            ]),
+            ("Comparing a vendor or supplier quote against this table", [
+                "<p>Whether the quote comes from a distributor, a factory-direct seller or an installer, convert it to the same unit before judging it.</p>",
+                "<ul><li><b>Convert to $/Wh.</b> Divide the quoted price per unit by the pack's watt-hours (volts × amp-hours: 51.2V × 100Ah = 5,120Wh). Compare that to the floor (${minppw}/Wh) and median (${medppw}/Wh) above. A quote for a whole bank divides by the bank's total watt-hours.</li>"
+                "<li><b>Add the freight.</b> Maker stores often ship single units free; a pallet quote may not include freight, liftgate delivery or a residential surcharge. Add them before comparing, or ask for a delivered price.</li>"
+                "<li><b>Price the warranty, not just the cells.</b> Check who honors the warranty (the maker or the reseller), for how many years and cycles, and whether you ship a 100 lb module back at your cost. A cheaper quote with a reseller-only warranty is a different product from the same model bought direct.</li>"
+                "<li><b>Check comms and listings.</b> Confirm the module's CAN/RS485 protocol is on your inverter's compatibility list and that the listings your inspector expects (UL 1973 for the module, UL 9540 for the system) apply to the exact model quoted.</li>"
+                "<li><b>Match the model across the bank.</b> Modules in a parallel bank should be the same brand, model and age, so a bulk order is also a decision about what you can add later.</li></ul>",
+                "<p>A quote that lands well under the floor after freight and warranty are counted is worth a second look: ask for the cell grade, manufacture date and a spec sheet. The <a href=\"/cheapest-48v-lifepo4-battery/\">cheapest 48V LiFePO4 battery</a> page explains when the lowest $/Wh is still the wrong buy.</p>",
+            ]),
+            ("When a bulk quote beats buying maker-direct", [
+                "<p>There are real cases where a quote beats the store, and none of them is a fixed discount we can promise:</p>",
+                "<ul><li><b>Pallet freight.</b> Shipping several modules on one pallet to one address can cost less per module than the store's single-unit shipping, especially where the store charges freight on heavy packs. Ask for the delivered total.</li>"
+                "<li><b>Installer and dealer accounts.</b> Solar installers and electrical contractors often have trade accounts with distributors or makers. Their price is negotiated, so the only way to know if it beats the table is to get the quote and convert it to $/Wh.</li>"
+                "<li><b>Dealer-only brands.</b> Some 48V brands (EG4 is the best-known example) sell only through dealers, so a dealer quote is the only way to buy them; this tracker does not list a price for them. The comparison against maker-direct modules is on the <a href=\"/eg4-lifepower4-alternatives/\">EG4 LifePower4 alternatives</a> page.</li>"
+                "<li><b>Bundled systems.</b> A quote that includes the inverter, rack and cabling can beat buying the parts separately even when the batteries alone cost more. Ask for the battery line itemized so you can compare it with this table.</li></ul>",
+                "<p>When none of those apply, a single buyer is usually best served by the maker stores: watch the table and the <a href=\"/deals/\">deals page</a>, and buy the whole bank at once so every module matches.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("What is a fair wholesale price for a 48V LiFePO4 battery?",
+             "Measure it in price per watt-hour. Across the {n} maker-direct models we track, the floor today is ${minppw}/Wh and the median is ${medppw}/Wh, so a 48V 100Ah (5.12kWh) module runs about {low5k} at the floor and {med5k} at the median. A quote near the floor after freight is a fair wholesale price; one above the median is retail pricing."),
+            ("Where do installers buy 48V LiFePO4 batteries?",
+             "From three places: the makers' own stores (the same listings in this table), distributor or dealer trade accounts (the only route for dealer-only brands such as EG4), and system bundles that include the inverter. Which is cheapest depends on the quote; convert each to $/Wh, add freight, and compare against this page's floor and median."),
+            ("How many 48V batteries are on a pallet?",
+             "It varies by maker, module size and how the pallet is packed, so there is no standard count to plan around. Ask the seller for the pallet quantity and the delivered price. The number that matters more is the per-kWh cost: divide the delivered pallet price by its total kWh and compare that with the live $/Wh range on this page."),
+        ],
+        "related": ["cheapest-48v-lifepo4-battery", "price-per-watt-hour", "48v-100ah-lifepo4-battery"],
+    },
+]
+
+GUIDES["serverrackbatteries.com"] += [
+    {
+        "slug": "what-is-a-server-rack-battery",
+        "updated": "2026-12-08",
+        "title": "What Is a Server Rack Battery? 48V Rack Modules Explained, Priced Live",
+        "desc": "A server rack battery is a 48V (51.2V) LiFePO4 module in a 19-inch rack case with a BMS that talks CAN/RS485 to the inverter. What it is, what it is used for, how it differs from a wall battery, and sizing basics. {n} modules priced live, {date}.",
+        "h1": "What Is a Server Rack Battery?",
+        "blurb": "The 48V LiFePO4 module in a 19-inch rack case: what it is, what it powers, how it differs from wall batteries and golf cart packs, and how to size a bank.",
+        "lede": "A server rack battery is a <b>48V (51.2V nominal) LiFePO4 battery module built into a 19-inch rack-mount case</b>, usually 3U or 4U tall, with a battery management system (BMS) that can talk to a solar inverter over CAN or RS485. The standard module is 100Ah, or <b>5.12kWh</b>, and modules stack in a rack and connect in parallel to build bigger banks. They are used for home solar storage, backup power and off-grid systems, and they are often the cheapest way to buy lithium storage: the {n} modules we track start at ${minppw}/Wh today, with a median of ${medppw}/Wh.",
+        "filter": "all",
+        "table_heading": "Every server rack battery we track, ranked by $/Wh",
+        "sections": [
+            ("What a server rack battery is", [
+                "<p>The name comes from the case, not the use. The module is built to the same 19-inch width as networking and server equipment, so it slides into a standard equipment rack or a purpose-built battery cabinet. Inside are 16 LiFePO4 cells in series (16 × 3.2V = 51.2V) and a BMS that protects the cells from over-charge, over-discharge, over-current and, on many models, charging in the cold.</p>",
+                "<ul><li><b>Voltage:</b> 51.2V nominal, sold as &quot;48V&quot; because it plugs into 48V inverters.</li>"
+                "<li><b>Capacity:</b> 100Ah (5.12kWh) is the standard module; some makers also sell larger or smaller sizes.</li>"
+                "<li><b>Height:</b> typically 3U or 4U (one U is 1.75 inches); depth and weight vary by maker.</li>"
+                "<li><b>Communication:</b> CAN and RS485 ports so the BMS can send charge limits and state of charge to the inverter (closed-loop), plus DIP switches to address each module in a bank.</li>"
+                "<li><b>Chemistry:</b> LiFePO4 (lithium iron phosphate), chosen for cycle life and thermal stability.</li></ul>",
+            ]),
+            ("What server rack batteries are used for", [
+                "<p><b>Solar storage:</b> storing daytime solar for the evening, paired with a hybrid inverter. <b>Backup power:</b> keeping essential circuits running through outages, charged from the grid or solar. <b>Off-grid systems:</b> cabins, homesteads and workshops with no grid connection, where the bank is the whole supply. The same module serves all three; only the bank size and the inverter change. Despite the name, they are rarely used to back up actual server racks, which usually run on UPS systems.</p>",
+            ]),
+            ("How it differs from a wall battery, a golf cart pack and raw cells", [
+                "<table><thead><tr><th>Option</th><th>What it is</th><th>Main trade-off</th></tr></thead><tbody>"
+                "<tr><td>Server rack battery</td><td>48V LiFePO4 module with BMS and inverter comms, stacked in a rack</td><td>Usually the lowest $/Wh; you pick and wire the inverter</td></tr>"
+                "<tr><td>Wall battery</td><td>Packaged home battery, often sold with its own inverter and installation</td><td>Neater and one warranty, but a much higher installed cost per kWh</td></tr>"
+                "<tr><td>Golf cart pack</td><td>48V LiFePO4 pack built for a vehicle's controller and tray</td><td>Rated for motor current, usually without inverter comms or rack mounting</td></tr>"
+                "<tr><td>Raw cells (DIY)</td><td>Loose LiFePO4 cells you assemble with your own BMS and busbars</td><td>Can be cheaper per Wh, but you do the assembly, balancing and protection</td></tr>"
+                "</tbody></table>",
+                "<p>The installed-system comparison is worked out with live prices on the <a href=\"/server-rack-battery-vs-powerwall-cost/\">rack battery vs Powerwall cost</a> page.</p>",
+            ]),
+            ("Sizing basics: 5.12kWh per 100Ah module", [
+                "<p>Every 48V 100Ah module holds 51.2V × 100Ah = 5,120Wh. Bank size is a multiple of that: two modules make 10.24kWh, four make 20.48kWh. At today's prices one module costs {low5k} at the lowest tracked $/Wh and {med5k} at the median; two cost {low10k}–{med10k}, batteries only.</p>",
+                "<p>To size a bank, add up the watts of what must stay on, multiply by the hours you need, and divide by 5,120Wh. The full worksheet is on the <a href=\"/how-many-server-rack-batteries/\">how many server rack batteries</a> page, the cost of each size is on the <a href=\"/server-rack-battery-price-per-kwh/\">server rack battery price per kWh</a> page, and the lowest-priced module today is on the <a href=\"/cheapest-server-rack-battery/\">cheapest server rack battery</a> page. Wiring a bank up is covered in the <a href=\"/server-rack-battery-setup-guide/\">setup guide</a>.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("What is a server rack battery?",
+             "A 48V (51.2V) LiFePO4 battery module in a 19-inch rack-mount case, usually 3U or 4U, with a BMS that communicates with the inverter over CAN or RS485. The standard module is 100Ah, 5.12kWh, and modules connect in parallel to build larger banks for solar storage, backup and off-grid power."),
+            ("Why is it called a server rack battery?",
+             "Because the case is built to the 19-inch standard used for server and network racks, so modules mount in a standard equipment rack or battery cabinet. The batteries are mostly used for home solar and backup, not for servers."),
+            ("How much does a server rack battery cost?",
+             "Priced by energy, the {n} modules we track run from ${minppw}/Wh to a median of ${medppw}/Wh today, so a 5.12kWh module costs about {low5k} at the low end and {med5k} at the median, from the makers' own stores as of {date}."),
+        ],
+        "related": ["server-rack-battery-price-per-kwh", "how-many-server-rack-batteries", "cheapest-server-rack-battery"],
+    },
+    {
+        "slug": "used-server-rack-batteries",
+        "updated": "2026-12-08",
+        "title": "Used Server Rack Batteries: Risks, Pre-Buy Checklist and the Price Rule vs New",
+        "desc": "Buying a used server rack battery: the risks (unknown cycles, no warranty, BMS mismatch, swollen cells), a pre-buy test checklist, and our price rule against the cheapest new module — today {cheap_title} at {cheap_price} (${cheap_ppw}/Wh), {date}.",
+        "h1": "Used Server Rack Batteries: When They Are Worth It, and When New Wins",
+        "blurb": "Unknown cycle history, no warranty, comms mismatches: the risks, the tests to run before paying, and a price rule anchored to the cheapest new module.",
+        "lede": "A used server rack battery can be a bargain or a dead module with a nice case, and from the outside they look the same. The risks are unknown cycle history, no transferable warranty, a BMS that does not talk to your inverter, and cells that have swollen. The price has to cover those risks, and the comparison is live: the cheapest <b>new</b> rack module today is the <b>{cheap_title}</b> at <b>{cheap_price} (${cheap_ppw}/Wh)</b>, with a floor of ${minppw}/Wh across the {n} new modules we track. Our rule of thumb follows, after the checklist.",
+        "filter": "all",
+        "table_heading": "New server rack batteries — the price a used module has to beat",
+        "sections": [
+            ("The risks of buying used", [
+                "<ul><li><b>Unknown cycle history.</b> A LiFePO4 module's life is counted in cycles, and a used one may have spent years cycling daily in a hot garage. Without the BMS's logs, you are buying unknown remaining capacity.</li>"
+                "<li><b>No warranty.</b> Maker warranties are usually tied to the original buyer and proof of purchase. Assume a used module has none.</li>"
+                "<li><b>BMS and comms mismatch.</b> Older firmware or a protocol your inverter does not support means no closed-loop communication, and mixing a used module into an existing bank of a different model is not advised.</li>"
+                "<li><b>Swollen or damaged cells.</b> A bulging case, a cell-gap rattle, corrosion on terminals or a burnt smell are reasons to walk away, whatever the price.</li>"
+                "<li><b>Shipping and handling.</b> A 100 lb module shipped by a private seller may not be packed or declared as a lithium battery should be.</li></ul>",
+            ]),
+            ("Pre-buy checklist", [
+                "<table><thead><tr><th>Check</th><th>Pass looks like</th></tr></thead><tbody>"
+                "<tr><td>Rested voltage when full</td><td>About 53–54V after a full charge and rest, per the <a href=\"https://48vlifepo4battery.com/48v-lifepo4-voltage-chart/\">48V LiFePO4 voltage chart</a></td></tr>"
+                "<tr><td>Capacity test</td><td>A measured discharge at a steady load, compared with the 5.12kWh nameplate; ask the seller to show it or run it before paying</td></tr>"
+                "<tr><td>BMS readout</td><td>Cell voltages close to each other, cycle count and state of health visible in the maker's app or software</td></tr>"
+                "<tr><td>Comms check</td><td>The module's CAN/RS485 protocol is on your inverter's list, and it connects</td></tr>"
+                "<tr><td>Physical condition</td><td>Flat case sides, clean terminals, no swelling, no burn marks, no rattle</td></tr>"
+                "<tr><td>Model and age</td><td>Brand, model and manufacture date known, so you can match it or add to it later</td></tr>"
+                "</tbody></table>",
+            ]),
+            ("The price rule: well below the new floor, or buy new", [
+                "<p>Our stated rule of thumb, not a market statistic: <b>a used rack module priced above about 70% of the cheapest new module's $/Wh is rarely worth it.</b> Today the cheapest new module is ${cheap_ppw}/Wh ({cheap_title} at {cheap_price}), so work out 70% of that figure and compare a used module's price per watt-hour against it, using its tested capacity rather than the nameplate.</p>",
+                "<p>The reasoning: a new module comes with a multi-year warranty, full cycle life, current firmware and a seller who will take it back. A used one has none of those. The discount has to pay for that missing warranty and the capacity already used up, and at prices close to new it does not. New-module prices move with sales, so recheck the table below on the day you buy. The full price spread is on the <a href=\"/server-rack-battery-price-per-kwh/\">server rack battery price per kWh</a> page and the current floor on the <a href=\"/cheapest-server-rack-battery/\">cheapest server rack battery</a> page.</p>",
+            ]),
+            ("When used makes sense", [
+                "<p>A used module is a reasonable buy when it is tested, the price clears the rule above with room to spare, and it goes into a standalone or experimental system where the missing warranty is acceptable: a workshop bank, a test bench, or a second bank kept separate from your main one. For a home backup bank you depend on, new modules of one model are the safer path. New to the format? Start with <a href=\"/what-is-a-server-rack-battery/\">what a server rack battery is</a>.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("Is it safe to buy a used server rack battery?",
+             "It can be if the module passes a physical inspection (no swelling, damage or corrosion), a capacity test and a BMS check, and comes from a seller who can tell you its history. Without those, you are buying an unknown, and a damaged lithium module is a safety risk, not just a bad deal."),
+            ("How much should a used server rack battery cost?",
+             "Our rule of thumb is no more than about 70% of the cheapest new module's price per watt-hour, measured against tested capacity. The cheapest new module today is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh), from the maker's store as of {date}."),
+            ("Can I add a used module to my existing rack battery bank?",
+             "Only if it is the same brand and model, and ideally similar age. Mixing models or very different ages in a parallel bank makes modules share load unevenly and can cause communication errors. A used module of a different model belongs in a separate bank."),
+        ],
+        "related": ["what-is-a-server-rack-battery", "server-rack-battery-price-per-kwh", "cheapest-server-rack-battery"],
     },
 ]

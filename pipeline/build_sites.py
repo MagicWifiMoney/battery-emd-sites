@@ -769,16 +769,46 @@ def guide_cards(site):
     lis = "".join(f'<li><a href="/{g["slug"]}/">{esc(g["h1"])}</a><p>{esc(g["blurb"])}</p></li>' for g in gs)
     return f'<h2>Guides &amp; explainers</h2><ul class="links">{lis}</ul>'
 
+# GSC gap wave (2026-12-08): exact-match anchors from each homepage down to
+# the dedicated pages GSC shows the homepage (or /about/) ranking for instead.
+# Every target exists on that domain (cluster or content_guides.py slug).
+HOME_ANCHORS = {
+    "48vlifepo4battery.com":
+        'Shopping on price? The <a href="/cheapest-48v-lifepo4-battery/">cheapest 48V LiFePO4 battery</a> '
+        'page ranks the live floor, the guide to <a href="/wholesale-48v-lifepo4-batteries/">wholesale 48V LiFePO4 batteries</a> '
+        'prices bulk banks and vendor quotes against it, the <a href="/48v-lifepo4-voltage-chart/">48V LiFePO4 voltage chart</a> '
+        'lists full-charge, absorption and float voltages, and cart owners can go straight to '
+        '<a href="/golf-cart-batteries/">48V LiFePO4 golf cart batteries</a>.',
+    "12vlifepo4battery.com":
+        'For the lowest price per watt-hour right now, see the <a href="/cheapest-12v-lifepo4-battery/">cheapest 12V LiFePO4 battery</a> '
+        'ranking, and to read a pack\'s state of charge from the meter, use the '
+        '<a href="/12v-lifepo4-voltage-chart/">12V LiFePO4 voltage chart</a>.',
+    "24vlifepo4battery.com":
+        'The live floor is ranked on the <a href="/cheapest-24v-lifepo4-battery/">cheapest 24V LiFePO4 battery</a> page, '
+        'state of charge by voltage is on the <a href="/24v-lifepo4-voltage-chart/">24V LiFePO4 voltage chart</a>, '
+        'and anglers can jump to <a href="/trolling-motor-batteries/">24V trolling motor batteries</a>.',
+    "serverrackbatteries.com":
+        'Still asking <a href="/what-is-a-server-rack-battery/">what is a server rack battery</a>? The explainer covers the '
+        'format, what it powers and how to size a bank. Thinking of buying second-hand? Read the guide to '
+        '<a href="/used-server-rack-batteries/">used server rack batteries</a> first, and check any module against today\'s '
+        '<a href="/server-rack-battery-price-per-kwh/">server rack battery price</a> per kWh.',
+}
+
 def snapshot_passage(site, pool, date_str):
     """Phase D B1: one dated, extractable numbers passage for the homepage.
     Every figure is computed from this site's own catalog pool at build
-    time; the check date is stated in the sentences themselves."""
+    time; the check date is stated in the sentences themselves. The site's
+    HOME_ANCHORS sentence closes the passage; sites with no passage (24V,
+    rack: no flag or no 100Ah rows) get it as a standalone paragraph."""
+    anchors = HOME_ANCHORS.get(site["domain"], "")
+    tail = f" {anchors}" if anchors else ""
+    alone = f'<div class="prose"><p>{anchors}</p></div>' if anchors else ""
     if not site.get("snapshot_passage"):
-        return ""
+        return alone
     cheap = min(pool, key=ppw)
     ah100 = FILTERS["ah90_115"](pool)
     if not ah100:
-        return ""
+        return alone
     c100 = min(ah100, key=lambda p: p["price"])
     if site.get("snapshot_variant") == "runtime-links":
         # 12V variant (Phase D B1 spec §5): pool size stated as products +
@@ -806,7 +836,7 @@ def snapshot_passage(site, pool, date_str):
                 f'<a href="/12v-314ah-lifepo4-battery/">314Ah</a> pages, and see what a 100Ah '
                 f'battery actually runs in the '
                 f'<a href="/how-long-will-12v-100ah-run-a-fridge/">fridge runtime</a> and '
-                f'<a href="/12v-battery-for-cpap/">CPAP runtime</a> guides.</p></div>')
+                f'<a href="/12v-battery-for-cpap/">CPAP runtime</a> guides.{tail}</p></div>')
     return (f'<h2>The numbers in this snapshot, checked {esc(date_str)}</h2>'
             f'<div class="prose"><p>Price snapshot checked {esc(date_str)}: this tracker follows '
             f'<b>{len(pool)} {esc(site["phrase"])} models</b> in its own catalog. The cheapest stored '
@@ -816,7 +846,7 @@ def snapshot_passage(site, pool, date_str):
             f'{esc(c100["title"])} ({esc(c100["brand"])}) at <b>{money(c100["price"])}</b>, '
             f'or ${ppw(c100):.3f}/Wh. Every figure in this passage comes from the catalog '
             f'snapshot checked {esc(date_str)}; how the ranking number itself is worked out is '
-            f'on the <a href="/price-per-watt-hour/">price per watt-hour</a> page.</p></div>')
+            f'on the <a href="/price-per-watt-hour/">price per watt-hour</a> page.{tail}</p></div>')
 
 
 def capacity_spread_passage(site, c, sub, date_str):
