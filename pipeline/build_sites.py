@@ -21,7 +21,7 @@ after Awin/Impact approval the fetcher/config maps urls to network deep links.
 Freshness: prices carry the fetched_at date in copy; a JS guard hides numeric
 prices when data is >72h old and shows "Check price" instead.
 """
-import json, re, html, statistics, hashlib, shutil
+import json, re, html, statistics, hashlib, shutil, math
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -178,6 +178,16 @@ ul.links p{margin:4px 0 0;font-size:13px;color:var(--mut)}
 .trendcard p{margin:8px 0 0;font-size:14px;color:var(--ink2)}
 .tdown{color:var(--good);font-weight:700}
 .tup{color:var(--bad);font-weight:700}
+.alertbox{border:1.5px solid var(--acc);border-radius:14px;padding:18px 20px;margin:28px 0;background:var(--accsoft);max-width:74ch}
+.alertbox h2{margin:0 0 6px;font-size:19px}
+.alertbox p{margin:4px 0;color:var(--ink2)}
+.alertform{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.alertform input[type=email]{flex:1;min-width:220px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.alertform input[type=email]:focus{outline:2px solid var(--acc);outline-offset:1px}
+.alertform button{background:var(--acc);color:#fff;border:0;padding:11px 20px;border-radius:999px;font-family:var(--disp);font-size:14.5px;font-weight:600;cursor:pointer;box-shadow:var(--sh)}
+.alertform button:hover{filter:brightness(.93)}
+.alertbox .fine{font-size:12.5px;color:var(--mut);margin-top:10px}
+.alertbox .done{font-weight:600;color:var(--accs)}
 footer{background:#0c1622;color:#a9bccf;margin-top:44px;font-size:13.5px}
 footer .fin{max-width:1120px;margin:0 auto;padding:30px 18px 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
 footer h4{font-family:var(--disp);color:#fff;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px}
@@ -731,6 +741,8 @@ def resolve_rows(spec, pool):
     if spec.startswith("brand:"):
         brands = {b.strip() for b in spec[len("brand:"):].split("+")}
         rows = [p for p in rows if p["brand"] in brands]
+    elif spec.startswith("altbrand:"):
+        rows = [p for p in rows if p["brand"] != spec[len("altbrand:"):]]
     elif spec in FILTERS:
         rows = FILTERS[spec](rows)
     return sorted(rows, key=ppw)
@@ -762,8 +774,8 @@ def fmt(s, ctx):
     except (KeyError, IndexError, ValueError):
         return s
 
-def guide_cards(site):
-    gs = GUIDES.get(site["domain"], [])
+def guide_cards(site, extra=()):
+    gs = list(GUIDES.get(site["domain"], [])) + list(extra)
     if not gs:
         return ""
     lis = "".join(f'<li><a href="/{g["slug"]}/">{esc(g["h1"])}</a><p>{esc(g["blurb"])}</p></li>' for g in gs)
@@ -1606,6 +1618,246 @@ def deals_info(pool):
     drops.sort(key=lambda d: -d["pct"])
     return True, base, drops, snaps
 
+# ---------- wave 2 (2026-12-09): price-alert capture + generated alternatives ----------
+
+# FormSubmit alias for hello@quietcoyotemn.com (Quiet Coyote mailbox, Jay-owned;
+# activation email received 2026-12-09). Every signup posts here and lands as
+# an email in that inbox carrying alert_site / floor_now / alert_below fields.
+FORMSUBMIT_ID = "0270cb1cdc337496d5d39176fe07ea9b"
+
+def alert_floor_threshold(pool):
+    """(live floor $/Wh, alert threshold $/Wh). The threshold is the next whole
+    cent below the floor, so 'below $X' always means a real drop from today."""
+    floor = min(ppw(p) for p in pool)
+    cents = math.ceil(floor * 100 - 1e-9) - 1
+    return floor, cents / 100
+
+_ALERT_SCRIPT = """<script>(function(){var b=document.getElementById("price-alert");if(!b)return;
+if(location.search.indexOf("alert=thanks")>-1){b.querySelector("form").outerHTML="<p class=\\"done\\">You are on the list \\u2014 the next floor drop below __THR__ lands in your inbox.</p>";return;}
+var f=b.querySelector("form");f.addEventListener("submit",function(e){e.preventDefault();
+var em=f.querySelector("input[type=email]").value;var btn=f.querySelector("button");btn.disabled=true;btn.textContent="Adding you\\u2026";
+fetch("https://formsubmit.co/ajax/__FID__",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({email:em,_subject:"Price alert signup \\u2014 __DOM__",_template:"table",alert_site:"__DOM__",floor_now_per_wh:"__FLOOR__",alert_below_per_wh:"__THR__"})})
+.then(function(r){if(!r.ok)throw 0;f.outerHTML="<p class=\\"done\\">You are on the list \\u2014 the next floor drop below __THR__ lands in your inbox.</p>";})
+.catch(function(){btn.disabled=false;btn.textContent="Try again";});});})();</script>"""
+
+def alert_capture_html(site, pool, path):
+    floor, thr = alert_floor_threshold(pool)
+    phrase, dom = site["phrase"], site["domain"]
+    thr_s = f"${thr:.2f}"
+    script = (_ALERT_SCRIPT.replace("__FID__", FORMSUBMIT_ID)
+              .replace("__DOM__", dom)
+              .replace("__FLOOR__", f"${floor:.3f}")
+              .replace("__THR__", thr_s))
+    return (
+        f'<div class="alertbox" id="price-alert"><h2>Get emailed when the {esc(phrase)} floor drops</h2>'
+        f'<p>The cheapest {esc(phrase)} in this tracker sits at <b>${floor:.3f}/Wh</b> right now. '
+        f'Leave an email and we will send one short alert if the floor falls below <b>{thr_s}/Wh</b> '
+        f'&mdash; a new cheapest model or a real price cut, never a weekly newsletter.</p>'
+        f'<form class="alertform" method="POST" action="https://formsubmit.co/{FORMSUBMIT_ID}">'
+        f'<input type="email" name="email" required placeholder="you@example.com" aria-label="Email address">'
+        f'<input type="hidden" name="_subject" value="Price alert signup &mdash; {esc(dom)}">'
+        f'<input type="hidden" name="_template" value="table">'
+        f'<input type="hidden" name="_captcha" value="false">'
+        f'<input type="hidden" name="_next" value="https://{dom}{path}?alert=thanks">'
+        f'<input type="hidden" name="alert_site" value="{esc(dom)}">'
+        f'<input type="hidden" name="floor_now_per_wh" value="${floor:.3f}">'
+        f'<input type="hidden" name="alert_below_per_wh" value="{thr_s}">'
+        f'<input type="text" name="_honey" style="display:none">'
+        f'<button type="submit">Alert me below {thr_s}/Wh</button></form>'
+        f'<p class="fine">One email per floor drop, sent when this tracker\'s own refresh '
+        f'spots it. No list rental, no spam &mdash; reply to any alert to be removed.</p></div>'
+        + script)
+
+# Brands that get a generated alternatives guide per site (wave 2). A brand is
+# skipped automatically when it has no tracked models or fewer than 3 rivals.
+# 24V LiTime is hand-written (litime-24v-alternatives) and listed in ALT_MANUAL.
+ALT_BRANDS = {
+    "48vlifepo4battery.com": ["Eco-Worthy", "LiTime", "Renogy", "SunGoldPower",
+                              "Vatrer", "Redodo", "BLUETTI"],
+    "12vlifepo4battery.com": ["LiTime", "Eco-Worthy", "Redodo", "Renogy",
+                              "SunGoldPower", "BLUETTI"],
+    "24vlifepo4battery.com": ["Redodo", "SunGoldPower", "Eco-Worthy"],
+    "serverrackbatteries.com": ["Vatrer", "Eco-Worthy", "SunGoldPower", "LiTime"],
+}
+ALT_MANUAL = {("24vlifepo4battery.com", "LiTime"): "litime-24v-alternatives"}
+CHEAPEST_SLUG = {
+    "48vlifepo4battery.com": "cheapest-48v-lifepo4-battery",
+    "12vlifepo4battery.com": "cheapest-12v-lifepo4-battery",
+    "24vlifepo4battery.com": "cheapest-24v-lifepo4-battery",
+    "serverrackbatteries.com": "cheapest-server-rack-battery",
+}
+_HEAT_WORDS = ("heated", "self-heating", "self heating", "liheat")
+
+def _feat_n(rows, words):
+    return sum(1 for p in rows if title_has(p, *words))
+
+def gen_alt_guides(site, pool, date_str):
+    """One alternatives guide per ALT_BRANDS brand, written from the live pool:
+    the brand's own floor/median against the site's, feature gaps counted from
+    listing titles, every rival brand priced from its cheapest tracked model,
+    and an honest who-should-stick list. Real catalog numbers only."""
+    dom = site["domain"]
+    if dom not in ALT_BRANDS:
+        return []
+    phrase = site["phrase"]
+    ppws = [ppw(p) for p in pool]
+    pool_floor, pool_med = min(ppws), statistics.median(ppws)
+    heated_all = _feat_n(pool, _HEAT_WORDS)
+    bt_all = _feat_n(pool, ("bluetooth",))
+    counts = {b: len([p for p in pool if p["brand"] == b])
+              for b in {p["brand"] for p in pool}}
+    core = site["display"].replace(" Battery", "").replace(
+        "Server Rack Batteries", "Rack Batteries")
+    cheapest_slug = CHEAPEST_SLUG[dom]
+    sib_slugs = [f"{brand_slug(b)}-alternatives" for b in ALT_BRANDS[dom]]
+    out = []
+    for brand in ALT_BRANDS[dom]:
+        brows = sorted([p for p in pool if p["brand"] == brand], key=ppw)
+        alt = sorted([p for p in pool if p["brand"] != brand], key=ppw)
+        if not brows or len(alt) < 3:
+            continue
+        bppws = [ppw(p) for p in brows]
+        bfloor, bmed = min(bppws), statistics.median(bppws)
+        bcheap, acheap = brows[0], alt[0]
+        heated_b, bt_b = _feat_n(brows, _HEAT_WORDS), _feat_n(brows, ("bluetooth",))
+        why = []
+        if bmed > pool_med * 1.02:
+            why.append(
+                f"<p><b>Price.</b> {esc(brand)}'s median in this tracker is "
+                f"<b>${bmed:.3f}/Wh</b> across {len(brows)} tracked models, "
+                f"{(bmed / pool_med - 1) * 100:.0f}% above the {esc(phrase)} median of "
+                f"${pool_med:.3f}/Wh. Its cheapest model, the {esc(bcheap['title'])}, is "
+                f"${bfloor:.3f}/Wh at {money(bcheap['price'])}; the floor everywhere else "
+                f"is ${ppw(acheap):.3f}/Wh.</p>")
+        elif bfloor > pool_floor * 1.02:
+            why.append(
+                f"<p><b>Price at the bottom end.</b> {esc(brand)}'s typical model is fairly "
+                f"priced (median ${bmed:.3f}/Wh against a site median of ${pool_med:.3f}/Wh), "
+                f"but its cheapest model is ${bfloor:.3f}/Wh while the site floor is "
+                f"${pool_floor:.3f}/Wh &mdash; a {(bfloor / pool_floor - 1) * 100:.0f}% premium "
+                f"for the same stored energy if the cheapest model is all you need.</p>")
+        if heated_b == 0 and heated_all:
+            why.append(
+                f"<p><b>Cold-weather charging.</b> No self-heating model appears in "
+                f"{esc(brand)}'s tracked range here, and LiFePO4 cells should not be charged "
+                f"below freezing unprotected. {heated_all} heated alternatives are tracked "
+                f"in the table below for unheated garages and winter cabins.</p>")
+        if bt_b == 0 and bt_all:
+            why.append(
+                f"<p><b>App monitoring.</b> None of {esc(brand)}'s {len(brows)} tracked "
+                f"models lists Bluetooth monitoring; {bt_all} alternatives in the table do, "
+                f"which matters when the battery lives somewhere you cannot watch a gauge.</p>")
+        if len(brows) <= 2:
+            why.append(
+                f"<p><b>A thin range.</b> Only {len(brows)} {esc(brand)} model"
+                f"{'s are' if len(brows) != 1 else ' is'} tracked in makers' own stores "
+                f"right now, against {len(pool)} models overall &mdash; capacities and "
+                f"formats are limited if your build needs something specific.</p>")
+        if not why:
+            why.append(
+                f"<p>On the numbers this tracker keeps, {esc(brand)} is hard to fault: its "
+                f"floor is ${bfloor:.3f}/Wh and its median ${bmed:.3f}/Wh against a site "
+                f"median of ${pool_med:.3f}/Wh. The honest reasons to read this page are fit, "
+                f"not price &mdash; a specific case size, a heating or monitoring feature, or "
+                f"a format {esc(brand)} does not sell in this class.</p>")
+        bb = []
+        for ob in sorted({p["brand"] for p in alt},
+                         key=lambda b: min(ppw(p) for p in alt if p["brand"] == b)):
+            orows = sorted([p for p in alt if p["brand"] == ob], key=ppw)
+            oc = orows[0]
+            feats = []
+            if _feat_n(orows, _HEAT_WORDS):
+                feats.append(f"{_feat_n(orows, _HEAT_WORDS)} self-heating")
+            if _feat_n(orows, ("bluetooth",)):
+                feats.append(f"{_feat_n(orows, ('bluetooth',))} with Bluetooth")
+            feat_txt = (" &mdash; " + ", ".join(feats)) if feats else ""
+            bb.append(
+                f"<p><b>{esc(ob)}</b> &mdash; {len(orows)} model"
+                f"{'s' if len(orows) != 1 else ''} from <b>${ppw(oc):.3f}/Wh</b> "
+                f"({esc(oc['title'])}, {money(oc['price'])}){feat_txt}.</p>")
+        stick = []
+        if bfloor <= pool_floor + 0.0005:
+            stick.append(f"{esc(brand)} currently sets this tracker's floor at "
+                         f"${bfloor:.3f}/Wh &mdash; on price per watt-hour there is "
+                         f"nothing cheaper to switch to today.")
+        if counts.get(brand, 0) == max(counts.values()):
+            stick.append(f"It fields the widest range in the tracker ({len(brows)} "
+                         f"models), so odd capacities and formats are likelier to "
+                         f"exist in-brand.")
+        if bmed <= pool_med:
+            stick.append(f"Its median of ${bmed:.3f}/Wh sits at or below the site median "
+                         f"of ${pool_med:.3f}/Wh &mdash; the typical {esc(brand)} model "
+                         f"is not the expensive option here.")
+        if heated_b:
+            stick.append(f"You need cold-weather charging and already run its "
+                         f"self-heating line ({heated_b} tracked here).")
+        if bt_b:
+            stick.append(f"Your monitoring is built around its app "
+                         f"({bt_b} tracked models list Bluetooth).")
+        stick.append("You value its warranty and support channel &mdash; the one thing "
+                     "listing data cannot price. Check the maker's own page before "
+                     "switching brands over a few cents per watt-hour.")
+        stick_html = "<ul>" + "".join(f"<li>{s}</li>" for s in stick) + "</ul>"
+        if bmed > pool_med * 1.02:
+            value_a = (f"On price alone, no: its median of ${bmed:.3f}/Wh runs "
+                       f"{(bmed / pool_med - 1) * 100:.0f}% above the site median of "
+                       f"${pool_med:.3f}/Wh. The table above is ranked so the cheapest "
+                       f"stored energy is at the top.")
+        else:
+            value_a = (f"Yes, on the numbers this tracker keeps: a median of "
+                       f"${bmed:.3f}/Wh against a site median of ${pool_med:.3f}/Wh, "
+                       f"and a floor of ${bfloor:.3f}/Wh. Switching only pays if a "
+                       f"specific model above beats the {esc(brand)} model you were "
+                       f"about to buy.")
+        faqs = [
+            (f"What is the cheapest alternative to {brand}?",
+             f"The {esc(acheap['title'])} from {esc(acheap['brand'])}, at "
+             f"{money(acheap['price'])} &mdash; ${ppw(acheap):.3f}/Wh, the lowest $/Wh "
+             f"in this tracker outside {esc(brand)}. Prices refresh several times a day."),
+            (f"Is {brand} good value?", value_a),
+            (f"Which {brand} alternatives have self-heating or Bluetooth?",
+             f"{heated_all} tracked alternatives list self-heating and {bt_all} list "
+             f"Bluetooth across this page's table &mdash; the product names call both "
+             f"out where a maker offers them. {esc(brand)} itself tracks "
+             f"{heated_b} self-heating and {bt_b} Bluetooth models here."),
+        ]
+        slug = f"{brand_slug(brand)}-alternatives"
+        out.append({
+            "slug": slug, "_brand": brand,
+            "title": f"{brand} Alternatives: {core} From ${ppw(acheap):.3f}/Wh (2026)",
+            "desc": (f"{brand} alternatives ranked live by $/Wh: {len(alt)} other "
+                     f"{phrase} models from ${ppw(acheap):.3f}/Wh, with the price and "
+                     f"feature gaps that push shoppers to switch &mdash; and who should "
+                     f"stay. Refreshed {date_str}."),
+            "h1": f"{brand} Alternatives, Ranked by $/Wh",
+            "blurb": (f"Every tracked alternative to {brand} in this class, ranked by "
+                      f"$/Wh from ${ppw(acheap):.3f}."),
+            "lede": (f"{esc(brand)} sells {len(brows)} {esc(phrase)} models in this "
+                     f"tracker, from ${bfloor:.3f}/Wh (median ${bmed:.3f}/Wh). This page "
+                     f"ranks the other {len(alt)} models by the same measure &mdash; site "
+                     f"floor ${pool_floor:.3f}/Wh, median ${pool_med:.3f}/Wh &mdash; so "
+                     f"the real cost of staying, or switching, is one table."),
+            "filter": f"altbrand:{brand}",
+            "table_heading": f"Alternatives to {brand}, ranked by $/Wh",
+            "sections": [
+                (f"Why shoppers look beyond {brand}", why),
+                ("The alternatives, brand by brand", bb),
+                (f"Who should stick with {brand}", [stick_html]),
+                ("The short answer",
+                 [f"<p>The cheapest tracked alternative today is the "
+                  f"{esc(acheap['title'])} at {money(acheap['price'])} &mdash; "
+                  f"<b>${ppw(acheap):.3f}/Wh</b>. The full floor ranking lives on the "
+                  f"<a href=\"/{cheapest_slug}/\">cheapest {esc(phrase)} page</a>, and "
+                  f"{esc(brand)}'s own range is on its "
+                  f"<a href=\"/brand/{brand_slug(brand)}/\">{esc(brand)} brand page</a>.</p>"]),
+            ],
+            "faqs": faqs,
+            "related": [cheapest_slug] + [s for s in sib_slugs if s != slug][:2],
+            "updated": "2026-12-09",
+        })
+    return out
+
+
 def deals_body(site, pool, fetched, date_str):
     gate, base, drops, snaps = deals_info(pool)
     if not gate:
@@ -1637,7 +1889,7 @@ def deals_body(site, pool, fetched, date_str):
                 f'have no snapshot history and will never appear here.</p>'
                 f'<p>Until the first edition lands (expected around {esc(eta)} plus a few days), the '
                 f'<a href="/">live price table</a> is the current picture.</p></div>')
-        return body, False
+        return body + alert_capture_html(site, pool, "/deals/"), False
     base_date = _parse_ts(base["ts"]).strftime("%B %d, %Y")
     if drops:
         trs = []
@@ -1672,7 +1924,7 @@ def deals_body(site, pool, fetched, date_str):
               'this site is the maker\'s list price, a different thing; this page only reports '
               'actual price movement we recorded. A few hand-tracked models (for example Vatrer) '
               'have no snapshot history and never appear here.</p></div>')
-    return body, True
+    return body + alert_capture_html(site, pool, "/deals/"), True
 
 
 # ---------- build ----------
@@ -1726,6 +1978,7 @@ def build():
         pool = sorted({p["url"]: p for p in pool}.values(), key=ppw)
         p2 = site["domain"] in PHASE2_SITES
         hubs = facet_hubs(site, pool) if p2 else []
+        alt_guides = gen_alt_guides(site, pool, date_str) if p2 else []
         dgate = deals_info(pool)[0] if p2 else False
         root = OUT / site["domain"]
         root.mkdir(parents=True, exist_ok=True)
@@ -1753,14 +2006,14 @@ def build():
                 + f'<h2>All {esc(site["phrase"])} prices, ranked by $/Wh</h2>'
                 + table_html(pool, show_brand_filter=True)
                 + cluster_cards(site)
-                + guide_cards(site)
+                + guide_cards(site, alt_guides)
                 + facet_cards(hubs)
                 + ('<h2>Price drops</h2><ul class="links"><li><a href="/deals/">Biggest price drops this week</a>'
                    '<p>Models down at least 5% and $25 against the baseline snapshot, ranked by drop.</p></li></ul>'
                    if dgate else "")
                 + faq_html(site["faqs"]))
         (root / "index.html").write_text(page(
-            site, "/", f'{site["display"]} Prices Compared by $/Wh — Live Price Tracker',
+            site, "/", f'{site["display"].replace("Batteries", "Battery")} Prices — Live from ${min(ppws):.3f}/Wh ({dt.year})',
             f'Compare {len(pool)} {site["phrase"]} models by price per watt-hour. Prices from the makers\' own stores, refreshed {date_str}.',
             body, extra_head=itemlist_ld(pool, site)))
         # cluster pages
@@ -1786,8 +2039,8 @@ def build():
             (d / "index.html").write_text(page(
                 site, f'/{c["slug"]}/', f'{c["h1"]} — Prices by $/Wh',
                 f'{c["blurb"]} Prices from the makers\' own stores, refreshed {date_str}.', cbody))
-        # guide / comparison / blog pages (content_guides.py)
-        guides = GUIDES.get(site["domain"], [])
+        # guide / comparison / blog pages (content_guides.py + wave-2 generated)
+        guides = list(GUIDES.get(site["domain"], [])) + alt_guides
         by_slug = {c["slug"]: c for c in site["clusters"]}
         for g in guides:
             by_slug[g["slug"]] = g
@@ -1812,11 +2065,25 @@ def build():
             if rows:
                 parts.append(f'<h2>{esc(g.get("table_heading") or "Prices, ranked by $/Wh")}</h2>')
                 parts.append(table_html(rows))
+            if g["slug"].startswith("cheapest-") or g["slug"].endswith("-alternatives") \
+                    or g["slug"] == "wholesale-48v-lifepo4-batteries":
+                parts.append(alert_capture_html(site, pool, f'/{g["slug"]}/'))
             rel = [f'<li><a href="/">All {esc(site["phrase"])} prices</a><p>The full live table, every model ranked by $/Wh.</p></li>']
             for slug in g.get("related", [])[:3]:
                 o = by_slug.get(slug)
                 if o:
                     rel.append(f'<li><a href="/{slug}/">{esc(o["h1"])}</a><p>{esc(o["blurb"])}</p></li>')
+            if g["slug"].startswith("cheapest-"):
+                alt_links = ", ".join(
+                    (f'<a href="/{o["slug"]}/">{esc(o["_brand"])} alternatives</a>'
+                     if o.get("_brand") else
+                     f'<a href="/{o["slug"]}/">{esc(o["h1"])}</a>')
+                    for o in guides
+                    if "alternatives" in o["slug"] and o["slug"] != g["slug"])
+                if alt_links:
+                    parts.append(f'<div class="prose"><h2>Brand-by-brand alternatives</h2>'
+                                 f'<p>Already set on a brand? See what switching costs or '
+                                 f'saves, brand by brand: {alt_links}.</p></div>')
             parts.append(f'<h2>Keep comparing</h2><ul class="links">{"".join(rel)}</ul>')
             gfaqs = g.get("faqs") or site["faqs"][:3]
             parts.append(faq_html([(q, fmt(a, ctx)) for q, a in gfaqs]))
@@ -1860,6 +2127,15 @@ def build():
                         if h["key"] in gbrands and len(gbrands) >= 2:
                             sib_html += (f'<li><a href="/{g["slug"]}/">{esc(g["h1"])}</a>'
                                          f'<p>{esc(g["blurb"])}</p></li>')
+                # wave 2: brand hubs link to their alternatives guide (generated
+                # in-pipeline or the hand-written 24V LiTime page).
+                alt_slug = next((g["slug"] for g in guides
+                                 if g.get("_brand") == h["key"]), None) \
+                    or ALT_MANUAL.get((site["domain"], h["key"]))
+                if alt_slug and any(g["slug"] == alt_slug for g in guides):
+                    ao = next(g for g in guides if g["slug"] == alt_slug)
+                    sib_html += (f'<li><a href="/{alt_slug}/">{esc(ao["h1"])}</a>'
+                                 f'<p>{esc(ao["blurb"])}</p></li>')
             hbody = (f'<h1>{esc(h["h1"])}</h1>'
                      f'<p class="lede">{lede_h}</p>'
                      + DISCLOSURE.format(ts=fetched, date=date_str)

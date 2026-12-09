@@ -1059,7 +1059,7 @@ GUIDES = {
     {
         "slug": "server-rack-battery-price-per-kwh",
         "updated": "2026-12-08",
-        "title": "Server Rack Battery Price per kWh: The Live League Table",
+        "title": "Server Rack Battery Price per kWh \u2014 From ${minppw}/Wh (2026)",
         "desc": "What a kWh of server rack storage costs right now, brand by brand — the $/kWh ranking the editorial listicles don't publish, refreshed {date}.",
         "h1": "Server Rack Battery Price per kWh, Ranked Live",
         "blurb": "The league table for rack storage: every module's true $/kWh, refreshed several times a day.",
@@ -1613,7 +1613,7 @@ GUIDES["48vlifepo4battery.com"] += [
     {
         "slug": "48v-lifepo4-voltage-chart",
         "updated": "2026-12-08",
-        "title": "48V LiFePO4 Voltage Chart: Full Charge 58.4V, Absorption & Float Settings",
+        "title": "48V LiFePO4 Voltage Chart: 58.4V Full Charge (2026)",
         "desc": "A 48V (51.2V) LiFePO4 voltage chart: full charge 58.4V on the charger, absorption 56.8–58.4V, float 54.0–54.4V, and rested voltage at every 10% of charge for a 16-cell pack — plus why 48V on the meter means nearly empty. Prices refreshed {date}.",
         "h1": "48V LiFePO4 Voltage Chart: Full Charge, Absorption and Float",
         "blurb": "Rested voltage at every 10% of charge for a 16-cell, 51.2V pack, and why a reading of 48V means the battery is nearly empty.",
@@ -1823,7 +1823,7 @@ GUIDES["48vlifepo4battery.com"] += [
     {
         "slug": "cheapest-48v-lifepo4-battery",
         "updated": "2026-12-08",
-        "title": "Cheapest 48V LiFePO4 Battery: The Lowest Live $/Wh, Refreshed {date}",
+        "title": "Cheapest 48V LiFePO4 Battery from ${minppw}/Wh (2026)",
         "desc": "The cheapest 48V LiFePO4 battery is the one with the lowest price per watt-hour, not the lowest sticker. Live ranking of {n} models, refreshed {date}: cheapest is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh).",
         "h1": "The Cheapest 48V LiFePO4 Battery, Ranked by Cost per Watt-Hour",
         "blurb": "Cheapest means lowest $/Wh, not lowest sticker: the live winner, the median, and when the cheapest battery is the wrong buy.",
@@ -1896,7 +1896,7 @@ GUIDES["12vlifepo4battery.com"] += [
     {
         "slug": "cheapest-12v-lifepo4-battery",
         "updated": "2026-12-08",
-        "title": "Cheapest 12V LiFePO4 Battery: The Lowest Live $/Wh, Refreshed {date}",
+        "title": "Cheapest 12V LiFePO4 Battery from ${minppw}/Wh (2026)",
         "desc": "The cheapest 12V LiFePO4 battery is the lowest price per watt-hour, not the lowest sticker. Live ranking of {n} models, refreshed {date}: cheapest is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh).",
         "h1": "The Cheapest 12V LiFePO4 Battery, Ranked by Cost per Watt-Hour",
         "blurb": "The live $/Wh floor across every 12V model we track, the brand-by-brand floors, and when the cheapest 12V battery is the wrong buy.",
@@ -1968,7 +1968,7 @@ GUIDES["24vlifepo4battery.com"] += [
     {
         "slug": "cheapest-24v-lifepo4-battery",
         "updated": "2026-12-08",
-        "title": "Cheapest 24V LiFePO4 Battery: The Lowest Live $/Wh, Refreshed {date}",
+        "title": "Cheapest 24V LiFePO4 Battery from ${minppw}/Wh (2026)",
         "desc": "The cheapest native 24V LiFePO4 battery per watt-hour, priced live from the makers' stores ({n} models, refreshed {date}): the floor is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh).",
         "h1": "The Cheapest 24V LiFePO4 Battery, Ranked by Cost per Watt-Hour",
         "blurb": "Native 24V is a thin market, so the floor matters: the live cheapest $/Wh, the brand floors, and when two 12V batteries beat one 24V.",
@@ -2039,7 +2039,7 @@ GUIDES["serverrackbatteries.com"] += [
     {
         "slug": "cheapest-server-rack-battery",
         "updated": "2026-12-08",
-        "title": "Cheapest Server Rack Battery: The Lowest Live $/Wh, Refreshed {date}",
+        "title": "Cheapest Server Rack Battery from ${minppw}/Wh (2026)",
         "desc": "The cheapest 48V server rack battery per watt-hour, priced live from the makers' stores ({n} models, refreshed {date}): the floor is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh).",
         "h1": "The Cheapest Server Rack Battery, Ranked by Cost per Watt-Hour",
         "blurb": "Rack modules are a commodity format, so $/Wh is nearly the whole story: the live floor, and the three specs that can still make the cheapest the wrong buy.",
@@ -2117,7 +2117,7 @@ GUIDES["48vlifepo4battery.com"] += [
     {
         "slug": "wholesale-48v-lifepo4-batteries",
         "updated": "2026-12-08",
-        "title": "Wholesale 48V LiFePO4 Batteries: Bulk Prices per kWh, Vendor Math",
+        "title": "Wholesale 48V LiFePO4 Batteries from ${minppw}/Wh (2026)",
         "desc": "What a fair wholesale price for a 48V LiFePO4 battery looks like: the live maker-direct floor (${minppw}/Wh) and median (${medppw}/Wh) across {n} models, a bulk ladder from 5kWh to 51kWh, and how to check a vendor quote. Refreshed {date}.",
         "h1": "Wholesale 48V LiFePO4 Batteries: Bulk Prices per kWh and the Vendor Math",
         "blurb": "Most 48V brands sell maker-direct, so the maker-store $/Wh is the wholesale benchmark: the live floor, a bulk ladder to 51kWh, and how to check any vendor's quote.",
