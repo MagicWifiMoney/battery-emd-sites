@@ -76,4 +76,6 @@ Entity statement: This site tracks 48V LiFePO4 battery prices from the manufactu
 - [About & method — 48V LiFePO4 Battery](https://48vlifepo4battery.com/about/): How this tracker gathers prices and computes price per watt-hour.
 
 ## More pages
+- [Cheapest 48V LiFePO4 Battery: The Lowest Live $/Wh, Refreshed December 09, 2026](https://48vlifepo4battery.com/cheapest-48v-lifepo4-battery/): The cheapest 48V LiFePO4 battery is the one with the lowest price per watt-hour, not the lowest sticker. Live ranking of 39 models, refreshed December 09, 2026: cheapest is ECO-WORTHY PowerMega 314 | 51.2V 314AH Lithium Battery 16kWh | Active Balance | UL1973 — 1 Pack at $2,460 ($0.154/Wh).
+- [EG4 LifePower4 Alternatives: Maker-Direct 48V Batteries Priced Live by $/Wh](https://48vlifepo4battery.com/eg4-lifepower4-alternatives/): Looking beyond the EG4 LifePower4? The maker-direct 48V alternatives, priced live by $/Wh from the brands' own stores (39 models, refreshed December 09, 2026) — what you save, and what you give up.
 - [48V LiFePO4 Battery Price Drops — Biggest $/Wh Falls](https://48vlifepo4battery.com/deals/): The biggest recorded price drops on 48V LiFePO4 battery models in the makers' own stores, ranked by percentage and $/Wh.

@@ -1772,3 +1772,296 @@ GUIDES["serverrackbatteries.com"] += [
         "related": ["inverter-compatibility", "home-energy-storage", "server-rack-battery-vs-powerwall-cost"],
     },
 ]
+
+# ---------- Alternatives + Cheapest pages (2026-12-08, Mila playbook run) ----------
+# The playbook's buyer-keyword page types that were missing portfolio-wide:
+# "Alternatives to X" and "Cheapest X". Every number is a live placeholder;
+# benchmark brands named in titles (EG4, Battle Born) are dealer/premium
+# brands this tracker does not list, and the copy says so plainly.
+
+GUIDES["48vlifepo4battery.com"] += [
+    {
+        "slug": "cheapest-48v-lifepo4-battery",
+        "updated": "2026-12-08",
+        "title": "Cheapest 48V LiFePO4 Battery: The Lowest Live $/Wh, Refreshed {date}",
+        "desc": "The cheapest 48V LiFePO4 battery is the one with the lowest price per watt-hour, not the lowest sticker. Live ranking of {n} models, refreshed {date}: cheapest is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh).",
+        "h1": "The Cheapest 48V LiFePO4 Battery, Ranked by Cost per Watt-Hour",
+        "blurb": "Cheapest means lowest $/Wh, not lowest sticker: the live winner, the median, and when the cheapest battery is the wrong buy.",
+        "lede": "The cheapest 48V LiFePO4 battery on a cost-per-energy basis today is the <b>{cheap_title}</b> at <b>{cheap_price} — ${cheap_ppw}/Wh</b>. The median across the {n} models we track is ${medppw}/Wh, and the most expensive sits at ${maxppw}/Wh, so the spread between the cheapest and the median is real money on a multi-module bank: 10.24kWh costs {low10k} at the cheapest tracked $/Wh against {med10k} at the median. The full live table is below; the caveats that decide whether the cheapest is the right buy follow it.",
+        "filter": "all",
+        "table_heading": "All 48V LiFePO4 batteries, cheapest $/Wh first",
+        "sections": [
+            ("Why $/Wh, not sticker price", [
+                "<p>A 48V battery's sticker mixes two things: how much energy it stores and what the brand charges per unit of it. A $900 battery storing 4.8kWh costs more per unit of energy than a $2,460 battery storing 16kWh. Price per watt-hour (price divided by watt-hours) separates the two, which is why every ranking on this site uses it — the method is spelled out on the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page. On a single module the difference between the cheapest and the median $/Wh is a few hundred dollars; on a four-module bank it is the price of another module.</p>",
+            ]),
+            ("The cheapest by brand, today", [
+                "<p>Each maker's floor, from its own store: LiTime's cheapest 48V model is the {litime_cheap_title} at {litime_min_price} (${litime_min_ppw}/Wh); Eco-Worthy's is the {eco_worthy_cheap_title} at {eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh); Renogy's is the {renogy_cheap_title} at {renogy_min_price} (${renogy_min_ppw}/Wh). Brand floors move with sales, which is why this page rebuilds from live listings several times a day instead of naming a permanent winner.</p>",
+            ]),
+            ("When the cheapest 48V battery is the wrong buy", [
+                "<ul><li><b>You need a permitted, inspected install.</b> The cheapest modules are often the ones without a UL 9540 system listing paired to your inverter; if an inspector is involved, the listing is worth more than the $/Wh gap.</li>"
+                "<li><b>Your inverter needs closed-loop communication.</b> A battery that cannot talk CAN/RS485 to your inverter works, but you give up accurate state-of-charge reporting.</li>"
+                "<li><b>The bank lives somewhere cold.</b> Without low-temperature charge protection or a heater, the cheapest module stops charging below freezing — see the heated models in the table.</li>"
+                "<li><b>You are matching an existing bank.</b> Modules in parallel should be the same brand, model and age; the cheapest today does not mix into yesterday's bank.</li></ul>",
+                "<p>None of that makes the cheapest a bad battery — it makes $/Wh the first sort, not the only one. The <a href=\"/deals/\">deals page</a> tracks the same models by price drop, and the <a href=\"/eg4-lifepower4-alternatives/\">EG4 LifePower4 alternatives</a> page prices the dealer-brand benchmark against this table.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("What is the cheapest 48V LiFePO4 battery right now?",
+             "By cost per watt-hour, the {cheap_title} at {cheap_price} (${cheap_ppw}/Wh), from the maker's own store listing as of {date}. Rankings refresh several times a day; the table on this page is the current order."),
+            ("Is the cheapest 48V battery good enough for home backup?",
+             "For backup duty, what matters most is capacity, a BMS rated for your inverter's surge, and low-temperature behavior where the bank lives. The cheapest $/Wh models are standard LiFePO4 cells with a basic BMS — adequate for backup, light on extras like heating, Bluetooth and closed-loop inverter communication."),
+            ("Why do 48V battery prices change so often?",
+             "Makers run frequent sales and coupon cycles in their own stores, and models enter and leave the catalogs. This tracker re-reads the stores several times a day, which is why a static roundup's prices are usually stale within weeks."),
+        ],
+        "related": ["eg4-lifepower4-alternatives", "price-per-watt-hour", "10kwh-battery"],
+    },
+    {
+        "slug": "eg4-lifepower4-alternatives",
+        "updated": "2026-12-08",
+        "title": "EG4 LifePower4 Alternatives: Maker-Direct 48V Batteries Priced Live by $/Wh",
+        "desc": "Looking beyond the EG4 LifePower4? The maker-direct 48V alternatives, priced live by $/Wh from the brands' own stores ({n} models, refreshed {date}) — what you save, and what you give up.",
+        "h1": "EG4 LifePower4 Alternatives, Priced Live per Watt-Hour",
+        "blurb": "The LifePower4 sells through dealers; these are the maker-direct 48V alternatives, ranked live by $/Wh, with the trade-offs stated.",
+        "lede": "The EG4 LifePower4 is the 48V server rack battery most buyers start with — and it is sold through dealers, not in a maker store this tracker can price live, so it does not appear in the table below. What the table does show is the alternative path: <b>{n} maker-direct 48V models, cheapest first by $/Wh, currently from ${minppw}/Wh ({cheap_title}, {cheap_price}) against a ${medppw}/Wh median</b>. This page is the honest comparison between the two ways of buying the same 5.12kWh building block.",
+        "filter": "all",
+        "table_heading": "Maker-direct 48V alternatives, ranked by $/Wh",
+        "sections": [
+            ("Why buyers look for an alternative", [
+                "<p>Three reasons come up repeatedly. <b>Price transparency:</b> dealer pricing varies by seller and promotion, so the LifePower4's cost per watt-hour is hard to pin down on any given day, while every model below shows a live maker-store price. <b>Availability:</b> dealer stock cycles in and out; maker stores list their own stock directly. <b>Format:</b> some buyers want the same 5.12kWh rack format with a heater, a screen, or a specific inverter protocol, and the alternatives differ there. None of these is a verdict on the LifePower4 itself — it is a well-regarded module with a strong dealer support network, which is part of what its price buys.</p>",
+            ]),
+            ("The alternatives, brand by brand", [
+                "<p><b>LiTime</b> is the volume alternative: {litime_n} models tracked here, cheapest the {litime_cheap_title} at {litime_min_price} (${litime_min_ppw}/Wh). <b>Eco-Worthy</b> holds today's overall floor: the {eco_worthy_cheap_title} at {eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh). <b>Renogy</b> brings the strongest retail support footprint of the group, cheapest here the {renogy_cheap_title} at {renogy_min_price} (${renogy_min_ppw}/Wh). <b>SunGoldPower</b> is the rack-and-off-grid specialist, cheapest the {sungoldpower_cheap_title} at {sungoldpower_min_price} (${sungoldpower_min_ppw}/Wh). The head-to-head we get asked about most is priced on the <a href=\"/eco-worthy-vs-litime-48v/\">Eco-Worthy vs LiTime 48V</a> page.</p>",
+            ]),
+            ("What you give up, and what you keep", [
+                "<ul><li><b>Give up:</b> EG4's dealer network — local stock, dealer-fitted systems, and one-call support through the seller who installed it.</li>"
+                "<li><b>Give up (model-dependent):</b> the LifePower4's specific UL listings and its documented pairings with EG4 inverters; check the alternative's listing against your inverter and your inspector's expectations.</li>"
+                "<li><b>Keep:</b> the same LiFePO4 chemistry, the same 51.2V 100Ah rack building block, standard CAN/RS485 communication on most models, and 5–10 year maker warranties.</li>"
+                "<li><b>Gain:</b> a live, comparable price per watt-hour — the table below is the whole argument, refreshed {date}.</li></ul>",
+                "<p>If your system is built around an EG4 inverter and a permitted install, the dealer path may still be the right one. If you are price-shopping the storage itself, start with the <a href=\"/cheapest-48v-lifepo4-battery/\">cheapest 48V ranking</a> and work up from the floor. Rack-format specifics live on our sister tracker, <a href=\"https://serverrackbatteries.com/eg4-ll-s-alternatives/\">server rack alternatives to the EG4 LL-S</a>.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("Why isn't the EG4 LifePower4 in the table?",
+             "This tracker prices batteries from the makers' own stores. EG4 sells through dealers, so there is no maker-store listing to read live; rather than publish a scraped or stale dealer price, the LifePower4 is the benchmark this page compares against, not a row in the table."),
+            ("What is the closest alternative to the LifePower4?",
+             "Any 51.2V 100Ah rack module is the same building block. The closest on price per watt-hour today is the {cheap_title} at {cheap_price} (${cheap_ppw}/Wh); the closest on features depends on whether you need heating, a display, or a specific inverter protocol — the table's rows carry those details on their product pages."),
+            ("Can I mix a LifePower4 with an alternative in one bank?",
+             "Makers advise against mixing brands or models in a parallel bank: BMS behavior and charge curves differ. Pick one model for the bank and expand with the same one."),
+        ],
+        "related": ["cheapest-48v-lifepo4-battery", "eco-worthy-vs-litime-48v", "price-per-watt-hour"],
+    },
+]
+
+GUIDES["12vlifepo4battery.com"] += [
+    {
+        "slug": "cheapest-12v-lifepo4-battery",
+        "updated": "2026-12-08",
+        "title": "Cheapest 12V LiFePO4 Battery: The Lowest Live $/Wh, Refreshed {date}",
+        "desc": "The cheapest 12V LiFePO4 battery is the lowest price per watt-hour, not the lowest sticker. Live ranking of {n} models, refreshed {date}: cheapest is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh).",
+        "h1": "The Cheapest 12V LiFePO4 Battery, Ranked by Cost per Watt-Hour",
+        "blurb": "The live $/Wh floor across every 12V model we track, the brand-by-brand floors, and when the cheapest 12V battery is the wrong buy.",
+        "lede": "The cheapest 12V LiFePO4 battery per watt-hour today is the <b>{cheap_title}</b> at <b>{cheap_price} — ${cheap_ppw}/Wh</b>, against a median of ${medppw}/Wh across the {n} models below. Twelve-volt is the most crowded class in lithium: prices run from {minprice} to {maxprice}, and the sticker alone misleads because capacities run from small 5Ah-class batteries to 300Ah+ house batteries. Ranked by $/Wh, the order below is the honest one — refreshed from the makers' stores {date}.",
+        "filter": "all",
+        "table_heading": "All 12V LiFePO4 batteries, cheapest $/Wh first",
+        "sections": [
+            ("Why $/Wh, not sticker price", [
+                "<p>A $70 battery storing 128Wh and a $420 battery storing 3,840Wh are not in the same product category, but both wear a 12V LiFePO4 label. Price per watt-hour normalizes them: it is the only way the small batteries and the house batteries can share one ranking. For the common 100Ah class specifically, the dedicated <a href=\"/100ah-lifepo4-battery/\">100Ah page</a> prices that size on its own; this page ranks the whole field.</p>",
+            ]),
+            ("The cheapest by brand, today", [
+                "<p>LiTime's floor is the {litime_cheap_title} at {litime_min_price} (${litime_min_ppw}/Wh) across {litime_n} tracked models. Renogy's floor is the {renogy_cheap_title} at {renogy_min_price} (${renogy_min_ppw}/Wh). Eco-Worthy's is the {eco_worthy_cheap_title} at {eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh), and SunGoldPower's the {sungoldpower_cheap_title} at {sungoldpower_min_price} (${sungoldpower_min_ppw}/Wh). Floors move with maker sales; this page rebuilds several times a day.</p>",
+            ]),
+            ("When the cheapest 12V battery is the wrong buy", [
+                "<ul><li><b>Trolling motors and starting-adjacent loads</b> need high continuous discharge; the cheapest small batteries are built for gentle cycling.</li>"
+                "<li><b>Cold-weather charging</b> needs low-temperature protection or a heater, which the floor models often skip — a frozen charge damages the cells.</li>"
+                "<li><b>Series strings</b> (24V/48V from 12V units) need a model explicitly rated for series connection; not all are.</li>"
+                "<li><b>You need Bluetooth state-of-charge</b> rather than a voltmeter guess — LiFePO4's flat curve makes voltage a poor gauge, as the <a href=\"/12v-lifepo4-voltage-chart/\">voltage chart</a> shows.</li></ul>",
+                "<p>Shoppers cross-checking the premium end should read the <a href=\"/battle-born-alternatives/\">Battle Born alternatives</a> page; shoppers chasing a falling price should watch the <a href=\"/deals/\">deals page</a>, which ranks the same catalog by price drop instead of $/Wh.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("What is the cheapest 12V LiFePO4 battery right now?",
+             "Per watt-hour, the {cheap_title} at {cheap_price} (${cheap_ppw}/Wh) in the maker's own store as of {date}. The table on this page is the live ranking; it rebuilds several times a day."),
+            ("How much should a 12V 100Ah LiFePO4 battery cost?",
+             "The 100Ah class is the market's center of gravity. Its live spread is on the 100Ah page; as a rule, anything near the class's lowest $/Wh is a fair price and anything at twice that $/Wh needs a feature (heating, Bluetooth, a premium warranty) to justify it."),
+            ("Are cheap 12V LiFePO4 batteries safe?",
+             "LiFePO4 is a thermally stable chemistry and even budget models carry a BMS. The differences at the floor are features and warranty support, not basic chemistry. Buy from the maker's own store so the warranty is real, and respect the low-temperature charging limits in the manual."),
+        ],
+        "related": ["battle-born-alternatives", "100ah-lifepo4-battery", "lifepo4-vs-lead-acid-cost"],
+    },
+    {
+        "slug": "battle-born-alternatives",
+        "updated": "2026-12-08",
+        "title": "Battle Born Alternatives: 12V LiFePO4 Batteries That Cost Less per Watt-Hour",
+        "desc": "Battle Born is the premium 12V benchmark. These maker-direct alternatives deliver the same chemistry for a fraction of the $/Wh — {n} models priced live from the makers' stores, refreshed {date}.",
+        "h1": "Battle Born Alternatives, Priced Live per Watt-Hour",
+        "blurb": "What the premium 12V benchmark's price buys, what it doesn't, and the maker-direct alternatives ranked live by $/Wh.",
+        "lede": "Battle Born built the premium end of the 12V LiFePO4 market — US-based support, a strong warranty, and a price per watt-hour several times the market floor. This tracker prices maker-store listings, and the alternatives below are the comparison shoppers actually run: <b>{n} 12V models from the makers' own stores, from ${minppw}/Wh (the {cheap_title}, {cheap_price}) against a ${medppw}/Wh median</b>. Whether the premium is worth it depends on which parts of it you will actually use.",
+        "filter": "all",
+        "table_heading": "12V LiFePO4 alternatives, ranked by $/Wh",
+        "sections": [
+            ("What the Battle Born premium buys", [
+                "<p>Stated fairly: a US company that answers the phone, a 10-year warranty with a real service process, conservative ratings, and a long track record in RV and marine installs. For a battery buried in a van build that has to work for a decade, those are worth money. What the premium does not buy is different chemistry — every battery on this page is LiFePO4 with a BMS — or proportionally more capacity: the watt-hours are the watt-hours, and the table prices them.</p>",
+            ]),
+            ("The alternatives, brand by brand", [
+                "<p><b>LiTime</b> is the default alternative: {litime_n} models tracked, floor the {litime_cheap_title} at {litime_min_price} (${litime_min_ppw}/Wh), with heated, Bluetooth and high-capacity variants the benchmark range does not match one-for-one. <b>Renogy</b> splits the difference — retail presence and support infrastructure, floor the {renogy_cheap_title} at {renogy_min_price} (${renogy_min_ppw}/Wh). <b>Eco-Worthy</b> plays the value end, floor the {eco_worthy_cheap_title} at {eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh). The most common head-to-head is priced live on the <a href=\"/eco-worthy-vs-litime-12v/\">Eco-Worthy vs LiTime 12V</a> page.</p>",
+            ]),
+            ("Who should still buy the benchmark", [
+                "<ul><li><b>Full-time RV and marine users</b> who will genuinely use a decade of US-based warranty support.</li>"
+                "<li><b>Anyone matching an existing Battle Born bank</b> — parallel batteries should be the same brand and model.</li>"
+                "<li><b>Buyers who value a dealer/installer network</b> over a maker-store purchase.</li></ul>",
+                "<p>Everyone else should start from the $/Wh floor and spend the difference on capacity: at today's prices, the budget of one premium 100Ah battery buys roughly two to three times the stored energy from the alternatives in the table. The full floor ranking is the <a href=\"/cheapest-12v-lifepo4-battery/\">cheapest 12V page</a>; the lead-acid comparison most switchers run first is <a href=\"/lifepo4-vs-lead-acid-cost/\">LiFePO4 vs lead-acid cost</a>.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("Why isn't Battle Born in the table?",
+             "The table is built from live maker-store listings this tracker reads several times a day. Battle Born's range is covered by the comparison in the text; the table's job is to price the alternatives against each other on the same live basis."),
+            ("What is the closest alternative to a Battle Born 100Ah?",
+             "Same chemistry, same 12.8V 100Ah format: the {litime_cheap_title} is LiTime's entry in the class at {litime_min_price}, and the 100Ah class as a whole is priced on the 100Ah page. Match on discharge rating and low-temperature protection for your use, not just capacity."),
+            ("Do the alternatives last as long?",
+             "Cycle-life claims across these brands cluster in the same range (thousands of cycles at partial depth of discharge) and LiFePO4 calendar life is long. The practical difference is warranty process and support, which is what the premium buys — the sections above weigh it openly."),
+        ],
+        "related": ["cheapest-12v-lifepo4-battery", "eco-worthy-vs-litime-12v", "lifepo4-vs-lead-acid-cost"],
+    },
+]
+
+GUIDES["24vlifepo4battery.com"] += [
+    {
+        "slug": "cheapest-24v-lifepo4-battery",
+        "updated": "2026-12-08",
+        "title": "Cheapest 24V LiFePO4 Battery: The Lowest Live $/Wh, Refreshed {date}",
+        "desc": "The cheapest native 24V LiFePO4 battery per watt-hour, priced live from the makers' stores ({n} models, refreshed {date}): the floor is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh).",
+        "h1": "The Cheapest 24V LiFePO4 Battery, Ranked by Cost per Watt-Hour",
+        "blurb": "Native 24V is a thin market, so the floor matters: the live cheapest $/Wh, the brand floors, and when two 12V batteries beat one 24V.",
+        "lede": "Native 24V is the thinnest class in lithium — only {n} models across three makers — so the cheapest is easy to name and worth checking often: today it is the <b>{cheap_title}</b> at <b>{cheap_price}, ${cheap_ppw}/Wh</b>, against a class median of ${medppw}/Wh. The whole class is in the table below, priced from the makers' own stores {date}, followed by the one comparison every 24V shopper should run before buying: native 24V against two 12V batteries in series.",
+        "filter": "all",
+        "table_heading": "All native 24V LiFePO4 batteries, cheapest $/Wh first",
+        "sections": [
+            ("Native 24V vs two 12V in series: the price check", [
+                "<p>Two 12V 100Ah batteries in series make a 24V 100Ah bank, and because 12V is the highest-volume class in lithium, the pair is sometimes cheaper per watt-hour than the native unit — the live 12V floor lives on our sister tracker, <a href=\"https://12vlifepo4battery.com/cheapest-12v-lifepo4-battery/\">the cheapest 12V ranking</a>. What the native battery buys back is one BMS instead of two, no series-balancing drift, and one warranty. The full trade-off is worked through on the <a href=\"/series-vs-native-24v/\">series vs native 24V</a> page; this page's job is the native class's own floor.</p>",
+            ]),
+            ("The cheapest by brand, today", [
+                "<p>LiTime carries the class: {litime_n} of the {n} models tracked, its floor the {litime_cheap_title} at {litime_min_price} (${litime_min_ppw}/Wh). Eco-Worthy's floor is the {eco_worthy_cheap_title} at {eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh), and SunGoldPower's the {sungoldpower_cheap_title} at {sungoldpower_min_price} (${sungoldpower_min_ppw}/Wh). With three makers, a single sale reorders the class — the reason this page rebuilds from live listings several times a day. The two biggest names head-to-head: <a href=\"/litime-vs-eco-worthy-24v/\">LiTime vs Eco-Worthy 24V</a>.</p>",
+            ]),
+            ("When the cheapest 24V battery is the wrong buy", [
+                "<ul><li><b>Your load is a 24V trolling motor at full draw</b> — check the continuous discharge rating, not just capacity; floor models can be rated gently.</li>"
+                "<li><b>You will expand later</b> — parallel limits differ by model; the cheapest today may cap the bank you want next year.</li>"
+                "<li><b>The bank charges in the cold</b> — low-temperature protection is a feature, not a given, at the floor.</li></ul>",
+                "<p>Selection criteria beyond price are on the <a href=\"/how-to-choose-24v-lifepo4-battery/\">how to choose a 24V battery</a> page, and the non-LiTime end of this small class is rounded up on the <a href=\"/litime-24v-alternatives/\">LiTime 24V alternatives</a> page.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("What is the cheapest 24V LiFePO4 battery right now?",
+             "The {cheap_title} at {cheap_price} (${cheap_ppw}/Wh) in the maker's own store as of {date}. The table above is the whole class ranked live."),
+            ("Is a native 24V battery better than two 12V in series?",
+             "Electrically they deliver the same energy. Native means one BMS, no series balancing, one warranty; series pairs can be cheaper per watt-hour because 12V is a bigger market. The series vs native page works the trade-off in full."),
+            ("Why are there so few 24V batteries?",
+             "Demand concentrates at 12V (vehicles, RVs, marine) and 48V (home storage). 24V serves trolling motors, some solar and industrial gear — a real but thinner market, which is why only three makers appear in the table."),
+        ],
+        "related": ["litime-24v-alternatives", "series-vs-native-24v", "how-to-choose-24v-lifepo4-battery"],
+    },
+    {
+        "slug": "litime-24v-alternatives",
+        "updated": "2026-12-08",
+        "title": "LiTime 24V Alternatives: Eco-Worthy and SunGoldPower Priced Live by $/Wh",
+        "desc": "LiTime dominates the native 24V class. The alternatives — Eco-Worthy and SunGoldPower — priced live by $/Wh against LiTime's own floor ({n} models, refreshed {date}).",
+        "h1": "LiTime 24V Alternatives, Priced Live per Watt-Hour",
+        "blurb": "When one brand is most of the class, the alternatives page is short and honest: two rival makers, priced live against LiTime's floor.",
+        "lede": "LiTime is most of the native 24V market — {litime_n} of the {n} models in the table below — so an alternatives page here has a specific job: price the other makers' 24V batteries against LiTime's floor on the same live basis. LiTime's cheapest is the <b>{litime_cheap_title} at {litime_min_price} (${litime_min_ppw}/Wh)</b>. Eco-Worthy's floor is {eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh) and SunGoldPower's is {sungoldpower_min_price} (${sungoldpower_min_ppw}/Wh). Whether an alternative wins depends on the week; the table is current as of {date}.",
+        "filter": "all",
+        "table_heading": "The full 24V class, ranked by $/Wh — alternatives and benchmark together",
+        "sections": [
+            ("Why shop past the default", [
+                "<p>LiTime earned its default status on price and range, and for many buyers it stays the right answer. The reasons to look at the other two makers are concrete: <b>sales timing</b> (in a three-maker class, a rival's promotion routinely takes the $/Wh floor for weeks at a time), <b>features</b> (heating, Bluetooth and discharge ratings are distributed unevenly across the class), and <b>stock</b> (thin classes sell out). None requires brand loyalty in either direction — the table is the argument.</p>",
+            ]),
+            ("The two alternatives, honestly", [
+                "<p><b>Eco-Worthy</b> is the value challenger: its cheapest 24V model is the {eco_worthy_cheap_title} at {eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh), and it takes the class floor outright in many weeks — the current overall cheapest is named on the <a href=\"/cheapest-24v-lifepo4-battery/\">cheapest 24V page</a>. <b>SunGoldPower</b> is the solar-leaning specialist, floor the {sungoldpower_cheap_title} at {sungoldpower_min_price} (${sungoldpower_min_ppw}/Wh), worth a look when the battery pairs with an off-grid inverter setup. The direct comparison buyers ask for is <a href=\"/litime-vs-eco-worthy-24v/\">LiTime vs Eco-Worthy 24V</a>.</p>",
+            ]),
+            ("How to choose in a three-maker class", [
+                "<ul><li><b>Start at the floor:</b> sort by $/Wh (the table already is) and note who holds it this week.</li>"
+                "<li><b>Then check the two specs that actually bite:</b> continuous discharge for your load, and low-temperature charge protection for your climate.</li>"
+                "<li><b>Then the expansion rule:</b> parallel banks should stay one brand and model, so pick the maker you can re-order next year.</li></ul>",
+                "<p>And run the outsider check before any of it: two 12V batteries in series sometimes undercut the whole native class — the math is on the <a href=\"/series-vs-native-24v/\">series vs native 24V</a> page.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("Who competes with LiTime in 24V LiFePO4?",
+             "In the native 24V class this tracker reads live, two makers: Eco-Worthy ({eco_worthy_n} models) and SunGoldPower ({sungoldpower_n} models). Other brands sell 24V through marketplaces or as 12V pairs, which are covered by the series comparison instead."),
+            ("Are the alternatives cheaper than LiTime?",
+             "Sometimes — that is the point of pricing them live. LiTime's floor today is {litime_min_price} (${litime_min_ppw}/Wh); Eco-Worthy's is {eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh). The table shows the current order."),
+            ("Can I parallel a LiTime 24V with an Eco-Worthy 24V?",
+             "Makers advise against mixing brands in a parallel bank — BMS behavior and charge curves differ. Choose one maker for the bank and expand with the same model."),
+        ],
+        "related": ["cheapest-24v-lifepo4-battery", "litime-vs-eco-worthy-24v", "series-vs-native-24v"],
+    },
+]
+
+GUIDES["serverrackbatteries.com"] += [
+    {
+        "slug": "cheapest-server-rack-battery",
+        "updated": "2026-12-08",
+        "title": "Cheapest Server Rack Battery: The Lowest Live $/Wh, Refreshed {date}",
+        "desc": "The cheapest 48V server rack battery per watt-hour, priced live from the makers' stores ({n} models, refreshed {date}): the floor is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh).",
+        "h1": "The Cheapest Server Rack Battery, Ranked by Cost per Watt-Hour",
+        "blurb": "Rack modules are a commodity format, so $/Wh is nearly the whole story: the live floor, and the three specs that can still make the cheapest the wrong buy.",
+        "lede": "Server rack batteries are the most standardized product in home storage — a 51.2V 100Ah module is 5.12kWh in a 19-inch case from every maker — which makes price per watt-hour close to the whole comparison. Today's floor is the <b>{cheap_title}</b> at <b>{cheap_price}, ${cheap_ppw}/Wh</b>, against a median of ${medppw}/Wh across the {n} models below. A 10.24kWh bank (two modules) costs {low10k} at the floor against {med10k} at the median. The table is live as of {date}; the exceptions follow it.",
+        "filter": "all",
+        "table_heading": "All server rack batteries, cheapest $/Wh first",
+        "sections": [
+            ("Why $/Wh decides this class", [
+                "<p>In most battery classes, capacity and features vary enough that a single metric misleads. Rack modules converge: same nominal voltage, same 100Ah step, same rack footprint, similar cycle claims. What is left is price per watt-hour, warranty, and three functional specs (heating, communication, listings) covered below. The $/kWh framing of the same ranking is on the <a href=\"/server-rack-battery-price-per-kwh/\">price per kWh</a> page.</p>",
+            ]),
+            ("The cheapest by brand, today", [
+                "<p>Eco-Worthy's floor is the {eco_worthy_cheap_title} at {eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh). SunGoldPower, the class's volume maker here with {sungoldpower_n} models, floors at the {sungoldpower_cheap_title} at {sungoldpower_min_price} (${sungoldpower_min_ppw}/Wh). LiTime's rack entry is the {litime_cheap_title} at {litime_min_price} (${litime_min_ppw}/Wh). Floors are read from the makers' own stores and rebuilt several times a day; a single promotion reorders this class regularly.</p>",
+            ]),
+            ("When the cheapest rack battery is the wrong buy", [
+                "<ul><li><b>Permitted installs:</b> a UL 9540 system listing paired with your inverter can be worth more than the $/Wh gap — see the <a href=\"/server-rack-battery-ul-listing/\">UL listing guide</a>.</li>"
+                "<li><b>Cold rooms:</b> a self-heating model costs more per Wh and saves the bank's chargeability all winter — see the <a href=\"/rack-battery-winter-heating-guide/\">winter heating guide</a>.</li>"
+                "<li><b>Closed-loop communication:</b> if your inverter supports it and the cheap module does not speak its protocol, you lose accurate state-of-charge.</li></ul>",
+                "<p>Buyers benchmarking against the dealer-sold standard should also read the <a href=\"/eg4-ll-s-alternatives/\">EG4 LL-S alternatives</a> page, and anyone watching for a drop rather than a floor should use the <a href=\"/deals/\">deals page</a>.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("What is the cheapest server rack battery right now?",
+             "The {cheap_title} at {cheap_price} (${cheap_ppw}/Wh) in the maker's own store as of {date}. The table above ranks the whole class live."),
+            ("How much does a 10kWh rack bank cost at today's prices?",
+             "Two 5.12kWh modules: {low10k} at the cheapest tracked $/Wh, {med10k} at the class median — batteries only, before rack, inverter and electrical work."),
+            ("Are all server rack batteries the same size?",
+             "The standard module is a 3U or 4U 19-inch rack case at 51.2V 100Ah (5.12kWh). Depth and weight vary by maker, and a few models are sold as wall-mount/rack hybrids — check the product page's dimensions against your rack before ordering."),
+        ],
+        "related": ["eg4-ll-s-alternatives", "server-rack-battery-price-per-kwh", "server-rack-battery-vs-powerwall-cost"],
+    },
+    {
+        "slug": "eg4-ll-s-alternatives",
+        "updated": "2026-12-08",
+        "title": "EG4 LL-S Alternatives: Maker-Direct Server Rack Batteries Priced Live by $/Wh",
+        "desc": "The EG4 LL-S is the rack benchmark and sells through dealers. The maker-direct alternatives, priced live by $/Wh from the brands' own stores ({n} models, refreshed {date}).",
+        "h1": "EG4 LL-S Alternatives, Priced Live per Watt-Hour",
+        "blurb": "The benchmark sells through dealers; these maker-direct rack modules are priced live by $/Wh, with the support and listing trade-offs stated.",
+        "lede": "The EG4 LL-S is the server rack battery other modules get compared to — and like the rest of EG4's line it sells through dealers, so this tracker cannot price it live from a maker's store and it is not a row in the table below. The alternatives are: <b>{n} maker-direct rack modules ranked by $/Wh, from ${minppw}/Wh (the {cheap_title}, {cheap_price}) against a ${medppw}/Wh median</b>, every price read from the brand's own store {date}. This page weighs what the dealer benchmark's price buys against what the table offers instead.",
+        "filter": "all",
+        "table_heading": "Maker-direct server rack alternatives, ranked by $/Wh",
+        "sections": [
+            ("What the LL-S benchmark's price buys", [
+                "<p>The LL-S's reputation rests on a listed, well-documented module, deep integration with EG4's inverter line, and a dealer network that can supply and support a whole system. For a permitted, grid-tied install built around EG4 inverters, that ecosystem is a genuine feature and this page will not pretend otherwise. The alternative path trades the ecosystem for price transparency and direct purchase: same chemistry, same rack format, a live $/Wh you can verify today.</p>",
+            ]),
+            ("The alternatives, brand by brand", [
+                "<p><b>Eco-Worthy</b> holds the class floor more often than anyone: its cheapest rack module is the {eco_worthy_cheap_title} at {eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh) — its Cubix100 line is compared head-to-head with LiTime's rack entry on the <a href=\"/eco-worthy-cubix100-vs-litime-comflex/\">Cubix100 vs ComFlex</a> page. <b>SunGoldPower</b> brings the deepest rack catalog here ({sungoldpower_n} models), floor the {sungoldpower_cheap_title} at {sungoldpower_min_price} (${sungoldpower_min_ppw}/Wh). <b>LiTime's</b> rack module is the {litime_cheap_title} at {litime_min_price} (${litime_min_ppw}/Wh). The class floor overall is tracked on the <a href=\"/cheapest-server-rack-battery/\">cheapest server rack battery</a> page.</p>",
+            ]),
+            ("Who should stay with the benchmark", [
+                "<ul><li><b>EG4 inverter owners</b> who want the documented, listed pairing and one support throat for the system.</li>"
+                "<li><b>Permitted grid-tied installs</b> where the inspector's comfort with the listed combination matters — check the alternatives' listings on the <a href=\"/server-rack-battery-ul-listing/\">UL listing guide</a> before assuming equivalence.</li>"
+                "<li><b>Existing LL-S banks</b> — never mix brands in a parallel bank.</li></ul>",
+                "<p>For off-grid, backup and price-led builds, the table is the shortlist: pick by $/Wh, then verify heating and protocol against your inverter and your room. How a rack bank's cost stacks against an installed wall battery is worked out on the <a href=\"/server-rack-battery-vs-powerwall-cost/\">rack vs Powerwall cost</a> page, and the same comparison for EG4's other rack line is on our sister site: <a href=\"https://48vlifepo4battery.com/eg4-lifepower4-alternatives/\">LifePower4 alternatives</a>.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("Why isn't the EG4 LL-S in the table?",
+             "This tracker prices maker-store listings. EG4 sells through dealers, so there is no live maker-store price to read; rather than scrape a dealer price that varies by seller, the LL-S is the benchmark in the text and the table prices the maker-direct alternatives."),
+            ("What is the cheapest LL-S alternative?",
+             "By $/Wh today, the {cheap_title} at {cheap_price} (${cheap_ppw}/Wh). Feature-for-feature matching depends on heating, protocol and listings — the cheapest page and the UL guide break those down."),
+            ("Can an alternative rack battery work with an EG4 inverter?",
+             "Many EG4 inverters accept third-party batteries over CAN/RS485 or by voltage-based settings, but the listed pairings and warranty posture are EG4's call. Check the inverter manual's battery list and, for a permitted install, your inspector's expectations before mixing brands."),
+        ],
+        "related": ["cheapest-server-rack-battery", "server-rack-battery-price-per-kwh", "server-rack-battery-ul-listing"],
+    },
+]

@@ -280,6 +280,68 @@ def out(p):
         return aff
     return amazon_url(p) or p["url"]
 
+# ---------- click layer (/go/ redirects, added 2026-12-08, Mila playbook run) ----------
+# Every outbound Buy/View href routes through a same-portfolio /go/<slug>/
+# redirect page on the product's home site (pattern: the pre-existing
+# /go/medium-48v-cost/ parasite redirect). The /go/ page redirects instantly
+# to the policy destination (out() / amazon_url()) and carries the tracking:
+# Awin destinations get a per-product clickref (segment-slug), so clicks and
+# commissions are attributable per product in Awin reporting from day one.
+# A cookieless analytics beacon can be added later via
+# config/click_tracking.json {"beacon_js": "..."} — it is injected into every
+# /go/ page before the redirect fires. /go/ pages are noindex and never join
+# the sitemap. Generated slugs are manifest-tracked (go/.generated.json) so
+# stale product pages are cleaned without touching hand-made /go/ pages.
+_CLICK_BEACON = None
+
+def _click_beacon():
+    global _CLICK_BEACON
+    if _CLICK_BEACON is None:
+        try:
+            cfg = json.loads((ROOT / "config" / "click_tracking.json").read_text())
+            _CLICK_BEACON = cfg.get("beacon_js") or ""
+        except Exception:
+            _CLICK_BEACON = ""
+    return _CLICK_BEACON
+
+def go_slug(p):
+    return SLUG_OF.get((segment(p), p["url"]))
+
+def _clickref(p):
+    return f"{segment(p)}-{go_slug(p) or 'x'}"[:50]
+
+def dest_url(p, amazon=False):
+    """Final destination behind a /go/ page, with the network click
+    reference appended on Awin deep links."""
+    d = amazon_url(p) if amazon else out(p)
+    if d and "awin1.com" in d:
+        d += ("&" if "?" in d else "?") + "clickref=" + _quote(_clickref(p), safe="")
+    return d
+
+def go_url(p, amazon=False):
+    """The /go/ redirect URL for this product (absolute, on its home site).
+    Falls back to the direct destination when the product has no slug."""
+    slug = go_slug(p)
+    dom = HOME_DOMAIN.get(segment(p))
+    if not slug or not dom:
+        return amazon_url(p) or out(p) if amazon else out(p)
+    return f"https://{dom}/go/{slug}{'-amazon' if amazon else ''}/"
+
+def go_page(p, dest):
+    beacon = _click_beacon()
+    beacon_js = f"<script>{beacon}</script>\n" if beacon else ""
+    return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
+            "<meta name=\"robots\" content=\"noindex, nofollow\">\n"
+            f"<title>Redirecting to {esc(p['brand'])}…</title>\n"
+            f"<meta http-equiv=\"refresh\" content=\"0; url={esc(dest)}\">\n"
+            f"{beacon_js}<script>window.location.replace({json.dumps(dest)});</script>\n"
+            "</head>\n<body>\n"
+            f"<p>Redirecting to {esc(p['title'])} at {esc(p['brand'])}'s store. "
+            "This site's outbound links pass through this redirect so clicks can be counted; "
+            "the destination is the affiliate link for this product. "
+            f"If nothing happens, <a href=\"{esc(dest)}\" rel=\"nofollow sponsored noopener\">continue here</a>.</p>\n"
+            "</body>\n</html>\n")
+
 def amazon_url(p):
     """Amazon search link (no price shown - Amazon only permits prices from
     its own API) for this model, tagged with the Associates tag. None when
@@ -322,7 +384,7 @@ def table_html(rows, show_brand_filter=False, tid="t"):
         if plink:
             title_cell = f'<a href="{esc(plink)}">{esc(p["title"])}</a>'
         else:
-            title_cell = (f'<a href="{esc(out(p))}" rel="nofollow sponsored noopener" '
+            title_cell = (f'<a href="{esc(go_url(p))}" rel="nofollow sponsored noopener" '
                           f'target="_blank">{esc(p["title"])}</a>')
         is_best = p["url"] == best_url
         tag = '<span class="besttag">Best value</span>' if is_best else ""
@@ -334,8 +396,8 @@ def table_html(rows, show_brand_filter=False, tid="t"):
             f'<td class="num pricedata" data-l="Price" data-v="{p["price"]}">{money(p["price"])}{was}</td>'
             f'<td class="num pricedata" data-l="$/Wh" data-v="{ppw(p)}"><span class="ppw">${ppw(p):.3f}</span>{tag}</td>'
             f'<td class="num pricedata" data-l="$/kWh" data-v="{ppw(p)*1000}">${ppw(p)*1000:,.0f}</td>'
-            f'<td class="buy-cell"><a class="buy" href="{esc(out(p))}" rel="nofollow sponsored noopener" target="_blank">View deal</a>'
-            f'<span class="checkonly" style="display:none"><a class="buy" href="{esc(out(p))}" rel="nofollow sponsored noopener" target="_blank">Check price</a></span></td></tr>')
+            f'<td class="buy-cell"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">View deal</a>'
+            f'<span class="checkonly" style="display:none"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">Check price</a></span></td></tr>')
     return (ctrl + f'<div class="tw"><table id="{tid}"><thead><tr>'
             '<th data-k="0">Product</th><th data-k="1">Brand</th><th data-k="2" data-n="1" class="num">Capacity</th>'
             '<th data-k="3" data-n="1" class="num">Price</th><th data-k="4" data-n="1" class="num">$/Wh</th>'
@@ -823,7 +885,7 @@ def top_picks(rows):
     def card(label, p, why):
         return (f'<div class="card"><h3>{esc(label)}</h3><p><b>{esc(p["title"])}</b></p>'
                 f'<p class="big pricedata">${ppw(p):.3f}/Wh · {money(p["price"])}</p>'
-                f'<p>{esc(why)}</p><p><a class="buy" href="{esc(out(p))}" rel="nofollow sponsored noopener" target="_blank">View deal</a></p></div>')
+                f'<p>{esc(why)}</p><p><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">View deal</a></p></div>')
     if under:
         small = (under_distinct or under)[0]
         card2 = card("Lowest $/Wh under $1,000", small, f'{cap_label(small)} from {small["brand"]}. Best cost per watt-hour without crossing four figures.')
@@ -1818,7 +1880,7 @@ def build():
                                 f"${med:.3f}/Wh — {abs(pct):.0f}% above this model's $/Wh.</p>")
                 else:
                     cheap = cc["cheap"]
-                    rankline = (f"<p>Cheapest in class: <a href=\"{esc(PROD_URL.get((segment(cheap), cheap['url']), out(cheap)))}\">"
+                    rankline = (f"<p>Cheapest in class: <a href=\"{esc(PROD_URL.get((segment(cheap), cheap['url']), go_url(cheap)))}\">"
                                 f"{esc(cheap['title'])}</a> at ${ppw(cheap):.3f}/Wh ({money(cheap['price'])}). "
                                 f"This model sits {abs(pct):.0f}% {'below' if pct < 0 else 'above'} "
                                 f"the class median of ${med:.3f}/Wh.</p>")
@@ -1837,9 +1899,10 @@ def build():
                 note = WH_METHOD_NOTES.get(p.get("wh_method"),
                                            "Capacity from the maker's own listing.")
                 store_host = re.sub(r"^https?://", "", p.get("source_store", "")).rstrip("/")
-                out_href = out(p)
+                raw_out = out(p)
                 amz_href = amazon_url(p)
-                on_amazon = bool(amz_href) and out_href == amz_href
+                on_amazon = bool(amz_href) and raw_out == amz_href
+                out_href = go_url(p)
                 buy_label = ("View on Amazon" if on_amazon
                              else f"View at {p['brand']}'s store")
                 buy_note = ("The buy link above goes to Amazon; the price shown "
@@ -1858,7 +1921,7 @@ def build():
                          + (f'<p class="pricedata">Maker\'s list price: <span class="was">{money(p["compare_at"])}</span> — a struck-through price appears only when the maker\'s own store lists one.</p>'
                             if p.get("compare_at") and p["compare_at"] > p["price"] else "")
                          + f'<p><a class="buy" href="{esc(out_href)}" rel="nofollow sponsored noopener" target="_blank">{esc(buy_label)}</a>'
-                         + (f' <a href="{esc(amz_href)}" rel="nofollow sponsored noopener" target="_blank">Check price on Amazon</a>' if amz_href and not on_amazon else '')
+                         + (f' <a href="{esc(go_url(p, amazon=True))}" rel="nofollow sponsored noopener" target="_blank">Check price on Amazon</a>' if amz_href and not on_amazon else '')
                          + '</p>'
                          + trend_html(p, site)
                          + f'<h2>Where it ranks in its class</h2>{rankline}'
@@ -1875,6 +1938,38 @@ def build():
                     site, f"/product/{slug}/", f'{p["title"]} — Price & $/Wh',
                     f'{p["title"]}: {money(p["price"])} at the maker\'s store, ${myppw:.3f}/Wh for {cap_label(p)}. Ranked #{rank} of {cc["n"]} in its class by $/Wh, refreshed {date_str}.',
                     pbody, extra_head=product_ld(p, site, slug)))
+        # click layer: /go/ redirect pages for this site's home products.
+        # Manifest-tracked cleanup: only directories this builder generated
+        # are ever removed, so hand-made /go/ pages (e.g. parasite campaign
+        # redirects like /go/medium-48v-cost/) are preserved.
+        if p2:
+            hp_go = home_pools[DOMAIN_SEG[site["domain"]]]
+            go_dir = root / "go"; go_dir.mkdir(exist_ok=True)
+            manifest_path = go_dir / ".generated.json"
+            old_gen = set()
+            if manifest_path.exists():
+                try:
+                    old_gen = set(json.loads(manifest_path.read_text()))
+                except Exception:
+                    old_gen = set()
+            new_gen = set()
+            for p in hp_go:
+                slug = SLUG_OF.get((DOMAIN_SEG[site["domain"]], p["url"]))
+                if not slug:
+                    continue
+                variants = [(slug, dest_url(p))]
+                amz = amazon_url(p)
+                if amz and amz != out(p):
+                    variants.append((slug + "-amazon", dest_url(p, amazon=True)))
+                for gslug, dest in variants:
+                    if not dest:
+                        continue
+                    gd = go_dir / gslug; gd.mkdir(exist_ok=True)
+                    (gd / "index.html").write_text(go_page(p, dest))
+                    new_gen.add(gslug)
+            for stale in old_gen - new_gen:
+                shutil.rmtree(go_dir / stale, ignore_errors=True)
+            manifest_path.write_text(json.dumps(sorted(new_gen)))
         # phase 2: deals page — rendered in tracking state until the
         # history gate passes; joins the sitemap only once it is live.
         if p2:

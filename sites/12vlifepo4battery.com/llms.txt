@@ -152,4 +152,6 @@ Entity statement: This site tracks 12V LiFePO4 battery prices from the manufactu
 - [About & method — 12V LiFePO4 Battery](https://12vlifepo4battery.com/about/): How this tracker gathers prices and computes price per watt-hour.
 
 ## More pages
+- [Cheapest 12V LiFePO4 Battery: The Lowest Live $/Wh, Refreshed December 09, 2026](https://12vlifepo4battery.com/cheapest-12v-lifepo4-battery/): The cheapest 12V LiFePO4 battery is the lowest price per watt-hour, not the lowest sticker. Live ranking of 101 models, refreshed December 09, 2026: cheapest is ⚡Flash Sale⚡LiTime Starry Sea LiFePO4 Battery — 12.8V 280Ah Bluetooth+Low-Temp Battery at $420 ($0.117/Wh).
+- [Battle Born Alternatives: 12V LiFePO4 Batteries That Cost Less per Watt-Hour](https://12vlifepo4battery.com/battle-born-alternatives/): Battle Born is the premium 12V benchmark. These maker-direct alternatives deliver the same chemistry for a fraction of the $/Wh — 101 models priced live from the makers' stores, refreshed December 09, 2026.
 - [12V LiFePO4 Battery Price Drops — Biggest $/Wh Falls](https://12vlifepo4battery.com/deals/): The biggest recorded price drops on 12V LiFePO4 battery models in the makers' own stores, ranked by percentage and $/Wh.
