@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-09T00:40:21Z",
+  "fetched_at": "2026-12-09T01:51:11Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -14,7 +14,7 @@
     {
       "store": "BLUETTI",
       "enabled": true,
-      "kept": 169
+      "kept": 170
     },
     {
       "store": "Jackery",
@@ -34,7 +34,7 @@
     {
       "store": "Eco-Worthy",
       "enabled": true,
-      "kept": 13
+      "kept": 12
     },
     {
       "store": "Renogy",
@@ -214,23 +214,6 @@
       "price_per_wh": 0.171,
       "url": "https://www.eco-worthy.com/products/lifepo4-12v-100ah-lithium-battery-with-battery-status-display-100a-bms-with-low-temperature-protection",
       "variant_id": 45524043137273,
-      "source_store": "https://www.eco-worthy.com",
-      "image": null,
-      "wh_method": "v-times-ah"
-    },
-    {
-      "brand": "Eco-Worthy",
-      "title": "ECO-WORTHY 24V 100Ah Metal Case LiFePO4 Lithium Battery Bluetooth Low-Temp Protection",
-      "type": "bare-battery",
-      "wh": 2560,
-      "voltage": 25.6,
-      "ah": 100.0,
-      "price": 439.0,
-      "compare_at": 599.0,
-      "available": true,
-      "price_per_wh": 0.171,
-      "url": "https://www.eco-worthy.com/products/lifepo4-24v-100ah-lithium-iron-phosphate-battery",
-      "variant_id": 44121077711097,
       "source_store": "https://www.eco-worthy.com",
       "image": null,
       "wh_method": "v-times-ah"
@@ -3240,6 +3223,23 @@
       "price_per_wh": 0.397,
       "url": "https://www.bluettipower.com/products/elite-100-mini-portable-power-station",
       "variant_id": 49212162277595,
+      "source_store": "https://www.bluettipower.com",
+      "image": null,
+      "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "BLUETTI",
+      "title": "BLUETTI Elite 200 mini Portable Power Station | 2,009.6Wh 1,500W",
+      "type": "station",
+      "wh": 2010,
+      "voltage": null,
+      "ah": null,
+      "price": 799.0,
+      "compare_at": 899.0,
+      "available": false,
+      "price_per_wh": 0.398,
+      "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station",
+      "variant_id": 51070774477019,
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh"
