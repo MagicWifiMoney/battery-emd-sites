@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-09T07:51:44Z",
+  "fetched_at": "2026-12-09T12:32:28Z",
   "total_kept": 469,
   "stores": [
     {
@@ -7,9 +7,9 @@
       "base_url": "https://ecoflow.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 310,
+      "raw_products": 311,
       "kept": 63,
-      "skipped_irrelevant": 212,
+      "skipped_irrelevant": 213,
       "skipped_refurb": 29,
       "skipped_unparsed": 8,
       "dropped_guard": 2,
@@ -164,9 +164,9 @@
       "base_url": "https://www.renogy.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 263,
+      "raw_products": 261,
       "kept": 58,
-      "skipped_irrelevant": 213,
+      "skipped_irrelevant": 211,
       "skipped_refurb": 18,
       "skipped_unparsed": 3,
       "dropped_guard": 3,
