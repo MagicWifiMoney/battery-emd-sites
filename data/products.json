@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-10T06:37:37Z",
+  "fetched_at": "2026-12-10T07:52:11Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -115,6 +115,23 @@
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "variant-ah-x-title-v"
+    },
+    {
+      "brand": "LiTime",
+      "title": "LiTime RV Lithium Battery Conversion Kits \u2014 Long-Haul Pro Kit | 8.19 kWh | Bluetooth",
+      "type": "bare-battery",
+      "wh": 8190,
+      "voltage": null,
+      "ah": null,
+      "price": 1235.64,
+      "compare_at": 1999.99,
+      "available": true,
+      "price_per_wh": 0.151,
+      "url": "https://www.litime.com/products/rv-power-solution",
+      "variant_id": 46574071054556,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "explicit-wh"
     },
     {
       "brand": "Eco-Worthy",
@@ -1375,6 +1392,23 @@
       "wh_method": "variant-ah-x-title-v"
     },
     {
+      "brand": "LiTime",
+      "title": "LiTime RV Lithium Battery Conversion Kits \u2014 Family Trip Kit | 4.22 kWh | Bluetooth",
+      "type": "bare-battery",
+      "wh": 4220,
+      "voltage": null,
+      "ah": null,
+      "price": 969.24,
+      "compare_at": 1399.24,
+      "available": true,
+      "price_per_wh": 0.23,
+      "url": "https://www.litime.com/products/rv-power-solution",
+      "variant_id": 46574071021788,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "explicit-wh"
+    },
+    {
       "brand": "SunGoldPower",
       "title": "24V 100Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65 \u2014 1 Unit",
       "type": "bare-battery",
@@ -2599,23 +2633,6 @@
       "wh_method": "explicit-wh"
     },
     {
-      "brand": "LiTime",
-      "title": "LiTime RV Lithium Battery Conversion Kits \u2014 5\u20136 kWh/day (12V System) - Bluetooth Battery",
-      "type": "bare-battery",
-      "wh": 6000,
-      "voltage": null,
-      "ah": null,
-      "price": 1791.84,
-      "compare_at": 1999.99,
-      "available": true,
-      "price_per_wh": 0.299,
-      "url": "https://www.litime.com/products/rv-power-solution",
-      "variant_id": 46574071054556,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
       "brand": "Renogy",
       "title": "12V 300Ah Deep Cycle Lithium Iron Phosphate Battery w/Self-Heating | Core Series \u2014 7.2 kWh (2x3.6kWh)",
       "type": "bare-battery",
@@ -2818,23 +2835,6 @@
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "v-times-ah"
-    },
-    {
-      "brand": "LiTime",
-      "title": "LiTime RV Lithium Battery Conversion Kits \u2014 3\u20134 kWh/day (12V System) - Bluetooth Battery",
-      "type": "bare-battery",
-      "wh": 4000,
-      "voltage": null,
-      "ah": null,
-      "price": 1341.83,
-      "compare_at": 1499.99,
-      "available": true,
-      "price_per_wh": 0.335,
-      "url": "https://www.litime.com/products/rv-power-solution",
-      "variant_id": 46574071021788,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "explicit-wh"
     },
     {
       "brand": "LiTime",
@@ -3683,6 +3683,23 @@
       "url": "https://www.jackery.com/products/jackery-homepower-3600-plus-7168wh",
       "variant_id": 44331236163671,
       "source_store": "https://www.jackery.com",
+      "image": null,
+      "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "LiTime",
+      "title": "LiTime RV Lithium Battery Conversion Kits \u2014 Weekend Camper Kit | 2.56 kWh | Bluetooth",
+      "type": "bare-battery",
+      "wh": 2560,
+      "voltage": null,
+      "ah": null,
+      "price": 1182.14,
+      "compare_at": 1609.99,
+      "available": true,
+      "price_per_wh": 0.462,
+      "url": "https://www.litime.com/products/rv-power-solution",
+      "variant_id": 46574070989020,
+      "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "explicit-wh"
     },
@@ -4688,23 +4705,6 @@
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "body-mode-wh"
-    },
-    {
-      "brand": "LiTime",
-      "title": "LiTime RV Lithium Battery Conversion Kits \u2014 2\u20132.5 kWh/day (12V System) - No Bluetooth",
-      "type": "bare-battery",
-      "wh": 2500,
-      "voltage": null,
-      "ah": null,
-      "price": 1440.82,
-      "compare_at": 1609.99,
-      "available": true,
-      "price_per_wh": 0.576,
-      "url": "https://www.litime.com/products/rv-power-solution",
-      "variant_id": 46574070989020,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "explicit-wh"
     },
     {
       "brand": "EcoFlow",
