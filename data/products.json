@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-10T12:33:41Z",
+  "fetched_at": "2026-12-10T13:52:01Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -584,7 +584,7 @@
       "ah": 200.0,
       "price": 519.99,
       "compare_at": 629.99,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.203,
       "url": "https://www.litime.com/products/12v-200ah-bluetooth-lithium-battery",
       "variant_id": 45632552435932,
