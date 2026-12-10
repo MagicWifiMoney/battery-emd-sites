@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-10T07:52:11Z",
-  "total_kept": 469,
+  "fetched_at": "2026-12-10T12:33:41Z",
+  "total_kept": 467,
   "stores": [
     {
       "store": "EcoFlow",
@@ -83,8 +83,8 @@
       "base_url": "https://www.jackery.com",
       "enabled": true,
       "pages": 1,
-      "raw_products": 176,
-      "kept": 57,
+      "raw_products": 174,
+      "kept": 55,
       "skipped_irrelevant": 77,
       "skipped_refurb": 27,
       "skipped_unparsed": 19,
@@ -125,9 +125,9 @@
       "base_url": "https://www.litime.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 251,
+      "raw_products": 254,
       "kept": 98,
-      "skipped_irrelevant": 80,
+      "skipped_irrelevant": 83,
       "skipped_refurb": 85,
       "skipped_unparsed": 2,
       "dropped_guard": 0,
