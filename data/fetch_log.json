@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-10T01:55:11Z",
-  "total_kept": 470,
+  "fetched_at": "2026-12-10T06:37:37Z",
+  "total_kept": 469,
   "stores": [
     {
       "store": "EcoFlow",
@@ -126,7 +126,7 @@
       "enabled": true,
       "pages": 2,
       "raw_products": 251,
-      "kept": 99,
+      "kept": 98,
       "skipped_irrelevant": 80,
       "skipped_refurb": 85,
       "skipped_unparsed": 2,

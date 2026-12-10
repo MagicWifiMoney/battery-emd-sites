@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-10T01:55:11Z",
+  "fetched_at": "2026-12-10T06:37:37Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -29,7 +29,7 @@
     {
       "store": "LiTime",
       "enabled": true,
-      "kept": 99
+      "kept": 98
     },
     {
       "store": "Eco-Worthy",
@@ -2607,7 +2607,7 @@
       "ah": null,
       "price": 1791.84,
       "compare_at": 1999.99,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.299,
       "url": "https://www.litime.com/products/rv-power-solution",
       "variant_id": 46574071054556,
@@ -2886,23 +2886,6 @@
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "variant-ah-x-title-v"
-    },
-    {
-      "brand": "LiTime",
-      "title": "LiTime RV Lithium Battery Conversion Kits \u2014 6\u20138 kWh/day (24V System) - No Bluetooth",
-      "type": "bare-battery",
-      "wh": 8000,
-      "voltage": null,
-      "ah": null,
-      "price": 2763.84,
-      "compare_at": 3099.99,
-      "available": false,
-      "price_per_wh": 0.345,
-      "url": "https://www.litime.com/products/rv-power-solution",
-      "variant_id": 46574071087324,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "explicit-wh"
     },
     {
       "brand": "Renogy",
@@ -6704,7 +6687,7 @@
       "ah": null,
       "price": 249.99,
       "compare_at": 249.99,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.868,
       "url": "https://www.bluettipower.com/products/elite-30-mini-portable-power-station",
       "variant_id": 50885594087643,
@@ -7258,6 +7241,23 @@
     },
     {
       "brand": "BLUETTI",
+      "title": "BLUETTI Elite 30 V2 Portable Power Station | 600W 288Wh",
+      "type": "station",
+      "wh": 288,
+      "voltage": null,
+      "ah": null,
+      "price": 289.99,
+      "compare_at": 299.99,
+      "available": true,
+      "price_per_wh": 1.007,
+      "url": "https://www.bluettipower.com/products/elite-30-v2-portable-power-station",
+      "variant_id": 47190054568155,
+      "source_store": "https://www.bluettipower.com",
+      "image": null,
+      "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "BLUETTI",
       "title": "BLUETTI Elite 30 V2 Portable Power Station | 600W 288Wh  (Blush Pink) \u2014 Elite 30 V2 Blush Pink",
       "type": "station",
       "wh": 288,
@@ -7442,23 +7442,6 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
-    },
-    {
-      "brand": "BLUETTI",
-      "title": "BLUETTI Elite 30 V2 Portable Power Station | 600W 288Wh",
-      "type": "station",
-      "wh": 288,
-      "voltage": null,
-      "ah": null,
-      "price": 299.99,
-      "compare_at": 299.99,
-      "available": true,
-      "price_per_wh": 1.042,
-      "url": "https://www.bluettipower.com/products/elite-30-v2-portable-power-station",
-      "variant_id": 47190054568155,
-      "source_store": "https://www.bluettipower.com",
-      "image": null,
-      "wh_method": "explicit-wh"
     },
     {
       "brand": "BLUETTI",
