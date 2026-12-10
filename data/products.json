@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-10T00:46:56Z",
+  "fetched_at": "2026-12-10T01:55:11Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -34,7 +34,7 @@
     {
       "store": "Eco-Worthy",
       "enabled": true,
-      "kept": 12
+      "kept": 13
     },
     {
       "store": "Renogy",
@@ -134,23 +134,6 @@
       "wh_method": "explicit-wh"
     },
     {
-      "brand": "Eco-Worthy",
-      "title": "ECO-WORTHY 24V 100Ah Bluetooth Lithium Battery with BMS \u2014 1 Pack",
-      "type": "bare-battery",
-      "wh": 2560,
-      "voltage": 25.6,
-      "ah": 100.0,
-      "price": 399.0,
-      "compare_at": 459.0,
-      "available": true,
-      "price_per_wh": 0.156,
-      "url": "https://www.eco-worthy.com/products/eco-worthy-24v-100ah-bluetooth-lithium-battery-with-soc-led-display-built-in-bms-with-low-temperature-protection",
-      "variant_id": 46964520419577,
-      "source_store": "https://www.eco-worthy.com",
-      "image": null,
-      "wh_method": "v-times-ah"
-    },
-    {
       "brand": "LiTime",
       "title": "LiTime 12V 300Ah LiFePO4 Lithium Battery for RV and Truck \u2014 1 Pack",
       "type": "bare-battery",
@@ -231,6 +214,23 @@
       "price_per_wh": 0.171,
       "url": "https://www.eco-worthy.com/products/lifepo4-12v-100ah-lithium-iron-phosphate-battery-with-bluetooth-and-low-temperature-protection",
       "variant_id": 45714738741497,
+      "source_store": "https://www.eco-worthy.com",
+      "image": null,
+      "wh_method": "v-times-ah"
+    },
+    {
+      "brand": "Eco-Worthy",
+      "title": "ECO-WORTHY 24V 100Ah Bluetooth Lithium Battery with BMS \u2014 1 Pack",
+      "type": "bare-battery",
+      "wh": 2560,
+      "voltage": 25.6,
+      "ah": 100.0,
+      "price": 440.0,
+      "compare_at": 459.0,
+      "available": true,
+      "price_per_wh": 0.172,
+      "url": "https://www.eco-worthy.com/products/eco-worthy-24v-100ah-bluetooth-lithium-battery-with-soc-led-display-built-in-bms-with-low-temperature-protection",
+      "variant_id": 46964520419577,
       "source_store": "https://www.eco-worthy.com",
       "image": null,
       "wh_method": "v-times-ah"
@@ -693,6 +693,23 @@
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "variant-ah-x-title-v"
+    },
+    {
+      "brand": "Eco-Worthy",
+      "title": "ECO-WORTHY 24V 100Ah Metal Case LiFePO4 Lithium Battery Bluetooth Low-Temp Protection",
+      "type": "bare-battery",
+      "wh": 2560,
+      "voltage": 25.6,
+      "ah": 100.0,
+      "price": 519.0,
+      "compare_at": 599.0,
+      "available": true,
+      "price_per_wh": 0.203,
+      "url": "https://www.eco-worthy.com/products/lifepo4-24v-100ah-lithium-iron-phosphate-battery",
+      "variant_id": 44121077711097,
+      "source_store": "https://www.eco-worthy.com",
+      "image": null,
+      "wh_method": "v-times-ah"
     },
     {
       "brand": "LiTime",

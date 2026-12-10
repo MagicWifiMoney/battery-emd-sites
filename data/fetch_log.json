@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-10T00:46:56Z",
-  "total_kept": 469,
+  "fetched_at": "2026-12-10T01:55:11Z",
+  "total_kept": 470,
   "stores": [
     {
       "store": "EcoFlow",
@@ -143,8 +143,8 @@
       "base_url": "https://www.eco-worthy.com",
       "enabled": true,
       "pages": 1,
-      "raw_products": 53,
-      "kept": 12,
+      "raw_products": 54,
+      "kept": 13,
       "skipped_irrelevant": 38,
       "skipped_refurb": 0,
       "skipped_unparsed": 2,
