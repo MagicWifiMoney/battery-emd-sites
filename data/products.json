@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-11T07:51:17Z",
+  "fetched_at": "2026-12-11T12:31:48Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -363,7 +363,7 @@
       "ah": 230.0,
       "price": 1119.99,
       "compare_at": 1699.99,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.19,
       "url": "https://www.litime.com/products/24v-230ah-self-heating-truck-lithium-battery",
       "variant_id": 52271257190620,
@@ -3994,6 +3994,23 @@
     },
     {
       "brand": "Jackery",
+      "title": "Jackery Solar Generator  2000 v2 \u2014 Explorer 2000 v2 Portable Power Station",
+      "type": "station",
+      "wh": 2040,
+      "voltage": null,
+      "ah": null,
+      "price": 999.0,
+      "compare_at": 999.0,
+      "available": true,
+      "price_per_wh": 0.49,
+      "url": "https://www.jackery.com/products/jackery-solar-generator-2000-v2",
+      "variant_id": 44954305527895,
+      "source_store": "https://www.jackery.com",
+      "image": null,
+      "wh_method": "override-curated"
+    },
+    {
+      "brand": "Jackery",
       "title": "Explorer  2000 v2 Portable Power Station \u2014 Explorer 2000 v2 Portable Power Station",
       "type": "station",
       "wh": 2040,
@@ -6286,23 +6303,6 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "Jackery",
-      "title": "Jackery Solar Generator  2000 v2 \u2014 Explorer 2000 v2 + SolarSaga 200W(Dune White) x 2",
-      "type": "station",
-      "wh": 2040,
-      "voltage": null,
-      "ah": null,
-      "price": 1649.0,
-      "compare_at": 1649.0,
-      "available": true,
-      "price_per_wh": 0.808,
-      "url": "https://www.jackery.com/products/jackery-solar-generator-2000-v2",
-      "variant_id": 44698376011863,
-      "source_store": "https://www.jackery.com",
-      "image": null,
-      "wh_method": "override-curated"
     },
     {
       "brand": "EcoFlow",
