@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-10T19:51:33Z",
+  "fetched_at": "2026-12-11T00:46:17Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3848,7 +3848,7 @@
       "ah": null,
       "price": 369.0,
       "compare_at": 529.0,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.48,
       "url": "https://ecoflow.com/products/river-2-pro-portable-power-station",
       "variant_id": 54320636198985,
