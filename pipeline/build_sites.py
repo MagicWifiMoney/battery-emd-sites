@@ -377,7 +377,14 @@ def amazon_url(p):
 
 AMAZON_DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
 
-def table_html(rows, show_brand_filter=False, tid="t"):
+def buy_button_label(p, default, show_destination):
+    if not show_destination:
+        return default
+    amazon = amazon_url(p)
+    return "Search Amazon" if amazon and out(p) == amazon else "View at maker"
+
+
+def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=False):
     brands = sorted({p["brand"] for p in rows})
     ctrl = ""
     if show_brand_filter:
@@ -406,8 +413,10 @@ def table_html(rows, show_brand_filter=False, tid="t"):
             f'<td class="num pricedata" data-l="Price" data-v="{p["price"]}">{money(p["price"])}{was}</td>'
             f'<td class="num pricedata" data-l="$/Wh" data-v="{ppw(p)}"><span class="ppw">${ppw(p):.3f}</span>{tag}</td>'
             f'<td class="num pricedata" data-l="$/kWh" data-v="{ppw(p)*1000}">${ppw(p)*1000:,.0f}</td>'
-            f'<td class="buy-cell"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">View deal</a>'
-            f'<span class="checkonly" style="display:none"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">Check price</a></span></td></tr>')
+            f'<td class="buy-cell"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">'
+            f'{buy_button_label(p, "View deal", show_buy_destination)}</a>'
+            f'<span class="checkonly" style="display:none"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">'
+            f'{buy_button_label(p, "Check price", show_buy_destination)}</a></span></td></tr>')
     return (ctrl + f'<div class="tw"><table id="{tid}"><thead><tr>'
             '<th data-k="0">Product</th><th data-k="1">Brand</th><th data-k="2" data-n="1" class="num">Capacity</th>'
             '<th data-k="3" data-n="1" class="num">Price</th><th data-k="4" data-n="1" class="num">$/Wh</th>'
@@ -911,7 +920,7 @@ def capacity_spread_passage(site, c, sub, date_str):
             f'{esc(date_str)}.</p></div>')
 
 
-def top_picks(rows):
+def top_picks(rows, show_buy_destination=False):
     """Homepage picks, all computed from the exact pool the homepage
     renders. The three cards must name DISTINCT products: the under-$1,000
     card falls to the next distinct product when the overall winner is
@@ -927,7 +936,8 @@ def top_picks(rows):
     def card(label, p, why):
         return (f'<div class="card"><h3>{esc(label)}</h3><p><b>{esc(p["title"])}</b></p>'
                 f'<p class="big pricedata">${ppw(p):.3f}/Wh · {money(p["price"])}</p>'
-                f'<p>{esc(why)}</p><p><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">View deal</a></p></div>')
+                f'<p>{esc(why)}</p><p><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">'
+                f'{buy_button_label(p, "View deal", show_buy_destination)}</a></p></div>')
     if under:
         small = (under_distinct or under)[0]
         card2 = card("Lowest $/Wh under $1,000", small, f'{cap_label(small)} from {small["brand"]}. Best cost per watt-hour without crossing four figures.')
@@ -2001,12 +2011,16 @@ def build():
                 f'<div class="chip"><b>${statistics.median(ppws):.3f}/Wh</b><span>median $/Wh</span></div>'
                 f'<div class="chip"><b>{money(min(p["price"] for p in pool))}–{money(max(p["price"] for p in pool))}</b><span>price range</span></div>'
                 f'</div></div>')
+        show_buy_destination = site["domain"] == "24vlifepo4battery.com"
+        destination_note = ('<p class="muted">Amazon buttons open search results. The prices on this page are from the makers’ stores.</p>'
+                            if show_buy_destination else "")
         body = (hero
                 + DISCLOSURE.format(ts=fetched, date=date_str)
                 + snapshot_passage(site, pool, date_str)
-                + top_picks(pool)
+                + destination_note
+                + top_picks(pool, show_buy_destination)
                 + f'<h2>All {esc(site["phrase"])} prices, ranked by $/Wh</h2>'
-                + table_html(pool, show_brand_filter=True)
+                + table_html(pool, show_brand_filter=True, show_buy_destination=show_buy_destination)
                 + cluster_cards(site)
                 + guide_cards(site, alt_guides)
                 + facet_cards(hubs)
