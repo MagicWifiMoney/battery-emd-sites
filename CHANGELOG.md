@@ -6,3 +6,5 @@
 2026-12-11 11:02 CST [Codex] search — Added a source-checked guide index for Server Rack Batteries with nine existing destinations.
 
 2026-12-11 12:16 CST [Codex] 48V offers — Separate the LiTime ComFlex inverter package from standalone rankings and route its former buy links to package details.
+
+2026-12-11 17:40 CST [Codex] shopping links — Label 24V battery product, guide and comparison links by their real shopping destination.

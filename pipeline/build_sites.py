@@ -2053,7 +2053,7 @@ def build():
                      f'<p class="lede">{esc(c["blurb"])}</p>'
                      + DISCLOSURE.format(ts=fetched, date=date_str)
                      + stats_html(sub)
-                     + f'<h2>Prices, ranked by $/Wh</h2>' + table_html(sub)
+                     + f'<h2>Prices, ranked by $/Wh</h2>' + table_html(sub, show_buy_destination=show_buy_destination)
                      + capacity_spread_passage(site, c, sub, date_str)
                      + f'<div class="prose">{paras}</div>'
                      + f'<h2>Keep comparing</h2><ul class="links"><li><a href="/">All {esc(site["phrase"])} prices</a><p>The full live table, every model ranked by $/Wh.</p></li>{sib_html}</ul>'
@@ -2087,7 +2087,7 @@ def build():
             parts.append('</div>')
             if rows:
                 parts.append(f'<h2>{esc(g.get("table_heading") or "Prices, ranked by $/Wh")}</h2>')
-                parts.append(table_html(rows))
+                parts.append(table_html(rows, show_buy_destination=show_buy_destination))
             if g["slug"].startswith("cheapest-") or g["slug"].endswith("-alternatives") \
                     or g["slug"] == "wholesale-48v-lifepo4-batteries":
                 parts.append(alert_capture_html(site, pool, f'/{g["slug"]}/'))
@@ -2163,7 +2163,7 @@ def build():
                      f'<p class="lede">{lede_h}</p>'
                      + DISCLOSURE.format(ts=fetched, date=date_str)
                      + stats_html(rows)
-                     + f'<h2>Prices, ranked by $/Wh</h2>' + table_html(rows)
+                     + f'<h2>Prices, ranked by $/Wh</h2>' + table_html(rows, show_buy_destination=show_buy_destination)
                      + f'<div class="prose">{hub_prose(site, h)}</div>'
                      + f'<h2>Keep comparing</h2><ul class="links"><li><a href="/">All {esc(site["phrase"])} prices</a><p>The full live table, every model ranked by $/Wh.</p></li>{sib_html}</ul>'
                      + faq_html(hub_faqs(h, rows, site, date_str)))
@@ -2250,6 +2250,13 @@ def build():
                 buy_note = ("The buy link above goes to Amazon; the price shown "
                             "is the maker's own store price." if on_amazon
                             else "The buy link above goes to the maker's product page.")
+                amazon_label = "Search Amazon" if show_buy_destination else "Check price on Amazon"
+                if show_buy_destination and on_amazon:
+                    buy_label = amazon_label
+                    buy_note = ("This link opens Amazon search results. The displayed price comes "
+                                "from the maker’s store.")
+                elif show_buy_destination and amz_href:
+                    buy_note += " The Amazon link opens search results."
                 v = volts(p)
                 cap_detail = f"{p['wh']:,.0f}Wh" + (f" at {v}V nominal" if v else "")
                 pbody = (f'<h1>{esc(p["title"])}</h1>'
@@ -2263,7 +2270,7 @@ def build():
                          + (f'<p class="pricedata">Maker\'s list price: <span class="was">{money(p["compare_at"])}</span> — a struck-through price appears only when the maker\'s own store lists one.</p>'
                             if p.get("compare_at") and p["compare_at"] > p["price"] else "")
                          + f'<p><a class="buy" href="{esc(out_href)}" rel="nofollow sponsored noopener" target="_blank">{esc(buy_label)}</a>'
-                         + (f' <a href="{esc(go_url(p, amazon=True))}" rel="nofollow sponsored noopener" target="_blank">Check price on Amazon</a>' if amz_href and not on_amazon else '')
+                         + (f' <a href="{esc(go_url(p, amazon=True))}" rel="nofollow sponsored noopener" target="_blank">{amazon_label}</a>' if amz_href and not on_amazon else '')
                          + '</p>'
                          + trend_html(p, site)
                          + f'<h2>Where it ranks in its class</h2>{rankline}'
