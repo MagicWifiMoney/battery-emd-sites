@@ -4,7 +4,7 @@ Entity statement: This site tracks 12V LiFePO4 battery prices from the manufactu
 
 ## Core and capacity pages
 - [12V LiFePO4 Battery Prices — Live from $0.117/Wh (2026)](https://12vlifepo4battery.com/): Compare 100 12V LiFePO4 battery models by price per watt-hour. Prices from the makers' own stores, refreshed December 11, 2026.
-- [12V 100Ah LiFePO4 Batteries — Prices by $/Wh](https://12vlifepo4battery.com/12v-100ah-lifepo4-battery/): The most popular size on the market — every 100Ah model by $/Wh. Prices from the makers' own stores, refreshed December 11, 2026.
+- [12V 100Ah LiFePO4 Batteries — Prices by $/Wh](https://12vlifepo4battery.com/12v-100ah-lifepo4-battery/): Compare tracked 12V batteries around 100Ah by price per watt-hour. Prices from the makers' own stores, refreshed December 11, 2026.
 - [12V 200Ah LiFePO4 Batteries — Prices by $/Wh](https://12vlifepo4battery.com/12v-200ah-lifepo4-battery/): Double-capacity 200Ah-class packs — usually cheaper per Wh than 100Ah. Prices from the makers' own stores, refreshed December 11, 2026.
 - [12V 314Ah LiFePO4 Batteries — Prices by $/Wh](https://12vlifepo4battery.com/12v-314ah-lifepo4-battery/): The $/Wh leaders: 314Ah packs storing 4kWh in a single case. Prices from the makers' own stores, refreshed December 11, 2026.
 - [100Ah LiFePO4 Battery: 12V, 24V and 48V Compared by $/Wh](https://12vlifepo4battery.com/100ah-lifepo4-battery/): A 100Ah LiFePO4 battery is three different products depending on voltage — 1,280Wh, 2,560Wh or 5,120Wh. Live 12V prices ranked by $/Wh, refreshed December 11, 2026.

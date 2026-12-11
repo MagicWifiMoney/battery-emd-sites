@@ -587,7 +587,7 @@ GUIDES = {
             ]),
             ("Buying the 12V version: the three checks that matter", [
                 "<ul><li><b>Group size:</b> Group 24 and Group 31 are the common cases; measure your battery box before ordering — a 100Ah label says nothing about dimensions.</li><li><b>Low-temperature protection:</b> a BMS that blocks charging below freezing is essential for RV, marine and ice-season use; not every budget 100Ah has it.</li><li><b>Series rating:</b> if you might wire two for 24V later, the model must be series-rated (many are 4S-capable; some budget packs are parallel-only).</li></ul>",
-                "<p>Beyond those, the table is the decision: every row stores the same 1,280Wh, so the $/Wh column is a pure price ranking. The dedicated <a href=\"/12v-100ah-lifepo4-battery/\">12V 100Ah page</a> goes deeper on this class; the <a href=\"/how-to-choose/\">buying guide</a> covers the rest of the checklist. Within the 12V class, the two brands that set the price floor are compared in <a href=\"/eco-worthy-vs-litime-12v/\">Eco-Worthy vs LiTime</a>.</p>",
+                "<p>The 12V comparison table includes nearby capacities. Use the Wh column to compare nominal energy and $/Wh to compare the cost of that energy. A 100Ah battery rated at 12.8V has 1,280Wh of nominal energy. The dedicated <a href=\"/12v-100ah-lifepo4-battery/\">12V 100Ah page</a> goes deeper on this class; the <a href=\"/how-to-choose/\">buying guide</a> covers the rest of the checklist. Within the 12V class, the two brands that set the price floor are compared in <a href=\"/eco-worthy-vs-litime-12v/\">Eco-Worthy vs LiTime</a>.</p>",
             ]),
         ],
         "faqs": [

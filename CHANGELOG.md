@@ -1,2 +1,4 @@
 2026-12-10 20:28 CST [Codex] rack guide — Explain module and bundle capacity in the winter guide using current catalog examples.
 2026-12-11 02:48 CST [Codex] 24V buyer paths — Label manufacturer links and Amazon search separately on the 24V homepage.
+
+2026-12-11 07:33 CST [Codex] 12V comparison — Corrected the nominal energy explanation for the 100Ah-class listings.
