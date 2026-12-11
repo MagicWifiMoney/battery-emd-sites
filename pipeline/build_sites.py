@@ -1988,6 +1988,13 @@ def build():
         for key in site["pool"]:
             pool.extend(pools[key])
         pool = sorted({p["url"]: p for p in pool}.values(), key=ppw)
+        package = None
+        if site["domain"] == "48vlifepo4battery.com":
+            # Preserve the detail URL, but keep this battery-and-inverter SKU
+            # out of battery-only ranks and purchase links.
+            package = next((p for p in pool if p.get("variant_id") == 50366824382684), None)
+            if package is not None:
+                pool.remove(package)
         p2 = site["domain"] in PHASE2_SITES
         hubs = facet_hubs(site, pool) if p2 else []
         alt_guides = gen_alt_guides(site, pool, date_str) if p2 else []
@@ -2171,6 +2178,7 @@ def build():
         # phase 2: product pages (home site only — one canonical page each)
         if p2:
             hp = home_pools[DOMAIN_SEG[site["domain"]]]
+            comparable_hp = [p for p in hp if p is not package] if package is not None else hp
             by_slug_all = {c["slug"]: c for c in site["clusters"]}
             for g in GUIDES.get(site["domain"], []):
                 by_slug_all[g["slug"]] = g
@@ -2178,8 +2186,20 @@ def build():
                 slug = SLUG_OF.get((DOMAIN_SEG[site["domain"]], p["url"]))
                 if not slug:
                     continue
-                urls.append(f"/product/{slug}/")
-                cc = class_context(p, hp)
+                product_path = f"/product/{slug}/"
+                urls.append(product_path)
+                if p is package:
+                    bundle_name = "LiTime 51.2V 100Ah ComFlex battery and inverter charger package"
+                    description = ("This package includes a 5,120Wh battery and a 5kW inverter charger. "
+                                   "The 48V 100Ah comparison ranks standalone battery offers.")
+                    body = (f'<h1>{bundle_name}</h1><p class="lede">{description}</p>'
+                            '<p>For a battery-only price, compare the individual units in the '
+                            '<a href="/48v-100ah-lifepo4-battery/">48V 100Ah battery table</a>.</p>')
+                    pd = root / "product" / slug
+                    pd.mkdir(parents=True, exist_ok=True)
+                    (pd / "index.html").write_text(page(site, product_path, bundle_name, description, body))
+                    continue
+                cc = class_context(p, comparable_hp)
                 rows_c, rank, med = cc["rows"], cc["rank"], cc["median"]
                 myppw = ppw(p)
                 if rank == 1:
@@ -2278,6 +2298,20 @@ def build():
             for p in hp_go:
                 slug = SLUG_OF.get((DOMAIN_SEG[site["domain"]], p["url"]))
                 if not slug:
+                    continue
+                if p is package:
+                    # Existing links remain usable while the exact offer is
+                    # unverified. Neither entry path redirects to a merchant.
+                    for gslug in (slug, slug + "-amazon"):
+                        gd = go_dir / gslug
+                        gd.mkdir(exist_ok=True)
+                        body = ('<h1>Compare the LiTime ComFlex package</h1>'
+                                f'<p><a href="/product/{esc(slug)}/">See what the package includes</a></p>')
+                        (gd / "index.html").write_text(page(
+                            site, f"/go/{gslug}/", "LiTime ComFlex package details",
+                            "See the package contents before comparing prices.", body,
+                            extra_head='<meta name="robots" content="noindex">'))
+                        new_gen.add(gslug)
                     continue
                 variants = [(slug, dest_url(p))]
                 amz = amazon_url(p)
