@@ -2,3 +2,5 @@
 2026-12-11 02:48 CST [Codex] 24V buyer paths — Label manufacturer links and Amazon search separately on the 24V homepage.
 
 2026-12-11 07:33 CST [Codex] 12V comparison — Corrected the nominal energy explanation for the 100Ah-class listings.
+
+2026-12-11 11:02 CST [Codex] search — Added a source-checked guide index for Server Rack Batteries with nine existing destinations.
