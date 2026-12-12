@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-11T19:52:06Z",
+  "fetched_at": "2026-12-12T00:46:42Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -6116,6 +6116,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
+    },
+    {
+      "brand": "Jackery",
+      "title": "Jackery Solar Generator HomePower 3600 Plus \u2014 HomePower 3600 Plus + SolarSaga 500 X",
+      "type": "station",
+      "wh": 3584,
+      "voltage": null,
+      "ah": null,
+      "price": 2729.0,
+      "compare_at": 2729.0,
+      "available": true,
+      "price_per_wh": 0.761,
+      "url": "https://www.jackery.com/products/jackery-solar-generator-homepower-3600-plus",
+      "variant_id": 41939887751255,
+      "source_store": "https://www.jackery.com",
+      "image": null,
+      "wh_method": "body-wh-before-capacity-label"
     },
     {
       "brand": "BLUETTI",
