@@ -21,3 +21,5 @@
 2026-12-11 22:03 CST [Codex] content — Corrected the PowerMega 314 capacity display while preserving product URLs and affiliate destinations.
 
 2026-12-12 06:55 CST [Claude Code] 12V guide — Added /add-different-capacity-lifepo4-battery/ (mixing capacities in a bank: maker guidance with sources, series vs parallel, four ways to expand) and linked it from the series/parallel FAQ; pages render on the next refresh build.
+
+2026-12-12 10:23 CST [Codex] affiliate disclosure — Add a plain-language commission notice beside shopping links on two 24V pages.

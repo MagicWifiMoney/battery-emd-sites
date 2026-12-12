@@ -376,6 +376,7 @@ def amazon_url(p):
             + "&tag=" + _quote(_AMZ, safe=""))
 
 AMAZON_DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
+SHOPPING_DISCLOSURE = ('<p class="muted">We may earn a commission if you buy through these shopping links.</p>')
 
 def buy_button_label(p, default, show_destination):
     if not show_destination:
@@ -2038,6 +2039,7 @@ def build():
                 + DISCLOSURE.format(ts=fetched, date=date_str)
                 + snapshot_passage(site, pool, date_str)
                 + destination_note
+                + (SHOPPING_DISCLOSURE if site["domain"] == "24vlifepo4battery.com" else "")
                 + top_picks(pool, show_buy_destination)
                 + f'<h2>All {esc(site["phrase"])} prices, ranked by $/Wh</h2>'
                 + table_html(pool, show_brand_filter=True, show_buy_destination=show_buy_destination)
@@ -2100,6 +2102,8 @@ def build():
             parts.append('</div>')
             if rows:
                 parts.append(f'<h2>{esc(g.get("table_heading") or "Prices, ranked by $/Wh")}</h2>')
+                if site["domain"] == "24vlifepo4battery.com" and g["slug"] == "eco-worthy-alternatives":
+                    parts.append(SHOPPING_DISCLOSURE)
                 parts.append(table_html(rows, show_buy_destination=show_buy_destination))
             if g["slug"].startswith("cheapest-") or g["slug"].endswith("-alternatives") \
                     or g["slug"] == "wholesale-48v-lifepo4-batteries":
