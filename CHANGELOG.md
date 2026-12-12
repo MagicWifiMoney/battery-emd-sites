@@ -10,3 +10,5 @@
 2026-12-11 17:40 CST [Codex] shopping links — Label 24V battery product, guide and comparison links by their real shopping destination.
 
 2026-12-11 18:16 CST [Codex] shopping links — Named the Amazon search and maker destinations on the 12V buyer pages.
+
+2026-12-11 18:47 CST [Codex] shopping links — Named actual Amazon search and maker destinations on 48V buyer pages.
