@@ -25,3 +25,5 @@
 2026-12-12 10:23 CST [Codex] affiliate disclosure — Add a plain-language commission notice beside shopping links on two 24V pages.
 
 2026-12-12 11:32 CST [Codex] affiliate disclosure — Show the commission notice beside shopping links on the 48V homepage.
+
+2026-12-12 11:53 CST [Codex] affiliate disclosure — Add the commission notice on the 12V homepage and match the verified sitemap count.
