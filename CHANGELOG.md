@@ -16,3 +16,5 @@
 2026-12-11 18:52 CST [Codex] shopping links — Named actual Amazon search and maker destinations on rack battery pages.
 
 2026-12-11 19:29 CST [Codex] battery guide UX — Omit links to missing brand hubs in the LiTime, Redodo and BLUETTI alternatives guides.
+
+2026-12-11 20:50 CST [Codex] citation — Add a 24V guide index with verified links to live prices and methodology.
