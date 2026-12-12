@@ -2019,7 +2019,8 @@ def build():
                 f'<div class="chip"><b>{money(min(p["price"] for p in pool))}–{money(max(p["price"] for p in pool))}</b><span>price range</span></div>'
                 f'</div></div>')
         show_buy_destination = site["domain"] in {
-            "12vlifepo4battery.com", "24vlifepo4battery.com", "48vlifepo4battery.com"
+            "12vlifepo4battery.com", "24vlifepo4battery.com", "48vlifepo4battery.com",
+            "serverrackbatteries.com",
         }
         destination_note = ('<p class="muted">Amazon buttons open search results. The prices on this page are from the makers’ stores.</p>'
                             if show_buy_destination else "")
