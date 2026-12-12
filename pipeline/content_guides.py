@@ -697,7 +697,7 @@ GUIDES = {
                 "<p>Read the two home-fridge rows together: the battery does not change, the room does — moving the same fridge from a 21°C kitchen to a 35°C garage cuts its runtime by roughly 40%, because the duty cycle, not the draw, is what heat changes. The same single method sizes the <a href=\"/12v-battery-for-cpap/\">CPAP runtime table</a>: one usable fraction, one conversion loss, assumptions named per row.</p>",
             ]),
             ("Why the nameplate watts lie (duty cycle)", [
-                "<p>A fridge rated '150W' does not draw 150W all day — its compressor cycles, typically running 30–50% of the time in a cool room and 60%+ in a hot garage. Runtime math must use <b>average</b> watts: nameplate × duty cycle. 150W × 40% = 60W average = 1.44kWh/day, which is why the home-fridge row above lands where it does. The reliable way to know yours: a plug-in energy meter (Kill A Watt style) over 48 hours gives you the exact kWh/day — a $20 measurement that replaces every estimate on this page. The checks that apply to the battery itself — group size, low-temperature protection, series rating — are the <a href=\"/how-to-choose/\">buying guide's</a> checklist.</p>",
+                "<p>A fridge rated '150W' does not draw 150W all day — its compressor cycles, typically running 30–50% of the time in a cool room and 60%+ in a hot garage. Runtime math must use <b>average</b> watts: nameplate × duty cycle. 150W × 40% = 60W average = 1.44kWh/day, which is why the home-fridge row above lands where it does. The reliable way to know yours: a plug-in energy meter (Kill A Watt style) over 48 hours gives you the exact kWh/day — a $20 measurement that replaces every estimate on this page. Enter that average into the <a href=\"/battery-runtime-calculator/\">battery runtime calculator</a> and it returns the hours on a 100Ah, 200Ah or 314Ah pack with the same 85% and inverter figures. The checks that apply to the battery itself — group size, low-temperature protection, series rating — are the <a href=\"/how-to-choose/\">buying guide's</a> checklist.</p>",
                 "<p>Two levers extend runtime more than any battery upgrade: keep the fridge out of the heat (duty cycle falls), and skip the inverter where you can — a 12V compressor fridge runs straight off the battery, which is why its row laps the field. If the goal is multi-day fridge backup, the <a href=\"/12v-200ah-lifepo4-battery/\">200Ah class</a> doubles every number in the table at a lower $/Wh. The same duty-cycle math sizes this site's other two runtime questions: a <a href=\"/12v-battery-for-cpap/\">CPAP's nights per charge</a> are set by its heaters the way a fridge's hours are set by its compressor, and a <a href=\"/van-life-battery-sizing/\">van's battery audit</a> starts from this same fridge row.</p>",
             ]),
         ],
@@ -969,7 +969,7 @@ GUIDES = {
                 "<tr><td>Heated humidifier on, heated tube off</td><td>On</td><td>40W</td><td>320Wh</td><td>~3.1 nights</td></tr>"
                 "<tr><td>Humidifier + heated tube, high settings</td><td>On, with heated tube</td><td>75W</td><td>600Wh</td><td>~1.6 nights</td></tr>"
                 "</tbody></table>",
-                "<p>Each row's nights figure sits inside the planning range in the table above it — the method does not move the answers, it shows its work: same battery, same fraction, same converter loss, and the only thing that changes between a 6-night battery and a 1.6-night battery is whether the water is heated. The fridge guide runs the identical discipline for a compressor load — <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">one method, applied to every row</a>, with duty cycle and ambient named per row instead of a heater setting.</p>",
+                "<p>Each row's nights figure sits inside the planning range in the table above it — the method does not move the answers, it shows its work: same battery, same fraction, same converter loss, and the only thing that changes between a 6-night battery and a 1.6-night battery is whether the water is heated. The fridge guide runs the identical discipline for a compressor load — <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">one method, applied to every row</a>, with duty cycle and ambient named per row instead of a heater setting. To run the same method on your own machine's label watts, the <a href=\"/battery-runtime-calculator/\">battery runtime calculator</a> has a DC-converter setting that applies the same 10% loss.</p>",
             ]),
             ("Use the DC converter, not an inverter", [
                 "<p>Almost every CPAP is a DC machine wearing an AC brick: the therapy unit itself runs on low-voltage DC, and the maker sells a 12V DC converter for vehicle and battery use. Powering it through an AC inverter instead pays three taxes: conversion loss on the way up to AC and back down, the inverter's own idle draw (commonly 10–25W — over an 8-hour night that is 80–200Wh, up to a full therapy-only night, spent powering nothing), and one more box to pack. The DC converter route is why the method above can use a ~980Wh delivered figure at all.</p>",
@@ -1055,7 +1055,7 @@ GUIDES = {
                 "<p>Planning ranges, not measurements — your fridge's duty cycle in a hot van and your heater's in a cold one move their rows the most, which is why winter full-timers audit a second, colder version of this table. Two rows deserve emphasis: the fridge is the only load that never sleeps, and the satellite internet row rivals it — a remote-work van's battery is mostly a fridge-and-Starlink battery. The fridge row's own math, by fridge class and ambient temperature, is worked in the <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge runtime guide</a>. Inverter-powered loads (an induction hob, a kettle) draw hard but briefly; count them at their real minutes, not their sticker watts × a guessed hour.</p>",
             ]),
             ("Step 2 — the formula, and the class each total lands in", [
-                "<p><b>Amp-hours to buy = daily Wh × days between charges ÷ (12.8V × 0.8)</b>. The 0.8 is deliberate headroom: plan to use about 80% of nameplate so a cloudy day or a long drive-less stretch is an inconvenience, not a dead fridge. Worked at two days between charges:</p>",
+                "<p><b>Amp-hours to buy = daily Wh × days between charges ÷ (12.8V × 0.8)</b>. The 0.8 is deliberate headroom: plan to use about 80% of nameplate so a cloudy day or a long drive-less stretch is an inconvenience, not a dead fridge. If you would rather not do the division by hand, the <a href=\"/battery-runtime-calculator/\">battery runtime calculator</a> takes a load, hours per day and days between charges and names the class. Worked at two days between charges:</p>",
                 "<table><thead><tr><th>Van profile</th><th>Daily audit</th><th>Ah the formula asks for</th><th>Class that answers it</th></tr></thead><tbody>"
                 "<tr><td>Weekender: fridge, fan, lights, phones</td><td>~700Wh</td><td>~137Ah</td><td>200Ah class — one pack, margin for a hot weekend</td></tr>"
                 "<tr><td>Full-time, no satellite internet</td><td>~1,200Wh</td><td>~234Ah</td><td>314Ah class, or 200Ah + reliable daily charging</td></tr>"
@@ -2314,5 +2314,98 @@ GUIDES["serverrackbatteries.com"] += [
              "Only if it is the same brand and model, and ideally similar age. Mixing models or very different ages in a parallel bank makes modules share load unevenly and can cause communication errors. A used module of a different model belongs in a separate bank."),
         ],
         "related": ["what-is-a-server-rack-battery", "server-rack-battery-price-per-kwh", "cheapest-server-rack-battery"],
+    },
+]
+
+# Battery runtime + bank size calculator (2026-12-12, growth experiment):
+# the first interactive tool on any battery EMD. Same single method as the
+# fridge and CPAP guides (85% usable; 10% DC-converter loss; 15% inverter
+# loss), so the calculator and the worked tables can never disagree. The JS
+# block contains no {placeholders}; fmt() leaves it untouched.
+GUIDES["12vlifepo4battery.com"] += [
+    {
+        "slug": "battery-runtime-calculator",
+        "updated": "2026-12-12",
+        "title": "12V LiFePO4 Battery Runtime Calculator: Hours per Charge and the Ah You Need",
+        "desc": "Free 12V LiFePO4 runtime and battery bank size calculator: enter watts, hours per day and days between charges to get runtime and the amp-hours you need, with the formula shown. Prices live, refreshed {date}.",
+        "h1": "12V LiFePO4 Battery Runtime and Bank Size Calculator",
+        "blurb": "Enter your load in watts and get hours per charge on 100Ah, 200Ah and 314Ah, plus the amp-hours your bank needs. The formula is on the page.",
+        "lede": "<b>Runtime (hours) = 12.8V × amp-hours × 0.85 usable ÷ load in watts</b>, then take off about 15% if the load runs through an inverter. So a 12V 100Ah LiFePO4 battery runs a steady 50W DC load for about <b>21.8 hours</b>, and the same battery feeding 50W through an inverter lasts about 18.5 hours. To size a bank, run the formula backwards: <b>amp-hours needed = watt-hours per day × days between charges ÷ (12.8 × 0.85)</b>. The calculator below does both, and the live table under it prices the {n} tracked 12V models from 100Ah to 314Ah (cheapest stored energy today: <b>${minppw}/Wh</b>).",
+        "filter": "ah90_330",
+        "table_heading": "12V LiFePO4 batteries from 100Ah to 314Ah, ranked by $/Wh",
+        "sections": [
+            ("The calculator", [
+                "<form id='rtc' class='calc' action='#' onsubmit='return false'>"
+                "<p><label for='rtc-app'><b>Start from a typical load</b> (optional; typical figures, check your own label)</label><br>"
+                "<select id='rtc-app'><option value=''>Pick an appliance, or type watts below</option>"
+                "<option value='18' data-path='dc'>12V compressor fridge, cool day (about 18W average)</option>"
+                "<option value='29' data-path='dc'>12V compressor fridge, hot day (about 29W average)</option>"
+                "<option value='53' data-path='ac'>Full-size home fridge through an inverter (about 53W average)</option>"
+                "<option value='20' data-path='conv'>CPAP, therapy only (about 20W)</option>"
+                "<option value='75' data-path='conv'>CPAP with heated humidifier and tube (about 75W)</option>"
+                "<option value='30' data-path='dc'>Roof vent fan (about 30W)</option>"
+                "<option value='10' data-path='dc'>LED lights (about 10W)</option>"
+                "<option value='60' data-path='ac'>Laptop charging through an inverter (about 60W)</option>"
+                "<option value='60' data-path='ac'>Satellite internet or router through an inverter (about 60W)</option>"
+                "</select></p>"
+                "<p><label for='rtc-w'><b>Average load</b> (watts)</label><br><input id='rtc-w' type='number' min='0' step='any' inputmode='decimal' value='50'></p>"
+                "<p><label for='rtc-path'><b>How the load is powered</b></label><br>"
+                "<select id='rtc-path'><option value='dc'>Straight off the 12V battery (DC, no loss)</option>"
+                "<option value='conv'>Through a DC converter, as a CPAP uses (about 10% loss)</option>"
+                "<option value='ac'>Through an inverter, for 120V appliances (about 15% loss)</option></select></p>"
+                "<p><label for='rtc-h'><b>Hours per day</b> it runs</label><br><input id='rtc-h' type='number' min='0' max='24' step='any' inputmode='decimal' value='24'></p>"
+                "<p><label for='rtc-d'><b>Days between charges</b></label><br><input id='rtc-d' type='number' min='0' step='any' inputmode='decimal' value='1'></p>"
+                "</form>"
+                "<div id='rtc-out' class='calc-out' aria-live='polite'><p><b>Result:</b> turn on JavaScript to see live results, or use the formula: hours = 12.8 × Ah × 0.85 × (1 for DC, 0.9 through a DC converter, 0.85 through an inverter) ÷ watts. A 50W DC load on a 100Ah battery: 12.8 × 100 × 0.85 ÷ 50 = about 21.8 hours.</p></div>",
+                "<style>.calc select,.calc input{width:100%;max-width:440px}.calc p{margin:10px 0}.calc-out{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;background:#fff}.calc-out table{margin:8px 0}</style>",
+                "<script>(function(){var f=document.getElementById('rtc'),out=document.getElementById('rtc-out');if(!f||!out)return;"
+                "function q(id){return document.getElementById(id);}"
+                "function num(id,d){var v=parseFloat(q(id).value);return isFinite(v)&&v>=0?v:d;}"
+                "function dur(h){if(h>=48)return (h/24).toFixed(1)+' days';return h.toFixed(1)+' hours';}"
+                "var CLS=[[100,'/12v-100ah-lifepo4-battery/','one 12V 100Ah battery'],[200,'/12v-200ah-lifepo4-battery/','one 12V 200Ah battery'],[314,'/12v-314ah-lifepo4-battery/','one 12V 314Ah battery']];"
+                "function calc(){var w=num('rtc-w',0),h=Math.min(num('rtc-h',24),24),d=num('rtc-d',1),p=q('rtc-path').value;"
+                "var eff=p==='ac'?0.85:(p==='conv'?0.9:1);"
+                "if(!(w>0)){out.innerHTML='<p><b>Result:</b> enter an average load in watts.</p>';return;}"
+                "var rows='';for(var i=0;i<CLS.length;i++){var a=CLS[i][0];rows+='<tr><td><a href=\\''+CLS[i][1]+'\\'>12V '+a+'Ah</a></td><td class=\\'num\\'>'+Math.round(12.8*a*0.85*eff)+' Wh</td><td class=\\'num\\'>'+dur(12.8*a*0.85*eff/w)+'</td></tr>';}"
+                "var daily=w*h,need=daily*Math.max(d,0)/eff/(12.8*0.85),pick='';"
+                "for(var j=0;j<CLS.length;j++){if(need<=CLS[j][0]){pick='<a href=\\''+CLS[j][1]+'\\'>'+CLS[j][2]+'</a>';break;}}"
+                "if(!pick){var n=Math.ceil(need/314);pick=n+' × 314Ah batteries in parallel (wiring and matching rules in the <a href=\\'/12v-lifepo4-series-parallel-guide/\\'>series and parallel guide</a>)';if(n>=3)pick+='. At this size a 24V or 48V system is usually simpler and cheaper to wire; see <a href=\\'https://48vlifepo4battery.com/48v-vs-12v-for-solar/\\'>48V vs 12V for solar</a>';}"
+                "out.innerHTML='<p><b>Energy per day:</b> '+Math.round(daily)+' Wh. <b>Amp-hours needed</b> for '+d+' day'+(d===1?'':'s')+' between charges: <b>'+Math.ceil(need)+' Ah</b> at 12V. <b>Smallest bank that covers it:</b> '+pick+'.</p>'"
+                "+'<table><thead><tr><th>Battery</th><th>Energy delivered to this load</th><th>Runtime at '+w+' W</th></tr></thead><tbody>'+rows+'</tbody></table>'"
+                "+'<p class=\\'note\\'>Planning estimate on the method below (85% usable; '+(eff===1?'no conversion loss':(eff===0.9?'10% DC-converter loss':'15% inverter loss'))+'). Measure your real draw with a meter for the exact answer.</p>';}"
+                "q('rtc-app').addEventListener('change',function(){var o=this.options[this.selectedIndex];if(!o.value)return;q('rtc-w').value=o.value;q('rtc-path').value=o.getAttribute('data-path');calc();});"
+                "f.addEventListener('input',calc);f.addEventListener('change',calc);calc();})();</script>",
+            ]),
+            ("The method, stated once", [
+                "<p>Every number on this page, and in the calculator, comes from one method, the same one behind this site's <a href='/how-long-will-12v-100ah-run-a-fridge/'>fridge runtime guide</a> and <a href='/12v-battery-for-cpap/'>CPAP battery guide</a>:</p>",
+                "<ol><li><b>Nameplate energy</b> = 12.8V × amp-hours. A 100Ah battery holds 1,280Wh; a 200Ah holds 2,560Wh; a 314Ah holds 4,019Wh.</li><li><b>Usable energy</b> = nameplate × 0.85. LiFePO4 tolerates deep cycling, but planning at 85% leaves a reserve for the BMS low-voltage cutoff, cold mornings and an ageing pack.</li><li><b>Delivered energy</b> = usable × the conversion factor: 1.0 for a DC load wired straight to the battery, 0.9 through a DC converter (a CPAP's power supply), 0.85 through an inverter for 120V appliances.</li><li><b>Runtime</b> = delivered Wh ÷ average watts. <b>Bank size</b> = watt-hours per day × days between charges ÷ conversion factor ÷ (12.8 × 0.85).</li></ol>",
+                "<p>The input that matters most is <b>average</b> watts, not the nameplate. A fridge's compressor cycles on and off, so a 45W 12V fridge averages about 18W in a cool room; the <a href='/how-long-will-12v-100ah-run-a-fridge/'>fridge guide</a> works through that duty-cycle math. A plug-in energy meter or a battery monitor's shunt reading over a day or two replaces every typical figure in the appliance list.</p>",
+            ]),
+            ("Worked examples", [
+                "<table><thead><tr><th>Load</th><th>Watt-hours per day</th><th>Days between charges</th><th>Ah needed</th><th>Smallest bank</th></tr></thead><tbody>"
+                "<tr><td>12V compressor fridge, 18W average, DC</td><td class='num'>432</td><td class='num'>2</td><td class='num'>~80</td><td><a href='/12v-100ah-lifepo4-battery/'>12V 100Ah</a></td></tr>"
+                "<tr><td>Home fridge, 53W average, through an inverter</td><td class='num'>1,272</td><td class='num'>1</td><td class='num'>~138</td><td><a href='/12v-200ah-lifepo4-battery/'>12V 200Ah</a></td></tr>"
+                "<tr><td>CPAP with heated humidifier, 75W for 8 hours, DC converter</td><td class='num'>600</td><td class='num'>3 nights</td><td class='num'>~184</td><td><a href='/12v-200ah-lifepo4-battery/'>12V 200Ah</a></td></tr>"
+                "<tr><td>Mixed van loads, 50W average all day, DC</td><td class='num'>1,200</td><td class='num'>2</td><td class='num'>~221</td><td><a href='/12v-314ah-lifepo4-battery/'>12V 314Ah</a></td></tr>"
+                "</tbody></table>",
+                "<p>Each row is the formula above and nothing else. Two patterns show up quickly. Days between charges multiplies everything, so solar or a DC-DC charger that refills the bank daily can halve the battery you need (the <a href='/12v-lifepo4-battery-for-solar/'>solar sizing guide</a> covers the refill side). And an inverter costs about 15% before the appliance even starts, which is why DC versions of fridges and fans stretch a battery further. For a full van audit with more margin built in (it plans at 80% usable rather than 85%), use the <a href='/van-life-battery-sizing/'>van-life sizing worksheet</a>.</p>",
+            ]),
+            ("From amp-hours to a battery", [
+                "<p>Once you have an amp-hour figure, round up to a real capacity class. The tracked 12V classes are 100Ah, 200Ah and 314Ah, and the live table below ranks every model in them by price per watt-hour. Bigger classes usually cost less per Wh because one case and one BMS carry more energy; the cheapest stored energy in this range today is ${minppw}/Wh ({cheap_title} at {cheap_price}). If the answer is more than one battery, build the bank from identical units bought together; the <a href='/add-different-capacity-lifepo4-battery/'>mixed-capacity page</a> explains why adding a different size later causes trouble. The other checks before you buy (low-temperature charging, BMS current, monitoring) are on the <a href='/how-to-choose/'>buying guide</a>.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("How do I calculate how long a 12V LiFePO4 battery will last?",
+             "Multiply 12.8V by the amp-hours and by 0.85 for usable capacity, then divide by the load's average watts. Take off about 15% if the load runs through an inverter, or 10% through a DC converter. A 12V 100Ah battery running a 50W DC load lasts about 12.8 × 100 × 0.85 ÷ 50 = 21.8 hours."),
+            ("How many amp-hours do I need?",
+             "Add up the watt-hours your loads use in a day (watts × hours each), multiply by the days between charges, divide by the conversion factor (1 for DC, 0.9 through a DC converter, 0.85 through an inverter), then divide by 10.88 (12.8V × 0.85). Round up to the next battery class: 100Ah, 200Ah or 314Ah."),
+            ("How long will a 12V 100Ah LiFePO4 battery run a 100W load?",
+             "About 10.9 hours if the load runs on 12V DC (1,088Wh usable ÷ 100W), or about 9.2 hours through an inverter. A 200Ah battery doubles both figures."),
+            ("Why does the calculator use 85% instead of the full capacity?",
+             "LiFePO4 can be cycled deeply, but planning on 100% leaves no reserve for the BMS low-voltage cutoff, cold weather or capacity lost as the battery ages. 85% is the single figure this site uses for every runtime table, so the calculator and the guides agree."),
+            ("Does an inverter reduce battery runtime?",
+             "Yes, by roughly 15%: conversion losses plus the inverter's own idle draw. Running a load on 12V DC where a DC version exists, such as a 12V compressor fridge, avoids that loss entirely."),
+        ],
+        "related": ["van-life-battery-sizing", "how-long-will-12v-100ah-run-a-fridge", "12v-200ah-lifepo4-battery"],
     },
 ]
