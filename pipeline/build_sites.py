@@ -92,7 +92,7 @@ def fix_display_title(t):
 def money(x): return f"${x:,.0f}" if x >= 100 else f"${x:,.2f}"
 def ppw(p): return p["price_per_wh"]
 def cap_label(p):
-    a = ah_of(p)
+    a = p.get("display_ah") or ah_of(p)
     if a: return f"{a:,.0f}Ah · {p['wh']:,.0f}Wh"
     return f"{p['wh']:,.0f}Wh"
 
@@ -1327,7 +1327,7 @@ WH_METHOD_NOTES = {
 }
 
 def product_ld(p, site, slug):
-    a = ah_of(p)
+    a = p.get("display_ah") or ah_of(p)
     ah_val = None
     if a is not None:
         ah_val = int(a) if float(a).is_integer() else round(a, 1)
@@ -1994,6 +1994,11 @@ def build():
         pool = sorted({p["url"]: p for p in pool}.values(), key=ppw)
         package = None
         if site["domain"] == "48vlifepo4battery.com":
+            # The maker lists 314Ah for this single-pack PowerMega variant.
+            # Preserve the URL and maker-listed 16kWh used for pricing.
+            for p in pool:
+                if p.get("variant_id") == 47059697664249 and p["brand"] == "Eco-Worthy":
+                    p["display_ah"] = 314
             # Preserve the detail URL, but keep this battery-and-inverter SKU
             # out of battery-only ranks and purchase links.
             package = next((p for p in pool if p.get("variant_id") == 50366824382684), None)

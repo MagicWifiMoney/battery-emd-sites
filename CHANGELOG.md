@@ -18,3 +18,4 @@
 2026-12-11 19:29 CST [Codex] battery guide UX — Omit links to missing brand hubs in the LiTime, Redodo and BLUETTI alternatives guides.
 
 2026-12-11 20:50 CST [Codex] citation — Add a 24V guide index with verified links to live prices and methodology.
+2026-12-11 22:03 CST [Codex] content — Corrected the PowerMega 314 capacity display while preserving product URLs and affiliate destinations.
