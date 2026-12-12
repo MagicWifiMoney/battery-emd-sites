@@ -1701,7 +1701,7 @@ _HEAT_WORDS = ("heated", "self-heating", "self heating", "liheat")
 def _feat_n(rows, words):
     return sum(1 for p in rows if title_has(p, *words))
 
-def gen_alt_guides(site, pool, date_str):
+def gen_alt_guides(site, pool, date_str, brand_hubs):
     """One alternatives guide per ALT_BRANDS brand, written from the live pool:
     the brand's own floor/median against the site's, feature gaps counted from
     listing titles, every rival brand priced from its cheapest tracked model,
@@ -1834,6 +1834,11 @@ def gen_alt_guides(site, pool, date_str):
              f"{'s' if bt_b != 1 else ''} here."),
         ]
         slug = f"{brand_slug(brand)}-alternatives"
+        brand_link = (
+            f", and {esc(brand)}'s own range is on its "
+            f'<a href="/brand/{brand_slug(brand)}/">{esc(brand)} brand page</a>'
+            if brand in brand_hubs else ""
+        )
         out.append({
             "slug": slug, "_brand": brand,
             "title": f"{brand} Alternatives: {core} From ${ppw(acheap):.3f}/Wh (2026)",
@@ -1859,9 +1864,8 @@ def gen_alt_guides(site, pool, date_str):
                  [f"<p>The cheapest tracked alternative today is the "
                   f"{esc(acheap['title'])} at {money(acheap['price'])} &mdash; "
                   f"<b>${ppw(acheap):.3f}/Wh</b>. The full floor ranking lives on the "
-                  f"<a href=\"/{cheapest_slug}/\">cheapest {esc(phrase)} page</a>, and "
-                  f"{esc(brand)}'s own range is on its "
-                  f"<a href=\"/brand/{brand_slug(brand)}/\">{esc(brand)} brand page</a>.</p>"]),
+                  f"<a href=\"/{cheapest_slug}/\">cheapest {esc(phrase)} page</a>"
+                  f"{brand_link}.</p>"]),
             ],
             "faqs": faqs,
             "related": [cheapest_slug] + [s for s in sib_slugs if s != slug][:2],
@@ -1997,7 +2001,8 @@ def build():
                 pool.remove(package)
         p2 = site["domain"] in PHASE2_SITES
         hubs = facet_hubs(site, pool) if p2 else []
-        alt_guides = gen_alt_guides(site, pool, date_str) if p2 else []
+        brand_hubs = {hub["key"] for hub in hubs if hub["kind"] == "brand"}
+        alt_guides = gen_alt_guides(site, pool, date_str, brand_hubs) if p2 else []
         dgate = deals_info(pool)[0] if p2 else False
         root = OUT / site["domain"]
         root.mkdir(parents=True, exist_ok=True)
