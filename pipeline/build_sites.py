@@ -2039,7 +2039,7 @@ def build():
                 + DISCLOSURE.format(ts=fetched, date=date_str)
                 + snapshot_passage(site, pool, date_str)
                 + destination_note
-                + (SHOPPING_DISCLOSURE if site["domain"] in {"12vlifepo4battery.com", "24vlifepo4battery.com", "48vlifepo4battery.com"} else "")
+                + (SHOPPING_DISCLOSURE if site["domain"] in {"12vlifepo4battery.com", "24vlifepo4battery.com", "48vlifepo4battery.com", "serverrackbatteries.com"} else "")
                 + top_picks(pool, show_buy_destination)
                 + f'<h2>All {esc(site["phrase"])} prices, ranked by $/Wh</h2>'
                 + table_html(pool, show_brand_filter=True, show_buy_destination=show_buy_destination)
