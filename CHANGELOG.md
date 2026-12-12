@@ -8,3 +8,5 @@
 2026-12-11 12:16 CST [Codex] 48V offers — Separate the LiTime ComFlex inverter package from standalone rankings and route its former buy links to package details.
 
 2026-12-11 17:40 CST [Codex] shopping links — Label 24V battery product, guide and comparison links by their real shopping destination.
+
+2026-12-11 18:16 CST [Codex] shopping links — Named the Amazon search and maker destinations on the 12V buyer pages.
