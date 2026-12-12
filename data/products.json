@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-12T13:51:36Z",
+  "fetched_at": "2026-12-12T18:26:43Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3219,7 +3219,7 @@
       "ah": null,
       "price": 799.0,
       "compare_at": 899.0,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.398,
       "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station",
       "variant_id": 51070774477019,
@@ -4297,23 +4297,6 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
-    },
-    {
-      "brand": "Jackery",
-      "title": "Jackery Solar Generator HomePower 3600 Plus \u2014 HomePower 3600 Plus (solar panel not included)",
-      "type": "station",
-      "wh": 3584,
-      "voltage": null,
-      "ah": null,
-      "price": 1899.0,
-      "compare_at": 1899.0,
-      "available": false,
-      "price_per_wh": 0.53,
-      "url": "https://www.jackery.com/products/jackery-solar-generator-homepower-3600-plus",
-      "variant_id": 41939887521879,
-      "source_store": "https://www.jackery.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
     },
     {
       "brand": "LiTime",
