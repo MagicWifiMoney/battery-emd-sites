@@ -29,3 +29,4 @@
 2026-12-12 11:53 CST [Codex] affiliate disclosure — Add the commission notice on the 12V homepage and match the verified sitemap count.
 
 2026-12-12 11:55 CST [Codex] affiliate disclosure — Show the commission notice beside the server rack battery homepage shopping links.
+2026-12-12 14:40 CST [Claude Code] 12V tool — Added /battery-runtime-calculator/ (first interactive tool on the battery EMDs: runtime on 100/200/314Ah and Ah needed, same 85% usable method as the fridge and CPAP guides) and linked it from the fridge, CPAP, van-life and how-to-choose pages; renders on the next refresh build.
