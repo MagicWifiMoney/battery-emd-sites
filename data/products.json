@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-13T13:50:48Z",
+  "fetched_at": "2026-12-13T18:26:31Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -5864,7 +5864,7 @@
     },
     {
       "brand": "Jackery",
-      "title": "Jackery HomePower 3600 Plus \u2014 HomePower 3600 Plus + SolarSaga 200W x 2",
+      "title": "Solar Generator HomePower 3600 Plus \u2014 HomePower 3600 Plus + SolarSaga 200W x 2",
       "type": "station",
       "wh": 3584,
       "voltage": null,
@@ -5873,8 +5873,8 @@
       "compare_at": 2549.0,
       "available": true,
       "price_per_wh": 0.711,
-      "url": "https://www.jackery.com/products/jackery-homepower-3600-plus",
-      "variant_id": 42066659672151,
+      "url": "https://www.jackery.com/products/solar-generator-homepower-3600-plus",
+      "variant_id": 42066806440023,
       "source_store": "https://www.jackery.com",
       "image": null,
       "wh_method": "body-wh-before-capacity-label"
