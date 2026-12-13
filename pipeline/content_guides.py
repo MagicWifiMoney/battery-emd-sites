@@ -2409,3 +2409,11 @@ GUIDES["12vlifepo4battery.com"] += [
         "related": ["van-life-battery-sizing", "how-long-will-12v-100ah-run-a-fridge", "12v-200ah-lifepo4-battery"],
     },
 ]
+
+# Templated runtime pages, "how long will a 12V <capacity> battery run a
+# <appliance>" (2026-12-13, growth experiment on a test site): one hub plus
+# 23 load x capacity pages, generated in content_runtime_matrix.py on the
+# same single method as the calculator above. Matrix pages carry
+# "card": False so the homepage lists only the hub.
+from content_runtime_matrix import runtime_pages as _runtime_pages
+GUIDES["12vlifepo4battery.com"] += _runtime_pages()
