@@ -8,7 +8,7 @@
 //   2. never force-push main/master (a lease on your own branch is fine)
 //   3. production ships from git, never from the Vercel CLI
 //      (vercel --prod, --target production, promote, rollback, redeploy)
-//   4. `vercel env add` stores EMPTY on Jay's Mac: set env another way
+//   4. `vercel env add` stores EMPTY on Jake's Mac: set env another way
 //   5. every vercel command names the team scope
 //   6. never overwrite .env.local (plain `vercel env pull` does exactly that)
 //   7. no live-mode Stripe CLI calls: build and test in test mode
@@ -162,7 +162,7 @@ process.stdin.on("end", () => {
 
     // 7. Stripe CLI in live mode
     if (cmd0 === "stripe" && (words.includes("--live") || words.some((w) => /sk_live_|rk_live_/.test(w)))) {
-      deny("Blocked: no live-mode Stripe calls from here. Build and test the change in Stripe test mode (drop --live, use the test key). Then stop and list the exact live change (object, field, old value to new value) under \"Needs Jay: live Stripe\" in your final report; Jay approves those in one batch. Carry on with the rest of the task.");
+      deny("Blocked: no live-mode Stripe calls from here. Build and test the change in Stripe test mode (drop --live, use the test key). Then stop and list the exact live change (object, field, old value to new value) under \"Needs Jake: live Stripe\" in your final report; Jake approves those in one batch. Carry on with the rest of the task.");
     }
 
     // Find a vercel invocation: vercel, npx vercel[@x], pnpm dlx vercel, bunx vercel, yarn dlx vercel
@@ -199,9 +199,9 @@ process.stdin.on("end", () => {
       deny("Blocked: production ships from git here, never from the Vercel CLI (a stale checkout reverted prod twice). Commit and push through git the way this repo ships (your branch and its PR, or the repo's usual push to its default branch) and let Vercel's git deploy run. Then verify the deployed commit SHA with `vercel ls --scope " + VERCEL_SCOPE + "` and `vercel inspect`." + GO_ON);
     }
 
-    // 4. `vercel env add` stores an empty value on Jay's Mac
+    // 4. `vercel env add` stores an empty value on Jake's Mac
     if (sub === "env" && args[subAt + 1] === "add") {
-      deny("Blocked: `vercel env add` stores an EMPTY value on Jay's Mac. Set the variable with the Vercel MCP env tool or the Vercel REST API (POST /v10/projects/{id}/env), then `vercel env pull .env.pulled.local --scope " + VERCEL_SCOPE + "` and check the value's length, never print it. A new env var reaches prod with the next git deploy." + GO_ON);
+      deny("Blocked: `vercel env add` stores an EMPTY value on Jake's Mac. Set the variable with the Vercel MCP env tool or the Vercel REST API (POST /v10/projects/{id}/env), then `vercel env pull .env.pulled.local --scope " + VERCEL_SCOPE + "` and check the value's length, never print it. A new env var reaches prod with the next git deploy." + GO_ON);
     }
 
     // 6b. `vercel env pull` with no filename, or .env.local, overwrites it
