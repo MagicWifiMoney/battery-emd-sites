@@ -1,0 +1,1 @@
+{"beacon_js": "", "note": "Click layer beacon hook (2026-12-08). Empty = no analytics beacon yet. Paste a cookieless analytics snippet (GA4 gtag or Umami) here and every /go/ redirect page fires it before redirecting. Awin clickref attribution is always on and needs nothing here."}

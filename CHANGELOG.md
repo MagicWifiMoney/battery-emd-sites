@@ -1,0 +1,36 @@
+2026-12-10 20:28 CST [Codex] rack guide — Explain module and bundle capacity in the winter guide using current catalog examples.
+2026-12-11 02:48 CST [Codex] 24V buyer paths — Label manufacturer links and Amazon search separately on the 24V homepage.
+
+2026-12-11 07:33 CST [Codex] 12V comparison — Corrected the nominal energy explanation for the 100Ah-class listings.
+
+2026-12-11 11:02 CST [Codex] search — Added a source-checked guide index for Server Rack Batteries with nine existing destinations.
+
+2026-12-11 12:16 CST [Codex] 48V offers — Separate the LiTime ComFlex inverter package from standalone rankings and route its former buy links to package details.
+
+2026-12-11 17:40 CST [Codex] shopping links — Label 24V battery product, guide and comparison links by their real shopping destination.
+
+2026-12-11 18:16 CST [Codex] shopping links — Named the Amazon search and maker destinations on the 12V buyer pages.
+
+2026-12-11 18:47 CST [Codex] shopping links — Named actual Amazon search and maker destinations on 48V buyer pages.
+
+2026-12-11 18:52 CST [Codex] shopping links — Named actual Amazon search and maker destinations on rack battery pages.
+
+2026-12-11 19:29 CST [Codex] battery guide UX — Omit links to missing brand hubs in the LiTime, Redodo and BLUETTI alternatives guides.
+
+2026-12-11 20:50 CST [Codex] citation — Add a 24V guide index with verified links to live prices and methodology.
+2026-12-11 22:03 CST [Codex] content — Corrected the PowerMega 314 capacity display while preserving product URLs and affiliate destinations.
+
+2026-12-12 06:55 CST [Claude Code] 12V guide — Added /add-different-capacity-lifepo4-battery/ (mixing capacities in a bank: maker guidance with sources, series vs parallel, four ways to expand) and linked it from the series/parallel FAQ; pages render on the next refresh build.
+
+2026-12-12 10:23 CST [Codex] affiliate disclosure — Add a plain-language commission notice beside shopping links on two 24V pages.
+
+2026-12-12 11:32 CST [Codex] affiliate disclosure — Show the commission notice beside shopping links on the 48V homepage.
+
+2026-12-12 11:53 CST [Codex] affiliate disclosure — Add the commission notice on the 12V homepage and match the verified sitemap count.
+
+2026-12-12 11:55 CST [Codex] affiliate disclosure — Show the commission notice beside the server rack battery homepage shopping links.
+2026-12-12 14:40 CST [Claude Code] 12V tool — Added /battery-runtime-calculator/ (first interactive tool on the battery EMDs: runtime on 100/200/314Ah and Ah needed, same 85% usable method as the fridge and CPAP guides) and linked it from the fridge, CPAP, van-life and how-to-choose pages; renders on the next refresh build.
+
+2026-12-12 23:46 CST [Codex] 12V calculator — Keep the runtime comparison and remove the shopping recommendation when energy demand is zero.
+
+2026-12-13 01:20 CST [Claude Code] 12V runtime pages — Added /how-long-will-a-12v-lifepo4-battery-run/ hub plus 23 templated "how long will a 12V 100/200/314Ah battery run a <load>" pages (fridge, CPAP, Starlink Mini, laptop, diesel heater, LED lights, 30lb trolling motor, ham radio) in pipeline/content_runtime_matrix.py, same 85%-usable method as the calculator; matrix pages stay off the homepage list ("card": False); renders on the next refresh build.

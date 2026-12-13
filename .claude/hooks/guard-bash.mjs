@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// PreToolUse guard for Bash. Turns the fleet's shipping rules into hard checks.
+// Guard for Bash, used by two hooks. As PreToolUse it checks Claude's own shell
+// commands; as PreSkillShellCommand it checks the inline !`command` lines a skill
+// runs when it loads. Turns the fleet's shipping rules into hard checks.
 // A block never asks a human: each deny names the safe route, and Claude is
 // expected to take that route on its own and carry on.
 //   1. never skip git hooks (--no-verify, commit -n, core.hooksPath)
@@ -10,8 +12,13 @@
 //   5. every vercel command names the team scope
 //   6. never overwrite .env.local (plain `vercel env pull` does exactly that)
 //   7. no live-mode Stripe CLI calls: build and test in test mode
+//   8. skills only (PreSkillShellCommand): a skill's inline commands may only
+//      gather context. No push, deploy, publish, GitHub or HTTP writes, and no
+//      reading .env files or dumping the environment, since nobody approves
+//      these commands and their output lands straight in the conversation.
 // Install: .claude/hooks/guard-bash.mjs, wired in .claude/settings.json under
-// hooks.PreToolUse with matcher "Bash" and "onFailure": "block".
+// hooks.PreToolUse AND hooks.PreSkillShellCommand, each with matcher "Bash" and
+// "onFailure": "block".
 //
 // This is a guardrail against honest mistakes, not a sandbox: quoted text and
 // heredoc bodies are ignored on purpose, so commit messages and PR bodies that
@@ -26,10 +33,11 @@ const SCOPE_FREE = new Set(["--version", "-v", "version", "help", "--help", "-h"
 const VALUE_FLAGS = new Set(["--scope", "-S", "--token", "-t", "--cwd", "--team", "-T", "--local-config", "-A", "--global-config", "-Q", "--target", "--env", "-e", "--build-env", "-b", "--meta", "-m"]);
 const PROTECTED_BRANCH = /^(main|master)$/;
 
+let hookEvent = "PreToolUse";
 function deny(reason) {
   process.stdout.write(JSON.stringify({
     hookSpecificOutput: {
-      hookEventName: "PreToolUse",
+      hookEventName: hookEvent,
       permissionDecision: "deny",
       permissionDecisionReason: reason,
     },
@@ -38,6 +46,14 @@ function deny(reason) {
 }
 
 const isEnvLocal = (p) => /^(\.\/)?\.env\.local$/.test(p ?? "");
+// any .env file except the committed templates
+const isEnvFile = (w) => /(^|[\/=<])\.env(\.[\w.-]+)?$/.test(w ?? "") && !/\.(example|sample|template|defaults)$/.test(w);
+const SKILL_NO = "Blocked in a skill: a skill's inline shell commands run unattended when the skill loads, so they may only gather context. ";
+const SKILL_GO = " If the task really needs it, do it yourself as a normal step after the skill loads, where the usual checks apply.";
+// vercel subcommands that only read
+const VERCEL_READ = new Set(["ls", "list", "inspect", "logs", "whoami", "help", "version", "--version", "-v", "--help", "-h"]);
+// gh subcommand pairs that write
+const GH_WRITE = /^(pr (merge|create|close|reopen|comment|edit|review|ready)|issue (create|close|reopen|comment|edit|delete|transfer)|release \S+|repo (create|delete|edit|fork|rename|archive|sync)|workflow (run|enable|disable)|run (rerun|cancel|delete)|secret \S+|variable \S+|label (create|edit|delete)|gist (create|edit|delete))$/;
 
 // Drop heredoc bodies and the contents of quoted strings.
 function stripQuoted(cmd) {
@@ -58,8 +74,12 @@ let raw = "";
 process.stdin.on("data", (c) => (raw += c));
 process.stdin.on("end", () => {
   let cmd = "";
+  let inSkill = false;
   try {
-    cmd = JSON.parse(raw)?.tool_input?.command ?? "";
+    const input = JSON.parse(raw);
+    cmd = input?.tool_input?.command ?? "";
+    inSkill = input?.hook_event_name === "PreSkillShellCommand";
+    if (inSkill) hookEvent = "PreSkillShellCommand";
   } catch {
     console.error("guard-bash: could not read hook input");
     process.exit(1); // a failure, so onFailure "block" refuses the call
@@ -74,6 +94,39 @@ process.stdin.on("end", () => {
     let words = part.split(/\s+/).map((w) => w.replace(/[)}]+$/, "")).filter(Boolean);
     while (words.length && (/^\w+=/.test(words[0]) || ["sudo", "env", "command", "exec", "time"].includes(words[0]))) words = words.slice(1);
     const cmd0 = words[0] ?? "";
+
+    // 8. skill inline commands: read-only context gathering
+    if (inSkill) {
+      const raw0 = part.split(/\s+/)[0];
+      if (cmd0 === "printenv" || (raw0 === "env" && words.length === 0) || (cmd0 === "set" && words.length === 1) || (cmd0 === "export" && words.length <= 2 && (words[1] ?? "-p") === "-p")) {
+        deny(SKILL_NO + "Dumping the environment would put secrets into the conversation." + SKILL_GO);
+      }
+      const envRedirect = (part.match(/<\s*(\S+)/g) ?? []).some((m) => isEnvFile(m.replace(/^<\s*/, "")));
+      if (!["ls", "test", "[", "stat"].includes(cmd0) && (words.slice(1).some(isEnvFile) || envRedirect)) {
+        deny(SKILL_NO + "Reading a .env file would put secrets into the conversation. Check a variable exists by name or length instead, never by value." + SKILL_GO);
+      }
+      if (cmd0 === "git" && words.slice(1).find((w, i) => !w.startsWith("-") && words[i] !== "-c" && words[i] !== "-C") === "push") {
+        deny(SKILL_NO + "No git push from a skill." + SKILL_GO);
+      }
+      if (["npm", "pnpm", "yarn", "bun"].includes(cmd0) && words.includes("publish")) {
+        deny(SKILL_NO + "No package publishing from a skill." + SKILL_GO);
+      }
+      if (cmd0 === "gh") {
+        const ghArgs = words.slice(1).filter((w) => !w.startsWith("-"));
+        const method = words.find((w, i) => words[i - 1] === "-X" || words[i - 1] === "--method") ?? (words.find((w) => /^--method=/.test(w)) ?? "").split("=")[1];
+        const apiWrite = ghArgs[0] === "api" && ((method && !/^get$/i.test(method)) || words.some((w) => /^(-f|-F|--field|--raw-field|--input)(=|$)/.test(w)));
+        if (apiWrite || GH_WRITE.test(ghArgs.slice(0, 2).join(" "))) {
+          deny(SKILL_NO + "No GitHub writes (merge, comment, release, API POST and the like) from a skill." + SKILL_GO);
+        }
+      }
+      if (cmd0 === "curl" || cmd0 === "wget") {
+        const m = words.find((w, i) => ["-X", "--request", "--method"].includes(words[i - 1])) ?? (words.find((w) => /^(--request=|--method=|-X\w)/.test(w)) ?? "").replace(/^(--request=|--method=|-X)/, "");
+        const sends = words.some((w) => /^(-d|--data\S*|-F|--form\S*|-T|--upload-file|--json|--post-data|--post-file|--body-data|--body-file)(=|$)/.test(w) || /^-d\S/.test(w));
+        if (sends || (m && !/^(get|head)$/i.test(m))) {
+          deny(SKILL_NO + "No HTTP requests that send data from a skill; GET and HEAD are fine." + SKILL_GO);
+        }
+      }
+    }
 
     if (cmd0 === "git") {
       const subAt = words.findIndex((w, i) => i > 0 && !w.startsWith("-") && words[i - 1] !== "-c" && words[i - 1] !== "-C");
@@ -119,6 +172,18 @@ process.stdin.on("end", () => {
     else if (["pnpm", "yarn"].includes(cmd0) && words[1] === "dlx") vi = words.findIndex((w, i) => i > 1 && /^vercel(@\S+)?$/.test(w));
     if (vi === -1) continue;
     const args = words.slice(vi + 1);
+
+    if (inSkill) {
+      let first = "", second = "";
+      for (let i = 0; i < args.length; i++) {
+        if (args[i].startsWith("-")) { if (VALUE_FLAGS.has(args[i])) i++; else if (!first && VERCEL_READ.has(args[i])) { first = args[i]; break; } continue; }
+        if (!first) first = args[i]; else { second = args[i]; break; }
+      }
+      const readOnly = VERCEL_READ.has(first) || (["env", "project", "projects", "domains", "domain", "alias", "aliases", "dns", "certs", "teams", "secrets"].includes(first) && ["ls", "list"].includes(second));
+      if (!readOnly) {
+        deny(SKILL_NO + "Only read-only vercel commands (ls, inspect, logs, whoami) run from a skill." + SKILL_GO);
+      }
+    }
 
     // The subcommand is the first word that is neither a flag nor a flag's value.
     let sub = "", subAt = -1;

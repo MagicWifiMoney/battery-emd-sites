@@ -1,5 +1,5 @@
 {
-  "comment": "Outbound affiliate link map, applied at build time by pipeline/build_sites.py (affiliate_url). Only entries with status \"joined\" are used; every other row keeps its plain maker link. The product's catalog `url` is NEVER rewritten (it is the product's identity for slugs, price history and dedupe) - only the outbound Buy/View deal hrefs change. On an approval: set that entry's status to \"joined\" and add the date. {url} is the URL-encoded maker product link (Awin deep-link `ued` parameter).",
+  "comment": "Outbound affiliate link map, applied at build time by pipeline/build_sites.py (affiliate_url + out). LINK POLICY (Jay, 2026-12-05): outbound Buy/View hrefs go ONLY to a status \"joined\" program's tracked deep link, or to Amazon with the Associates tag below. A product with no joined program renders the Amazon search link, never its plain maker link; when a pending brand flips to \"joined\", its pages automatically return to tracked maker deep links on the next build. The product's catalog `url` is NEVER rewritten (it is the product's identity for slugs, price history and dedupe) - only the outbound Buy/View deal hrefs change. On an approval: set that entry's status to \"joined\" and add the date. {url} is the URL-encoded maker product link (Awin deep-link `ued` parameter).",
   "programs": [
     {
       "brand": "Vatrer",
@@ -30,7 +30,8 @@
         "bluettipower.com"
       ],
       "template": "https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3113529&ued={url}",
-      "status": "pending"
+      "status": "joined",
+      "joined": "2026-11-24"
     },
     {
       "brand": "EcoFlow",
@@ -40,7 +41,9 @@
         "ecoflow.com"
       ],
       "template": "https://www.awin1.com/cread.php?awinmid=59181&awinaffid=3113529&ued={url}",
-      "status": "pending"
+      "status": "joined",
+      "joined": "2026-12-05",
+      "note": "Membership Joined since 2026-11-29/30 but Link status was OFFLINE (deep links hit closedMerchant.html). RE-VERIFIED 2026-12-05 (weekly Awin check): EcoFlow appears in the dashboard Joined list AND a test deep link now 302s to ecoflow.com with an awc parameter — links are Online, so flipped to joined. The 2026-12-05 flip date is the links-online date, not the membership date."
     },
     {
       "brand": "Jackery",
@@ -60,7 +63,9 @@
         "redodopower.com"
       ],
       "template": "https://www.awin1.com/cread.php?awinmid=97969&awinaffid=3113529&ued={url}",
-      "status": "pending"
+      "status": "joined",
+      "joined": "2026-12-02",
+      "note": "Accepted per Awin Activity Stream 2026-12-02 ('Redodo Power accepted MN Cannabis Hub on to the Redodo Power programme'); verified in the dashboard Joined list + deep link 302s to redodopower.com with awc on 2026-12-05. Full lineup added to the catalog 2026-12-05 (13 products in config/manual_products.json, pulled live from redodopower.com), so live pages on the 12V/24V/48V sites now serve its awinmid=97969 deep links."
     },
     {
       "brand": "Eco-Worthy",
@@ -80,7 +85,8 @@
         "litime.com"
       ],
       "template": "https://www.awin1.com/cread.php?awinmid=82429&awinaffid=3113529&ued={url}",
-      "status": "pending"
+      "status": "joined",
+      "joined": "2026-11-23"
     },
     {
       "brand": "Powerurus",
@@ -117,6 +123,6 @@
     "tag": "jacobgiebel-20",
     "account": "Jay's personal Amazon Associates account",
     "added": "2026-11-24",
-    "usage": "Product pages: 'Check price on Amazon' search link (no Amazon price shown). Required disclosure is in every footer and on /about/."
+    "usage": "Since 2026-12-05 (link policy): the primary Buy/View link for every product whose brand has no joined affiliate program, plus a secondary 'Check price on Amazon' link on joined partners' product pages. Search link only, no Amazon price shown. Required disclosure is in every footer and on /about/."
   }
 }

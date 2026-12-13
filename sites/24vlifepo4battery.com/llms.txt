@@ -1,0 +1,18 @@
+# 24V LiFePO4 Battery
+
+> This tracker compares manufacturer-listed prices for 24V LiFePO4 batteries. Price per watt-hour divides the listed price by rated energy. Listings are not hands-on reviews. Some outbound links may earn an affiliate commission.
+
+## Prices and methodology
+
+- [24V LiFePO4 price tracker](https://24vlifepo4battery.com/): Compare listed prices and nominal energy for current products.
+- [About and methodology](https://24vlifepo4battery.com/about/): Read the price sources, freshness rules and affiliate disclosure.
+- [Price per watt-hour](https://24vlifepo4battery.com/price-per-watt-hour/): See the calculation and its limits.
+- [Lowest listed 24V prices](https://24vlifepo4battery.com/cheapest-24v-lifepo4-battery/): Review a comparison of lower-priced models with current listing links.
+
+## Buyer guides
+
+- [Choose a 24V LiFePO4 battery](https://24vlifepo4battery.com/how-to-choose-24v-lifepo4-battery/): Compare voltage, rated energy and application requirements.
+- [Native 24V versus two 12V batteries in series](https://24vlifepo4battery.com/series-vs-native-24v/): Review practical differences between bank configurations.
+- [24V trolling motor batteries](https://24vlifepo4battery.com/trolling-motor-batteries/): Find the tracked models sold for trolling motors.
+- [24V LiFePO4 batteries for RVs](https://24vlifepo4battery.com/rv-batteries/): Find the tracked models sold for vehicle systems.
+- [24V LiFePO4 batteries for solar](https://24vlifepo4battery.com/solar-batteries/): Find the tracked models sold for off-grid systems.

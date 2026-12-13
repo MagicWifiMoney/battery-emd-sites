@@ -23,6 +23,9 @@ sites grew from, kept as history.
 - **Programs:** affiliate/discovery programs (Impact, Awin, Directory.stack,
   GSC/Bing) are documented in [PROGRAMS.md](PROGRAMS.md); the detailed
   application log is [AFFILIATE-APPLICATIONS.md](AFFILIATE-APPLICATIONS.md).
+- **Knowledge base:** deployment & configuration, research, gotchas,
+  and open items live in [docs/](docs/README.md) — start there before
+  changing how these sites deploy or how their links work.
 
 ---
 

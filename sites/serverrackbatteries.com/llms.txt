@@ -1,0 +1,18 @@
+# Server Rack Batteries
+
+> This site compares manufacturer-listed prices for server rack batteries. It divides the listed price by rated energy capacity to calculate price per watt-hour and per kilowatt-hour. It does not perform hands-on testing. Some outbound links may earn an affiliate commission.
+
+## Price data and methodology
+
+- [Server rack battery price tracker](https://serverrackbatteries.com/): Compare current listings and rated capacities.
+- [About and method](https://serverrackbatteries.com/about/): See the sources, formula and affiliate disclosure.
+- [Server rack battery price per kilowatt-hour](https://serverrackbatteries.com/server-rack-battery-price-per-kwh/): See what the ranking measures and why it uses rated energy.
+
+## Buyer's guides
+
+- [What is a server rack battery?](https://serverrackbatteries.com/what-is-a-server-rack-battery/): Understand rack modules and the parts of a battery bank.
+- [How many server rack batteries do you need?](https://serverrackbatteries.com/how-many-server-rack-batteries/): Match the size of a bank to your load and target runtime.
+- [Server rack battery inverter compatibility](https://serverrackbatteries.com/inverter-compatibility/): Check voltage and communication requirements for an inverter.
+- [Server rack battery setup guide](https://serverrackbatteries.com/server-rack-battery-setup-guide/): Review addresses, communication cables, busbars and first power-up.
+- [Heated server rack batteries](https://serverrackbatteries.com/rack-battery-winter-heating-guide/): Compare self-heating and cold-charge protection.
+- [UL listings for server rack batteries](https://serverrackbatteries.com/server-rack-battery-ul-listing/): Distinguish unit certification, system listing and test methods. Confirm exact models with the authority having jurisdiction.

@@ -1,15 +1,15 @@
 {
-  "fetched_at": "2026-11-29T09:29:37Z",
-  "total_kept": 471,
+  "fetched_at": "2026-12-13T19:51:26Z",
+  "total_kept": 468,
   "stores": [
     {
       "store": "EcoFlow",
       "base_url": "https://ecoflow.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 318,
-      "kept": 65,
-      "skipped_irrelevant": 218,
+      "raw_products": 311,
+      "kept": 63,
+      "skipped_irrelevant": 213,
       "skipped_refurb": 29,
       "skipped_unparsed": 8,
       "dropped_guard": 2,
@@ -41,14 +41,18 @@
       "base_url": "https://checkout.bluettipower.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 437,
-      "kept": 169,
-      "skipped_irrelevant": 189,
+      "raw_products": 446,
+      "kept": 170,
+      "skipped_irrelevant": 193,
       "skipped_refurb": 0,
-      "skipped_unparsed": 88,
+      "skipped_unparsed": 92,
       "dropped_guard": 5,
       "errors": [],
       "unparsed_samples": [
+        "Elite 200 mini + 500W :: no Wh/Ah capacity parsed",
+        "Elite 200 mini + 350W :: no Wh/Ah capacity parsed",
+        "Elite 200 mini + 2 \u00d7 200W :: no Wh/Ah capacity parsed",
+        "Elite 200 mini + 200W :: no Wh/Ah capacity parsed",
         "Apex 200 + 200W :: no Wh/Ah capacity parsed",
         "Apex 200 + 2 x 200W :: no Wh/Ah capacity parsed",
         "Apex 200 + B300K + 2 x 200W :: no Wh/Ah capacity parsed",
@@ -64,11 +68,7 @@
         "Elite 30 mini + 100W :: no Wh/Ah capacity parsed",
         "Elite 30 mini + 60W :: no Wh/Ah capacity parsed",
         "Apex 300 + B500K + Foldable Trolley 2 :: no Wh/Ah capacity parsed",
-        "Elite 100 mini + 200W :: no Wh/Ah capacity parsed",
-        "Elite 100 mini + 350W :: no Wh/Ah capacity parsed",
-        "Elite 100 mini + 100W :: no Wh/Ah capacity parsed",
-        "BLUETTI Elite 200 V2+2*200W Solar :: no Wh/Ah capacity parsed",
-        "B70 Modular Battery Pack :: no Wh/Ah capacity parsed"
+        "Elite 100 mini + 200W :: no Wh/Ah capacity parsed"
       ],
       "guard_samples": [
         "BLUETTI EP900 + 4*B500 Home Battery Backup :: wh=19840.0 price=17298.0 ppw=0.872 via explicit-wh-variant-bundle-sum",
@@ -83,16 +83,16 @@
       "base_url": "https://www.jackery.com",
       "enabled": true,
       "pages": 1,
-      "raw_products": 177,
-      "kept": 58,
+      "raw_products": 174,
+      "kept": 55,
       "skipped_irrelevant": 77,
       "skipped_refurb": 27,
       "skipped_unparsed": 19,
       "dropped_guard": 0,
       "errors": [],
       "unparsed_samples": [
-        "2-year Extended Warranty Fee for Explorer 5000 Plus -gift :: no Wh/Ah capacity parsed",
         "2-year Extended Warranty Fee for HomePower 3600 Plus-gift :: no Wh/Ah capacity parsed",
+        "2-year Extended Warranty Fee for Explorer 5000 Plus -gift :: no Wh/Ah capacity parsed",
         "Jackery HomePower  1000 Plus v2 Red Cross Edition :: no Wh/Ah capacity parsed",
         "Explorer 5000 Plus Series :: no Wh/Ah capacity parsed",
         "Solar Generator 240 v2 Series :: no Wh/Ah capacity parsed",
@@ -125,9 +125,9 @@
       "base_url": "https://www.litime.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 251,
-      "kept": 99,
-      "skipped_irrelevant": 80,
+      "raw_products": 254,
+      "kept": 98,
+      "skipped_irrelevant": 83,
       "skipped_refurb": 85,
       "skipped_unparsed": 2,
       "dropped_guard": 0,
@@ -143,8 +143,8 @@
       "base_url": "https://www.eco-worthy.com",
       "enabled": true,
       "pages": 1,
-      "raw_products": 53,
-      "kept": 12,
+      "raw_products": 54,
+      "kept": 13,
       "skipped_irrelevant": 38,
       "skipped_refurb": 0,
       "skipped_unparsed": 2,
@@ -155,8 +155,8 @@
         "ECO-WORTHY RACK6 V2.1 I 6-Layer Rack With 600A Busbar| For Server Rack Battery All Versions :: no Wh/Ah capacity parsed"
       ],
       "guard_samples": [
-        "ECO-WORTHY WALLBANK S100 48V 100AH Wall-Mount Lithium Battery| Bluetooth & WiFi | 10 Years Warranty :: wh=5120.0 price=69.99 ppw=0.014 via v-times-ah",
-        "ECO-WORTHY Cubix100 48V 600AH (6Pack 48V 100AH) Lithium Lifepo4 Battery With RACK6 V3 Server Rack Battery Cabinet :: wh=184320.0 price=5299.0 ppw=0.029 via v-times-ah"
+        "ECO-WORTHY WALLBANK S100 48V 100AH Wall-Mount Lithium Battery| Bluetooth & WiFi | 10 Years Warranty :: wh=5120.0 price=69.0 ppw=0.013 via v-times-ah",
+        "ECO-WORTHY Cubix100 48V 600AH (6Pack 48V 100AH) Lithium Lifepo4 Battery With RACK6 V3 Server Rack Battery Cabinet :: wh=184320.0 price=5599.0 ppw=0.03 via v-times-ah"
       ]
     },
     {
@@ -164,12 +164,12 @@
       "base_url": "https://www.renogy.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 272,
+      "raw_products": 262,
       "kept": 58,
-      "skipped_irrelevant": 225,
-      "skipped_refurb": 16,
+      "skipped_irrelevant": 212,
+      "skipped_refurb": 18,
       "skipped_unparsed": 3,
-      "dropped_guard": 2,
+      "dropped_guard": 3,
       "errors": [],
       "unparsed_samples": [
         "220W Portable Solar Panel with Universal 5-in-1 Compatibility  Connector Cable to Power Station :: no Wh/Ah capacity parsed",
@@ -177,6 +177,7 @@
         "Package Bag for Renogy Portable Power Station 200 :: no Wh/Ah capacity parsed"
       ],
       "guard_samples": [
+        "\u3010Back Order 12/20\u30112-in-1 Smart PowerMax 1280Wh DC Portable Power Station & 12V 100Ah LiFePO4 Battery :: wh=1280.0 price=49.99 ppw=0.039 via explicit-wh",
         "Renogy Mounting Brackets for 12V 100Ah Pro LiFePO4 Batteries (Set of 4) :: wh=1280.0 price=12.99 ppw=0.01 via v-times-ah",
         "Renogy Mounting Brackets for 12V 200Ah Pro LiFePO4 Batteries (Set of 4) :: wh=2560.0 price=14.99 ppw=0.006 via v-times-ah"
       ]
@@ -186,9 +187,9 @@
       "base_url": "https://www.sungoldpower.com",
       "enabled": true,
       "pages": 1,
-      "raw_products": 135,
+      "raw_products": 133,
       "kept": 23,
-      "skipped_irrelevant": 112,
+      "skipped_irrelevant": 110,
       "skipped_refurb": 0,
       "skipped_unparsed": 1,
       "dropped_guard": 0,
