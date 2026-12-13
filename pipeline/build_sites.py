@@ -785,7 +785,9 @@ def fmt(s, ctx):
         return s
 
 def guide_cards(site, extra=()):
-    gs = list(GUIDES.get(site["domain"], [])) + list(extra)
+    # "card": False keeps templated pages (the runtime matrix) off the
+    # homepage list; they are reached through their hub page instead.
+    gs = [g for g in list(GUIDES.get(site["domain"], [])) + list(extra) if g.get("card", True)]
     if not gs:
         return ""
     lis = "".join(f'<li><a href="/{g["slug"]}/">{esc(g["h1"])}</a><p>{esc(g["blurb"])}</p></li>' for g in gs)
