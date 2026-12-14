@@ -40,3 +40,5 @@
 2026-12-13 23:25 CST [Codex] 48V price guide — Explained price per watt-hour in the introduction and preserved the ranking table.
 
 2026-12-14 00:44 CST [Codex] 48V comparison — enabled keyboard sorting and announced direction on the price-per-watt-hour table.
+
+2026-12-14 00:55 CST [Codex] 12V homepage — enabled desktop keyboard sorting and announced sort direction.
