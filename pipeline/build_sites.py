@@ -1782,6 +1782,7 @@ def gen_alt_guides(site, pool, date_str, brand_hubs):
                     f"Its cheapest model, the {esc(bcheap['title'])}, is "
                     f"${bfloor:.3f}/Wh at {money(bcheap['price'])}"
                 )
+                + (" (not listed as available at the last check)" if bcheap.get("available") is False else "")
                 + f"; the floor everywhere else is ${ppw(acheap):.3f}/Wh.</p>")
         elif bfloor > pool_floor * 1.02:
             why.append(

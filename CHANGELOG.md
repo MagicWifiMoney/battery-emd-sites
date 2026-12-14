@@ -48,3 +48,5 @@
 2026-12-14 01:51 CST [Codex] alternatives guides — clarified lowest cost per watt-hour in 20 guides and FAQ entries while preserving price data and ranking.
 
 2026-12-14 02:39 CST [Codex] 48V homepage — enabled keyboard sorting and accessible sort announcements while preserving the complete table and other pages.
+
+2026-12-14 14:45 CST [Codex] 12V comparison — disclose when the lowest-price offer was not listed as available in the last catalog snapshot.
