@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-14T01:54:19Z",
+  "fetched_at": "2026-12-14T06:47:25Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3857,23 +3857,6 @@
       "wh_method": "body-wh-before-capacity-label"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Classic Portable Power Station (1024Wh) \u2014 DELTA 3 Classic + 20W Charger",
-      "type": "station",
-      "wh": 1024,
-      "voltage": null,
-      "ah": null,
-      "price": 499.0,
-      "compare_at": 749.0,
-      "available": true,
-      "price_per_wh": 0.487,
-      "url": "https://ecoflow.com/products/delta-3-classic-portable-power-station",
-      "variant_id": 55808520650825,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
       "brand": "Jackery",
       "title": "Jackery HomePower 3000",
       "type": "station",
@@ -4158,6 +4141,23 @@
       "price_per_wh": 0.516,
       "url": "https://ecoflow.com/products/trail-series",
       "variant_id": 54553979682889,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Classic Portable Power Station (1024Wh) \u2014 DELTA 3 Classic (1024Wh)",
+      "type": "station",
+      "wh": 1024,
+      "voltage": null,
+      "ah": null,
+      "price": 529.0,
+      "compare_at": 599.0,
+      "available": true,
+      "price_per_wh": 0.517,
+      "url": "https://ecoflow.com/products/delta-3-classic-portable-power-station",
+      "variant_id": 54691871227977,
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "explicit-wh"
