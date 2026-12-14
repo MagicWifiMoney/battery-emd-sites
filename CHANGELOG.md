@@ -42,3 +42,5 @@
 2026-12-14 00:44 CST [Codex] 48V comparison — enabled keyboard sorting and announced direction on the price-per-watt-hour table.
 
 2026-12-14 00:55 CST [Codex] 12V homepage — enabled desktop keyboard sorting and announced sort direction.
+
+2026-12-14 00:59 CST [Codex] 24V and server-rack homepages — enabled desktop keyboard sorting with announced sort direction.

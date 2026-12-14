@@ -683,6 +683,8 @@ def page(site, path, title, desc, body, extra_head=""):
     keyboard_sort = (site["domain"], path) in {
         ("48vlifepo4battery.com", "/price-per-watt-hour/"),
         ("12vlifepo4battery.com", "/"),
+        ("24vlifepo4battery.com", "/"),
+        ("serverrackbatteries.com", "/"),
     }
     if keyboard_sort:
         extra_head += ('<style>#t .sort-button{font:inherit;color:inherit;text-align:inherit;'
