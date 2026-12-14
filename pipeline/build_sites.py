@@ -250,6 +250,24 @@ JS = """
 </script>
 """
 
+KEYBOARD_SORT = """
+<script>
+document.querySelectorAll('#t th[data-k]').forEach(function(header) {
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'sort-button';
+  button.textContent = header.textContent;
+  header.replaceChildren(button);
+  header.addEventListener('click', function() {
+    header.parentElement.querySelectorAll('[aria-sort]').forEach(function(column) {
+      column.removeAttribute('aria-sort');
+    });
+    header.setAttribute('aria-sort', header.dataset.d === 'a' ? 'ascending' : 'descending');
+  });
+});
+</script>
+"""
+
 def esc(s): return html.escape(str(s), quote=True)
 
 # ---------- affiliate links ----------
@@ -662,6 +680,11 @@ LLMS_CONFIG = {
 LLMS_REGISTRY = {}
 
 def page(site, path, title, desc, body, extra_head=""):
+    keyboard_sort = site["domain"] == "48vlifepo4battery.com" and path == "/price-per-watt-hour/"
+    if keyboard_sort:
+        extra_head += ('<style>#t .sort-button{font:inherit;color:inherit;text-align:inherit;'
+                       'background:none;border:0;padding:0;cursor:pointer}'
+                       '#t .sort-button:focus-visible{outline:2px solid currentColor;outline-offset:3px}</style>')
     if site["domain"] in OG_DOMAINS:
         LLMS_REGISTRY.setdefault(site["domain"], []).append((path, title, desc))
     og = ""
@@ -709,7 +732,7 @@ def page(site, path, title, desc, body, extra_head=""):
 <p>Some outbound links on this site are affiliate links. If you buy through them we may earn a commission at no extra cost to you. Prices shown come from the makers' stores, not from affiliate feeds. As an Amazon Associate I earn from qualifying purchases.</p></div>
 <div><h4>Sister trackers</h4><div class="sisters">{sisters}</div></div>
 </div></footer>
-{JS}
+{JS}{KEYBOARD_SORT if keyboard_sort else ""}
 </body>
 </html>"""
 

@@ -38,3 +38,5 @@
 2026-12-13 19:37 CST [codex] battery guide copy — label full bundle offers on three alternatives guides and preserve prices and destinations.
 
 2026-12-13 23:25 CST [Codex] 48V price guide — Explained price per watt-hour in the introduction and preserved the ranking table.
+
+2026-12-14 00:44 CST [Codex] 48V comparison — enabled keyboard sorting and announced direction on the price-per-watt-hour table.
