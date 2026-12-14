@@ -216,7 +216,7 @@ GUIDES = {
         "desc": "Why $/Wh beats sticker price and amp-hours when comparing batteries — the method behind every table on this site, with worked examples from live listings.",
         "h1": "Price per Watt-Hour, Explained with Live Numbers",
         "blurb": "The method behind every ranking on this site: why a $449 battery can be cheaper than a $300 one.",
-        "lede": "Nobody searches for 'price per watt hour' — the phrase measures near zero volume, and this page exists anyway, because <b>$/Wh is the method behind every table on this site</b>. Sticker prices can't be compared across battery sizes; amp-hours can't be compared across voltages. Price per watt-hour fixes both. Right now, across {n} tracked 48V models, stored energy runs from <b>${minppw}/Wh to ${maxppw}/Wh</b> — a spread most shoppers never see because no maker publishes it against its competitors.",
+        "lede": "Compare battery prices by dividing the listed price by the rated watt-hours. <b>Price per watt-hour ($/Wh)</b> puts packs of different sizes on the same scale. Across {n} tracked 48V listings, the listed prices currently range from <b>${minppw}/Wh to ${maxppw}/Wh</b>.",
         "filter": "top15",
         "ctx_filter": "all",
         "stats": False,
