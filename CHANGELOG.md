@@ -36,3 +36,5 @@
 2026-12-13 01:20 CST [Claude Code] 12V runtime pages — Added /how-long-will-a-12v-lifepo4-battery-run/ hub plus 23 templated "how long will a 12V 100/200/314Ah battery run a <load>" pages (fridge, CPAP, Starlink Mini, laptop, diesel heater, LED lights, 30lb trolling motor, ham radio) in pipeline/content_runtime_matrix.py, same 85%-usable method as the calculator; matrix pages stay off the homepage list ("card": False); renders on the next refresh build.
 2026-12-13 18:07 CST [Codex] comparison FAQ — separate brand and alternative counts and describe title mentions accurately.
 2026-12-13 19:37 CST [codex] battery guide copy — label full bundle offers on three alternatives guides and preserve prices and destinations.
+
+2026-12-13 23:25 CST [Codex] 48V price guide — Explained price per watt-hour in the introduction and preserved the ranking table.
