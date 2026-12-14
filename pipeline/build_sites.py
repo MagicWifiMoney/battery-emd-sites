@@ -682,6 +682,7 @@ LLMS_REGISTRY = {}
 def page(site, path, title, desc, body, extra_head=""):
     keyboard_sort = (site["domain"], path) in {
         ("48vlifepo4battery.com", "/price-per-watt-hour/"),
+        ("48vlifepo4battery.com", "/"),
         ("12vlifepo4battery.com", "/"),
         ("24vlifepo4battery.com", "/"),
         ("serverrackbatteries.com", "/"),
