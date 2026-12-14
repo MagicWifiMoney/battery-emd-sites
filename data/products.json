@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-12-14T06:47:25Z",
+  "fetched_at": "2026-12-14T07:56:08Z",
   "stores": [
     {
       "store": "EcoFlow",
       "enabled": true,
-      "kept": 63
+      "kept": 64
     },
     {
       "store": "EcoFlow US (duplicate)",
@@ -4137,7 +4137,7 @@
       "ah": null,
       "price": 99.0,
       "compare_at": null,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.516,
       "url": "https://ecoflow.com/products/trail-series",
       "variant_id": 54553979682889,
@@ -4518,6 +4518,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "body-mode-wh"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "Gift-TRAIL Series DC Portable Power Station \u2014 TRAIL 300 DC\uff08288Wh\uff09",
+      "type": "station",
+      "wh": 288,
+      "voltage": null,
+      "ah": null,
+      "price": 159.0,
+      "compare_at": 250.0,
+      "available": false,
+      "price_per_wh": 0.552,
+      "url": "https://ecoflow.com/products/gift-trail-series-dc-portable-power-station",
+      "variant_id": 68191869141065,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "explicit-wh"
     },
     {
       "brand": "BLUETTI",
@@ -7333,7 +7350,7 @@
       "ah": null,
       "price": 129.99,
       "compare_at": 129.99,
-      "available": true,
+      "available": false,
       "price_per_wh": 1.016,
       "url": "https://www.bluettipower.com/products/elite-10-mini-portable-power-station",
       "variant_id": 47915127439579,
@@ -7894,7 +7911,7 @@
       "ah": null,
       "price": 239.0,
       "compare_at": 239.0,
-      "available": true,
+      "available": false,
       "price_per_wh": 1.867,
       "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-grey",
       "variant_id": 47917122617563,
@@ -7962,7 +7979,7 @@
       "ah": null,
       "price": 368.0,
       "compare_at": 368.0,
-      "available": true,
+      "available": false,
       "price_per_wh": 2.875,
       "url": "https://www.bluettipower.com/products/elite-10-sp100l-pv",
       "variant_id": 47917131006171,
