@@ -44,3 +44,5 @@
 2026-12-14 00:55 CST [Codex] 12V homepage — enabled desktop keyboard sorting and announced sort direction.
 
 2026-12-14 00:59 CST [Codex] 24V and server-rack homepages — enabled desktop keyboard sorting with announced sort direction.
+
+2026-12-14 01:51 CST [Codex] alternatives guides — clarified lowest cost per watt-hour in 20 guides and FAQ entries while preserving price data and ranking.

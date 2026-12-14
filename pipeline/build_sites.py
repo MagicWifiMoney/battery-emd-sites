@@ -1869,7 +1869,7 @@ def gen_alt_guides(site, pool, date_str, brand_hubs):
                        f"specific model above beats the {esc(brand)} model you were "
                        f"about to buy.")
         faqs = [
-            (f"What is the cheapest alternative to {brand}?",
+            (f"Which alternative to {brand} costs the least per watt-hour?",
              f"The {esc(acheap['title'])} from {esc(acheap['brand'])}, at "
              f"{money(acheap['price'])} &mdash; ${ppw(acheap):.3f}/Wh, the lowest $/Wh "
              f"in this tracker outside {esc(brand)}. Prices refresh several times a day."),
@@ -1908,7 +1908,7 @@ def gen_alt_guides(site, pool, date_str, brand_hubs):
                 ("The alternatives, brand by brand", bb),
                 (f"Who should stick with {brand}", [stick_html]),
                 ("The short answer",
-                 [f"<p>The cheapest tracked alternative today is the "
+                 [f"<p>The tracked alternative with the lowest cost per watt-hour is the "
                   f"{esc(acheap['title'])} at {money(acheap['price'])} &mdash; "
                   f"<b>${ppw(acheap):.3f}/Wh</b>. The full floor ranking lives on the "
                   f"<a href=\"/{cheapest_slug}/\">cheapest {esc(phrase)} page</a>"
