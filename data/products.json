@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-14T07:56:08Z",
+  "fetched_at": "2026-12-14T12:32:45Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -34,7 +34,7 @@
     {
       "store": "Eco-Worthy",
       "enabled": true,
-      "kept": 13
+      "kept": 12
     },
     {
       "store": "Renogy",
@@ -659,23 +659,6 @@
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "variant-ah-x-title-v"
-    },
-    {
-      "brand": "Eco-Worthy",
-      "title": "ECO-WORTHY 24V 100Ah Metal Case LiFePO4 Lithium Battery Bluetooth Low-Temp Protection",
-      "type": "bare-battery",
-      "wh": 2560,
-      "voltage": 25.6,
-      "ah": 100.0,
-      "price": 519.0,
-      "compare_at": 599.0,
-      "available": true,
-      "price_per_wh": 0.203,
-      "url": "https://www.eco-worthy.com/products/lifepo4-24v-100ah-lithium-iron-phosphate-battery",
-      "variant_id": 44121077711097,
-      "source_store": "https://www.eco-worthy.com",
-      "image": null,
-      "wh_method": "v-times-ah"
     },
     {
       "brand": "LiTime",
@@ -3219,7 +3202,7 @@
       "ah": null,
       "price": 799.0,
       "compare_at": 899.0,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.398,
       "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station",
       "variant_id": 51070774477019,
@@ -4521,14 +4504,14 @@
     },
     {
       "brand": "EcoFlow",
-      "title": "Gift-TRAIL Series DC Portable Power Station \u2014 TRAIL 300 DC\uff08288Wh\uff09",
+      "title": "Gift-TRAIL Series DC Portable Power Station \u2014 (Free Gift) TRAIL 300 DC\uff08288Wh\uff09",
       "type": "station",
       "wh": 288,
       "voltage": null,
       "ah": null,
       "price": 159.0,
       "compare_at": 250.0,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.552,
       "url": "https://ecoflow.com/products/gift-trail-series-dc-portable-power-station",
       "variant_id": 68191869141065,
