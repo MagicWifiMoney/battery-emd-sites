@@ -1735,22 +1735,37 @@ def gen_alt_guides(site, pool, date_str, brand_hubs):
         heated_b, bt_b = _feat_n(brows, _HEAT_WORDS), _feat_n(brows, ("bluetooth",))
         heated_alt = _feat_n(alt, _HEAT_WORDS)
         bt_alt = _feat_n(alt, ("bluetooth",))
+        # The selected row is the lowest price per Wh. A maker's explicit
+        # "4 X" listing prefix identifies a bundle, so label its full price.
+        bundle = re.match(r"^([2-9]|[1-9][0-9]+)\s*[x×]\s+", bcheap["title"], re.IGNORECASE)
         why = []
         if bmed > pool_med * 1.02:
             why.append(
                 f"<p><b>Price.</b> {esc(brand)}'s median in this tracker is "
                 f"<b>${bmed:.3f}/Wh</b> across {len(brows)} tracked models, "
                 f"{(bmed / pool_med - 1) * 100:.0f}% above the {esc(phrase)} median of "
-                f"${pool_med:.3f}/Wh. Its cheapest model, the {esc(bcheap['title'])}, is "
-                f"${bfloor:.3f}/Wh at {money(bcheap['price'])}; the floor everywhere else "
-                f"is ${ppw(acheap):.3f}/Wh.</p>")
+                f"${pool_med:.3f}/Wh. "
+                + (
+                    f"Its lowest tracked cost per watt-hour comes from a "
+                    f"{bundle[1]}-battery bundle ({esc(bcheap['title'])}) at "
+                    f"${bfloor:.3f}/Wh and {money(bcheap['price'])} for the full bundle"
+                    if bundle else
+                    f"Its cheapest model, the {esc(bcheap['title'])}, is "
+                    f"${bfloor:.3f}/Wh at {money(bcheap['price'])}"
+                )
+                + f"; the floor everywhere else is ${ppw(acheap):.3f}/Wh.</p>")
         elif bfloor > pool_floor * 1.02:
             why.append(
                 f"<p><b>Price at the bottom end.</b> {esc(brand)}'s typical model is fairly "
                 f"priced (median ${bmed:.3f}/Wh against a site median of ${pool_med:.3f}/Wh), "
-                f"but its cheapest model is ${bfloor:.3f}/Wh while the site floor is "
-                f"${pool_floor:.3f}/Wh &mdash; a {(bfloor / pool_floor - 1) * 100:.0f}% premium "
-                f"for the same stored energy if the cheapest model is all you need.</p>")
+                + (
+                    f"but its lowest tracked cost per watt-hour comes from a "
+                    f"{bundle[1]}-battery bundle ({esc(bcheap['title'])}) at ${bfloor:.3f}/Wh"
+                    if bundle else f"but its cheapest model is ${bfloor:.3f}/Wh"
+                )
+                + f" while the site floor is ${pool_floor:.3f}/Wh &mdash; "
+                + f"a {(bfloor / pool_floor - 1) * 100:.0f}% premium for the same stored energy"
+                + (".</p>" if bundle else " if the cheapest model is all you need.</p>"))
         if heated_b == 0 and heated_all:
             why.append(
                 f"<p><b>Cold-weather charging.</b> No self-heating model appears in "
