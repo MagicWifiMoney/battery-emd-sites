@@ -1733,6 +1733,8 @@ def gen_alt_guides(site, pool, date_str, brand_hubs):
         bfloor, bmed = min(bppws), statistics.median(bppws)
         bcheap, acheap = brows[0], alt[0]
         heated_b, bt_b = _feat_n(brows, _HEAT_WORDS), _feat_n(brows, ("bluetooth",))
+        heated_alt = _feat_n(alt, _HEAT_WORDS)
+        bt_alt = _feat_n(alt, ("bluetooth",))
         why = []
         if bmed > pool_med * 1.02:
             why.append(
@@ -1829,12 +1831,11 @@ def gen_alt_guides(site, pool, date_str, brand_hubs):
              f"{money(acheap['price'])} &mdash; ${ppw(acheap):.3f}/Wh, the lowest $/Wh "
              f"in this tracker outside {esc(brand)}. Prices refresh several times a day."),
             (f"Is {brand} good value?", value_a),
-            (f"Which {brand} alternatives have self-heating or Bluetooth?",
-             f"{heated_all} tracked alternatives list self-heating and {bt_all} list "
-             f"Bluetooth across this page's table &mdash; the product names call both "
-             f"out where a maker offers them. {esc(brand)} itself tracks "
-             f"{heated_b} self-heating and {bt_b} Bluetooth model"
-             f"{'s' if bt_b != 1 else ''} here."),
+            (f"How often do {brand} alternatives mention self-heating or Bluetooth?",
+             f"Among the tracked alternatives, {heated_alt} mention self-heating and "
+             f"{bt_alt} mention Bluetooth in their product titles. Among {esc(brand)}'s "
+             f"own listings here, {heated_b} mention self-heating and {bt_b} mention "
+             f"Bluetooth in their titles. A title can omit features a model offers."),
         ]
         slug = f"{brand_slug(brand)}-alternatives"
         brand_link = (
