@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-14T19:51:45Z",
+  "fetched_at": "2026-12-15T00:47:04Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -4511,7 +4511,7 @@
       "ah": null,
       "price": 159.0,
       "compare_at": 250.0,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.552,
       "url": "https://ecoflow.com/products/gift-trail-series-dc-portable-power-station",
       "variant_id": 68191869141065,
