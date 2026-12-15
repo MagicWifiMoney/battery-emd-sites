@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiFePO4 Battery Charger: Which Type You Need and How to Size It</title>
+<meta name="description" content="What makes a charger safe for a LiFePO4 battery: the voltage settings for 12V, 24V and 48V, how many amps to buy, and when a DC-DC, solar or lead-acid charger works.">
+<link rel="canonical" href="https://12vlifepo4battery.com/lifepo4-battery-charger/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LiFePO4 Battery Charger: Which Type You Need and How to Size It">
+<meta property="og:description" content="What makes a charger safe for a LiFePO4 battery: the voltage settings for 12V, 24V and 48V, how many amps to buy, and when a DC-DC, solar or lead-acid charger works.">
+<meta property="og:url" content="https://12vlifepo4battery.com/lifepo4-battery-charger/">
+<meta property="og:site_name" content="12V LiFePO4 Battery">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28'%3E%3Crect width='44' height='28' rx='7' fill='%232563eb'/%3E%3Cpath d='M23 5 14 16h6l-2 7 9-11h-6z' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';src:url('/fonts/inter-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/fonts/spacegrotesk-var.woff2') format('woff2');font-weight:300 700;font-display:swap}
+:root{--ink:#131e29;--ink2:#2c3e50;--mut:#5b6b7a;--line:#dde5ec;--acc:#0b6e4f;--accs:#0b6e4f;--accsoft:#e6f4ee;--hero2:#0b2e23;--bg:#f4f7f9;--warn:#8a5a00;--warnbg:#fff4d6;--good:#0b6e4f;--bad:#b03a2e;--sh:0 1px 3px rgba(16,32,48,.07),0 4px 14px rgba(16,32,48,.05);--disp:'Space Grotesk','Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:15.5px/1.6 'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(16,32,48,.03)}
+header.site .in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{flex:none;display:block}
+.brand b{color:var(--accs)}
+header.site nav{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}
+header.site nav::-webkit-scrollbar{display:none}
+header.site nav a{color:var(--ink2);text-decoration:none;margin-left:4px;font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:999px;white-space:nowrap}
+header.site nav a:hover{background:var(--accsoft);color:var(--accs)}
+main{max-width:1120px;margin:0 auto;padding:22px 18px 12px}
+h1{font-family:var(--disp);font-size:29px;line-height:1.15;letter-spacing:-.015em;margin:6px 0 10px}
+h2{font-family:var(--disp);font-size:21px;letter-spacing:-.01em;margin:32px 0 10px}
+h3{font-size:16px;margin:16px 0 6px}
+a{color:var(--accs)}
+.lede{font-size:16.5px;line-height:1.6;color:var(--ink2);max-width:74ch}
+.lede b{color:var(--ink)}
+.updated{font-size:13.5px;color:var(--mut);margin:2px 0 10px}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:34px 34px 28px;margin:6px 0 20px;color:#fff;background:radial-gradient(560px 300px at 88% -10%,var(--acc) 0%,rgba(0,0,0,0) 55%),linear-gradient(128deg,#0c1622 30%,var(--hero2) 115%);box-shadow:var(--sh)}
+.hero h1{color:#fff;font-size:36px;margin:10px 0 10px;max-width:22ch}
+.hero .lede{color:rgba(235,242,248,.88)}
+.hero .lede b{color:#fff}
+.kick{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#eaf2f8;font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.kick i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.25);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:10px 16px;min-width:148px}
+.chip b{display:block;font-family:var(--disp);font-size:21px;letter-spacing:-.01em;color:#fff}
+.chip span{font-size:12px;color:rgba(235,242,248,.66)}
+.disclosure{background:var(--accsoft);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:11px 14px;font-size:13.5px;margin:14px 0;color:var(--ink2)}
+#stale{display:none;background:var(--warnbg);color:var(--warn);border:1px solid #ecd28f;border-radius:12px;padding:10px 14px;font-size:14px;margin:10px 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.stat{border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:12px;padding:11px 15px;min-width:150px;background:#fff;box-shadow:var(--sh)}
+.stat b{display:block;font-family:var(--disp);font-size:20px;letter-spacing:-.01em;color:var(--ink)}
+.stat span{font-size:12.5px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;box-shadow:var(--sh);transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px)}
+.card h3{margin:0 0 4px;font-family:var(--disp);font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--accs)}
+.card p{margin:4px 0;font-size:13.5px;color:var(--ink2)}
+.card .big{font-family:var(--disp);font-size:19px;font-weight:700;color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);margin:12px 0;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{background:#101c28;color:#e8eef4;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;cursor:pointer;user-select:none;border-bottom:none}
+thead th:hover{color:#fff;background:#18293c}
+tbody tr{transition:background .1s ease}
+tbody tr:hover{background:#f2f7fa}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.best td{background:var(--accsoft)}
+tbody tr.best td:first-child{box-shadow:inset 4px 0 0 var(--acc)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td a{color:var(--ink);text-decoration:none;font-weight:600}
+td a:hover{color:var(--accs);text-decoration:underline}
+.ppw{display:inline-block;background:var(--accsoft);color:var(--accs);font-weight:700;padding:2.5px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.best .ppw{background:#fff}
+.besttag{display:inline-block;background:var(--acc);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2.5px 8px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.was{color:var(--mut);text-decoration:line-through;font-size:12px}
+.oos{color:var(--bad);font-size:12px;font-weight:600}
+a.buy{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:7px 15px;border-radius:999px;font-family:var(--disp);font-size:13.5px;font-weight:600;white-space:nowrap;box-shadow:var(--sh)}
+a.buy:hover{filter:brightness(.93);color:#fff;text-decoration:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.controls input,.controls select{padding:10px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.controls input{flex:1;min-width:200px}
+.controls input:focus,.controls select:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.faq h3{font-family:var(--disp);font-weight:600;font-size:16.5px;margin:16px 0 2px}
+.faq p{margin:2px 0 8px;max-width:76ch;color:var(--ink2)}
+ul.links{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+ul.links li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;box-shadow:var(--sh);transition:transform .15s ease}
+ul.links li:hover{transform:translateY(-2px)}
+ul.links a{font-family:var(--disp);font-weight:600;font-size:15.5px;color:var(--ink);text-decoration:none}
+ul.links a::after{content:'\2192';margin-left:.32em;color:var(--acc)}
+ul.links a:hover{color:var(--accs)}
+ul.links p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+.trendcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);background:#fff;max-width:560px}
+.trendcard p{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.tdown{color:var(--good);font-weight:700}
+.tup{color:var(--bad);font-weight:700}
+.alertbox{border:1.5px solid var(--acc);border-radius:14px;padding:18px 20px;margin:28px 0;background:var(--accsoft);max-width:74ch}
+.alertbox h2{margin:0 0 6px;font-size:19px}
+.alertbox p{margin:4px 0;color:var(--ink2)}
+.alertform{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.alertform input[type=email]{flex:1;min-width:220px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.alertform input[type=email]:focus{outline:2px solid var(--acc);outline-offset:1px}
+.alertform button{background:var(--acc);color:#fff;border:0;padding:11px 20px;border-radius:999px;font-family:var(--disp);font-size:14.5px;font-weight:600;cursor:pointer;box-shadow:var(--sh)}
+.alertform button:hover{filter:brightness(.93)}
+.alertbox .fine{font-size:12.5px;color:var(--mut);margin-top:10px}
+.alertbox .done{font-weight:600;color:var(--accs)}
+footer{background:#0c1622;color:#a9bccf;margin-top:44px;font-size:13.5px}
+footer .fin{max-width:1120px;margin:0 auto;padding:30px 18px 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+footer h4{font-family:var(--disp);color:#fff;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px}
+footer p{margin:0 0 8px;line-height:1.6}
+footer a{color:#d7e5f2}
+.sisters{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.sisters a{display:inline-flex;align-items:center;gap:7px;border:1px solid #263646;padding:6px 12px;border-radius:999px;color:#d7e5f2;text-decoration:none;font-weight:600}
+.sisters a:hover{border-color:#3d5a76;color:#fff}
+.sisters i{width:8px;height:8px;border-radius:50%;flex:none}
+.prose{max-width:74ch;font-size:16px;line-height:1.72;color:var(--ink2)}
+.prose h2{border-left:4px solid var(--acc);padding-left:11px;margin-left:-15px}
+.prose li{margin:5px 0}
+.prose b{color:var(--ink)}
+@media(max-width:760px){
+h1{font-size:24px}
+.hero{padding:24px 20px 20px;border-radius:16px}
+.hero h1{font-size:27px}
+.chip{flex:1 1 42%;min-width:0}
+header.site nav{max-width:52vw}
+.stat{flex:1 1 42%;min-width:0}
+.tw{overflow:visible;border:none;box-shadow:none;background:transparent}
+.tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
+.tw thead{display:none}
+.tw tr{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;padding:10px 14px;background:#fff;box-shadow:var(--sh)}
+.tw td{border:none;padding:5px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:right;white-space:normal}
+.tw td::before{content:attr(data-l);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);text-align:left;flex:none}
+.tw td:first-child{display:block;text-align:left}
+.tw td:first-child::before{display:none}
+.tw td:first-child a{font-family:var(--disp);font-size:15.5px}
+.tw td.buy-cell{display:block;text-align:left}
+.tw td.buy-cell::before{display:none}
+.tw td.buy-cell a.buy{display:block;text-align:center;padding:10px}
+.prose h2{margin-left:0}
+}
+</style>
+<style>:root{--acc:#2563eb;--accs:#1d4ed8;--accsoft:#e3ecfd;--hero2:#12275e}</style>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LiFePO4 Battery Chargers: Which One You Need", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "Quiet Coyote"}, "publisher": {"@type": "Organization", "name": "Quiet Coyote"}}</script>
+</head>
+<body>
+<header class="site"><div class="in">
+<a class="brand" href="/"><svg width="40" height="26" viewBox="0 0 44 28" aria-hidden="true"><rect x="1.6" y="4" width="35.5" height="20" rx="5.5" fill="none" stroke="#2563eb" stroke-width="3"/><rect x="39.6" y="10" width="3.4" height="8" rx="1.7" fill="#2563eb"/><path d="M20.6 6.6 13.2 15.4h4.8l-1.8 5.8 7.6-8.8h-4.9z" fill="#2563eb"/></svg><span><b>12V</b>&nbsp;LiFePO4 Battery</span></a>
+<nav><a href="/12v-100ah-lifepo4-battery/">100Ah</a><a href="/12v-200ah-lifepo4-battery/">200Ah</a><a href="/12v-314ah-lifepo4-battery/">314Ah</a><a href="/rv-batteries/">RV</a><a href="/marine-trolling-motor-batteries/">Marine</a><a href="/about/">About &amp; method</a></nav>
+</div></header>
+<main>
+<h1>LiFePO4 Battery Chargers: Which One You Need</h1><p class="lede">Any charger that holds a <b>LiFePO4 profile</b> can charge a LiFePO4 battery: about <b>14.2-14.6V absorption for a 12V pack</b> (28.4-29.2V for 24V, 56.8-58.4V for 48V), <b>no equalization or desulfation mode</b>, and a charge current inside the maker's limit. The charger you need depends on where the energy comes from, wall power, a vehicle alternator or solar panels, and the amp size depends on the battery's capacity. This page covers both, so you can buy one charger and not two.</p><div class="disclosure">Prices below come from the manufacturers' own stores and were last refreshed <span id="fetched" data-ts="2026-12-15T13:51:46Z">December 15, 2026</span>. We rank by price per watt-hour ($/Wh) - the fairest way to compare batteries of different sizes. Listings are data, not reviews: we have not hands-on tested these batteries.</div><div id="stale">These prices are more than 72 hours old, so we have hidden the numbers - click through to the maker's store for the current price.</div><p class="updated">Guide last updated December 15, 2026. The advice is reviewed when it changes; the prices and rankings on this page refresh several times a day.</p><div class="prose"><h2>The settings a LiFePO4 charger must hold</h2><table><thead><tr><th>Battery</th><th>Absorption (charge) voltage</th><th>Float</th><th>Equalization</th></tr></thead><tbody><tr><td>12V (12.8V, 4 cells)</td><td>14.2-14.6V, 14.4V typical</td><td>Off, or about 13.5V for standby use</td><td><b>Off</b></td></tr><tr><td>24V (25.6V, 8 cells)</td><td>28.4-29.2V, 28.8V typical</td><td>Off, or about 27.0V for standby use</td><td><b>Off</b></td></tr><tr><td>48V (51.2V, 16 cells)</td><td>56.8-58.4V, 57.6V typical</td><td>Off, or about 54.0V for standby use</td><td><b>Off</b></td></tr></tbody></table><p>A charger labeled "lithium" is not automatically right, because some lithium modes target other lithium chemistries with different voltages. Look for a mode that names LiFePO4 (or LFP), or one where you can set absorption and float yourself. The maker-by-maker 12V figures, with sources, are on the <a href="/12v-lifepo4-charging-guide/">12V charging guide</a>.</p><h2>Which kind of charger, by power source</h2><table><thead><tr><th>Charger type</th><th>Charges from</th><th>What to check</th></tr></thead><tbody><tr><td>AC battery charger</td><td>Wall outlet or generator</td><td>A LiFePO4 mode, the right voltage class, and amps sized to the bank</td></tr><tr><td>RV converter/charger</td><td>Shore power</td><td>A lithium or LiFePO4 setting; older units without one charge more slowly and may not fill the pack</td></tr><tr><td>Inverter/charger</td><td>Shore power or generator, through the inverter</td><td>A user-set battery profile with absorption and float voltages</td></tr><tr><td>DC-DC charger</td><td>A vehicle alternator</td><td>A LiFePO4 mode and a current rating your alternator can supply</td></tr><tr><td>Solar charge controller (MPPT)</td><td>Solar panels</td><td>A LiFePO4 profile or custom voltages, with float off or set low</td></tr></tbody></table><p><b>The alternator case is the one people get wrong.</b> LiTime's charging guide notes that an alternator's output swings between roughly 12V and 15V, which can damage a LiFePO4 battery when it is wired straight across, and it recommends a DC-DC charger with a LiFePO4 mode charging at about 0.2C. A DC-DC charger also limits the current, which protects the alternator from a lithium bank that will happily accept everything it can make.</p><h2>How many amps to buy</h2><p>Charge current is quoted as a fraction of capacity, written C. A 100Ah battery charged at 0.2C takes 20A. Most of the makers on this site allow about 0.5C on their 12V 100Ah packs, and lower rates are gentler, so the sensible range for everyday charging is roughly 0.2C to 0.5C. Your battery's spec sheet sets the ceiling.</p><table><thead><tr><th>Battery capacity</th><th>Gentle (0.2C)</th><th>Fast (0.5C)</th><th>Hours from empty at 0.2C</th></tr></thead><tbody><tr><td>50Ah</td><td class='num'>10A</td><td class='num'>25A</td><td class='num'>~5</td></tr><tr><td>100Ah</td><td class='num'>20A</td><td class='num'>50A</td><td class='num'>~5</td></tr><tr><td>200Ah</td><td class='num'>40A</td><td class='num'>100A</td><td class='num'>~5</td></tr><tr><td>314Ah</td><td class='num'>~63A</td><td class='num'>~157A</td><td class='num'>~5</td></tr></tbody></table><p>Paralleled batteries add up: two 100Ah packs in parallel are a 200Ah bank and size like one. A bank in series charges at the string's voltage, so a 24V bank built from two 12V packs needs a 24V LiFePO4 charger, as the <a href="/12v-lifepo4-series-parallel-guide/">series-parallel guide</a> explains.</p><h2>Can you use a lead-acid charger?</h2><p>Sometimes, for a while. A lead-acid charger whose charge voltage lands in the range above, with equalization and desulfation switched off, will charge a LiFePO4 pack, though older units may stop short of full. The problems are the extras: equalization and desulfation pulses push the voltage higher than LiFePO4 wants, and LiTime's guide warns a lead-acid charger should not exceed 14.6V on a 12V pack. If your charger can't turn those modes off, it is the wrong charger.</p><p>There is a second catch. If a pack's BMS has shut it off after a deep discharge, the terminals can read close to 0V, and LiTime notes that many lead-acid chargers see that as a dead battery and refuse to start. Chargers with a lithium "wake-up" or 0V function can restart a pack in that state, which is worth having if the battery will sit in storage or run flat on the water.</p><h2>Cold-weather charging</h2><p>No charger setting makes it safe to charge LiFePO4 below 0°C / 32°F. Packs with low-temperature protection block charging in the cold and resume once they warm up, and self-heating packs warm themselves from the charger first. If your battery lives in an unheated garage, boat or trailer, that feature matters more than the charger, and the <a href="/heated-batteries/">heated batteries</a> page ranks the packs that have it.</p><p class='note'>Sources, checked December 15, 2026: LiTime, "Ultimate Guide to Charging a LiFePO4 Battery" (August 25, 2025), for the DC-DC, solar-controller, lead-acid-charger and 0V wake-up guidance; the per-maker 12V settings on this site's <a href="/12v-lifepo4-charging-guide/">charging guide</a> (checked November 24, 2026). The 24V and 48V ranges are the 12V range scaled by cell count (8 and 16 cells instead of 4). Your battery's own manual overrides every figure here.</p></div><h2>Keep comparing</h2><ul class="links"><li><a href="/">All 12V LiFePO4 battery prices</a><p>The full live table, every model ranked by $/Wh.</p></li><li><a href="/12v-lifepo4-charging-guide/">Charging a 12V LiFePO4 Battery: The 14.4V Profile</a><p>The settings table, the charge-time table, and the two charger habits that shorten a lithium battery&#x27;s life.</p></li><li><a href="/12v-lifepo4-series-parallel-guide/">12V LiFePO4 in Series and Parallel: Volts Up or Amp-Hours Up</a><p>Series raises voltage, parallel raises capacity: the configuration table, the 4S ceiling, and the matching rules to check before you wire a bank.</p></li></ul><section class="faq"><h2>Frequently asked questions</h2><h3>Do LiFePO4 batteries need a special charger?</h3><p>They need a charger that holds a LiFePO4 profile: 14.2-14.6V absorption on a 12V pack, no equalization, and a current inside the maker's limit. Many chargers sold for lead-acid have a LiFePO4 mode; a charger without one can work only if its voltages fit and its equalization and desulfation modes can be switched off.</p><h3>What voltage should a 12V LiFePO4 charger be set to?</h3><p>14.4V absorption is the common middle of the 14.2-14.6V range most makers publish. Float is optional; about 13.5V is fine for standby use, or turn float off.</p><h3>What size charger do I need for a 100Ah LiFePO4 battery?</h3><p>20A (0.2C) refills it from empty in about 5 hours; up to 50A (0.5C) is allowed by most makers on their 12V 100Ah packs and takes about 2 hours. Check your battery's spec sheet for its maximum charge current.</p><h3>Can I charge a LiFePO4 battery from my car&#x27;s alternator?</h3><p>Use a DC-DC charger with a LiFePO4 mode between the alternator and the battery. Wiring the battery straight to the alternator exposes it to unregulated voltage and lets it pull more current than the alternator is built to supply.</p></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do LiFePO4 batteries need a special charger?", "acceptedAnswer": {"@type": "Answer", "text": "They need a charger that holds a LiFePO4 profile: 14.2-14.6V absorption on a 12V pack, no equalization, and a current inside the maker's limit. Many chargers sold for lead-acid have a LiFePO4 mode; a charger without one can work only if its voltages fit and its equalization and desulfation modes can be switched off."}}, {"@type": "Question", "name": "What voltage should a 12V LiFePO4 charger be set to?", "acceptedAnswer": {"@type": "Answer", "text": "14.4V absorption is the common middle of the 14.2-14.6V range most makers publish. Float is optional; about 13.5V is fine for standby use, or turn float off."}}, {"@type": "Question", "name": "What size charger do I need for a 100Ah LiFePO4 battery?", "acceptedAnswer": {"@type": "Answer", "text": "20A (0.2C) refills it from empty in about 5 hours; up to 50A (0.5C) is allowed by most makers on their 12V 100Ah packs and takes about 2 hours. Check your battery's spec sheet for its maximum charge current."}}, {"@type": "Question", "name": "Can I charge a LiFePO4 battery from my car's alternator?", "acceptedAnswer": {"@type": "Answer", "text": "Use a DC-DC charger with a LiFePO4 mode between the alternator and the battery. Wiring the battery straight to the alternator exposes it to unregulated voltage and lets it pull more current than the alternator is built to supply."}}]}</script>
+</main>
+<footer><div class="fin">
+<div><h4>12V LiFePO4 Battery</h4>
+<p><b>How prices are gathered:</b> automatically from the manufacturers' own online stores, refreshed several times a day. We compute price per watt-hour from each battery's rated capacity. We never invent ratings or discounts - a struck-through price appears only when the maker's own store lists one. Full method on the <a href="/about/">about page</a>.</p></div>
+<div><h4>Affiliate disclosure</h4>
+<p>Some outbound links on this site are affiliate links. If you buy through them we may earn a commission at no extra cost to you. Prices shown come from the makers' stores, not from affiliate feeds. As an Amazon Associate I earn from qualifying purchases.</p></div>
+<div><h4>Sister trackers</h4><div class="sisters"><a href="https://48vlifepo4battery.com/"><i style="background:#d97706"></i>48V LiFePO4 Battery prices</a><a href="https://24vlifepo4battery.com/"><i style="background:#0d9488"></i>24V LiFePO4 Battery prices</a><a href="https://serverrackbatteries.com/"><i style="background:#7c3aed"></i>Server Rack Batteries prices</a></div></div>
+</div></footer>
+
+<script>
+(function(){
+  var f=document.getElementById('fetched');
+  if(f){var age=(Date.now()-new Date(f.dataset.ts).getTime())/36e5;
+    if(age>72){document.getElementById('stale').style.display='block';
+      document.querySelectorAll('.pricedata').forEach(function(e){e.style.display='none';});
+      document.querySelectorAll('.checkonly').forEach(function(e){e.style.display='';});}}
+  var q=document.getElementById('q'), brand=document.getElementById('brandf');
+  function filt(){var s=(q?q.value:'').toLowerCase(), b=brand?brand.value:'';
+    document.querySelectorAll('tbody tr').forEach(function(r){
+      var ok=(!s||r.textContent.toLowerCase().indexOf(s)>=0)&&(!b||r.dataset.brand===b);
+      r.style.display=ok?'':'none';});}
+  if(q)q.addEventListener('input',filt); if(brand)brand.addEventListener('change',filt);
+  document.querySelectorAll('th[data-k]').forEach(function(th){
+    th.addEventListener('click',function(){
+      var tb=th.closest('table').querySelector('tbody'),k=th.dataset.k,num=th.dataset.n==='1',dir=th.dataset.d==='a'?-1:1;
+      th.dataset.d=dir===1?'a':'d';
+      var rows=[].slice.call(tb.querySelectorAll('tr'));
+      rows.sort(function(a,b){var x=a.children[k].dataset.v||a.children[k].textContent,y=b.children[k].dataset.v||b.children[k].textContent;
+        return (num?parseFloat(x)-parseFloat(y):x.localeCompare(y))*dir;});
+      rows.forEach(function(r){tb.appendChild(r);});});});
+})();
+</script>
+
+</body>
+</html>
