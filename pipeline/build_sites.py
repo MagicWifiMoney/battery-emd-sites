@@ -2135,13 +2135,15 @@ def build():
         for g in guides:
             rows = resolve_rows(g.get("filter"), pool)[:40]
             ctx = guide_ctx(resolve_rows(g.get("ctx_filter") or g.get("filter"), pool), pool, date_str)
+            editorial_only = g.get("editorial_only", False)
             parts = [f'<h1>{esc(g["h1"])}</h1>',
-                     f'<p class="lede">{fmt(g["lede"], ctx)}</p>',
-                     DISCLOSURE.format(ts=fetched, date=date_str)]
+                     f'<p class="lede">{fmt(g["lede"], ctx)}</p>']
+            if not editorial_only:
+                parts.append(DISCLOSURE.format(ts=fetched, date=date_str))
             updated_iso = g.get("updated", "2026-11-21")
-            parts.append(f'<p class="updated">Guide last updated {_long_date(updated_iso)}. '
-                         "The advice is reviewed when it changes; the prices and rankings "
-                         "on this page refresh several times a day.</p>")
+            reviewed = "" if editorial_only else (" The advice is reviewed when it changes; the prices and rankings "
+                                                     "on this page refresh several times a day.")
+            parts.append(f'<p class="updated">Guide last updated {_long_date(updated_iso)}.{reviewed}</p>')
             if rows and g.get("stats", True):
                 parts.append(stats_html(rows))
             parts.append('<div class="prose">')
@@ -2174,7 +2176,8 @@ def build():
                     parts.append(f'<div class="prose"><h2>Brand-by-brand alternatives</h2>'
                                  f'<p>Already set on a brand? See what switching costs or '
                                  f'saves, brand by brand: {alt_links}.</p></div>')
-            parts.append(f'<h2>Keep comparing</h2><ul class="links">{"".join(rel)}</ul>')
+            if not editorial_only:
+                parts.append(f'<h2>Keep comparing</h2><ul class="links">{"".join(rel)}</ul>')
             gfaqs = g.get("faqs") or site["faqs"][:3]
             parts.append(faq_html([(q, fmt(a, ctx)) for q, a in gfaqs]))
             urls.append(f'/{g["slug"]}/')
