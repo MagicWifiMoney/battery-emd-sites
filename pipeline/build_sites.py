@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-build_sites.py — render the four EMD sites from data/products.json.
+build_sites.py - render the four EMD sites from data/products.json.
 
 Sites (each standalone, no redirects, cross-linked):
-  48vlifepo4battery.com   — 48V bare + rack batteries
-  12vlifepo4battery.com   — 12V bare batteries
-  24vlifepo4battery.com   — 24V bare batteries
-  serverrackbatteries.com — server-rack batteries
+  48vlifepo4battery.com   - 48V bare + rack batteries
+  12vlifepo4battery.com   - 12V bare batteries
+  24vlifepo4battery.com   - 24V bare batteries
+  serverrackbatteries.com - server-rack batteries
 
 Playbook rules baked in (Notion AEO/GEO Playbook, Part 3):
   * All text in raw HTML (SSR static), JSON-LD, sitemap, robots allowing AI crawlers
@@ -16,7 +16,7 @@ Playbook rules baked in (Notion AEO/GEO Playbook, Part 3):
   * Focused page counts (~9-11 pages/site), no thin-page spam
 Compliance: maker-store prices only; Amazon appears only as a no-price search
 link on product pages, tagged with the Associates tag in
-config/affiliate_links.json (no Amazon prices are ever shown). Affiliate swap point: product url field —
+config/affiliate_links.json (no Amazon prices are ever shown). Affiliate swap point: product url field -
 after Awin/Impact approval the fetcher/config maps urls to network deep links.
 Freshness: prices carry the fetched_at date in copy; a JS guard hides numeric
 prices when data is >72h old and shows "Check price" instead.
@@ -59,7 +59,7 @@ def segment(p):
         v = volts(p)
         if v and v >= 44: return "48v"
         # 24V guard: a row whose voltage comes ONLY from title text (no
-        # rated voltage and no rated Ah in the feed) is not classifiable —
+        # rated voltage and no rated Ah in the feed) is not classifiable -
         # e.g. LiTime's RV conversion-kit listing, whose variants span
         # 12V/24V systems under one shared URL and whose "Wh" is a
         # kWh/day usage figure, not rated storage.
@@ -74,7 +74,7 @@ def title_has(p, *words):
 
 # ---------- formatting ----------
 # Display-title corrections for garbled strings in maker feeds. Literal
-# pairs only, each verified in the live feed — no fuzzy rewriting. Applied
+# pairs only, each verified in the live feed - no fuzzy rewriting. Applied
 # to the in-memory catalog inside build() AFTER slug assignment, so a
 # correction can never change a product URL; stored data and feed
 # matching are never touched.
@@ -87,6 +87,10 @@ def fix_display_title(t):
     for bad, good in TITLE_FIXES.items():
         if bad in t:
             t = t.replace(bad, good)
+    # House style: no em dashes in copy. The fetcher joins product and
+    # variant titles with one, and some maker titles carry their own.
+    # Display only; catalog data and slugs are untouched.
+    t = t.replace(" \u2014 ", " - ").replace("\u2014", "-")
     return t
 
 def money(x): return f"${x:,.0f}" if x >= 100 else f"${x:,.2f}"
@@ -316,7 +320,7 @@ def out(p):
 # Awin destinations get a per-product clickref (segment-slug), so clicks and
 # commissions are attributable per product in Awin reporting from day one.
 # A cookieless analytics beacon can be added later via
-# config/click_tracking.json {"beacon_js": "..."} — it is injected into every
+# config/click_tracking.json {"beacon_js": "..."} - it is injected into every
 # /go/ page before the redirect fires. /go/ pages are noindex and never join
 # the sitemap. Generated slugs are manifest-tracked (go/.generated.json) so
 # stale product pages are cleaned without touching hand-made /go/ pages.
@@ -463,7 +467,7 @@ def faq_html(faqs):
 # Product, cluster and hub pages used to repeat the same 2-3 site-wide
 # questions on every page. These builders compute FAQs from the page's own
 # rows instead: named cheapest model, rank, counts, price range, and a
-# freshness answer carrying the refresh date. No invented facts — every
+# freshness answer carrying the refresh date. No invented facts - every
 # number comes from the catalog rows rendered on the page itself.
 
 def _long_date(iso):
@@ -494,7 +498,7 @@ def product_faqs(p, cc, site, date_str):
              else "The maker's store did not list it as available")
     return [
         (f"What does this {p['brand']} battery cost per watt-hour?",
-         f"As of {date_str} it is listed at {money(p['price'])} in {p['brand']}'s own store — "
+         f"As of {date_str} it is listed at {money(p['price'])} in {p['brand']}'s own store - "
          f"${myppw:.3f}/Wh (${myppw * 1000:,.0f}/kWh) for its rated {p['wh']:,.0f}Wh."),
         (f"How does this {p['brand']} battery rank on value?",
          rank_a),
@@ -525,13 +529,13 @@ def cluster_faqs(c, sub, site, date_str):
     whs = [p["wh"] for p in rows]
     if max(whs) > min(whs):
         faqs.append(("Why not just buy the cheapest sticker price here?",
-                     f"These models store different amounts of energy — from {min(whs):,.0f}Wh "
-                     f"to {max(whs):,.0f}Wh — so the sticker alone misleads. $/Wh normalizes "
+                     f"These models store different amounts of energy - from {min(whs):,.0f}Wh "
+                     f"to {max(whs):,.0f}Wh - so the sticker alone misleads. $/Wh normalizes "
                      "for size: it is the price of one watt-hour of storage, whichever case "
                      "it comes in."))
     if "100ah" in c["slug"] and site["domain"] == "serverrackbatteries.com":
         faqs.append(("Is a 48V 100Ah server rack battery the same as a 51.2V 100Ah battery?",
-                     "Yes — same battery, two labels. LiFePO4 cells are 3.2V nominal, so a "
+                     "Yes - same battery, two labels. LiFePO4 cells are 3.2V nominal, so a "
                      "16-cell '48V' pack is 51.2V nominal and stores 5,120Wh at 100Ah. Makers "
                      "title the identical class both ways; this page tracks them together."))
     faqs.append(_fresh_q(date_str))
@@ -566,7 +570,7 @@ def hub_faqs(h, rows, site, date_str):
 
 def _hash_tree(root):
     """{url path: sha1} for every built page under root, with the volatile
-    fetch timestamp normalized out — a page counts as changed only when its
+    fetch timestamp normalized out - a page counts as changed only when its
     prices, date text or copy actually changed (IndexNow change detection)."""
     out = {}
     if not root.exists():
@@ -584,9 +588,9 @@ def _hash_tree(root):
 # affiliate network, Google Search Console, and Bing Webmaster Tools
 # (the Bing msvalidate.01 code is account-wide, identical on every site).
 BING_VERIFY = "<meta name='msvalidate.01' content='2FA47358EA1D4A7E3DF926ACEF53F410'>"
-# IndexNow: the key is public by design — it is hosted at /<key>.txt on
+# IndexNow: the key is public by design - it is hosted at /<key>.txt on
 # every site so search engines can verify URL submissions (playbook:
-# "run IndexNow only when the main content really changes" — the build
+# "run IndexNow only when the main content really changes" - the build
 # writes indexnow-changed.json with just the pages whose content moved).
 INDEXNOW_KEY = "bc6f8735fbff4ded8c2d59d70508943f"
 VERIFY_META = {
@@ -638,7 +642,7 @@ def favicon_link(acc):
 
 # ---------- page shell ----------
 # Phase D S1+O1 (2026-11-24): OG template pass + llms.txt, gated per
-# domain — each sibling domain joins this set via its own Phase D row
+# domain - each sibling domain joins this set via its own Phase D row
 # (48V shipped first; 12V added by its own S1+O1 row the same day).
 OG_DOMAINS = {"48vlifepo4battery.com", "12vlifepo4battery.com"}
 LLMS_CONFIG = {
@@ -733,7 +737,7 @@ def page(site, path, title, desc, body, extra_head=""):
 </main>
 <footer><div class="fin">
 <div><h4>{esc(site['name'])}</h4>
-<p><b>How prices are gathered:</b> automatically from the manufacturers' own online stores, refreshed several times a day. We compute price per watt-hour from each battery's rated capacity. We never invent ratings or discounts — a struck-through price appears only when the maker's own store lists one. Full method on the <a href="/about/">about page</a>.</p></div>
+<p><b>How prices are gathered:</b> automatically from the manufacturers' own online stores, refreshed several times a day. We compute price per watt-hour from each battery's rated capacity. We never invent ratings or discounts - a struck-through price appears only when the maker's own store lists one. Full method on the <a href="/about/">about page</a>.</p></div>
 <div><h4>Affiliate disclosure</h4>
 <p>Some outbound links on this site are affiliate links. If you buy through them we may earn a commission at no extra cost to you. Prices shown come from the makers' stores, not from affiliate feeds. As an Amazon Associate I earn from qualifying purchases.</p></div>
 <div><h4>Sister trackers</h4><div class="sisters">{sisters}</div></div>
@@ -750,9 +754,9 @@ SISTER_LINKS = [
 ]
 
 DISCLOSURE = ('<div class="disclosure">Prices below come from the manufacturers\' own stores and were last refreshed '
-              '<span id="fetched" data-ts="{ts}">{date}</span>. We rank by price per watt-hour ($/Wh) — the fairest way '
+              '<span id="fetched" data-ts="{ts}">{date}</span>. We rank by price per watt-hour ($/Wh) - the fairest way '
               'to compare batteries of different sizes. Listings are data, not reviews: we have not hands-on tested these batteries.</div>'
-              '<div id="stale">These prices are more than 72 hours old, so we have hidden the numbers — click through to the maker\'s store for the current price.</div>')
+              '<div id="stale">These prices are more than 72 hours old, so we have hidden the numbers - click through to the maker\'s store for the current price.</div>')
 
 def itemlist_ld(rows, site):
     items = []
@@ -876,11 +880,11 @@ def snapshot_passage(site, pool, date_str):
         if sm.exists():
             n_pages = sm.read_text().count("<loc>")
             if n_pages:
-                pages = f' — {len(pool)} products across the {n_pages} pages of this site'
+                pages = f' - {len(pool)} products across the {n_pages} pages of this site'
         return (f'<h2>The numbers in this snapshot, checked {esc(date_str)}</h2>'
                 f'<div class="prose"><p>Price snapshot checked {esc(date_str)}: this tracker follows '
                 f'<b>{len(pool)} {esc(site["phrase"])} models</b>{pages}. The cheapest stored '
-                f'energy in the pool is <b>${ppw(cheap):.3f}/Wh</b> — {esc(cheap["title"])} '
+                f'energy in the pool is <b>${ppw(cheap):.3f}/Wh</b> - {esc(cheap["title"])} '
                 f'({esc(cheap["brand"])}) at {money(cheap["price"])} for {esc(cap_label(cheap))}. '
                 f'The cheapest 100Ah model is '
                 f'{esc(c100["title"])} ({esc(c100["brand"])}) at <b>{money(c100["price"])}</b>, '
@@ -895,7 +899,7 @@ def snapshot_passage(site, pool, date_str):
     return (f'<h2>The numbers in this snapshot, checked {esc(date_str)}</h2>'
             f'<div class="prose"><p>Price snapshot checked {esc(date_str)}: this tracker follows '
             f'<b>{len(pool)} {esc(site["phrase"])} models</b> in its own catalog. The cheapest stored '
-            f'energy in the pool is <b>${ppw(cheap):.3f}/Wh</b> — {esc(cheap["title"])} '
+            f'energy in the pool is <b>${ppw(cheap):.3f}/Wh</b> - {esc(cheap["title"])} '
             f'({esc(cheap["brand"])}) at {money(cheap["price"])} for {esc(cap_label(cheap))}. '
             f'The cheapest 100Ah model, the standard 5.12kWh building block, is '
             f'{esc(c100["title"])} ({esc(c100["brand"])}) at <b>{money(c100["price"])}</b>, '
@@ -906,8 +910,8 @@ def snapshot_passage(site, pool, date_str):
 
 def capacity_spread_passage(site, c, sub, date_str):
     """Phase D B3: one citable passage on the 12V 100Ah cluster page naming
-    the drivers of the class's price spread — heating, Bluetooth, group
-    size, warranty — with the snapshot date in the text. Every figure is
+    the drivers of the class's price spread - heating, Bluetooth, group
+    size, warranty - with the snapshot date in the text. Every figure is
     computed from the exact rows the page's table renders; warranty is
     named as a driver only (its terms live on the makers' product pages,
     linked from every table row), never assigned an invented figure."""
@@ -929,11 +933,11 @@ def capacity_spread_passage(site, c, sub, date_str):
     if groups:
         bits = ", ".join(f"Group {g} ×{n}" for g, n in sorted(groups.items()))
         group_txt = (f" Case size is the third driver: the titled group sizes in "
-                     f"this snapshot are {bits} — the same 1,280Wh in a different "
+                     f"this snapshot are {bits} - the same 1,280Wh in a different "
                      f"group-size footprint is not the same product to an RV or "
                      f"boat battery box, and slim or mini cases price higher "
                      f"still.")
-    return (f'<h2>Why the 100Ah spread is so wide — the snapshot, checked {esc(date_str)}</h2>'
+    return (f'<h2>Why the 100Ah spread is so wide - the snapshot, checked {esc(date_str)}</h2>'
             f'<div class="prose"><p>Every battery in the table above stores the same '
             f'1,280Wh, yet this price snapshot, checked {esc(date_str)}, runs from '
             f'<b>${ppw(lo):.3f}/Wh</b> ({esc(lo["title"])}, {money(lo["price"])}) to '
@@ -948,7 +952,7 @@ def capacity_spread_passage(site, c, sub, date_str):
             f'<b>Warranty</b> is the fourth driver: the years and cycle terms each maker '
             f'prints on its own product page (every row above links to it) differ across '
             f'this table, and longer cover is priced into the rows that carry it. None '
-            f'of the four changes the energy stored — which is why this page ranks by '
+            f'of the four changes the energy stored - which is why this page ranks by '
             f'$/Wh and lets you decide which of the four you are actually paying for. '
             f'All figures are from this site\'s own catalog snapshot checked '
             f'{esc(date_str)}.</p></div>')
@@ -991,23 +995,23 @@ def top_picks(rows, show_buy_destination=False):
 # ---------- content: FAQs (factual, no invented claims) ----------
 FAQ_48V = [
     ("What is the cheapest 48V LiFePO4 battery per watt-hour?",
-     "It changes as maker prices move — the table above is refreshed several times a day and sorted by $/Wh, so the top row is always the current answer. As a rule, large 100Ah (5.12kWh) rack and floor batteries from value brands cluster near the bottom of the $/Wh range, while small marine/golf batteries cost more per watt-hour."),
+     "It changes as maker prices move - the table above is refreshed several times a day and sorted by $/Wh, so the top row is always the current answer. As a rule, large 100Ah (5.12kWh) rack and floor batteries from value brands cluster near the bottom of the $/Wh range, while small marine/golf batteries cost more per watt-hour."),
     ("Is a 48V LiFePO4 battery really 51.2V?",
      "Yes. A '48V' LiFePO4 battery is built from 16 cells in series at 3.2V nominal each, giving 51.2V nominal and a full-charge voltage of about 58.4V. It is the direct lithium replacement class for 48V lead-acid systems and pairs with 48V inverters."),
     ("Can I put 48V LiFePO4 batteries in parallel?",
      "Most 48V LiFePO4 batteries support parallel connection (commonly up to 4–16 units, depending on the model) to add capacity. Series connection is usually NOT supported on 48V packs. Always match brand, model and age, and check the product page for the exact limit before wiring."),
     ("What charger does a 48V LiFePO4 battery need?",
      "A LiFePO4-profile charger or inverter-charger set to a 58.4V absorption voltage for a 51.2V pack, with no equalization stage. Many solar inverter-chargers have a lithium profile built in."),
-    ("48V server rack vs regular 48V battery — what's the difference?",
+    ("48V server rack vs regular 48V battery - what's the difference?",
      "Server rack batteries are 48V (51.2V) packs in a standard 19-inch rack-mount case (usually 3U–4U) with built-in communications (CAN/RS485) for inverter pairing. Electrically they do the same job as a floor or wall 48V battery; the rack format just stacks neatly and scales. We track them on our sister site, <a href=\"https://serverrackbatteries.com/\">serverrackbatteries.com</a>."),
 ]
 FAQ_12V = [
     ("What is the cheapest 12V LiFePO4 battery per watt-hour?",
      "The table above is refreshed several times a day and ranked by $/Wh, so the top row is the live answer. In general the big 280–314Ah batteries deliver the lowest $/Wh, while compact 50–100Ah batteries cost more per watt-hour but weigh far less."),
     ("Is a 12V LiFePO4 battery really 12.8V?",
-     "Yes. Four 3.2V LiFePO4 cells in series give 12.8V nominal and about 14.6V fully charged — a drop-in match for 12V lead-acid systems in RVs, boats and solar setups."),
+     "Yes. Four 3.2V LiFePO4 cells in series give 12.8V nominal and about 14.6V fully charged - a drop-in match for 12V lead-acid systems in RVs, boats and solar setups."),
     ("Can I connect 12V LiFePO4 batteries in series and parallel?",
-     "Most models support up to 4 in series (for 24V/48V systems) and multiple in parallel, but limits vary by brand and model — some budget packs are parallel-only. Match brand, model and purchase date, and confirm the limit on the product page before wiring."),
+     "Most models support up to 4 in series (for 24V/48V systems) and multiple in parallel, but limits vary by brand and model - some budget packs are parallel-only. Match brand, model and purchase date, and confirm the limit on the product page before wiring."),
     ("Will my existing lead-acid charger work?",
      "Often yes for a basic charge, but a LiFePO4-profile charger (14.2–14.6V absorption, no equalization or desulfation) gets a fuller charge and longer life. Avoid chargers that run automatic equalization."),
     ("How long will a 12V 100Ah LiFePO4 battery run my gear?",
@@ -1017,13 +1021,13 @@ FAQ_24V = [
     ("What is the cheapest 24V LiFePO4 battery per watt-hour?",
      "The table above is refreshed several times a day and ranked by $/Wh, so the top row is the live answer. In this category the 100Ah class (2,560Wh) usually holds the best $/Wh, while compact 50–60Ah trolling-motor packs cost more per watt-hour for their smaller, lighter cases."),
     ("Is a 24V LiFePO4 battery really 25.6V?",
-     "Yes. Eight 3.2V LiFePO4 cells in series give 25.6V nominal and about 29.2V fully charged — the direct lithium replacement class for 24V lead-acid systems in boats, trucks, RVs and small solar setups."),
-    ("24V native battery or two 12V batteries in series — which is better?",
+     "Yes. Eight 3.2V LiFePO4 cells in series give 25.6V nominal and about 29.2V fully charged - the direct lithium replacement class for 24V lead-acid systems in boats, trucks, RVs and small solar setups."),
+    ("24V native battery or two 12V batteries in series - which is better?",
      "A native 24V battery is one case, one BMS and one warranty, and it can never drift out of balance with a twin. Two 12V batteries in series give you two BMS units that must stay balanced (a battery balancer helps) but let you reuse packs you already own and split the weight. Our <a href=\"/series-vs-native-24v/\">series vs native 24V guide</a> walks through the trade-offs."),
     ("What charger does a 24V LiFePO4 battery need?",
      "A LiFePO4-profile charger set to about 29.2V absorption for a 25.6V pack, with no equalization stage. A 12V charger cannot charge a 24V battery; if you run two 12V packs in series, charge the bank with a 24V charger or charge each battery separately."),
     ("How long will a 24V 100Ah battery run a trolling motor?",
-     "A 24V 100Ah pack stores 2,560Wh. A 70–80 lb-thrust 24V trolling motor draws roughly 40–55A at full throttle, so expect around 2 hours flat-out and much longer at cruising speeds — most anglers get a full day. LiFePO4 holds voltage flat through the discharge, so thrust does not fade the way it does on lead-acid."),
+     "A 24V 100Ah pack stores 2,560Wh. A 70–80 lb-thrust 24V trolling motor draws roughly 40–55A at full throttle, so expect around 2 hours flat-out and much longer at cruising speeds - most anglers get a full day. LiFePO4 holds voltage flat through the discharge, so thrust does not fade the way it does on lead-acid."),
 ]
 FAQ_RACK = [
     ("What is a server rack battery?",
@@ -1034,14 +1038,14 @@ FAQ_RACK = [
      "Two standard 5.12kWh (48V 100Ah) modules in parallel give 10.24kWh. For a typical home backup target of 20kWh, plan on four modules. Check the model's parallel limit (commonly 16–64 units) and your inverter's supported battery list before buying."),
     ("Do server rack batteries work with my inverter?",
      "Most speak CAN and RS485 and publish compatibility lists covering Growatt, Deye, Sol-Ark, Victron, Luxpower, Schneider and others. Closed-loop communication (battery talks to inverter) needs a matched protocol; without it, the inverter can still run on voltage-based settings. Confirm your exact inverter model on the product page."),
-    ("Server rack vs wall-mounted battery — which is better?",
+    ("Server rack vs wall-mounted battery - which is better?",
      "Electrically they are the same 51.2V LiFePO4 storage. Rack modules are usually cheaper per kWh and scale one 5.12kWh step at a time; wall-mounted units look cleaner and save floor space but cost more per kWh. We track wall and floor 48V batteries on our sister site, <a href=\"https://48vlifepo4battery.com/\">48vlifepo4battery.com</a>."),
 ]
 
 ABOUT_BODY = """
 <h1>About this tracker</h1>
 <div class="prose">
-<p>This site exists for one reason: batteries are sold by amp-hours and brand stories, but the fair way to compare them is <b>price per watt-hour ($/Wh)</b> — what each unit of stored energy actually costs. A $449 battery with 4,019Wh ($0.112/Wh) is cheaper energy than a $300 battery with 1,280Wh ($0.234/Wh), even though the sticker says otherwise.</p>
+<p>This site exists for one reason: batteries are sold by amp-hours and brand stories, but the fair way to compare them is <b>price per watt-hour ($/Wh)</b> - what each unit of stored energy actually costs. A $449 battery with 4,019Wh ($0.112/Wh) is cheaper energy than a $300 battery with 1,280Wh ($0.234/Wh), even though the sticker says otherwise.</p>
 <h2>Method</h2>
 <ul>
 <li>Prices are collected automatically from the manufacturers' own online stores, several times a day.</li>
@@ -1051,7 +1055,7 @@ ABOUT_BODY = """
 <li>If a price feed is more than 72 hours old, this site hides the numbers rather than show you stale prices.</li>
 </ul>
 <h2>Affiliate disclosure</h2>
-<p>Some outbound links are affiliate links: if you buy through them, the site may earn a commission at no extra cost to you. That is how the tracker pays for itself. Rankings are computed from price data only — no brand can pay for placement, and the sort order is the same math for everyone. As an Amazon Associate I earn from qualifying purchases.</p>
+<p>Some outbound links are affiliate links: if you buy through them, the site may earn a commission at no extra cost to you. That is how the tracker pays for itself. Rankings are computed from price data only - no brand can pay for placement, and the sort order is the same math for everyone. As an Amazon Associate I earn from qualifying purchases.</p>
 <h2>Corrections</h2>
 <p>Spot a wrong capacity or a dead link? The data refreshes several times a day, so most errors fix themselves on the next pass. Persistent errors usually trace back to the maker's own product feed.</p>
 </div>
@@ -1091,45 +1095,45 @@ SITES = [
         "domain": "48vlifepo4battery.com", "name": "48V LiFePO4 Battery",
         "phrase": "48V LiFePO4 battery", "display": "48V LiFePO4 Battery", "pool": ["48v", "rack"], "faqs": FAQ_48V,
         "snapshot_passage": True,
-        "lede": "Every {phrase} from the major makers' own stores, ranked by the only number that makes batteries comparable: <b>price per watt-hour</b>. Right now {n} models are tracked — the cheapest stored energy costs <b>${minppw}/Wh</b> and the median is ${medppw}/Wh. Prices refreshed {date}.",
+        "lede": "Every {phrase} from the major makers' own stores, ranked by the only number that makes batteries comparable: <b>price per watt-hour</b>. Right now {n} models are tracked - the cheapest stored energy costs <b>${minppw}/Wh</b> and the median is ${medppw}/Wh. Prices refreshed {date}.",
         "clusters": [
             C("48v-100ah-lifepo4-battery", "100Ah", "48V 100Ah LiFePO4 Batteries",
-              "The standard 5.12kWh building block — every 100Ah model compared by $/Wh.",
+              "The standard 5.12kWh building block - every 100Ah model compared by $/Wh.",
               "ah90_115",
-              ["The 48V 100Ah (5.12kWh) battery is the standard brick of home solar storage: one module runs a meaningful slice of a house, and modules parallel upward from there. Because every model stores the same 5,120Wh, this is the purest price fight in the category — the table below is the whole story, sorted by $/Wh.",
-               "Watch the fine print when comparing: some 100Ah models are rack-mount with inverter communications, others are simple floor batteries for golf carts and off-grid cabins. Same energy, different jobs. Because every model here stores the same energy, the $/Wh gap between the top and bottom of this table is pure price — how that unit is worked out, with live examples, is on the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page."]),
+              ["The 48V 100Ah (5.12kWh) battery is the standard brick of home solar storage: one module runs a meaningful slice of a house, and modules parallel upward from there. Because every model stores the same 5,120Wh, this is the purest price fight in the category - the table below is the whole story, sorted by $/Wh.",
+               "Watch the fine print when comparing: some 100Ah models are rack-mount with inverter communications, others are simple floor batteries for golf carts and off-grid cabins. Same energy, different jobs. Because every model here stores the same energy, the $/Wh gap between the top and bottom of this table is pure price - how that unit is worked out, with live examples, is on the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page."]),
             C("golf-cart-batteries", "Golf cart", "48V LiFePO4 Golf Cart Batteries",
               "Drop-in 48V lithium conversions for golf carts, ranked by $/Wh.",
               "golf",
               ["A 48V golf cart lithium conversion replaces six or eight lead-acid batteries with one pack that weighs a third as much and charges in a few hours. The models below are the 48V LiFePO4 packs marketed for golf carts, ranked by price per watt-hour.",
-               "Check your cart's controller and charger before ordering: most conversions need a LiFePO4-profile 58.4V charger, and the pack's continuous discharge rating must cover your controller's draw on hills. Most failed conversions repeat the same handful of avoidable errors — the <a href=\"/golf-cart-lithium-conversion-mistakes/\">golf cart lithium conversion mistakes</a> guide covers them before you order."]),
+               "Check your cart's controller and charger before ordering: most conversions need a LiFePO4-profile 58.4V charger, and the pack's continuous discharge rating must cover your controller's draw on hills. Most failed conversions repeat the same handful of avoidable errors - the <a href=\"/golf-cart-lithium-conversion-mistakes/\">golf cart lithium conversion mistakes</a> guide covers them before you order."]),
             C("solar-storage-batteries", "Solar storage", "48V LiFePO4 Batteries for Solar Storage",
               "48V batteries sold for solar and off-grid home storage, compared on $/Wh.",
               "solar_kw",
               ["For home solar, 48V is the working voltage: it pairs with the mainstream hybrid inverters and keeps cable runs thin. The batteries below are the 48V LiFePO4 models the makers sell for solar and off-grid storage, ranked by $/Wh.",
                "Sizing rule of thumb: one 5.12kWh module covers lights, fridge, internet and a few outlets overnight. Most homes land between 10kWh (2 modules) and 20kWh (4 modules) for real backup. To size from your own daily kWh, the <a href=\"/48v-battery-bank-calculator/\">48V battery bank calculator</a> answers how many 48V batteries you need. Still weighing the system voltage itself? The <a href=\"/48v-vs-12v-for-solar/\">48V vs 12V for solar</a> comparison works through the current, cable and inverter math behind the choice."]),
             C("server-rack-batteries", "Server rack", "48V Server Rack Batteries",
-              "Rack-mount 48V modules — the format that usually wins on $/Wh.",
+              "Rack-mount 48V modules - the format that usually wins on $/Wh.",
               "rack",
               ["Server rack batteries are 48V (51.2V) LiFePO4 modules in a 19-inch rack case with inverter communications built in. They are frequently the cheapest way to buy a watt-hour in the whole 48V category, which is why they get their own tracker: <a href=\"https://serverrackbatteries.com/\">serverrackbatteries.com</a> follows every rack module we can source, with sizing and inverter guides.",
                "The rack modules currently in this catalog are below; the dedicated rack tracker carries the full set plus bank-sizing guides."]),
             C("home-battery-backup", "Home backup", "48V LiFePO4 for Home Battery Backup",
-              "Building a home backup bank from 48V batteries — costs by the kWh.",
+              "Building a home backup bank from 48V batteries - costs by the kWh.",
               "all",
-              ["A home backup bank is just 48V batteries plus an inverter. Built from the modules below, backup costs whatever the $/kWh column says — recently far less per kWh than an all-in-one power station of the same capacity, at the price of wiring it yourself or hiring an installer.",
+              ["A home backup bank is just 48V batteries plus an inverter. Built from the modules below, backup costs whatever the $/kWh column says - recently far less per kWh than an all-in-one power station of the same capacity, at the price of wiring it yourself or hiring an installer.",
                "Start from the loads you refuse to lose (fridge, lights, internet, a mini-split), add up their watts, and multiply by the hours of backup you want. That watt-hour target divided by 5,120Wh is your module count."]),
             C("how-to-choose", "How to choose", "How to Choose a 48V LiFePO4 Battery",
               "The five checks that matter: $/Wh, BMS, comms, parallel limits, warranty.",
               "top15",
-              ["<b>1. Compare $/Wh, not sticker price.</b> Capacity differs wildly between models; price per watt-hour is the honest unit. <b>2. Match the form factor to the job</b> — rack modules for inverter systems, sealed packs for carts and marine use. <b>3. Check inverter communications</b> (CAN/RS485) if you want closed-loop charging. <b>4. Confirm parallel limits</b> before planning a big bank. <b>5. Read the warranty in years and cycles</b>, and prefer brands with a US support presence.",
-               "The 15 cheapest-by-$/Wh 48V batteries right now are below — for most buyers the right answer is on this list. Check 1 is the one that decides this list's order: the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page shows the calculation worked end to end on live listings."]),
+              ["<b>1. Compare $/Wh, not sticker price.</b> Capacity differs wildly between models; price per watt-hour is the honest unit. <b>2. Match the form factor to the job</b> - rack modules for inverter systems, sealed packs for carts and marine use. <b>3. Check inverter communications</b> (CAN/RS485) if you want closed-loop charging. <b>4. Confirm parallel limits</b> before planning a big bank. <b>5. Read the warranty in years and cycles</b>, and prefer brands with a US support presence.",
+               "The 15 cheapest-by-$/Wh 48V batteries right now are below - for most buyers the right answer is on this list. Check 1 is the one that decides this list's order: the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page shows the calculation worked end to end on live listings."]),
         ],
     },
     {
         "domain": "12vlifepo4battery.com", "name": "12V LiFePO4 Battery",
         "phrase": "12V LiFePO4 battery", "display": "12V LiFePO4 Battery", "pool": ["12v"], "faqs": FAQ_12V,
         "snapshot_passage": True, "snapshot_variant": "runtime-links",
-        "lede": "Every {phrase} from the major makers' own stores, ranked by <b>price per watt-hour</b> — the fair way to compare a 100Ah pack against a 314Ah one. {n} models tracked; cheapest stored energy is <b>${minppw}/Wh</b>, median ${medppw}/Wh. Prices refreshed {date}.",
+        "lede": "Every {phrase} from the major makers' own stores, ranked by <b>price per watt-hour</b> - the fair way to compare a 100Ah pack against a 314Ah one. {n} models tracked; cheapest stored energy is <b>${minppw}/Wh</b>, median ${medppw}/Wh. Prices refreshed {date}.",
         "clusters": [
             C("12v-100ah-lifepo4-battery", "100Ah", "12V 100Ah LiFePO4 Batteries",
               "Compare tracked 12V batteries around 100Ah by price per watt-hour.",
@@ -1137,46 +1141,46 @@ SITES = [
               ["A 100Ah battery rated at 12.8V has 1,280Wh of nominal energy. This table also includes nearby capacities, so compare the Wh column for energy and the $/Wh column for cost per unit of nominal energy. For examples of how long a 100Ah battery can run common loads, see <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge runtime</a>, <a href=\"/12v-battery-for-cpap/\">CPAP nights per charge</a>, and the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide's</a> cold-weather day math. And what the pair of lead-acids it replaces costs over a decade is the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>.",
                "Differences that matter beyond price: low-temperature charge protection (essential for winter camping), Bluetooth monitoring, and whether the BMS allows series wiring for 24V/48V systems. Wiring two or more together follows the <a href=\"/12v-lifepo4-series-parallel-guide/\">series-parallel guide</a>; panel pairings are sized on the <a href=\"/12v-lifepo4-battery-for-solar/\">solar page</a>, charge profiles are in the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a>, the full pre-buy checklist is the <a href=\"/how-to-choose/\">buying guide</a>, and the class's two value brands meet head to head in <a href=\"/eco-worthy-vs-litime-12v/\">Eco-Worthy vs LiTime</a>."]),
             C("12v-200ah-lifepo4-battery", "200Ah", "12V 200Ah LiFePO4 Batteries",
-              "Double-capacity 200Ah-class packs — usually cheaper per Wh than 100Ah.",
+              "Double-capacity 200Ah-class packs - usually cheaper per Wh than 100Ah.",
               "ah180_230",
-              ["A 200Ah-class 12V battery stores about 2.56–2.94kWh in one case — fewer cables and BMS units than two 100Ah packs, and usually a lower $/Wh. This class (200Ah, 230Ah) is the sweet spot for vans, larger RVs and cabin solar. Runtime at this size: the <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge guide's</a> hours roughly double, the <a href=\"/12v-battery-for-cpap/\">CPAP guide's</a> 200Ah column runs 10-16 therapy-only nights, panel pairings are sized on the <a href=\"/12v-lifepo4-battery-for-solar/\">solar page</a>, and van builds start from the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a>.",
-               "Mind the weight and the BMS discharge rating: a single 200Ah pack's continuous output may be lower than two paralleled 100Ah packs, which matters for big inverters. Two 100Ah packs in parallel are the alternative shape — the <a href=\"/12v-lifepo4-series-parallel-guide/\">series-parallel guide</a> covers when that wins. The cycle-life math behind the class is priced in the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>, and cold-season fish-house banks follow the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide's</a> charge-warm rule."]),
+              ["A 200Ah-class 12V battery stores about 2.56–2.94kWh in one case - fewer cables and BMS units than two 100Ah packs, and usually a lower $/Wh. This class (200Ah, 230Ah) is the sweet spot for vans, larger RVs and cabin solar. Runtime at this size: the <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge guide's</a> hours roughly double, the <a href=\"/12v-battery-for-cpap/\">CPAP guide's</a> 200Ah column runs 10-16 therapy-only nights, panel pairings are sized on the <a href=\"/12v-lifepo4-battery-for-solar/\">solar page</a>, and van builds start from the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a>.",
+               "Mind the weight and the BMS discharge rating: a single 200Ah pack's continuous output may be lower than two paralleled 100Ah packs, which matters for big inverters. Two 100Ah packs in parallel are the alternative shape - the <a href=\"/12v-lifepo4-series-parallel-guide/\">series-parallel guide</a> covers when that wins. The cycle-life math behind the class is priced in the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>, and cold-season fish-house banks follow the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide's</a> charge-warm rule."]),
             C("12v-314ah-lifepo4-battery", "314Ah", "12V 314Ah LiFePO4 Batteries",
               "The $/Wh leaders: 314Ah packs storing 4kWh in a single case.",
               "ah280_230" if False else "ah280_330",
               ["The 314Ah class is where 12V stored energy gets cheapest: roughly 4,019Wh in one battery, routinely the lowest $/Wh in the entire 12V catalog. If your space fits the larger case, this is the value play for off-grid and big RV banks. Wiring smaller packs to the same energy instead follows the <a href=\"/12v-lifepo4-series-parallel-guide/\">series-parallel guide</a>; panel ranges for a 4kWh bank are on the <a href=\"/12v-lifepo4-battery-for-solar/\">solar page</a>, and charge profiles for a bank this size are in the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a>.",
-               "One caution: a single 314Ah battery is a single point of failure and a heavy lift (around 60–70 lb). For mission-critical setups, two smaller packs in parallel add redundancy. This is also the class where Eco-Worthy's value line bottoms out — <a href=\"/eco-worthy-vs-litime-12v/\">Eco-Worthy vs LiTime</a> prices that fight."]),
+               "One caution: a single 314Ah battery is a single point of failure and a heavy lift (around 60–70 lb). For mission-critical setups, two smaller packs in parallel add redundancy. This is also the class where Eco-Worthy's value line bottoms out - <a href=\"/eco-worthy-vs-litime-12v/\">Eco-Worthy vs LiTime</a> prices that fight."]),
             C("rv-batteries", "RV", "12V LiFePO4 Batteries for RVs",
               "Batteries marketed for RV and camper use, ranked by $/Wh.",
               "rv",
               ["For RV house power, LiFePO4 wins on usable capacity (nearly 100% vs ~50% for lead-acid), weight, and charge speed from solar or a converter. The packs below are the ones makers sell specifically for RV use, ranked by $/Wh.",
-               "Before you buy: confirm your converter/charger has a lithium profile (or budget for one), and get low-temperature protection if you camp below freezing — charging a frozen LiFePO4 battery damages it. The three RV runtime questions are worked separately: <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge hours</a>, <a href=\"/12v-battery-for-cpap/\">CPAP nights</a>, and the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a> for van conversions. Converter settings live in the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a>, and the swap economics are priced in the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>."]),
+               "Before you buy: confirm your converter/charger has a lithium profile (or budget for one), and get low-temperature protection if you camp below freezing - charging a frozen LiFePO4 battery damages it. The three RV runtime questions are worked separately: <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge hours</a>, <a href=\"/12v-battery-for-cpap/\">CPAP nights</a>, and the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a> for van conversions. Converter settings live in the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a>, and the swap economics are priced in the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>."]),
             C("marine-trolling-motor-batteries", "Marine", "12V LiFePO4 Trolling Motor & Marine Batteries",
               "Lightweight 12V packs for trolling motors and boats, by $/Wh.",
               "marine",
-              ["On the water, weight is range. A 12V 100Ah LiFePO4 weighs about 24 lb against 60+ lb for lead-acid, and holds voltage flat through the discharge — your trolling motor pulls the same at 20% charge as at 90%. The marine-marketed packs below are ranked by $/Wh.",
-               "Look for an IP-rated case and a BMS whose continuous rating covers your motor's max draw (a 55 lb-thrust motor pulls roughly 50A at full throttle). The winter version of this page is the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide</a> — same small packs, colder rules. Wiring two packs for a 24V motor follows the <a href=\"/12v-lifepo4-series-parallel-guide/\">series-parallel guide</a>, and the weight saving's other half is priced in the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>."]),
+              ["On the water, weight is range. A 12V 100Ah LiFePO4 weighs about 24 lb against 60+ lb for lead-acid, and holds voltage flat through the discharge - your trolling motor pulls the same at 20% charge as at 90%. The marine-marketed packs below are ranked by $/Wh.",
+               "Look for an IP-rated case and a BMS whose continuous rating covers your motor's max draw (a 55 lb-thrust motor pulls roughly 50A at full throttle). The winter version of this page is the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide</a> - same small packs, colder rules. Wiring two packs for a 24V motor follows the <a href=\"/12v-lifepo4-series-parallel-guide/\">series-parallel guide</a>, and the weight saving's other half is priced in the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>."]),
             C("how-to-choose", "How to choose", "How to Choose a 12V LiFePO4 Battery",
-              "Size, BMS, low-temp protection and $/Wh — the checks that matter.",
+              "Size, BMS, low-temp protection and $/Wh - the checks that matter.",
               "top15",
-              ["<b>1. Start with $/Wh.</b> Sticker prices mislead because capacities differ; cost per watt-hour is the comparison. <b>2. Size from your loads:</b> watt-hours = watts × hours; a 100Ah pack holds 1,280Wh. The <a href=\"/battery-runtime-calculator/\">battery runtime calculator</a> does that arithmetic for you and names the capacity class.<b>3. Low-temp protection</b> is non-negotiable if the battery will ever charge below freezing. <b>4. Check series/parallel limits</b> if you may expand later. <b>5. Bluetooth monitoring</b> is genuinely useful — state-of-charge guessing is the top complaint with cheap packs. Two of those checks have their own pages: series and parallel limits are worked in the <a href=\"/12v-lifepo4-series-parallel-guide/\">series-parallel guide</a>, and the cost of the chemistry decision is priced in the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>. Cold-season buyers should also read the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide's</a> charge-warm rules and the <a href=\"/12v-lifepo4-charging-guide/\">charging guide's</a> profile table; van conversions start from the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a>, and a CPAP load is sized in the <a href=\"/12v-battery-for-cpap/\">CPAP guide</a>.",
+              ["<b>1. Start with $/Wh.</b> Sticker prices mislead because capacities differ; cost per watt-hour is the comparison. <b>2. Size from your loads:</b> watt-hours = watts × hours; a 100Ah pack holds 1,280Wh. The <a href=\"/battery-runtime-calculator/\">battery runtime calculator</a> does that arithmetic for you and names the capacity class.<b>3. Low-temp protection</b> is non-negotiable if the battery will ever charge below freezing. <b>4. Check series/parallel limits</b> if you may expand later. <b>5. Bluetooth monitoring</b> is genuinely useful - state-of-charge guessing is the top complaint with cheap packs. Two of those checks have their own pages: series and parallel limits are worked in the <a href=\"/12v-lifepo4-series-parallel-guide/\">series-parallel guide</a>, and the cost of the chemistry decision is priced in the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>. Cold-season buyers should also read the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide's</a> charge-warm rules and the <a href=\"/12v-lifepo4-charging-guide/\">charging guide's</a> profile table; van conversions start from the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a>, and a CPAP load is sized in the <a href=\"/12v-battery-for-cpap/\">CPAP guide</a>.",
                "The 15 cheapest-by-$/Wh 12V batteries right now:"]),
         ],
     },
     {
         "domain": "24vlifepo4battery.com", "name": "24V LiFePO4 Battery",
         "phrase": "24V LiFePO4 battery", "display": "24V LiFePO4 Battery", "pool": ["24v"], "faqs": FAQ_24V,
-        "lede": "Every {phrase} from the major makers' own stores, ranked by <b>price per watt-hour</b> — the honest way to compare a compact 50Ah trolling pack against a 230Ah bank battery. {n} models tracked; cheapest stored energy is <b>${minppw}/Wh</b>, median ${medppw}/Wh. Prices refreshed {date}.",
+        "lede": "Every {phrase} from the major makers' own stores, ranked by <b>price per watt-hour</b> - the honest way to compare a compact 50Ah trolling pack against a 230Ah bank battery. {n} models tracked; cheapest stored energy is <b>${minppw}/Wh</b>, median ${medppw}/Wh. Prices refreshed {date}.",
         "clusters": [
             C("24v-100ah-lifepo4-battery", "100Ah", "24V 100Ah LiFePO4 Batteries",
-              "The workhorse size: 2,560Wh for trolling motors, RVs and small solar — every 100Ah model by $/Wh.",
+              "The workhorse size: 2,560Wh for trolling motors, RVs and small solar - every 100Ah model by $/Wh.",
               "ah90_115",
-              ["The 24V 100Ah battery (25.6V × 100Ah = 2,560Wh) is where 24V systems get serious: enough energy for a full day on a 24V trolling motor, a weekend of RV house loads, or a small off-grid solar bank — in one case with one BMS. Every model below stores the same 2,560Wh, so the $/Wh column is a pure price fight.",
-               "What separates the rows beyond price: Bluetooth monitoring, self-heating for cold mornings on the water, low-temperature charge cut-off, and case format — the Group 31 drop-ins fit standard marine trays, the plain cases do not always. Multi-packs appear in this table at their bundle price; compare their $/Wh against the single units before assuming the bundle wins. Comparing the two brands that dominate this class head to head? Our <a href=\"/litime-vs-eco-worthy-24v/\">LiTime vs Eco-Worthy 24V 100Ah comparison</a> puts their matched 100Ah models side by side on maker specs and live $/Wh."]),
+              ["The 24V 100Ah battery (25.6V × 100Ah = 2,560Wh) is where 24V systems get serious: enough energy for a full day on a 24V trolling motor, a weekend of RV house loads, or a small off-grid solar bank - in one case with one BMS. Every model below stores the same 2,560Wh, so the $/Wh column is a pure price fight.",
+               "What separates the rows beyond price: Bluetooth monitoring, self-heating for cold mornings on the water, low-temperature charge cut-off, and case format - the Group 31 drop-ins fit standard marine trays, the plain cases do not always. Multi-packs appear in this table at their bundle price; compare their $/Wh against the single units before assuming the bundle wins. Comparing the two brands that dominate this class head to head? Our <a href=\"/litime-vs-eco-worthy-24v/\">LiTime vs Eco-Worthy 24V 100Ah comparison</a> puts their matched 100Ah models side by side on maker specs and live $/Wh."]),
             C("24v-230ah-lifepo4-battery", "230Ah", "24V 230Ah LiFePO4 Batteries",
-              "5,888Wh in one Group 8D case — the big-bank option, compared by $/Wh.",
+              "5,888Wh in one Group 8D case - the big-bank option, compared by $/Wh.",
               "ah220_240",
-              ["A 24V 230Ah battery stores 5,888Wh — as much energy as a 48V 100Ah rack module — in a single Group 8D case. It is the one-box answer for trucks, larger RVs and off-grid cabins that would otherwise wire two 100Ah packs in parallel, and one BMS means nothing to balance.",
+              ["A 24V 230Ah battery stores 5,888Wh - as much energy as a 48V 100Ah rack module - in a single Group 8D case. It is the one-box answer for trucks, larger RVs and off-grid cabins that would otherwise wire two 100Ah packs in parallel, and one BMS means nothing to balance.",
                "The trade-offs are honest ones: an 8D lithium pack is still a heavy two-hand lift, and a single battery is a single point of failure where paralleled 100Ah units degrade gracefully. The heated variants in the table add self-heating for winter use; check each row's availability, as the heated models sell out first."]),
             C("trolling-motor-batteries", "Trolling motor", "24V LiFePO4 Trolling Motor Batteries",
               "Lightweight 24V packs for 70–112 lb-thrust trolling motors, ranked by $/Wh.",
@@ -1184,42 +1188,42 @@ SITES = [
               ["A 24V trolling motor is the classic reason a 24V battery exists. Lithium changes the day on the water twice over: a 24V 100Ah LiFePO4 weighs roughly a third of the two lead-acids it replaces, and it holds voltage flat to empty, so the thrust you get at 90% charge is the thrust you get at 20%. The packs below are the ones makers sell for trolling and marine use, ranked by $/Wh.",
                "Size by thrust: 70–80 lb motors draw about 40–55A at full throttle (a 50–60Ah pack covers a morning; 100Ah covers a day), and 112 lb motors want the 100Ah class. Confirm the BMS continuous rating covers your motor's max draw, and prefer low-temperature protection if you fish early-season cold water."]),
             C("rv-batteries", "RV", "24V LiFePO4 Batteries for RVs & Trucks",
-              "24V house banks for larger RVs, trucks and off-grid rigs — the models makers sell for vehicle systems, by $/Wh.",
+              "24V house banks for larger RVs, trucks and off-grid rigs - the models makers sell for vehicle systems, by $/Wh.",
               "rv",
-              ["Most RV house banks are 12V, but 24V is the right call for larger rigs: at the same wattage it halves the current, so cables run thinner and inverter losses drop — which is why trucks, big fifth-wheels and serious off-grid builds standardize on it. The models below are the 24V packs the makers sell for RV, truck and off-grid vehicle use, ranked by $/Wh.",
-               "Sizing: a 24V 100Ah pack stores 2,560Wh (about a day of lights, fridge, furnace fan and device charging); the 230Ah class stores 5,888Wh for multi-day boondocking. If your rig is wired 12V today, price the conversion honestly — DC-DC charging from the alternator and 24V-native loads are part of the bill — and compare the 12V table on our sister tracker before switching."]),
+              ["Most RV house banks are 12V, but 24V is the right call for larger rigs: at the same wattage it halves the current, so cables run thinner and inverter losses drop - which is why trucks, big fifth-wheels and serious off-grid builds standardize on it. The models below are the 24V packs the makers sell for RV, truck and off-grid vehicle use, ranked by $/Wh.",
+               "Sizing: a 24V 100Ah pack stores 2,560Wh (about a day of lights, fridge, furnace fan and device charging); the 230Ah class stores 5,888Wh for multi-day boondocking. If your rig is wired 12V today, price the conversion honestly - DC-DC charging from the alternator and 24V-native loads are part of the bill - and compare the 12V table on our sister tracker before switching."]),
             C("solar-batteries", "Solar", "24V LiFePO4 Batteries for Solar & Off-Grid",
               "24V batteries sold for solar and off-grid use, compared on $/Wh.",
               "solar_kw",
               ["Solar is the daily-cycling job: the bank charges from the panels by day and carries the loads at night, so cycle life and cost per watt-hour matter more than peak specs. The packs below are the 24V LiFePO4 models the makers sell for solar and off-grid use, ranked by $/Wh.",
-               "When is 24V the right solar bus voltage? In the middle: a 24V bank pairs with the 1–3kW inverter class that runs cabins, workshops, larger RVs and small off-grid homes — at 2,000W a 24V system draws about half the current of a 12V one (~78A vs ~156A), so cables and losses stay sane, while the bank stays one or two batteries instead of a rack. Below that class, 12V is simpler; above it, 48V takes over. Building the bank from two 12V packs in series instead of a native 24V battery is the other real option — our <a href=\"/series-vs-native-24v/\">series vs native 24V guide</a> walks through the trade-offs, and the <a href=\"/how-to-choose-24v-lifepo4-battery/\">24V buying guide</a> covers sizing from your daily loads."]),
+               "When is 24V the right solar bus voltage? In the middle: a 24V bank pairs with the 1–3kW inverter class that runs cabins, workshops, larger RVs and small off-grid homes - at 2,000W a 24V system draws about half the current of a 12V one (~78A vs ~156A), so cables and losses stay sane, while the bank stays one or two batteries instead of a rack. Below that class, 12V is simpler; above it, 48V takes over. Building the bank from two 12V packs in series instead of a native 24V battery is the other real option - our <a href=\"/series-vs-native-24v/\">series vs native 24V guide</a> walks through the trade-offs, and the <a href=\"/how-to-choose-24v-lifepo4-battery/\">24V buying guide</a> covers sizing from your daily loads."]),
         ],
     },
     {
         "domain": "serverrackbatteries.com", "name": "Server Rack Batteries",
         "phrase": "server rack batteries", "display": "Server Rack Batteries", "pool": ["rack"], "faqs": FAQ_RACK,
-        "lede": "Every {phrase} module we can source from the makers' own stores, ranked by <b>price per watt-hour</b>. Rack modules are usually the cheapest way to buy lithium storage — currently <b>${minppw}/Wh</b> at the low end across {n} tracked modules. Prices refreshed {date}.",
+        "lede": "Every {phrase} module we can source from the makers' own stores, ranked by <b>price per watt-hour</b>. Rack modules are usually the cheapest way to buy lithium storage - currently <b>${minppw}/Wh</b> at the low end across {n} tracked modules. Prices refreshed {date}.",
         "clusters": [
             C("48v-100ah-server-rack-battery", "100Ah rack", "48V 100Ah Server Rack Batteries",
-              "The standard 5.12kWh rack module — every brand compared by $/Wh.",
+              "The standard 5.12kWh rack module - every brand compared by $/Wh.",
               "all",
-              ["The 48V 100Ah rack module (5.12kWh, 3U or 4U) is the atom of modern home storage: every major brand sells one, they all store identical energy, and they parallel into banks of 10–100kWh+. That makes $/Wh a pure price fight — the table below is the fight, live.",
+              ["The 48V 100Ah rack module (5.12kWh, 3U or 4U) is the atom of modern home storage: every major brand sells one, they all store identical energy, and they parallel into banks of 10–100kWh+. That makes $/Wh a pure price fight - the table below is the fight, live.",
                "Beyond price, compare cycle-life ratings, the inverter compatibility list, and whether the BMS supports closed-loop communication with your inverter brand."]),
             C("home-energy-storage", "Home storage", "Server Rack Batteries for Home Energy Storage",
-              "Building a home battery bank from rack modules — real costs per kWh.",
+              "Building a home battery bank from rack modules - real costs per kWh.",
               "all",
-              ["Rack modules are how solar installers build home storage without the all-in-one markup: a cabinet, an inverter, and as many 5.12kWh modules as the house needs. The $/kWh column in the table is your storage cost before inverter and install — compare it against any packaged home battery quote.",
+              ["Rack modules are how solar installers build home storage without the all-in-one markup: a cabinet, an inverter, and as many 5.12kWh modules as the house needs. The $/kWh column in the table is your storage cost before inverter and install - compare it against any packaged home battery quote.",
                "A common path: start with 2 modules (10.24kWh) for essentials backup, add modules yearly. Because modules parallel, the bank grows without replacing anything."]),
             C("10kwh-battery-bank", "10kWh bank", "Building a 10kWh Battery Bank from Server Rack Modules",
-              "Two modules, 10.24kWh — what it costs at today's prices.",
+              "Two modules, 10.24kWh - what it costs at today's prices.",
               "all",
-              ["Ten kWh is the most common home backup target, and with rack modules it is a two-module build: 2 × 5.12kWh = 10.24kWh. At the prices in the table, the batteries alone land near the $/kWh figure shown — typically well under a packaged 10kWh wall battery.",
+              ["Ten kWh is the most common home backup target, and with rack modules it is a two-module build: 2 × 5.12kWh = 10.24kWh. At the prices in the table, the batteries alone land near the $/kWh figure shown - typically well under a packaged 10kWh wall battery.",
                "Budget beyond the modules: a rack cabinet or wall bracket, a compatible hybrid inverter, and heavy-gauge interconnect cables. The modules' parallel limit (often 16+) leaves room to grow to 20kWh later.",
-               "Starting smaller? The first step of the ladder is a single 5.12kWh module — our 48V sister site prices the <a href=\"https://48vlifepo4battery.com/5kwh-battery/\">5kWh battery class</a> and the full 5 → 10 → 20kWh ladder from the same live data."]),
+               "Starting smaller? The first step of the ladder is a single 5.12kWh module - our 48V sister site prices the <a href=\"https://48vlifepo4battery.com/5kwh-battery/\">5kWh battery class</a> and the full 5 → 10 → 20kWh ladder from the same live data."]),
             C("inverter-compatibility", "Inverter pairing", "Server Rack Battery Inverter Compatibility",
               "CAN/RS485 closed-loop pairing with Growatt, Deye, Sol-Ark, Victron and more.",
               "all",
-              ["Nearly every rack module ships with CAN and RS485 ports and a published inverter compatibility list — Growatt, Deye, Sol-Ark, Luxpower, Victron, Schneider, SMA and Voltronic-based brands recur across brands. Closed-loop mode lets the battery's BMS set charge parameters directly; it is worth having, but every module also runs fine on voltage-based settings with any 48V inverter-charger.",
+              ["Nearly every rack module ships with CAN and RS485 ports and a published inverter compatibility list - Growatt, Deye, Sol-Ark, Luxpower, Victron, Schneider, SMA and Voltronic-based brands recur across brands. Closed-loop mode lets the battery's BMS set charge parameters directly; it is worth having, but every module also runs fine on voltage-based settings with any 48V inverter-charger.",
                "Before ordering, find your exact inverter model on the module maker's compatibility list (linked from each product page) and confirm the communication cable is included or available."]),
             C("how-many-server-rack-batteries", "Sizing guide", "How Many Server Rack Batteries Do You Need?",
               "Sizing a rack bank: loads, hours and module counts, with today's costs.",
@@ -1391,7 +1395,7 @@ def product_ld(p, site, slug):
 def mini_table(rows, self_p):
     trs = []
     for q in rows:
-        mark = ' <b style="color:var(--acc)">— this battery</b>' if q["url"] == self_p["url"] else ""
+        mark = ' <b style="color:var(--acc)">(this battery)</b>' if q["url"] == self_p["url"] else ""
         link = PROD_URL.get((segment(q), q["url"]))
         name = (f'<a href="{esc(link)}">{esc(q["title"])}</a>' if link
                 else esc(q["title"]))
@@ -1404,7 +1408,7 @@ def mini_table(rows, self_p):
 
 def capacity_link(site, pool, p, by_slug):
     """Most specific existing cluster/guide page (slug contains 'ah') whose
-    table contains this product — the product's capacity-class parent."""
+    table contains this product - the product's capacity-class parent."""
     cands = []
     pages = [(c["slug"], FILTERS[c["filter"]](pool)) for c in site["clusters"]]
     pages += [(g["slug"], resolve_rows(g.get("filter"), pool))
@@ -1420,7 +1424,7 @@ def capacity_link(site, pool, p, by_slug):
     return cands[0][1]
 
 # Facet hubs (spec section 3 verdicts). Facets render only at >=3 rows;
-# brand hubs render at >=2 (entity pages — see facet_hubs).
+# brand hubs render at >=2 (entity pages - see facet_hubs).
 PRICE_BANDS = {
     "12vlifepo4battery.com": [(0, 500, "Under $500", "under-500"),
                               (500, 1000, "$500 to $1,000", "500-to-1000"),
@@ -1453,7 +1457,7 @@ def facet_hubs(site, pool):
         # Brand hubs are entity pages, not facets: they render at >=2
         # models so a brand that holds homepage top-pick slots always has
         # a hub (Eco-Worthy on 24V: exactly 2 models, both pool leaders at
-        # $0.156/Wh, previously hub-less while 3+ model brands had hubs —
+        # $0.156/Wh, previously hub-less while 3+ model brands had hubs -
         # Phase A completion spec 1, 2026-11-22). Other facets stay >=3.
         if counts[b] >= 2:
             hubs.append({"slug": f"brand/{brand_slug(b)}", "kind": "brand", "key": b,
@@ -1465,7 +1469,7 @@ def facet_hubs(site, pool):
                        if p["price"] >= lo and (hi is None or p["price"] < hi)], key=ppw)
         if len(rows) >= 3:
             hubs.append({"slug": slug, "kind": "price", "key": label,
-                         "h1": f"{pd} — {label}",
+                         "h1": f"{pd} - {label}",
                          "blurb": f"Tracked models priced {label.lower()}, ranked by $/Wh.",
                          "rows": rows})
     rows = sorted(FILTERS["ah5_60"](pool), key=ppw)
@@ -1506,36 +1510,36 @@ def hub_prose(site, hub):
                 f"from {money(min(p['price'] for p in rows))} to {money(max(p['price'] for p in rows))}. "
                 f"The cheapest {esc(hub['key'])} stored energy right now is the {esc(cheap['title'])} "
                 f"at ${ppw(cheap):.3f}/Wh; the brand's median is ${med:.3f}/Wh. "
-                f"Every model below is ranked by $/Wh, the same order as the main table — "
+                f"Every model below is ranked by $/Wh, the same order as the main table - "
                 f"no placement is paid for.</p>")
     if hub["kind"] == "price":
         medwh = statistics.median(p["wh"] for p in rows)
         return (f"<p>{n} tracked models are priced {esc(hub['key'].lower())} right now. In this band the "
                 f"median battery stores {medwh:,.0f}Wh and the cheapest stored energy is "
                 f"${min(ppws):.3f}/Wh ({esc(cheap['brand'])}); the band median is ${med:.3f}/Wh. "
-                f"A lower sticker in this band is not automatically better value — the $/Wh column "
+                f"A lower sticker in this band is not automatically better value - the $/Wh column "
                 f"is the comparison that matters.</p>")
     if hub["kind"] == "capacity":
         return (f"<p>Compact 5-60Ah packs trade a higher $/Wh for portability: trolling motors, fish "
                 f"finders, portable power and tight battery boxes. {n} models are tracked here; the "
                 f"cheapest stored energy is ${min(ppws):.3f}/Wh ({esc(cheap['brand'])}), the median "
                 f"${med:.3f}/Wh. If your space allows a bigger case, the 100Ah class on the main table "
-                f"usually stores energy for less." + (f" The winter job most of these packs are bought for is ice fishing — pack sizes by sonar load are in the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide</a>." if site["domain"] == "12vlifepo4battery.com" else "") + "</p>")
+                f"usually stores energy for less." + (f" The winter job most of these packs are bought for is ice fishing - pack sizes by sonar load are in the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide</a>." if site["domain"] == "12vlifepo4battery.com" else "") + "</p>")
     if hub["kind"] == "heated":
         return (f"<p>This hub is built from listing titles: it collects the {n} models whose maker "
                 f"listing names self-heating (\"heated\", \"self-heating\" or \"LiHeat\" in the title). "
-                f"Low-temperature charge protection — a cutoff that blocks charging below freezing, "
-                f"not a heater — does not count here. We have not tested any heating function; the "
+                f"Low-temperature charge protection - a cutoff that blocks charging below freezing, "
+                f"not a heater - does not count here. We have not tested any heating function; the "
                 f"maker's own page (linked from each row) describes how each model implements it." + (f" The cold-season job these models are bought for is worked load by load in the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide</a>." if site["domain"] == "12vlifepo4battery.com" else "") + "</p>")
     if hub["kind"] == "bluetooth":
         return (f"<p>This hub is built from listing titles: it collects the {n} models whose maker "
                 f"listing names Bluetooth monitoring. State-of-charge guessing is the top complaint "
-                f"with budget packs, so an app-readable BMS is a real feature — but we have not tested "
+                f"with budget packs, so an app-readable BMS is a real feature - but we have not tested "
                 f"any of these apps; check the maker's page for what its monitoring actually shows.</p>")
     if hub["kind"] == "group":
         return (f"<p>Group-size cases are built to drop into an existing lead-acid battery tray or box "
-                f"(Group 24, 27, 31, 8D and similar). This hub is built from listing titles — the "
-                f"{n} models whose maker listing names a group size — ranked by $/Wh. Measure your "
+                f"(Group 24, 27, 31, 8D and similar). This hub is built from listing titles - the "
+                f"{n} models whose maker listing names a group size - ranked by $/Wh. Measure your "
                 f"tray before ordering; group sizes are close but not identical across brands.</p>")
     return ""
 
@@ -1562,7 +1566,7 @@ def load_snapshots():
 # Rendered ONLY from real recorded snapshots in data/price_history.json:
 # a product page gets a trend card when >=2 snapshots carry its URL, and
 # the copy states the actual first/last snapshot dates. No points, no
-# card — nothing is interpolated or projected.
+# card - nothing is interpolated or projected.
 _SNAP_CACHE = None
 
 def price_series(url):
@@ -1623,7 +1627,7 @@ def trend_html(p, site):
         cls = "tdown" if pct < 0 else "tup"
         word = "Down" if pct < 0 else "Up"
         txt = (f'<span class="{cls}">{word} {abs(pct):.1f}%</span> since tracking began {d0}: '
-               f'{money(v0)} then, {money(v1)} as of {d1} — {len(pts)} recorded snapshots.')
+               f'{money(v0)} then, {money(v1)} as of {d1} - {len(pts)} recorded snapshots.')
     return f'<h2>Price trend</h2><div class="trendcard">{svg}<p>{txt}</p></div>'
 
 # Deals gate. The 7-day span is the real requirement (a 6-day-old
@@ -1677,11 +1681,11 @@ def alert_floor_threshold(pool):
     return floor, cents / 100
 
 _ALERT_SCRIPT = """<script>(function(){var b=document.getElementById("price-alert");if(!b)return;
-if(location.search.indexOf("alert=thanks")>-1){b.querySelector("form").outerHTML="<p class=\\"done\\">You are on the list \\u2014 the next floor drop below __THR__ lands in your inbox.</p>";return;}
+if(location.search.indexOf("alert=thanks")>-1){b.querySelector("form").outerHTML="<p class=\\"done\\">You are on the list - the next floor drop below __THR__ lands in your inbox.</p>";return;}
 var f=b.querySelector("form");f.addEventListener("submit",function(e){e.preventDefault();
 var em=f.querySelector("input[type=email]").value;var btn=f.querySelector("button");btn.disabled=true;btn.textContent="Adding you\\u2026";
-fetch("https://formsubmit.co/ajax/__FID__",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({email:em,_subject:"Price alert signup \\u2014 __DOM__",_template:"table",alert_site:"__DOM__",floor_now_per_wh:"__FLOOR__",alert_below_per_wh:"__THR__"})})
-.then(function(r){if(!r.ok)throw 0;f.outerHTML="<p class=\\"done\\">You are on the list \\u2014 the next floor drop below __THR__ lands in your inbox.</p>";})
+fetch("https://formsubmit.co/ajax/__FID__",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({email:em,_subject:"Price alert signup - __DOM__",_template:"table",alert_site:"__DOM__",floor_now_per_wh:"__FLOOR__",alert_below_per_wh:"__THR__"})})
+.then(function(r){if(!r.ok)throw 0;f.outerHTML="<p class=\\"done\\">You are on the list - the next floor drop below __THR__ lands in your inbox.</p>";})
 .catch(function(){btn.disabled=false;btn.textContent="Try again";});});})();</script>"""
 
 def alert_capture_html(site, pool, path):
@@ -1696,10 +1700,10 @@ def alert_capture_html(site, pool, path):
         f'<div class="alertbox" id="price-alert"><h2>Get emailed when the {esc(phrase)} floor drops</h2>'
         f'<p>The cheapest {esc(phrase)} in this tracker sits at <b>${floor:.3f}/Wh</b> right now. '
         f'Leave an email and we will send one short alert if the floor falls below <b>{thr_s}/Wh</b> '
-        f'&mdash; a new cheapest model or a real price cut, never a weekly newsletter.</p>'
+        f'- a new cheapest model or a real price cut, never a weekly newsletter.</p>'
         f'<form class="alertform" method="POST" action="https://formsubmit.co/{FORMSUBMIT_ID}">'
         f'<input type="email" name="email" required placeholder="you@example.com" aria-label="Email address">'
-        f'<input type="hidden" name="_subject" value="Price alert signup &mdash; {esc(dom)}">'
+        f'<input type="hidden" name="_subject" value="Price alert signup - {esc(dom)}">'
         f'<input type="hidden" name="_template" value="table">'
         f'<input type="hidden" name="_captcha" value="false">'
         f'<input type="hidden" name="_next" value="https://{dom}{path}?alert=thanks">'
@@ -1709,7 +1713,7 @@ def alert_capture_html(site, pool, path):
         f'<input type="text" name="_honey" style="display:none">'
         f'<button type="submit">Alert me below {thr_s}/Wh</button></form>'
         f'<p class="fine">One email per floor drop, sent when this tracker\'s own refresh '
-        f'spots it. No list rental, no spam &mdash; reply to any alert to be removed.</p></div>'
+        f'spots it. No list rental, no spam - reply to any alert to be removed.</p></div>'
         + script)
 
 # Brands that get a generated alternatives guide per site (wave 2). A brand is
@@ -1795,7 +1799,7 @@ def gen_alt_guides(site, pool, date_str, brand_hubs):
                     f"{bundle[1]}-battery bundle ({esc(bcheap['title'])}) at ${bfloor:.3f}/Wh"
                     if bundle else f"but its cheapest model is ${bfloor:.3f}/Wh"
                 )
-                + f" while the site floor is ${pool_floor:.3f}/Wh &mdash; "
+                + f" while the site floor is ${pool_floor:.3f}/Wh - "
                 + f"a {(bfloor / pool_floor - 1) * 100:.0f}% premium for the same stored energy"
                 + (".</p>" if bundle else " if the cheapest model is all you need.</p>"))
         if heated_b == 0 and heated_all:
@@ -1813,14 +1817,14 @@ def gen_alt_guides(site, pool, date_str, brand_hubs):
             why.append(
                 f"<p><b>A thin range.</b> Only {len(brows)} {esc(brand)} model"
                 f"{'s are' if len(brows) != 1 else ' is'} tracked in makers' own stores "
-                f"right now, against {len(pool)} models overall &mdash; capacities and "
+                f"right now, against {len(pool)} models overall - capacities and "
                 f"formats are limited if your build needs something specific.</p>")
         if not why:
             why.append(
                 f"<p>On the numbers this tracker keeps, {esc(brand)} is hard to fault: its "
                 f"floor is ${bfloor:.3f}/Wh and its median ${bmed:.3f}/Wh against a site "
                 f"median of ${pool_med:.3f}/Wh. The honest reasons to read this page are fit, "
-                f"not price &mdash; a specific case size, a heating or monitoring feature, or "
+                f"not price - a specific case size, a heating or monitoring feature, or "
                 f"a format {esc(brand)} does not sell in this class.</p>")
         bb = []
         for ob in sorted({p["brand"] for p in alt},
@@ -1832,15 +1836,15 @@ def gen_alt_guides(site, pool, date_str, brand_hubs):
                 feats.append(f"{_feat_n(orows, _HEAT_WORDS)} self-heating")
             if _feat_n(orows, ("bluetooth",)):
                 feats.append(f"{_feat_n(orows, ('bluetooth',))} with Bluetooth")
-            feat_txt = (" &mdash; " + ", ".join(feats)) if feats else ""
+            feat_txt = (" - " + ", ".join(feats)) if feats else ""
             bb.append(
-                f"<p><b>{esc(ob)}</b> &mdash; {len(orows)} model"
+                f"<p><b>{esc(ob)}</b> - {len(orows)} model"
                 f"{'s' if len(orows) != 1 else ''} from <b>${ppw(oc):.3f}/Wh</b> "
                 f"({esc(oc['title'])}, {money(oc['price'])}){feat_txt}.</p>")
         stick = []
         if bfloor <= pool_floor + 0.0005:
             stick.append(f"{esc(brand)} currently sets this tracker's floor at "
-                         f"${bfloor:.3f}/Wh &mdash; on price per watt-hour there is "
+                         f"${bfloor:.3f}/Wh - on price per watt-hour there is "
                          f"nothing cheaper to switch to today.")
         if counts.get(brand, 0) == max(counts.values()):
             stick.append(f"It fields the widest range in the tracker ({len(brows)} "
@@ -1848,7 +1852,7 @@ def gen_alt_guides(site, pool, date_str, brand_hubs):
                          f"exist in-brand.")
         if bmed <= pool_med:
             stick.append(f"Its median of ${bmed:.3f}/Wh sits at or below the site median "
-                         f"of ${pool_med:.3f}/Wh &mdash; the typical {esc(brand)} model "
+                         f"of ${pool_med:.3f}/Wh - the typical {esc(brand)} model "
                          f"is not the expensive option here.")
         if heated_b:
             stick.append(f"You need cold-weather charging and already run its "
@@ -1857,7 +1861,7 @@ def gen_alt_guides(site, pool, date_str, brand_hubs):
             stick.append(f"Your monitoring is built around its app "
                          f"({bt_b} tracked model{'s list' if bt_b != 1 else ' lists'} "
                          f"Bluetooth).")
-        stick.append("You value its warranty and support channel &mdash; the one thing "
+        stick.append("You value its warranty and support channel - the one thing "
                      "listing data cannot price. Check the maker's own page before "
                      "switching brands over a few cents per watt-hour.")
         stick_html = "<ul>" + "".join(f"<li>{s}</li>" for s in stick) + "</ul>"
@@ -1875,7 +1879,7 @@ def gen_alt_guides(site, pool, date_str, brand_hubs):
         faqs = [
             (f"Which alternative to {brand} costs the least per watt-hour?",
              f"The {esc(acheap['title'])} from {esc(acheap['brand'])}, at "
-             f"{money(acheap['price'])} &mdash; ${ppw(acheap):.3f}/Wh, the lowest $/Wh "
+             f"{money(acheap['price'])} - ${ppw(acheap):.3f}/Wh, the lowest $/Wh "
              f"in this tracker outside {esc(brand)}. Prices refresh several times a day."),
             (f"Is {brand} good value?", value_a),
             (f"How often do {brand} alternatives mention self-heating or Bluetooth?",
@@ -1895,15 +1899,15 @@ def gen_alt_guides(site, pool, date_str, brand_hubs):
             "title": f"{brand} Alternatives: {core} From ${ppw(acheap):.3f}/Wh (2026)",
             "desc": (f"{brand} alternatives ranked live by $/Wh: {len(alt)} other "
                      f"{phrase} models from ${ppw(acheap):.3f}/Wh, with the price and "
-                     f"feature gaps that push shoppers to switch &mdash; and who should "
+                     f"feature gaps that push shoppers to switch - and who should "
                      f"stay. Refreshed {date_str}."),
             "h1": f"{brand} Alternatives, Ranked by $/Wh",
             "blurb": (f"Every tracked alternative to {brand} in this class, ranked by "
                       f"$/Wh from ${ppw(acheap):.3f}."),
             "lede": (f"{esc(brand)} sells {len(brows)} {esc(phrase)} models in this "
                      f"tracker, from ${bfloor:.3f}/Wh (median ${bmed:.3f}/Wh). This page "
-                     f"ranks the other {len(alt)} models by the same measure &mdash; site "
-                     f"floor ${pool_floor:.3f}/Wh, median ${pool_med:.3f}/Wh &mdash; so "
+                     f"ranks the other {len(alt)} models by the same measure - site "
+                     f"floor ${pool_floor:.3f}/Wh, median ${pool_med:.3f}/Wh - so "
                      f"the real cost of staying, or switching, is one table."),
             "filter": f"altbrand:{brand}",
             "table_heading": f"Alternatives to {brand}, ranked by $/Wh",
@@ -1913,7 +1917,7 @@ def gen_alt_guides(site, pool, date_str, brand_hubs):
                 (f"Who should stick with {brand}", [stick_html]),
                 ("The short answer",
                  [f"<p>The tracked alternative with the lowest cost per watt-hour is the "
-                  f"{esc(acheap['title'])} at {money(acheap['price'])} &mdash; "
+                  f"{esc(acheap['title'])} at {money(acheap['price'])} - "
                   f"<b>${ppw(acheap):.3f}/Wh</b>. The full floor ranking lives on the "
                   f"<a href=\"/{cheapest_slug}/\">cheapest {esc(phrase)} page</a>"
                   f"{brand_link}.</p>"]),
@@ -1940,10 +1944,10 @@ def deals_body(site, pool, fetched, date_str):
         else:
             status = "Price tracking has just been switched on; no snapshots exist yet."
             eta = "about a week after tracking starts"
-        body = (f'<h1>{esc(site["display"])} Price Drops — Tracker warming up</h1>'
+        body = (f'<h1>{esc(site["display"])} Price Drops - Tracker warming up</h1>'
                 f'<p class="lede">This page will rank the biggest price drops in the makers\' own '
                 f'stores over a rolling ~7-day window, by percentage and by $/Wh. It publishes its '
-                f'first edition once at least {DEALS_MIN_SPAN_DAYS} days and {DEALS_MIN_SNAPSHOTS} snapshots of price history exist — '
+                f'first edition once at least {DEALS_MIN_SPAN_DAYS} days and {DEALS_MIN_SNAPSHOTS} snapshots of price history exist - '
                 f'we would rather show no drops than invent them.</p>'
                 + DISCLOSURE.format(ts=fetched, date=date_str)
                 + f'<div class="prose"><p>{esc(status)}</p>'
@@ -1976,17 +1980,17 @@ def deals_body(site, pool, fetched, date_str):
                  '<th class="num">Drop</th></tr></thead>'
                  f'<tbody>{"".join(trs)}</tbody></table></div>')
     else:
-        table = ('<p>No tracked model currently qualifies — no listing in this pool has fallen '
+        table = ('<p>No tracked model currently qualifies - no listing in this pool has fallen '
                  '5% and $25 or more against the baseline snapshot. That is a result too: '
                  'prices in this category are holding.</p>')
-    body = (f'<h1>{esc(site["display"])} Price Drops — Biggest Falls in $/Wh</h1>'
+    body = (f'<h1>{esc(site["display"])} Price Drops - Biggest Falls in $/Wh</h1>'
             f'<p class="lede">The biggest price drops in the makers\' own stores since '
             f'{esc(base_date)}, ranked by percentage. A model qualifies at a drop of at least 5% '
             f'and $25, still listed as available. Prices refreshed {esc(date_str)}.</p>'
             + DISCLOSURE.format(ts=fetched, date=date_str)
             + table
             + '<div class="prose"><h2>Method</h2>'
-              '<p>Drops are measured against the oldest price snapshot at least 6 days old — the '
+              '<p>Drops are measured against the oldest price snapshot at least 6 days old - the '
               'maker\'s own store price then versus now. A struck-through "was" price elsewhere on '
               'this site is the maker\'s list price, a different thing; this page only reports '
               'actual price movement we recorded. A few hand-tracked models (for example Vatrer) '
@@ -2071,11 +2075,11 @@ def build():
                                    date=date_str)
         cheap_home = min(pool, key=ppw)
         hero = (f'<div class="hero"><span class="kick"><i></i>Live price tracker · refreshed {date_str}</span>'
-                f'<h1>{esc(site["display"])} — Prices per Watt-Hour, Compared Live</h1>'
+                f'<h1>{esc(site["display"])} - Prices per Watt-Hour, Compared Live</h1>'
                 f'<p class="lede">{lede}</p>'
                 f'<div class="chips">'
                 f'<div class="chip"><b>{len(pool)}</b><span>models tracked</span></div>'
-                f'<div class="chip"><b>${min(ppws):.3f}/Wh</b><span>lowest $/Wh — {esc(cheap_home["brand"])}</span></div>'
+                f'<div class="chip"><b>${min(ppws):.3f}/Wh</b><span>lowest $/Wh - {esc(cheap_home["brand"])}</span></div>'
                 f'<div class="chip"><b>${statistics.median(ppws):.3f}/Wh</b><span>median $/Wh</span></div>'
                 f'<div class="chip"><b>{money(min(p["price"] for p in pool))}–{money(max(p["price"] for p in pool))}</b><span>price range</span></div>'
                 f'</div></div>')
@@ -2101,7 +2105,7 @@ def build():
                    if dgate else "")
                 + faq_html(site["faqs"]))
         (root / "index.html").write_text(page(
-            site, "/", f'{site["display"].replace("Batteries", "Battery")} Prices — Live from ${min(ppws):.3f}/Wh ({dt.year})',
+            site, "/", f'{site["display"].replace("Batteries", "Battery")} Prices - Live from ${min(ppws):.3f}/Wh ({dt.year})',
             f'Compare {len(pool)} {site["phrase"]} models by price per watt-hour. Prices from the makers\' own stores, refreshed {date_str}.',
             body, extra_head=itemlist_ld(pool, site)))
         # cluster pages
@@ -2125,7 +2129,7 @@ def build():
                      + faq_html(cluster_faqs(c, sub, site, date_str)))
             d = root / c["slug"]; d.mkdir(exist_ok=True)
             (d / "index.html").write_text(page(
-                site, f'/{c["slug"]}/', f'{c["h1"]} — Prices by $/Wh',
+                site, f'/{c["slug"]}/', f'{c["h1"]} - Prices by $/Wh',
                 f'{c["blurb"]} Prices from the makers\' own stores, refreshed {date_str}.', cbody))
         # guide / comparison / blog pages (content_guides.py + wave-2 generated)
         guides = list(GUIDES.get(site["domain"], [])) + alt_guides
@@ -2203,13 +2207,13 @@ def build():
             urls.append(f'/{h["slug"]}/')
             rows = h["rows"]
             ppws_h = [ppw(p) for p in rows]
-            lede_h = (f'{esc(h["blurb"])} {len(rows)} models tracked — cheapest stored energy '
+            lede_h = (f'{esc(h["blurb"])} {len(rows)} models tracked - cheapest stored energy '
                       f'<b>${min(ppws_h):.3f}/Wh</b>, median ${statistics.median(ppws_h):.3f}/Wh. '
                       f'Prices refreshed {date_str}.')
             sib = [o for o in hubs if o["slug"] != h["slug"]][:4]
             sib_html = "".join(f'<li><a href="/{o["slug"]}/">{esc(o["h1"])}</a><p>{esc(o["blurb"])}</p></li>' for o in sib)
             # Brand hubs link out to any vs/comparison guide whose table
-            # filter names this brand (e.g. a LiTime vs Eco-Worthy page) —
+            # filter names this brand (e.g. a LiTime vs Eco-Worthy page) -
             # rendered only when that guide exists, so the link can never
             # point at an unbuilt page (Phase A spec 1 link rule, 2026-11-22).
             if h["kind"] == "brand":
@@ -2242,10 +2246,10 @@ def build():
                 hd = hd / part
             hd.mkdir(parents=True, exist_ok=True)
             (hd / "index.html").write_text(page(
-                site, f'/{h["slug"]}/', f'{h["h1"]} — Prices by $/Wh',
+                site, f'/{h["slug"]}/', f'{h["h1"]} - Prices by $/Wh',
                 f'{h["blurb"]} Prices from the makers\' own stores, refreshed {date_str}.',
                 hbody, extra_head=itemlist_ld(rows, site)))
-        # phase 2: product pages (home site only — one canonical page each)
+        # phase 2: product pages (home site only - one canonical page each)
         if p2:
             hp = home_pools[DOMAIN_SEG[site["domain"]]]
             comparable_hp = [p for p in hp if p is not package] if package is not None else hp
@@ -2274,7 +2278,7 @@ def build():
                 myppw = ppw(p)
                 if rank == 1:
                     pos = (f"It ranks #1 of {cc['n']} in the {cc['label']} class by price per "
-                           f"watt-hour — the cheapest stored energy in its class right now.")
+                           f"watt-hour - the cheapest stored energy in its class right now.")
                 elif myppw <= med:
                     pos = (f"It ranks #{rank} of {cc['n']} in the {cc['label']} class by $/Wh, "
                            f"below the class median of ${med:.3f}/Wh.")
@@ -2283,13 +2287,13 @@ def build():
                            f"the class median is ${med:.3f}/Wh, so on price per watt-hour this "
                            f"is a premium pick in its class.")
                 lede_p = (f"This {esc(cap_label(p))} LiFePO4 battery from {esc(p['brand'])} is "
-                          f"listed at {money(p['price'])} in the maker's own store — "
+                          f"listed at {money(p['price'])} in the maker's own store - "
                           f"${myppw:.3f}/Wh (${myppw*1000:,.0f}/kWh). {pos} "
                           f"Prices refreshed {date_str}.")
                 pct = (myppw - med) / med * 100 if med else 0
                 if rank == 1:
                     rankline = (f"<p>Cheapest in its class: this model itself. The class median is "
-                                f"${med:.3f}/Wh — {abs(pct):.0f}% above this model's $/Wh.</p>")
+                                f"${med:.3f}/Wh - {abs(pct):.0f}% above this model's $/Wh.</p>")
                 else:
                     cheap = cc["cheap"]
                     rankline = (f"<p>Cheapest in class: <a href=\"{esc(PROD_URL.get((segment(cheap), cheap['url']), go_url(cheap)))}\">"
@@ -2307,7 +2311,7 @@ def build():
                     if any(q["url"] == p["url"] for q in h["rows"]):
                         rel.append(f'<li><a href="/{h["slug"]}/">{esc(h["h1"])}</a><p>{esc(h["blurb"])}</p></li>')
                 avail_txt = ("Listed as available at the maker's store." if p.get("available", True)
-                             else "Not currently listed as available at the maker's store — check the maker's page for stock.")
+                             else "Not currently listed as available at the maker's store - check the maker's page for stock.")
                 note = WH_METHOD_NOTES.get(p.get("wh_method"),
                                            "Capacity from the maker's own listing.")
                 store_host = re.sub(r"^https?://", "", p.get("source_store", "")).rstrip("/")
@@ -2337,7 +2341,7 @@ def build():
                          + f'<div class="stat"><b class="pricedata">${myppw:.3f}/Wh</b><span>price per watt-hour</span></div>'
                          + f'<div class="stat"><b class="pricedata">${myppw*1000:,.0f}/kWh</b><span>price per kilowatt-hour</span></div>'
                          + f'<div class="stat"><b>{esc(cap_label(p))}</b><span>rated capacity</span></div></div>'
-                         + (f'<p class="pricedata">Maker\'s list price: <span class="was">{money(p["compare_at"])}</span> — a struck-through price appears only when the maker\'s own store lists one.</p>'
+                         + (f'<p class="pricedata">Maker\'s list price: <span class="was">{money(p["compare_at"])}</span> - a struck-through price appears only when the maker\'s own store lists one.</p>'
                             if p.get("compare_at") and p["compare_at"] > p["price"] else "")
                          + f'<p><a class="buy" href="{esc(out_href)}" rel="nofollow sponsored noopener" target="_blank">{esc(buy_label)}</a>'
                          + (f' <a href="{esc(go_url(p, amazon=True))}" rel="nofollow sponsored noopener" target="_blank">{amazon_label}</a>' if amz_href and not on_amazon else '')
@@ -2354,7 +2358,7 @@ def build():
                 pd = root / "product" / slug
                 pd.mkdir(parents=True, exist_ok=True)
                 (pd / "index.html").write_text(page(
-                    site, f"/product/{slug}/", f'{p["title"]} — Price & $/Wh',
+                    site, f"/product/{slug}/", f'{p["title"]} - Price & $/Wh',
                     f'{p["title"]}: {money(p["price"])} at the maker\'s store, ${myppw:.3f}/Wh for {cap_label(p)}. Ranked #{rank} of {cc["n"]} in its class by $/Wh, refreshed {date_str}.',
                     pbody, extra_head=product_ld(p, site, slug)))
         # click layer: /go/ redirect pages for this site's home products.
@@ -2403,14 +2407,14 @@ def build():
             for stale in old_gen - new_gen:
                 shutil.rmtree(go_dir / stale, ignore_errors=True)
             manifest_path.write_text(json.dumps(sorted(new_gen)))
-        # phase 2: deals page — rendered in tracking state until the
+        # phase 2: deals page - rendered in tracking state until the
         # history gate passes; joins the sitemap only once it is live.
         if p2:
             dbody, dopen = deals_body(site, pool, fetched, date_str)
             dd = root / "deals"
             dd.mkdir(exist_ok=True)
             (dd / "index.html").write_text(page(
-                site, "/deals/", f'{site["display"]} Price Drops — Biggest $/Wh Falls',
+                site, "/deals/", f'{site["display"]} Price Drops - Biggest $/Wh Falls',
                 f'The biggest recorded price drops on {site["phrase"]} models in the makers\' own stores, ranked by percentage and $/Wh.',
                 dbody))
             if dopen:
@@ -2419,7 +2423,7 @@ def build():
         urls.append("/about/")
         lastmods["/about/"] = "2026-11-21"
         adir = root / "about"; adir.mkdir(exist_ok=True)
-        (adir / "index.html").write_text(page(site, "/about/", f'About & method — {site["name"]}',
+        (adir / "index.html").write_text(page(site, "/about/", f'About & method - {site["name"]}',
                                               "How this tracker gathers prices and computes price per watt-hour.", ABOUT_BODY))
         # sitemap + robots
         sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -2442,7 +2446,7 @@ def build():
             "User-agent: PerplexityBot\nAllow: /\nUser-agent: Bingbot\nAllow: /\n"
             + _ge +
             f"Sitemap: https://{site['domain']}/sitemap.xml\n")
-        # Phase D S1: llms.txt — full sitemap inventory, grouped, with the
+        # Phase D S1: llms.txt - full sitemap inventory, grouped, with the
         # $/Wh method stated once. Built from the pages rendered this run.
         if site["domain"] in OG_DOMAINS:
             _cfg = LLMS_CONFIG[site["domain"]]
