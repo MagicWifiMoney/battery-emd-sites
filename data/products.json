@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-15T01:53:10Z",
+  "fetched_at": "2026-12-15T06:37:10Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -407,6 +407,23 @@
     },
     {
       "brand": "LiTime",
+      "title": "LiTime 24V 100Ah Bluetooth Lithium Battery with Low-Temp Cut-Off Protection, for Trolling Motors, RVs, Marine and Off-Grid \u2014 1 Pack 24V 100Ah Bluetooth",
+      "type": "bare-battery",
+      "wh": 2560,
+      "voltage": 25.6,
+      "ah": 100.0,
+      "price": 485.99,
+      "compare_at": 639.99,
+      "available": true,
+      "price_per_wh": 0.19,
+      "url": "https://www.litime.com/products/litime-24v-100ah-lifepo4-rv-marine-battery-with-bluetooth",
+      "variant_id": 45212468576476,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "variant-ah-x-title-v"
+    },
+    {
+      "brand": "LiTime",
       "title": "LiTime 12V 230Ah 2944Wh Plus Deep Cycle LiFePO4 Battery for Truck \u2014 1 Pack",
       "type": "bare-battery",
       "wh": 2944,
@@ -744,23 +761,6 @@
       "source_store": "https://www.sungoldpower.com",
       "image": null,
       "wh_method": "v-times-ah"
-    },
-    {
-      "brand": "LiTime",
-      "title": "LiTime 24V 100Ah Bluetooth Lithium Battery with Low-Temp Cut-Off Protection, for Trolling Motors, RVs, Marine and Off-Grid \u2014 1 Pack 24V 100Ah Bluetooth",
-      "type": "bare-battery",
-      "wh": 2560,
-      "voltage": 25.6,
-      "ah": 100.0,
-      "price": 539.99,
-      "compare_at": 639.99,
-      "available": true,
-      "price_per_wh": 0.211,
-      "url": "https://www.litime.com/products/litime-24v-100ah-lifepo4-rv-marine-battery-with-bluetooth",
-      "variant_id": 45212468576476,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "variant-ah-x-title-v"
     },
     {
       "brand": "SunGoldPower",
@@ -5081,23 +5081,6 @@
       "wh_method": "explicit-wh"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow RIVER 2 Max 500 Portable Power Station",
-      "type": "station",
-      "wh": 512,
-      "voltage": null,
-      "ah": null,
-      "price": 319.0,
-      "compare_at": null,
-      "available": false,
-      "price_per_wh": 0.623,
-      "url": "https://ecoflow.com/products/river-2-max-500-portable-power-station",
-      "variant_id": 40956039004233,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
-    },
-    {
       "brand": "BLUETTI",
       "title": "BLUETTI AC500+2*B300K | Solar Generator \u2014 AC500+2*B300K+Home integration Kit (120V) (Free P090D-P150D Cable) | 5000W, 5529.6Wh Power Kit",
       "type": "station",
@@ -6881,6 +6864,23 @@
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "body-wh-before-capacity-label"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow RIVER 2 Max 500 Portable Power Station",
+      "type": "station",
+      "wh": 512,
+      "voltage": null,
+      "ah": null,
+      "price": 469.0,
+      "compare_at": null,
+      "available": false,
+      "price_per_wh": 0.916,
+      "url": "https://ecoflow.com/products/river-2-max-500-portable-power-station",
+      "variant_id": 40956039004233,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
     },
     {
       "brand": "Jackery",
