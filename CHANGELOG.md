@@ -59,4 +59,6 @@
 
 2026-12-15 12:10 CST [Claude] redesign: new shared look on all 4 sites (page headers, top picks first on homepages, product buy box, mobile card table, readable guide tables, AA-contrast buttons). Same URLs, titles, headings, schema and links.
 
+2026-12-15 15:20 CST [Claude Code] 48V golf cart calculator: added /golf-cart-lithium-battery-calculator/ (lead-acid set to lithium Ah by the forum 1/3 rule and an energy match, range from your own Wh/mile or two cited forum reports, continuous discharge vs controller amps, cheapest in-stock matching packs read from the live table) with links from /golf-cart-batteries/ and the conversion-mistakes guide.
+
 2026-12-15 15:35 CST [Claude Code] 48V guides: added /repairable-48v-lifepo4-battery/ (what makes a pack repairable, DIY 16S kit route with capacities by cell size, pre-buy checks, cell and BMS swaps, price test vs live factory floor; dated sources), linked from the 10kWh guide.
