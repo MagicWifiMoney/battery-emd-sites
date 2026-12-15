@@ -94,6 +94,7 @@ GUIDES = {
                 "<p>Wall-mount 48V batteries (typically 51.2V 200Ah in a slim case) trade money for tidiness: no rack cabinet, no floor footprint, one clean box. Expect to pay a $/Wh premium over Path 2 for the same stored energy - the table makes the premium visible instead of arguable. This path suits garages and utility rooms where the install has to look finished.</p>",
             ]),
             ("Which path should you take?", [
+                "<p>Want a bank you can open and fix yourself, with replaceable cells and BMS? None of the three paths is built for that; the DIY kit route and how to size it near 10kWh are on the <a href=\"/repairable-48v-lifepo4-battery/\">repairable 48V LiFePO4 battery</a> page.</p>",
                 "<ul><li><b>Cheapest per kWh, plans to expand:</b> Path 2, rack modules.</li><li><b>Simplest wiring, one-and-done:</b> Path 1, single 200Ah unit.</li><li><b>Cleanest install, space-constrained:</b> Path 3, wall-mount - and price the premium in the table first.</li></ul>",
                 "<p>Whichever path: the inverter must be a 48V model whose battery list (or voltage-based settings) covers your pick, and 10kWh of backup is a loads question before it is a shopping question - see the runtime framing on our <a href=\"/home-battery-system/\">home battery system page</a>. Every figure on this page is ranked in the unit explained on the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page, and the rung below this one - a single module - is priced on the <a href=\"/5kwh-battery/\">5kWh battery page</a>.</p>",
             ]),
@@ -2800,5 +2801,81 @@ GUIDES["24vlifepo4battery.com"] += [
              "A 24V LiFePO4 charger with about 28.4-29.2V absorption and no equalization. Around 40A (0.2C) refills a 200Ah pack from empty in about 5 hours; check the maker's maximum charge current."),
         ],
         "related": ["24v-230ah-lifepo4-battery", "24v-100ah-lifepo4-battery", "charging-24v-lifepo4-battery"],
+    },
+]
+
+
+# Repairable 48V LiFePO4 guide (2026-12-15, growth experiment, test site).
+# Demand: r/SolarDIY, 2026-11-20, "Advice repairable lifepo4 48V battery":
+# a buyer wanted ~10kWh with replaceable cells and BMS and found only kits
+# sized 14-16kWh. Kit facts come from the retailer page cited in _REPAIR_SRC;
+# capacities are cell count x 3.2V x Ah arithmetic, not product claims.
+_REPAIR_SRC = ("<p class='note'>Sources, checked December 15, 2026: Fogstar's product page for the Seplos "
+               "Mason 48V 280Ah DIY kit (cells sold separately; built for 16 EVE LF280K-class prismatic cells; "
+               "Seplos 16S 200A Bluetooth BMS with CAN and RS485; the retailer warns its V2 and V3 BMS "
+               "generations are not compatible with each other) and EEL's US store listings for 48V 16S DIY "
+               "boxes sold for 230Ah, 280Ah and 302Ah cells. Kit contents change between batches, so read the "
+               "current listing before you order. Capacities on this page are 16 cells x 3.2V x Ah.</p>")
+
+GUIDES["48vlifepo4battery.com"] += [
+    {
+        "slug": "repairable-48v-lifepo4-battery",
+        "updated": "2026-12-15",
+        "title": "Repairable 48V LiFePO4 Batteries: Replaceable Cells and BMS, and How to Size One",
+        "desc": "What makes a 48V LiFePO4 battery repairable (bolted cells, a standalone BMS, a case that opens), the DIY kit route from 11.8kWh to 15.5kWh, and the factory-module price a build has to beat: {cheap_title} at {cheap_price} (${cheap_ppw}/Wh), {date}.",
+        "h1": "Repairable 48V LiFePO4 Batteries: What You Can Actually Fix",
+        "blurb": "Bolted cells, a BMS you can swap, a case that opens: how to tell a serviceable 48V battery from a sealed one, and how to size a kit below 14kWh.",
+        "lede": "A 48V LiFePO4 battery is repairable when three things are true: <b>the cells are bolted, not welded</b>, so one can come out; <b>the BMS is a separate board</b> you can buy again; and <b>the case opens with ordinary tools</b>. Most factory rack modules fail at least one of those, so the dependable route to a battery you can fix is a <b>DIY kit box</b> (an enclosure, BMS and busbars sold without cells) filled with 16 standard prismatic cells. The size is set by the cells you choose: 16 cells of 230Ah make about 11.8kWh, 280Ah about 14.3kWh and 304Ah about 15.6kWh. The trade-off is price and labor against a sealed module, and the comparison is live: the cheapest factory module we track is the <b>{cheap_title}</b> at <b>{cheap_price} (${cheap_ppw}/Wh)</b>, with a floor of ${minppw}/Wh across {n} models.",
+        "filter": "all",
+        "table_heading": "Factory-built 48V batteries we track - the $/Wh a repairable build has to beat",
+        "sections": [
+            ("What 'repairable' means in a 48V battery", [
+                "<table><thead><tr><th>Part</th><th>Repairable looks like</th><th>Sealed looks like</th></tr></thead><tbody>"
+                "<tr><td>Cell connections</td><td>Prismatic cells with threaded terminals and bolted busbars: undo two nuts and a cell lifts out</td><td>Laser-welded busbars or cylindrical cells in a welded block: replacing one cell means cutting and re-welding</td></tr>"
+                "<tr><td>BMS</td><td>A standalone 16S board from a named maker, sold on its own, wired with plug-in balance leads</td><td>A BMS potted or glued into the pack, or custom to one product and not sold separately</td></tr>"
+                "<tr><td>Case</td><td>Screwed panels, room to reach every terminal, a fuse and breaker you can see</td><td>Riveted or glued shells, foam-filled interiors</td></tr>"
+                "<tr><td>Cells</td><td>A standard format (for example the 280Ah EVE LF280K class) that several suppliers sell</td><td>Unmarked or custom cells nobody else stocks</td></tr>"
+                "<tr><td>Software</td><td>BMS app or PC tool that shows every cell's voltage, so you can find the bad one</td><td>Only a state-of-charge figure, so a weak cell stays hidden</td></tr>"
+                "</tbody></table>",
+                "<p>One cell that drifts is the most common reason a LiFePO4 pack loses capacity, and the BMS is the most common single part to fail. A battery where both can be swapped can be brought back for the cost of one cell or one board; a sealed one usually goes back under warranty or gets replaced.</p>",
+            ]),
+            ("The DIY kit route, and how to land near 10kWh", [
+                "<p>A DIY kit is a 16-cell (16S) enclosure that ships with the BMS, busbars, fuse, breaker and display, and without cells. Kits like the Seplos Mason box and EEL's 48V boxes are sold for the 230Ah to 304Ah prismatic sizes, so the kit you pick fixes the cell size and the cell size fixes the capacity:</p>",
+                "<table><thead><tr><th>16 cells of</th><th>Nominal energy (16 x 3.2V x Ah)</th></tr></thead><tbody>"
+                "<tr><td>100Ah</td><td>5.12kWh</td></tr>"
+                "<tr><td>230Ah</td><td>11.8kWh</td></tr>"
+                "<tr><td>280Ah</td><td>14.3kWh</td></tr>"
+                "<tr><td>304Ah</td><td>15.6kWh</td></tr>"
+                "</tbody></table>",
+                "<p>If 14kWh is more than you need, the closest kit size to 10kWh is a box built for 230Ah cells (about 11.8kWh). Below that, two 5.12kWh units in parallel get you to 10.24kWh: either two smaller DIY boxes or two factory modules of one model, priced in the table below and on the <a href=\"/10kwh-battery/\">10kWh battery</a> page. Two separate units also give you redundancy: one can come out for repair while the other keeps the house running.</p>",
+            ]),
+            ("What to check before you buy a kit", [
+                "<ul><li><b>BMS generation and spare availability.</b> Retailers warn that some BMS generations are not interchangeable (Fogstar notes this for Seplos V2 and V3). Note the exact BMS model and confirm the same board is sold on its own.</li>"
+                "<li><b>Inverter protocol.</b> The BMS must speak your inverter's CAN or RS485 protocol for closed-loop charging; check the kit's compatibility list, not the box art.</li>"
+                "<li><b>Cell size fit.</b> A box built for 280Ah cells does not hold 304Ah cells unless the listing says so; cell dimensions differ.</li>"
+                "<li><b>Matched cells.</b> Buy all 16 cells in one batch, ideally with a capacity and internal-resistance sheet, so the pack balances.</li>"
+                "<li><b>Busbar and torque spec.</b> Bolted terminals need the torque the cell maker specifies; a loose busbar is a hot spot, not a repair feature.</li>"
+                "<li><b>Certification.</b> A self-built pack carries no UL listing, which matters to inspectors and some insurers. The rules are on our <a href=\"https://serverrackbatteries.com/server-rack-battery-ul-listing/\">UL listing guide</a>.</li></ul>",
+            ]),
+            ("Replacing one cell or the BMS later", [
+                "<p>A single weak cell can be swapped in a bolted pack, but the new cell must match the others: same model, capacity close to the rest of the pack, and charged to the same voltage before it goes in, or the BMS will spend weeks balancing it. If the pack is several years old, a brand-new cell will be stronger than its neighbors, and usable capacity stays limited by the weakest cell left in the string. A BMS swap is simpler: same model, same settings, balance leads reconnected in order. Always disconnect the pack from the inverter and open the breaker before working inside the case; a 48V bank can deliver hundreds of amps into a dropped wrench.</p>",
+                "<p>Wiring several packs together after a repair follows the same rules as any bank, on the <a href=\"/48v-lifepo4-series-parallel-guide/\">48V series and parallel guide</a>; checking a replacement cell's state of charge is easiest against the <a href=\"/48v-lifepo4-voltage-chart/\">48V LiFePO4 voltage chart</a>.</p>",
+            ]),
+            ("Repairable build or sealed module: the price test", [
+                "<p>A DIY kit plus 16 cells has to cost less per watt-hour than a factory module to be worth the build time and the missing warranty, unless repairability itself is the point. Add the kit price to the cell price, divide by the kWh in the table above, and compare with today's factory floor of ${minppw}/Wh. How we compute that unit is on the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page. A secondhand factory module is the third option, with its own risks, covered in the <a href=\"https://serverrackbatteries.com/used-server-rack-batteries/\">used server rack battery checklist</a>.</p>",
+                _REPAIR_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("Can you replace a single cell in a LiFePO4 battery?",
+             "In a pack with prismatic cells on bolted busbars, yes: unbolt the busbars, lift the cell out, and fit a matched cell charged to the same voltage as the rest. In a pack with welded busbars or cylindrical cells, a single-cell swap means cutting and re-welding, which is a job for the maker's service center."),
+            ("Is a DIY 48V battery kit cheaper than a factory server rack battery?",
+             "Sometimes, and it depends on the cell price on the day you buy. Add the kit and 16 cells, divide by the pack's kWh, and compare that $/Wh with the cheapest factory module we track, currently {cheap_title} at {cheap_price} (${cheap_ppw}/Wh) as of {date}."),
+            ("How do I build a repairable 48V battery of about 10kWh?",
+             "The closest single kit size is a 16S box for 230Ah cells, about 11.8kWh. For about 10kWh exactly, two 5.12kWh units in parallel give 10.24kWh, and two units also let one come out for repair while the other runs."),
+            ("Can I replace the BMS in my 48V battery?",
+             "If the BMS is a standalone board from a named maker and the same model is still sold, yes: disconnect the pack, swap the board, reconnect the balance leads in order and copy the old settings. Check the BMS generation first, because some makers' generations are not interchangeable."),
+        ],
+        "related": ["48v-lifepo4-series-parallel-guide", "48v-314ah-lifepo4-battery", "10kwh-battery"],
     },
 ]

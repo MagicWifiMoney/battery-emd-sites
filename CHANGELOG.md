@@ -58,3 +58,5 @@
 2026-12-15 00:32 CST [Claude Code] server-rack guides — added /where-to-install-server-rack-battery/ (model-code placement rules: 40/80kWh area caps, 20kWh unit cap, 3 ft rules, garage barriers + heat alarm, inspector questions, dated sources), linked from the UL listing guide.
 
 2026-12-15 12:10 CST [Claude] redesign: new shared look on all 4 sites (page headers, top picks first on homepages, product buy box, mobile card table, readable guide tables, AA-contrast buttons). Same URLs, titles, headings, schema and links.
+
+2026-12-15 15:35 CST [Claude Code] 48V guides: added /repairable-48v-lifepo4-battery/ (what makes a pack repairable, DIY 16S kit route with capacities by cell size, pre-buy checks, cell and BMS swaps, price test vs live factory floor; dated sources), linked from the 10kWh guide.
