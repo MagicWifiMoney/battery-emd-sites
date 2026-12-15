@@ -2579,3 +2579,226 @@ GUIDES["serverrackbatteries.com"] += [
         "related": ["server-rack-battery-ul-listing", "rack-battery-winter-heating-guide", "server-rack-battery-setup-guide"],
     },
 ]
+
+
+# Dec 15, 2026 search-demand pass (Semrush US, checked 2026-12-15): pages for
+# queries with real monthly volume and no page of their own yet. Volumes at
+# the time: "lifepo4 battery charger" 5,400 and "12v lithium battery charger"
+# 2,400; "lifepo4 vs lithium ion" 720; "12v 50ah lithium battery" 320 plus
+# "12v 50ah lifepo4 battery" 170; "24v 200ah lithium battery" 170 plus
+# "24v 200ah lifepo4 battery" 210. Runtime figures use this site's method
+# (V x Ah x 0.85 usable / average watts), never another publisher's numbers.
+
+_CHARGER_SRC = ("<p class='note'>Sources, checked December 15, 2026: LiTime, \"Ultimate Guide to Charging a "
+                "LiFePO4 Battery\" (August 25, 2025), for the DC-DC, solar-controller, lead-acid-charger and "
+                "0V wake-up guidance; the per-maker 12V settings on this site's "
+                "<a href=\"/12v-lifepo4-charging-guide/\">charging guide</a> (checked November 24, 2026). "
+                "The 24V and 48V ranges are the 12V range scaled by cell count (8 and 16 cells instead of 4). "
+                "Your battery's own manual overrides every figure here.</p>")
+
+_LFP_SRC = ("<p class='note'>Source for the chemistry table: Battery University, BU-216 \"Summary Table of "
+            "Lithium-based Batteries\" (last updated January 15, 2024), read December 15, 2026. Its figures are "
+            "typical cell-level ranges for each chemistry, not ratings for any battery sold on this site.</p>")
+
+GUIDES["12vlifepo4battery.com"] += [
+    {
+        "slug": "12v-50ah-lifepo4-battery",
+        "updated": "2026-12-15",
+        "title": "12V 50Ah LiFePO4 Battery Prices: Small Packs Ranked by $/Wh",
+        "desc": "Every 12V 50Ah-class LiFePO4 battery in the makers' own stores, ranked by price per watt-hour, with runtimes for a trolling motor, fridge and lights. Refreshed {date}.",
+        "h1": "12V 50Ah LiFePO4 Batteries, Priced per Watt-Hour",
+        "blurb": "The kayak, fish-finder and light-duty size: 640Wh in a case you can carry one-handed, ranked live by $/Wh.",
+        "lede": "A 12V 50Ah LiFePO4 battery stores <b>640Wh</b> (12.8V × 50Ah) and is far lighter than a 100Ah pack, which is why it is the usual pick for kayaks, small trolling motors, fish finders and light camping loads. The maker stores we track list <b>{n} models in the 40-60Ah class</b> today, from <b>${minppw}/Wh</b> up to ${maxppw}/Wh. The cheapest stored energy right now is the {cheap_title} at {cheap_price}.",
+        "filter": "ah40_60",
+        "table_heading": "12V 40-60Ah LiFePO4 batteries, ranked by $/Wh",
+        "sections": [
+            ("What 640Wh runs", [
+                "<p>These runtimes use the same method as every runtime page on this site: 12.8V × 50Ah × 85% usable gives about <b>544Wh delivered</b> to a 12V DC load, divided by the load's average watts. Treat them as planning figures, because real draw depends on the device and how you use it.</p>",
+                "<table><thead><tr><th>Load (average draw)</th><th>12V 50Ah</th><th>12V 100Ah, for comparison</th></tr></thead><tbody>"
+                "<tr><td>30lb trolling motor, full speed (about 360W)</td><td class='num'>~1.5 hrs</td><td class='num'>~3 hrs</td></tr>"
+                "<tr><td>30lb trolling motor, mid speed (about 180W)</td><td class='num'>~3 hrs</td><td class='num'>~6 hrs</td></tr>"
+                "<tr><td>12V compressor fridge, cool day (about 18W average)</td><td class='num'>~30 hrs</td><td class='num'>~60 hrs</td></tr>"
+                "<tr><td>Starlink Mini on 12V DC, light use (about 25W)</td><td class='num'>~22 hrs</td><td class='num'>~44 hrs</td></tr>"
+                "<tr><td>A few 12V LED fixtures (about 10W)</td><td class='num'>~54 hrs</td><td class='num'>~109 hrs</td></tr>"
+                "</tbody></table>",
+                "<p>The pattern is simple enough: a 50Ah pack does half of whatever a 100Ah pack does. If the 100Ah column is what you actually need, the <a href=\"/12v-100ah-lifepo4-battery/\">100Ah table</a> is usually cheaper per watt-hour, and the <a href=\"/battery-runtime-calculator/\">runtime calculator</a> works the same math for other loads.</p>",
+            ]),
+            ("Why small packs cost more per watt-hour", [
+                "<p>Every battery carries a case, terminals and a BMS whatever its size, so those fixed costs weigh more on a 640Wh pack than on a 1,280Wh one. That is why the $/Wh column on this page usually sits above the 100Ah and 200Ah tables, and why the comparison that matters here is between small packs rather than against the big ones. You are paying for weight and size, which is a fair thing to pay for on a kayak or in a fish house.</p>",
+                "<p>Within the class, check the listing before you compare: some 50Ah packs are sold with Bluetooth monitoring or a trolling-motor case, and the 45Ah U1 pack uses a different case size from the 50Ah packs. The Wh column keeps them comparable on energy, and the $/Wh column ranks them on cost.</p>",
+            ]),
+            ("Three checks before you buy a 50Ah pack", [
+                "<ul><li><b>BMS current.</b> The pack's continuous discharge rating has to cover your motor's maximum draw. A 30lb motor at full speed pulls about 30A, so check the listing's rating against your motor's amp chart before you buy.</li>"
+                "<li><b>Cold charging.</b> LiFePO4 must not be charged below 0°C / 32°F. For ice fishing or early-season mornings, look for low-temperature charge protection, as the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide</a> explains.</li>"
+                "<li><b>Charger.</b> A small pack wants a small lithium-profile charger, roughly 10-25A for 50Ah. The <a href=\"/lifepo4-battery-charger/\">charger guide</a> covers what to look for.</li></ul>",
+            ]),
+        ],
+        "faqs": [
+            ("How many watt-hours is a 12V 50Ah LiFePO4 battery?",
+             "640Wh nominal (12.8V × 50Ah). On this site's planning method about 85% of that, roughly 544Wh, is counted as delivered to a 12V DC load."),
+            ("How long will a 12V 50Ah lithium battery run a trolling motor?",
+             "About 1.5 hours at full speed and about 3 hours at mid speed for a 30lb thrust motor (roughly 360W and 180W). Speed matters more than anything else, so most anglers get a full morning by running mid speed."),
+            ("Is a 12V 50Ah LiFePO4 battery worth it over 100Ah?",
+             "Only if weight or size decides it. A 50Ah pack usually costs more per watt-hour than a 100Ah pack, so if you have the room and can carry it, the 100Ah class gives more energy for the money. The two tables are live on this site, so compare them the same day."),
+            ("What charger do I need for a 12V 50Ah LiFePO4 battery?",
+             "A lithium-profile charger with 14.2-14.6V absorption and no equalization, sized around 10-25A for a 50Ah pack. Check the maximum charge current on your battery's spec sheet."),
+        ],
+        "related": ["12v-100ah-lifepo4-battery", "compact-batteries", "marine-trolling-motor-batteries"],
+    },
+    {
+        "slug": "lifepo4-battery-charger",
+        "updated": "2026-12-15",
+        "title": "LiFePO4 Battery Charger: Which Type You Need and How to Size It",
+        "desc": "What makes a charger safe for a LiFePO4 battery: the voltage settings for 12V, 24V and 48V, how many amps to buy, and when a DC-DC, solar or lead-acid charger works.",
+        "h1": "LiFePO4 Battery Chargers: Which One You Need",
+        "blurb": "The five kinds of charger that can fill a LiFePO4 pack, the settings each must hold, and the amp size to buy.",
+        "lede": "Any charger that holds a <b>LiFePO4 profile</b> can charge a LiFePO4 battery: about <b>14.2-14.6V absorption for a 12V pack</b> (28.4-29.2V for 24V, 56.8-58.4V for 48V), <b>no equalization or desulfation mode</b>, and a charge current inside the maker's limit. The charger you need depends on where the energy comes from, wall power, a vehicle alternator or solar panels, and the amp size depends on the battery's capacity. This page covers both, so you can buy one charger and not two.",
+        "filter": None,
+        "sections": [
+            ("The settings a LiFePO4 charger must hold", [
+                "<table><thead><tr><th>Battery</th><th>Absorption (charge) voltage</th><th>Float</th><th>Equalization</th></tr></thead><tbody>"
+                "<tr><td>12V (12.8V, 4 cells)</td><td>14.2-14.6V, 14.4V typical</td><td>Off, or about 13.5V for standby use</td><td><b>Off</b></td></tr>"
+                "<tr><td>24V (25.6V, 8 cells)</td><td>28.4-29.2V, 28.8V typical</td><td>Off, or about 27.0V for standby use</td><td><b>Off</b></td></tr>"
+                "<tr><td>48V (51.2V, 16 cells)</td><td>56.8-58.4V, 57.6V typical</td><td>Off, or about 54.0V for standby use</td><td><b>Off</b></td></tr>"
+                "</tbody></table>",
+                "<p>A charger labeled \"lithium\" is not automatically right, because some lithium modes target other lithium chemistries with different voltages. Look for a mode that names LiFePO4 (or LFP), or one where you can set absorption and float yourself. The maker-by-maker 12V figures, with sources, are on the <a href=\"/12v-lifepo4-charging-guide/\">12V charging guide</a>.</p>",
+            ]),
+            ("Which kind of charger, by power source", [
+                "<table><thead><tr><th>Charger type</th><th>Charges from</th><th>What to check</th></tr></thead><tbody>"
+                "<tr><td>AC battery charger</td><td>Wall outlet or generator</td><td>A LiFePO4 mode, the right voltage class, and amps sized to the bank</td></tr>"
+                "<tr><td>RV converter/charger</td><td>Shore power</td><td>A lithium or LiFePO4 setting; older units without one charge more slowly and may not fill the pack</td></tr>"
+                "<tr><td>Inverter/charger</td><td>Shore power or generator, through the inverter</td><td>A user-set battery profile with absorption and float voltages</td></tr>"
+                "<tr><td>DC-DC charger</td><td>A vehicle alternator</td><td>A LiFePO4 mode and a current rating your alternator can supply</td></tr>"
+                "<tr><td>Solar charge controller (MPPT)</td><td>Solar panels</td><td>A LiFePO4 profile or custom voltages, with float off or set low</td></tr>"
+                "</tbody></table>",
+                "<p><b>The alternator case is the one people get wrong.</b> LiTime's charging guide notes that an alternator's output swings between roughly 12V and 15V, which can damage a LiFePO4 battery when it is wired straight across, and it recommends a DC-DC charger with a LiFePO4 mode charging at about 0.2C. A DC-DC charger also limits the current, which protects the alternator from a lithium bank that will happily accept everything it can make.</p>",
+            ]),
+            ("How many amps to buy", [
+                "<p>Charge current is quoted as a fraction of capacity, written C. A 100Ah battery charged at 0.2C takes 20A. Most of the makers on this site allow about 0.5C on their 12V 100Ah packs, and lower rates are gentler, so the sensible range for everyday charging is roughly 0.2C to 0.5C. Your battery's spec sheet sets the ceiling.</p>",
+                "<table><thead><tr><th>Battery capacity</th><th>Gentle (0.2C)</th><th>Fast (0.5C)</th><th>Hours from empty at 0.2C</th></tr></thead><tbody>"
+                "<tr><td>50Ah</td><td class='num'>10A</td><td class='num'>25A</td><td class='num'>~5</td></tr>"
+                "<tr><td>100Ah</td><td class='num'>20A</td><td class='num'>50A</td><td class='num'>~5</td></tr>"
+                "<tr><td>200Ah</td><td class='num'>40A</td><td class='num'>100A</td><td class='num'>~5</td></tr>"
+                "<tr><td>314Ah</td><td class='num'>~63A</td><td class='num'>~157A</td><td class='num'>~5</td></tr>"
+                "</tbody></table>",
+                "<p>Paralleled batteries add up: two 100Ah packs in parallel are a 200Ah bank and size like one. A bank in series charges at the string's voltage, so a 24V bank built from two 12V packs needs a 24V LiFePO4 charger, as the <a href=\"/12v-lifepo4-series-parallel-guide/\">series-parallel guide</a> explains.</p>",
+            ]),
+            ("Can you use a lead-acid charger?", [
+                "<p>Sometimes, for a while. A lead-acid charger whose charge voltage lands in the range above, with equalization and desulfation switched off, will charge a LiFePO4 pack, though older units may stop short of full. The problems are the extras: equalization and desulfation pulses push the voltage higher than LiFePO4 wants, and LiTime's guide warns a lead-acid charger should not exceed 14.6V on a 12V pack. If your charger can't turn those modes off, it is the wrong charger.</p>",
+                "<p>There is a second catch. If a pack's BMS has shut it off after a deep discharge, the terminals can read close to 0V, and LiTime notes that many lead-acid chargers see that as a dead battery and refuse to start. Chargers with a lithium \"wake-up\" or 0V function can restart a pack in that state, which is worth having if the battery will sit in storage or run flat on the water.</p>",
+            ]),
+            ("Cold-weather charging", [
+                "<p>No charger setting makes it safe to charge LiFePO4 below 0°C / 32°F. Packs with low-temperature protection block charging in the cold and resume once they warm up, and self-heating packs warm themselves from the charger first. If your battery lives in an unheated garage, boat or trailer, that feature matters more than the charger, and the <a href=\"/heated-batteries/\">heated batteries</a> page ranks the packs that have it.</p>",
+                _CHARGER_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("Do LiFePO4 batteries need a special charger?",
+             "They need a charger that holds a LiFePO4 profile: 14.2-14.6V absorption on a 12V pack, no equalization, and a current inside the maker's limit. Many chargers sold for lead-acid have a LiFePO4 mode; a charger without one can work only if its voltages fit and its equalization and desulfation modes can be switched off."),
+            ("What voltage should a 12V LiFePO4 charger be set to?",
+             "14.4V absorption is the common middle of the 14.2-14.6V range most makers publish. Float is optional; about 13.5V is fine for standby use, or turn float off."),
+            ("What size charger do I need for a 100Ah LiFePO4 battery?",
+             "20A (0.2C) refills it from empty in about 5 hours; up to 50A (0.5C) is allowed by most makers on their 12V 100Ah packs and takes about 2 hours. Check your battery's spec sheet for its maximum charge current."),
+            ("Can I charge a LiFePO4 battery from my car's alternator?",
+             "Use a DC-DC charger with a LiFePO4 mode between the alternator and the battery. Wiring the battery straight to the alternator exposes it to unregulated voltage and lets it pull more current than the alternator is built to supply."),
+        ],
+        "related": ["12v-lifepo4-charging-guide", "12v-lifepo4-series-parallel-guide", "heated-batteries"],
+    },
+    {
+        "slug": "lifepo4-vs-lithium-ion",
+        "updated": "2026-12-15",
+        "title": "LiFePO4 vs Lithium-Ion: Which Battery Chemistry Fits Which Job",
+        "desc": "LiFePO4 vs lithium-ion (NMC) compared on voltage, energy density, heat tolerance and cycle life, and why almost every 12V drop-in battery is LiFePO4.",
+        "h1": "LiFePO4 vs Lithium-Ion: The Differences That Matter",
+        "blurb": "Both are lithium-ion. One is lighter, the other is more forgiving and matches 12V systems exactly. The table and the reasons.",
+        "lede": "LiFePO4 (lithium iron phosphate, or LFP) <b>is a lithium-ion battery</b>; the name says which cathode it uses. When people say \"lithium-ion\" they usually mean the nickel-based chemistries in phones, laptops, power tools and many EVs, most often NMC. <b>NMC packs more energy into less weight. LiFePO4 is more tolerant of heat and abuse, and its 3.2V cells add up to 12.8V, a near-exact match for 12V lead-acid systems.</b> That second point is why every battery in the table below is LiFePO4.",
+        "filter": "top15",
+        "table_heading": "The 15 cheapest 12V LiFePO4 batteries by $/Wh right now",
+        "sections": [
+            ("The two chemistries side by side", [
+                "<table><thead><tr><th></th><th>LiFePO4 (LFP)</th><th>NMC lithium-ion</th></tr></thead><tbody>"
+                "<tr><td>Nominal cell voltage</td><td>3.20-3.30V</td><td>3.60-3.70V</td></tr>"
+                "<tr><td>Full-charge cell voltage</td><td>3.65V</td><td>4.20V</td></tr>"
+                "<tr><td>Specific energy (cell)</td><td>90-120 Wh/kg</td><td>150-220 Wh/kg</td></tr>"
+                "<tr><td>Thermal runaway temperature</td><td>About 270°C</td><td>About 210°C</td></tr>"
+                "<tr><td>Typical cycle life in the table</td><td>1,000-2,000</td><td>1,000-2,000</td></tr>"
+                "<tr><td>Where you find it</td><td>Drop-in 12V/24V/48V batteries, home storage, many power stations</td><td>Phones, laptops, power tools, e-bikes, many EVs</td></tr>"
+                "</tbody></table>",
+                _LFP_SRC,
+            ]),
+            ("Why 12V drop-in batteries are LiFePO4", [
+                "<p>It comes down to arithmetic. Four LiFePO4 cells in series make 12.8V nominal and about 14.6V fully charged, which lines up with the 12V lead-acid world: the same inverters, converters, trolling motors and charge controllers work with little or no change. NMC doesn't divide that way. Three NMC cells give about 10.8-11.1V nominal, too low, and four give about 14.4-14.8V nominal and 16.8V at full charge, too high for 12V equipment.</p>",
+                "<p>The same cell counts scale up: 8 LiFePO4 cells make a 24V-class (25.6V) battery and 16 make the 48V-class (51.2V) modules that home inverters expect. That neat fit, plus LFP's tolerance for heat, is why battery makers build their drop-in and rack batteries on it, and it is why this tracker compares LiFePO4 packs against each other on price per watt-hour.</p>",
+            ]),
+            ("Where NMC still wins", [
+                "<p>Weight and size. At 150-220 Wh/kg against 90-120 Wh/kg at the cell level, an NMC pack carries the same energy with noticeably less cell weight. That matters for anything you carry or ride: phones, laptops, power tools, e-bikes and cars with range targets. It matters much less for a battery that sits in an RV bay, a boat or a garage, where a few extra pounds cost nothing.</p>",
+                "<p>For a battery that lives in a vehicle or a house, LiFePO4's advantages count for more: a higher thermal runaway temperature, a flat voltage curve that keeps motors and inverters at full output until the pack is nearly empty, and a voltage that fits existing 12V, 24V and 48V systems.</p>",
+            ]),
+            ("What to read on a spec sheet", [
+                "<ul><li><b>Cycle life.</b> Battery University's general table gives both chemistries 1,000-2,000 cycles, while battery makers publish their own ratings, often much higher. A cycle figure only compares fairly when it states the depth of discharge and the capacity left at the end, so check for both.</li>"
+                "<li><b>Cold charging.</b> Neither chemistry should be charged below freezing. On LiFePO4 packs, look for low-temperature charge protection or self-heating if the battery lives somewhere cold.</li>"
+                "<li><b>Price per watt-hour.</b> Capacities vary so much that sticker prices mislead. The <a href=\"/how-to-choose/\">how-to-choose page</a> covers the rest of the checklist.</li></ul>",
+            ]),
+        ],
+        "faqs": [
+            ("Is LiFePO4 a lithium-ion battery?",
+             "Yes. LiFePO4 (lithium iron phosphate) is one lithium-ion chemistry, named for its cathode. In everyday use, \"lithium-ion\" usually means the nickel-based chemistries such as NMC that power phones, laptops and many EVs."),
+            ("Which is safer, LiFePO4 or lithium-ion?",
+             "LiFePO4 is the more heat-tolerant chemistry: Battery University's summary table puts its thermal runaway temperature at about 270°C against about 210°C for NMC. Any battery still needs a working BMS, the right charger and sensible installation."),
+            ("Why is LiFePO4 heavier than lithium-ion?",
+             "It stores less energy per kilogram: about 90-120 Wh/kg at the cell level against 150-220 Wh/kg for NMC. For the same watt-hours, a LiFePO4 pack weighs more, though still far less than lead-acid."),
+            ("Can I replace a lead-acid battery with LiFePO4 or lithium-ion?",
+             "A 12V LiFePO4 battery is built for exactly that swap, because four cells make 12.8V. Check that your charger or converter has a LiFePO4 profile. NMC cells don't add up to a 12V-compatible voltage, which is why 12V drop-in batteries use LiFePO4."),
+        ],
+        "related": ["lifepo4-vs-lead-acid-cost", "how-to-choose", "12v-lifepo4-voltage-chart"],
+    },
+]
+
+GUIDES["24vlifepo4battery.com"] += [
+    {
+        "slug": "24v-200ah-lifepo4-battery",
+        "updated": "2026-12-15",
+        "title": "24V 200Ah LiFePO4 Battery Prices: The 5kWh Class Ranked by $/Wh",
+        "desc": "Every 24V 200Ah-class LiFePO4 battery in the makers' own stores, 200Ah and 230Ah Group 8D packs, ranked live by price per watt-hour. Refreshed {date}.",
+        "h1": "24V 200Ah LiFePO4 Batteries, Priced per Watt-Hour",
+        "blurb": "5,120-5,888Wh in one case: the 200Ah and 230Ah packs side by side, so the extra 30Ah is priced honestly.",
+        "lede": "A 24V 200Ah LiFePO4 battery stores <b>5,120Wh</b> (25.6V × 200Ah), and the Group 8D packs sold as 230Ah store <b>5,888Wh</b>. Shoppers search for \"200Ah\", but many of the packs the makers sell in this size are 230Ah, so this page puts both in one table. Today it holds <b>{n} listings from ${minppw}/Wh</b>; the cheapest stored energy is the {cheap_title} at {cheap_price}.",
+        "filter": "ah180_230",
+        "table_heading": "24V 200Ah-class LiFePO4 batteries (180-235Ah), ranked by $/Wh",
+        "sections": [
+            ("200Ah or 230Ah: compare the watt-hours", [
+                "<p>The label tells you the amp-hours; the Wh column tells you the energy. A 230Ah pack holds 15% more than a 200Ah pack, so at the same sticker price it is the better buy, and it only has to cost less than 15% more to tie on value. That is exactly what the $/Wh column works out for you, which is why the table is sorted by it and not by price.</p>",
+                "<p>The other thing to check is the case. Packs in this class are mostly sold in the Group 8D format, a long, heavy case for truck, RV and off-grid battery boxes. Measure the space you have against the dimensions on the maker's page, because an 8D pack won't drop into a tray built for a Group 31.</p>",
+            ]),
+            ("What 5kWh runs on a 24V system", [
+                "<p>On this site's planning method (25.6V × Ah × 85% usable, divided by average watts), a 200Ah pack delivers about 4,350Wh to a DC load and a 230Ah pack about 5,000Wh. Through an inverter, take off about another 15%.</p>",
+                "<table><thead><tr><th>Average DC load</th><th>24V 200Ah</th><th>24V 230Ah</th></tr></thead><tbody>"
+                "<tr><td>250W average</td><td class='num'>~17 hrs</td><td class='num'>~20 hrs</td></tr>"
+                "<tr><td>500W average</td><td class='num'>~9 hrs</td><td class='num'>~10 hrs</td></tr>"
+                "<tr><td>1,000W average</td><td class='num'>~4 hrs</td><td class='num'>~5 hrs</td></tr>"
+                "</tbody></table>",
+                "<p>For a 24V trolling motor, this class is more than a day on the water; the <a href=\"/trolling-motor-batteries/\">trolling motor page</a> covers the lighter packs most boats use.</p>",
+            ]),
+            ("One 200Ah pack or two 100Ah packs?", [
+                "<table><thead><tr><th></th><th>1 × 200Ah-class</th><th>2 × 100Ah in parallel</th></tr></thead><tbody>"
+                "<tr><td>Energy</td><td>5,120-5,888Wh</td><td>5,120Wh</td></tr>"
+                "<tr><td>Wiring</td><td>One pack, one cable pair</td><td>Two packs, a busbar or matched cables</td></tr>"
+                "<tr><td>Handling</td><td>One heavy two-hand lift</td><td>Two lighter lifts</td></tr>"
+                "<tr><td>If one pack fails</td><td>The bank is down</td><td>Half the capacity remains</td></tr>"
+                "</tbody></table>",
+                "<p>The single pack wins on simplicity and the pair wins on redundancy and handling. Price decides most of the rest, so compare this table with the <a href=\"/24v-100ah-lifepo4-battery/\">24V 100Ah table</a> on the same day. If you are building a 24V bank from 12V batteries instead, the <a href=\"/series-vs-native-24v/\">series vs native 24V page</a> covers that trade-off.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("How many kWh is a 24V 200Ah LiFePO4 battery?",
+             "5.12kWh nominal (25.6V × 200Ah). A 230Ah Group 8D pack is 5.89kWh. Some listings use 24V instead of 25.6V in the math, which understates the energy slightly, so go by the watt-hours."),
+            ("How much does a 24V 200Ah lithium battery cost?",
+             "The cheapest in the maker stores we track is {cheap_price} (${cheap_ppw}/Wh) for the {cheap_title}, as of {date}. The table above is refreshed several times a day."),
+            ("Is a 24V 230Ah battery better than 200Ah?",
+             "It stores 15% more energy, so it is better value whenever it costs less than 15% more. The $/Wh column in the table makes that comparison for you."),
+            ("What charger do I need for a 24V 200Ah LiFePO4 battery?",
+             "A 24V LiFePO4 charger with about 28.4-29.2V absorption and no equalization. Around 40A (0.2C) refills a 200Ah pack from empty in about 5 hours; check the maker's maximum charge current."),
+        ],
+        "related": ["24v-230ah-lifepo4-battery", "24v-100ah-lifepo4-battery", "charging-24v-lifepo4-battery"],
+    },
+]

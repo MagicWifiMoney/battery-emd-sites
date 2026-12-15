@@ -671,9 +671,9 @@ LLMS_CONFIG = {
                    "refreshed several times a day; listings are data, not hands-on reviews. "
                    "Sister trackers cover 48V LiFePO4, 24V LiFePO4 and server-rack batteries."),
         "groups": [
-            ("Core and capacity pages", {"/", "/12v-100ah-lifepo4-battery/", "/12v-200ah-lifepo4-battery/", "/12v-314ah-lifepo4-battery/", "/100ah-lifepo4-battery/"}),
+            ("Core and capacity pages", {"/", "/12v-100ah-lifepo4-battery/", "/12v-200ah-lifepo4-battery/", "/12v-314ah-lifepo4-battery/", "/100ah-lifepo4-battery/", "/12v-50ah-lifepo4-battery/"}),
             ("Use-case pages", {"/rv-batteries/", "/marine-trolling-motor-batteries/", "/12v-lifepo4-battery-for-solar/", "/12v-battery-for-cpap/", "/ice-fishing-battery-guide/", "/van-life-battery-sizing/", "/how-long-will-12v-100ah-run-a-fridge/"}),
-            ("Guides and comparisons", {"/how-to-choose/", "/12v-lifepo4-charging-guide/", "/12v-lifepo4-series-parallel-guide/", "/lifepo4-vs-lead-acid-cost/", "/litime-vs-renogy-12v-100ah/", "/eco-worthy-vs-litime-12v/", "/12v-lifepo4-voltage-chart/", "/what-size-inverter-for-12v-lifepo4-battery/"}),
+            ("Guides and comparisons", {"/how-to-choose/", "/12v-lifepo4-charging-guide/", "/lifepo4-battery-charger/", "/lifepo4-vs-lithium-ion/", "/12v-lifepo4-series-parallel-guide/", "/lifepo4-vs-lead-acid-cost/", "/litime-vs-renogy-12v-100ah/", "/eco-worthy-vs-litime-12v/", "/12v-lifepo4-voltage-chart/", "/what-size-inverter-for-12v-lifepo4-battery/"}),
             ("Brand hubs", None),  # /brand/*
             ("Price and feature facets", {"/under-500/", "/500-to-1000/", "/over-1000/", "/compact-batteries/", "/heated-batteries/", "/bluetooth-batteries/", "/group-size-batteries/"}),
             ("Products", None),  # /product/*
@@ -1070,6 +1070,7 @@ def C(slug, nav, h1, blurb, filt, intro, title=None):
 FILTERS = {
     "all": lambda rows: rows,
     "ah5_60": lambda rows: [p for p in rows if ah_of(p) and 5 <= ah_of(p) <= 60],
+    "ah40_60": lambda rows: [p for p in rows if ah_of(p) and 40 <= ah_of(p) <= 60],
     "ah90_330": lambda rows: [p for p in rows if ah_of(p) and 90 <= ah_of(p) <= 330],
     "ah90_115": lambda rows: [p for p in rows if ah_of(p) and 90 <= ah_of(p) <= 115],
     # Native single batteries only: excludes multi-pack / upgrade-kit listings
