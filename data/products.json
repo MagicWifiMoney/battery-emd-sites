@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-15T06:37:10Z",
+  "fetched_at": "2026-12-15T07:52:08Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -1205,23 +1205,6 @@
       "wh_method": "variant-ah-x-title-v"
     },
     {
-      "brand": "LiTime",
-      "title": "LiTime 24V 60Ah Group 24 LiFePO4 Trolling Motor Battery with Bluetooth \u2014 1 Pack",
-      "type": "bare-battery",
-      "wh": 1536,
-      "voltage": 25.6,
-      "ah": 60.0,
-      "price": 350.99,
-      "compare_at": 529.99,
-      "available": true,
-      "price_per_wh": 0.229,
-      "url": "https://www.litime.com/products/24v-60ah-trolling-motor-battery-with-bluetooth",
-      "variant_id": 67637625585884,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "v-times-ah"
-    },
-    {
       "brand": "SunGoldPower",
       "title": "2 X 24V 100Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65",
       "type": "bare-battery",
@@ -1613,6 +1596,23 @@
       "wh_method": "variant-ah-x-title-v"
     },
     {
+      "brand": "LiTime",
+      "title": "LiTime 24V 60Ah Group 24 LiFePO4 Trolling Motor Battery with Bluetooth \u2014 1 Pack",
+      "type": "bare-battery",
+      "wh": 1536,
+      "voltage": 25.6,
+      "ah": 60.0,
+      "price": 389.99,
+      "compare_at": 529.99,
+      "available": true,
+      "price_per_wh": 0.254,
+      "url": "https://www.litime.com/products/24v-60ah-trolling-motor-battery-with-bluetooth",
+      "variant_id": 67637625585884,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "v-times-ah"
+    },
+    {
       "brand": "Eco-Worthy",
       "title": "ECO-WORTHY 5.12KWh Home Backup Power With 48V 100Ah LiFePO4 And  3500W 48V Off-Grid Inverter",
       "type": "bare-battery",
@@ -2002,6 +2002,23 @@
       "source_store": "https://www.renogy.com",
       "image": null,
       "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "LiTime",
+      "title": "LiTime 16V 70Ah Deep Cycle Bluetooth LiFePO4 Lithium Battery For Fish Finder, Fishing Electronics \u2014 1 Pack 16V 70A Bluetooth",
+      "type": "bare-battery",
+      "wh": 1120,
+      "voltage": 16.0,
+      "ah": 70.0,
+      "price": 301.48,
+      "compare_at": 389.99,
+      "available": true,
+      "price_per_wh": 0.269,
+      "url": "https://www.litime.com/products/16v-70ah-lithium-fish-finder-battery",
+      "variant_id": 45863393165532,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "v-times-ah"
     },
     {
       "brand": "LiTime",
@@ -2512,23 +2529,6 @@
       "source_store": "https://www.renogy.com",
       "image": null,
       "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "LiTime",
-      "title": "LiTime 16V 70Ah Deep Cycle Bluetooth LiFePO4 Lithium Battery For Fish Finder, Fishing Electronics \u2014 1 Pack 16V 70A Bluetooth",
-      "type": "bare-battery",
-      "wh": 1120,
-      "voltage": 16.0,
-      "ah": 70.0,
-      "price": 334.99,
-      "compare_at": 389.99,
-      "available": true,
-      "price_per_wh": 0.299,
-      "url": "https://www.litime.com/products/16v-70ah-lithium-fish-finder-battery",
-      "variant_id": 45863393165532,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "v-times-ah"
     },
     {
       "brand": "Renogy",
@@ -3228,6 +3228,23 @@
       "wh_method": "body-mode-wh"
     },
     {
+      "brand": "LiTime",
+      "title": "LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing Electronics \u2014 1 Pack 16V 30Ah Bluetooth",
+      "type": "bare-battery",
+      "wh": 480,
+      "voltage": 16.0,
+      "ah": 30.0,
+      "price": 197.98,
+      "compare_at": 259.99,
+      "available": true,
+      "price_per_wh": 0.412,
+      "url": "https://www.litime.com/products/16v-30ah-lifepo4-lithium-fish-finder-battery",
+      "variant_id": 45863290732764,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "variant-ah-x-title-v"
+    },
+    {
       "brand": "Jackery",
       "title": "Battery Pack 3600 Plus",
       "type": "station",
@@ -3617,23 +3634,6 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "LiTime",
-      "title": "LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing Electronics \u2014 1 Pack 16V 30Ah Bluetooth",
-      "type": "bare-battery",
-      "wh": 480,
-      "voltage": 16.0,
-      "ah": 30.0,
-      "price": 219.99,
-      "compare_at": 259.99,
-      "available": true,
-      "price_per_wh": 0.458,
-      "url": "https://www.litime.com/products/16v-30ah-lifepo4-lithium-fish-finder-battery",
-      "variant_id": 45863290732764,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "variant-ah-x-title-v"
     },
     {
       "brand": "LiTime",
