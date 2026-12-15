@@ -16,129 +16,220 @@
 <style>
 @font-face{font-family:'Inter';src:url('/fonts/inter-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Space Grotesk';src:url('/fonts/spacegrotesk-var.woff2') format('woff2');font-weight:300 700;font-display:swap}
-:root{--ink:#131e29;--ink2:#2c3e50;--mut:#5b6b7a;--line:#dde5ec;--acc:#0b6e4f;--accs:#0b6e4f;--accsoft:#e6f4ee;--hero2:#0b2e23;--bg:#f4f7f9;--warn:#8a5a00;--warnbg:#fff4d6;--good:#0b6e4f;--bad:#b03a2e;--sh:0 1px 3px rgba(16,32,48,.07),0 4px 14px rgba(16,32,48,.05);--disp:'Space Grotesk','Inter',system-ui,sans-serif}
+:root{--ink:#111a24;--ink2:#334155;--mut:#5f6c7b;--line:#e3e8ee;--line2:#eef1f5;--acc:#0b6e4f;--accs:#0b6e4f;--accsoft:#e6f4ee;--hero2:#0b2e23;--bg:#f6f7f9;--surf:#fff;--warn:#8a5a00;--warnbg:#fff4d6;--good:#0b6e4f;--bad:#b03a2e;--r:16px;--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);--sh2:0 2px 4px rgba(16,24,40,.05),0 12px 28px -8px rgba(16,24,40,.14);--disp:'Space Grotesk','Inter',system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;font:15.5px/1.6 'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
-header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(16,32,48,.03)}
-header.site .in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;font:16px/1.65 'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--accsoft);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accs);outline-offset:2px;border-radius:6px}
+header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line)}
+header.site .in{max-width:1160px;margin:0 auto;padding:0 20px;min-height:62px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:-.015em;white-space:nowrap}
 .brand svg{flex:none;display:block}
 .brand b{color:var(--accs)}
-header.site nav{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}
+header.site nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
 header.site nav::-webkit-scrollbar{display:none}
-header.site nav a{color:var(--ink2);text-decoration:none;margin-left:4px;font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:999px;white-space:nowrap}
+header.site nav a{color:var(--ink2);text-decoration:none;font-size:14px;font-weight:550;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
 header.site nav a:hover{background:var(--accsoft);color:var(--accs)}
-main{max-width:1120px;margin:0 auto;padding:22px 18px 12px}
-h1{font-family:var(--disp);font-size:29px;line-height:1.15;letter-spacing:-.015em;margin:6px 0 10px}
-h2{font-family:var(--disp);font-size:21px;letter-spacing:-.01em;margin:32px 0 10px}
-h3{font-size:16px;margin:16px 0 6px}
-a{color:var(--accs)}
-.lede{font-size:16.5px;line-height:1.6;color:var(--ink2);max-width:74ch}
+header.site nav a:last-child{color:var(--mut)}
+main{max-width:1160px;margin:0 auto;padding:28px 20px 16px}
+h1{font-family:var(--disp);font-size:36px;line-height:1.12;letter-spacing:-.025em;margin:4px 0 12px;font-weight:700;text-wrap:balance}
+h2{color:var(--ink);font-family:var(--disp);font-size:24px;line-height:1.25;letter-spacing:-.018em;margin:48px 0 14px;font-weight:700;text-wrap:balance}
+h3{font-size:16.5px;line-height:1.35;margin:18px 0 6px}
+a{color:var(--accs);text-underline-offset:2px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+b,strong{font-weight:650}
+.lede{font-size:18px;line-height:1.6;color:var(--ink2);max-width:70ch;margin:0 0 6px}
 .lede b{color:var(--ink)}
-.updated{font-size:13.5px;color:var(--mut);margin:2px 0 10px}
-.hero{position:relative;overflow:hidden;border-radius:20px;padding:34px 34px 28px;margin:6px 0 20px;color:#fff;background:radial-gradient(560px 300px at 88% -10%,var(--acc) 0%,rgba(0,0,0,0) 55%),linear-gradient(128deg,#0c1622 30%,var(--hero2) 115%);box-shadow:var(--sh)}
-.hero h1{color:#fff;font-size:36px;margin:10px 0 10px;max-width:22ch}
-.hero .lede{color:rgba(235,242,248,.88)}
+.updated{font-size:13.5px;color:var(--mut);margin:14px 0 10px}
+.muted{font-size:13.5px;color:var(--mut);margin:6px 0}
+.phead{position:relative;background:linear-gradient(180deg,var(--accsoft),rgba(255,255,255,0) 92%),var(--surf);border:1px solid var(--line);border-radius:22px;padding:30px 34px 26px;margin:0 0 22px;box-shadow:var(--sh);overflow:hidden}
+.phead::after{content:'';position:absolute;right:-90px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,var(--acc),transparent);opacity:.13;pointer-events:none}
+.crumb{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--accs);text-decoration:none;margin-bottom:6px}
+.crumb::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
+.crumb:hover{text-decoration:underline}
+.phead h1{margin-top:2px;max-width:28ch}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:44px 44px 40px;margin:0 0 22px;color:#fff;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:36px;align-items:center;background:radial-gradient(620px 360px at 100% 0%,var(--acc) 0%,rgba(0,0,0,0) 62%),radial-gradient(420px 260px at 0% 110%,var(--hero2) 0%,rgba(0,0,0,0) 70%),linear-gradient(135deg,#0b1420 0%,#111d2b 55%,var(--hero2) 140%);box-shadow:var(--sh2)}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse at 75% 30%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 75% 30%,#000 0%,transparent 70%);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{color:#fff;font-size:42px;margin:16px 0 14px;max-width:21ch}
+.hero .lede{color:rgba(226,235,244,.86);font-size:17px}
 .hero .lede b{color:#fff}
-.kick{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#eaf2f8;font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
-.kick i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.25);flex:none}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:10px 16px;min-width:148px}
-.chip b{display:block;font-family:var(--disp);font-size:21px;letter-spacing:-.01em;color:#fff}
-.chip span{font-size:12px;color:rgba(235,242,248,.66)}
-.disclosure{background:var(--accsoft);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:11px 14px;font-size:13.5px;margin:14px 0;color:var(--ink2)}
-#stale{display:none;background:var(--warnbg);color:var(--warn);border:1px solid #ecd28f;border-radius:12px;padding:10px 14px;font-size:14px;margin:10px 0}
-.stats{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-.stat{border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:12px;padding:11px 15px;min-width:150px;background:#fff;box-shadow:var(--sh)}
-.stat b{display:block;font-family:var(--disp);font-size:20px;letter-spacing:-.01em;color:var(--ink)}
+.kick{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#e8f0f7;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px}
+.kick i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.25);flex:none;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(61,220,132,.06)}}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:16px 18px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.chip b{display:block;font-family:var(--disp);font-size:25px;line-height:1.15;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+.chip span{font-size:12.5px;color:rgba(226,235,244,.66)}
+.chip:nth-child(2){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24)}
+.disclosure{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:11px 14px 11px 42px;font-size:13px;line-height:1.55;margin:14px 0;color:var(--mut)}
+.disclosure::before{content:'i';position:absolute;left:14px;top:12px;width:18px;height:18px;border-radius:50%;background:var(--accsoft);color:var(--accs);font:700 12px/18px Georgia,serif;text-align:center}
+#stale{display:none;background:var(--warnbg);color:var(--warn);border:1px solid #ecd28f;border-radius:12px;padding:11px 14px;font-size:14px;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surf);box-shadow:var(--sh);position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc)}
+.stat b{display:block;font-family:var(--disp);font-size:22px;line-height:1.2;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
 .stat span{font-size:12.5px;color:var(--mut)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
-.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;box-shadow:var(--sh);transition:transform .15s ease,box-shadow .15s ease}
-.card:hover{transform:translateY(-2px)}
-.card h3{margin:0 0 4px;font-family:var(--disp);font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--accs)}
-.card p{margin:4px 0;font-size:13.5px;color:var(--ink2)}
-.card .big{font-family:var(--disp);font-size:19px;font-weight:700;color:var(--ink)}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);margin:12px 0;background:#fff}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-thead th{background:#101c28;color:#e8eef4;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;cursor:pointer;user-select:none;border-bottom:none}
-thead th:hover{color:#fff;background:#18293c}
-tbody tr{transition:background .1s ease}
-tbody tr:hover{background:#f2f7fa}
+.buybox{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--sh2);margin:18px 0 8px}
+.buybox .stats{margin:0 0 12px}
+.buybox .stat{box-shadow:none;background:var(--bg)}
+.buybox .stat:first-child{background:var(--accsoft);border-color:transparent}
+.buybox .stat:first-child b{font-size:28px;color:var(--accs)}
+.buybox p{margin:8px 0}
+.buybox .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--surf);box-shadow:var(--sh);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:transparent}
+.card h3{align-self:flex-start;margin:0 0 12px;font-family:var(--disp);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accs);background:var(--accsoft);padding:5px 10px;border-radius:999px}
+.card p{margin:4px 0;font-size:14px;color:var(--ink2)}
+.card .pt{font-weight:650;color:var(--ink);font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.2em}
+.card .big{font-family:var(--disp);font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.025em;color:var(--ink);margin:14px 0 2px;font-variant-numeric:tabular-nums}
+.card .big small{font-size:15px;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:6px}
+.card .why{color:var(--mut);font-size:13.5px;flex:1}
+.card .go{margin-top:16px}
+.card .go a.buy{display:flex;width:100%;padding:12px 16px;font-size:14.5px}
+.card:first-child{border:1.5px solid var(--acc);box-shadow:0 0 0 4px var(--accsoft),var(--sh2)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);margin:14px 0;background:var(--surf)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:13px 14px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:middle}
+thead th{background:var(--surf);color:var(--mut);font-size:11.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;cursor:pointer;user-select:none;border-bottom:1px solid var(--line)}
+thead th:hover{color:var(--ink)}
+#t th[aria-sort]{color:var(--accs)}
+#t th[aria-sort=ascending] .sort-button::after{content:' \2191'}
+#t th[aria-sort=descending] .sort-button::after{content:' \2193'}
+tbody tr{transition:background .12s ease}
+tbody tr:hover{background:#f8fafc}
 tbody tr:last-child td{border-bottom:none}
 tbody tr.best td{background:var(--accsoft)}
 tbody tr.best td:first-child{box-shadow:inset 4px 0 0 var(--acc)}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 td a{color:var(--ink);text-decoration:none;font-weight:600}
+td:first-child a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:46ch;line-height:1.4}
 td a:hover{color:var(--accs);text-decoration:underline}
-.ppw{display:inline-block;background:var(--accsoft);color:var(--accs);font-weight:700;padding:2.5px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
-.best .ppw{background:#fff}
-.besttag{display:inline-block;background:var(--acc);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2.5px 8px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap}
-.was{color:var(--mut);text-decoration:line-through;font-size:12px}
-.oos{color:var(--bad);font-size:12px;font-weight:600}
-a.buy{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:7px 15px;border-radius:999px;font-family:var(--disp);font-size:13.5px;font-weight:600;white-space:nowrap;box-shadow:var(--sh)}
-a.buy:hover{filter:brightness(.93);color:#fff;text-decoration:none}
-.controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.controls input,.controls select{padding:10px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
-.controls input{flex:1;min-width:200px}
-.controls input:focus,.controls select:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
-.faq h3{font-family:var(--disp);font-weight:600;font-size:16.5px;margin:16px 0 2px}
-.faq p{margin:2px 0 8px;max-width:76ch;color:var(--ink2)}
-ul.links{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-ul.links li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;box-shadow:var(--sh);transition:transform .15s ease}
-ul.links li:hover{transform:translateY(-2px)}
-ul.links a{font-family:var(--disp);font-weight:600;font-size:15.5px;color:var(--ink);text-decoration:none}
-ul.links a::after{content:'\2192';margin-left:.32em;color:var(--acc)}
-ul.links a:hover{color:var(--accs)}
-ul.links p{margin:4px 0 0;font-size:13px;color:var(--mut)}
-.trendcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);background:#fff;max-width:560px}
+td a.buy{background:var(--accsoft);color:var(--accs);box-shadow:none;padding:8px 14px;font-size:13.5px}
+td a.buy:hover{background:var(--accs);color:#fff}
+tr.best td a.buy{background:var(--accs);color:#fff}
+.ppw{display:inline-block;background:var(--accsoft);color:var(--accs);font-weight:700;padding:3px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.best .ppw{background:var(--surf);box-shadow:inset 0 0 0 1px var(--acc)}
+.besttag{display:inline-block;background:var(--accs);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.was{color:var(--mut);text-decoration:line-through;font-size:12.5px;font-weight:400}
+.oos{display:inline-block;color:var(--bad);background:#fdecea;font-size:11px;font-weight:650;padding:1px 7px;border-radius:999px;margin-top:3px}
+a.buy{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--accs);color:#fff;text-decoration:none;padding:9px 16px;border-radius:12px;font-family:var(--disp);font-size:14px;font-weight:650;white-space:nowrap;box-shadow:0 1px 2px rgba(16,24,40,.12),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .12s ease,filter .12s ease,box-shadow .12s}
+a.buy::after{content:'\2197';font-size:.9em;opacity:.85}
+a.buy:hover{filter:brightness(1.08);color:#fff;text-decoration:none;transform:translateY(-1px);box-shadow:0 6px 16px -6px var(--acc)}
+a.buy.alt{background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+a.buy.alt:hover{color:var(--accs);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.buybox a.buy{padding:13px 22px;font-size:15.5px;border-radius:14px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px}
+.controls input,.controls select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--surf);color:var(--ink);box-shadow:var(--sh)}
+.controls input{flex:1;min-width:220px;padding-left:40px;background:var(--surf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235f6c7b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5.5'/%3E%3Cpath d='m11.5 11.5 3 3'/%3E%3C/svg%3E") 14px 50% no-repeat}
+.controls input:focus,.controls select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accsoft)}
+.faq{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:4px 22px 10px;box-shadow:var(--sh)}
+.faq h3{font-family:var(--disp);font-weight:650;font-size:17px;margin:0;padding:18px 0 4px;border-top:1px solid var(--line2)}
+.faq h2{margin:22px 0 4px}
+.faq h2+h3,.faq h3:first-child{border-top:none}
+.faq p{margin:2px 0 14px;max-width:76ch;color:var(--ink2)}
+ul.links{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+ul.links li{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px 44px 16px 18px;background:var(--surf);box-shadow:var(--sh);transition:transform .16s ease,box-shadow .16s ease,border-color .16s}
+ul.links li:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:transparent}
+ul.links a{font-family:var(--disp);font-weight:650;font-size:16px;line-height:1.3;color:var(--ink);text-decoration:none}
+ul.links a::before{content:'';position:absolute;inset:0;border-radius:16px}
+ul.links a::after{content:'\2192';position:absolute;right:18px;top:16px;color:var(--accs);transition:transform .16s}
+ul.links li:hover a::after{transform:translateX(3px)}
+ul.links li:hover a{color:var(--accs)}
+ul.links p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.trendcard{border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh);background:var(--surf);max-width:600px}
+.trendcard svg{max-width:100%;height:auto}
 .trendcard p{margin:8px 0 0;font-size:14px;color:var(--ink2)}
 .tdown{color:var(--good);font-weight:700}
 .tup{color:var(--bad);font-weight:700}
-.alertbox{border:1.5px solid var(--acc);border-radius:14px;padding:18px 20px;margin:28px 0;background:var(--accsoft);max-width:74ch}
-.alertbox h2{margin:0 0 6px;font-size:19px}
+.alertbox{border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:36px 0;background:linear-gradient(135deg,var(--accsoft),var(--surf) 70%);box-shadow:var(--sh);max-width:760px}
+.alertbox h2{margin:0 0 6px;font-size:21px}
 .alertbox p{margin:4px 0;color:var(--ink2)}
-.alertform{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.alertform input[type=email]{flex:1;min-width:220px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
-.alertform input[type=email]:focus{outline:2px solid var(--acc);outline-offset:1px}
-.alertform button{background:var(--acc);color:#fff;border:0;padding:11px 20px;border-radius:999px;font-family:var(--disp);font-size:14.5px;font-weight:600;cursor:pointer;box-shadow:var(--sh)}
-.alertform button:hover{filter:brightness(.93)}
+.alertform{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.alertform input[type=email]{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--surf);color:var(--ink)}
+.alertform input[type=email]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accsoft)}
+.alertform button{background:var(--accs);color:#fff;border:0;padding:12px 22px;border-radius:12px;font-family:var(--disp);font-size:15px;font-weight:650;cursor:pointer;box-shadow:var(--sh)}
+.alertform button:hover{filter:brightness(1.08)}
 .alertbox .fine{font-size:12.5px;color:var(--mut);margin-top:10px}
 .alertbox .done{font-weight:600;color:var(--accs)}
-footer{background:#0c1622;color:#a9bccf;margin-top:44px;font-size:13.5px}
-footer .fin{max-width:1120px;margin:0 auto;padding:30px 18px 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
-footer h4{font-family:var(--disp);color:#fff;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px}
-footer p{margin:0 0 8px;line-height:1.6}
+footer{background:#0b1420;color:#9fb1c4;margin-top:64px;font-size:13.5px;border-top:3px solid var(--acc)}
+footer .fin{max-width:1160px;margin:0 auto;padding:40px 20px 34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
+footer h4{font-family:var(--disp);color:#fff;font-size:13px;letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px}
+footer p{margin:0 0 8px;line-height:1.65}
 footer a{color:#d7e5f2}
+footer b{color:#e3ecf5}
 .sisters{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.sisters a{display:inline-flex;align-items:center;gap:7px;border:1px solid #263646;padding:6px 12px;border-radius:999px;color:#d7e5f2;text-decoration:none;font-weight:600}
-.sisters a:hover{border-color:#3d5a76;color:#fff}
+.sisters a{display:inline-flex;align-items:center;gap:8px;border:1px solid #23344a;background:rgba(255,255,255,.03);padding:7px 13px;border-radius:999px;color:#d7e5f2;text-decoration:none;font-weight:600}
+.sisters a:hover{border-color:#3d5a76;color:#fff;background:rgba(255,255,255,.07)}
 .sisters i{width:8px;height:8px;border-radius:50%;flex:none}
-.prose{max-width:74ch;font-size:16px;line-height:1.72;color:var(--ink2)}
-.prose h2{border-left:4px solid var(--acc);padding-left:11px;margin-left:-15px}
-.prose li{margin:5px 0}
-.prose b{color:var(--ink)}
-@media(max-width:760px){
-h1{font-size:24px}
-.hero{padding:24px 20px 20px;border-radius:16px}
-.hero h1{font-size:27px}
-.chip{flex:1 1 42%;min-width:0}
-header.site nav{max-width:52vw}
-.stat{flex:1 1 42%;min-width:0}
-.tw{overflow:visible;border:none;box-shadow:none;background:transparent}
-.tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
-.tw thead{display:none}
-.tw tr{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;padding:10px 14px;background:#fff;box-shadow:var(--sh)}
-.tw td{border:none;padding:5px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:right;white-space:normal}
-.tw td::before{content:attr(data-l);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);text-align:left;flex:none}
-.tw td:first-child{display:block;text-align:left}
-.tw td:first-child::before{display:none}
-.tw td:first-child a{font-family:var(--disp);font-size:15.5px}
-.tw td.buy-cell{display:block;text-align:left}
-.tw td.buy-cell::before{display:none}
-.tw td.buy-cell a.buy{display:block;text-align:center;padding:10px}
-.prose h2{margin-left:0}
+.prose{max-width:72ch;font-size:16.5px;line-height:1.75;color:var(--ink2)}
+.prose h2{margin-top:44px}
+.prose h3{font-family:var(--disp);font-size:18.5px;margin:26px 0 6px;color:var(--ink)}
+.prose p{margin:0 0 16px}
+.prose ul,.prose ol{padding-left:1.3em;margin:0 0 16px}
+.prose li{margin:6px 0}
+.prose li::marker{color:var(--acc)}
+.prose b,.prose strong{color:var(--ink)}
+.prose table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;font-size:14.5px;line-height:1.5;margin:18px 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--surf);box-shadow:var(--sh)}
+.prose table th{position:static;cursor:default;background:var(--bg);color:var(--ink2)}
+.prose table td{border-bottom:1px solid var(--line2)}
+.prose table tbody tr:nth-child(even){background:#fafbfc}
+.prose .note,.note{font-size:13.5px;color:var(--mut);line-height:1.6}
+.prose blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--acc);background:var(--surf);border-radius:0 12px 12px 0}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;gap:24px;padding:34px 28px 28px}
+.hero h1{font-size:36px;max-width:none}
 }
+@media(max-width:760px){
+html{scroll-padding-top:110px}
+body{font-size:15.5px}
+header.site .in{flex-wrap:wrap;gap:0;padding:0 14px;min-height:0}
+.brand{padding:11px 0 6px;font-size:17px}
+header.site nav{flex-basis:100%;margin:0 -14px;padding:0 10px 9px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+header.site nav a{font-size:13.5px;padding:6px 11px;background:var(--bg);margin-right:6px}
+main{padding:18px 14px 10px}
+h1{font-size:28px}
+h2{font-size:21px;margin-top:38px}
+.lede{font-size:16.5px}
+.phead{padding:22px 18px 18px;border-radius:18px}
+.hero{padding:26px 20px 20px;border-radius:20px;gap:20px}
+.hero h1{font-size:29px;margin:14px 0 10px}
+.kick{font-size:11px;padding:5px 11px}
+.hero .lede{font-size:15.5px}
+.chips{gap:8px}
+.chip{padding:12px 14px;border-radius:14px}
+.chip b{font-size:20px}
+.stats{grid-template-columns:1fr 1fr;gap:8px}
+.stat{padding:12px 13px}
+.stat b{font-size:18px}
+.buybox{padding:14px;border-radius:18px}
+.buybox .ctas a.buy{flex:1 1 100%}
+.cards{grid-template-columns:1fr;gap:12px}
+.card .pt{min-height:0}
+.faq{padding:2px 16px 6px}
+.tw{overflow:visible;border:none;box-shadow:none;background:transparent;border-radius:0}
+.tw table,.tw tbody{display:block;width:100%}
+.tw thead{display:none}
+.tw tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;border:1px solid var(--line);border-radius:16px;margin:0 0 12px;padding:14px 16px;background:var(--surf);box-shadow:var(--sh)}
+.tw tr.best{border:1.5px solid var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
+.tw tr.best td,.tw tbody tr.best td:first-child{background:transparent;box-shadow:none}
+.tw td{display:block;border:none;padding:0;text-align:left;white-space:normal;min-width:0}
+.tw td::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin-bottom:1px}
+.tw td:first-child{grid-column:1/-1}
+.tw td:first-child::before{display:none}
+.tw td:first-child a{font-family:var(--disp);font-size:16px;max-width:none}
+.tw td[data-l="$/kWh"]{display:none}
+.tw td.num{font-weight:600}
+.tw td.buy-cell{grid-column:1/-1}
+.tw td.buy-cell::before{display:none}
+.tw td.buy-cell a.buy{display:flex;width:100%;padding:12px}
+.prose{font-size:16px}
+.prose table{display:block;overflow-x:auto;font-size:13.5px}
+footer .fin{padding:32px 16px 28px;gap:22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <style>:root{--acc:#2563eb;--accs:#1d4ed8;--accsoft:#e3ecfd;--hero2:#12275e}</style>
 
@@ -150,7 +241,7 @@ header.site nav{max-width:52vw}
 <nav><a href="/12v-100ah-lifepo4-battery/">100Ah</a><a href="/12v-200ah-lifepo4-battery/">200Ah</a><a href="/12v-314ah-lifepo4-battery/">314Ah</a><a href="/rv-batteries/">RV</a><a href="/marine-trolling-motor-batteries/">Marine</a><a href="/about/">About &amp; method</a></nav>
 </div></header>
 <main>
-<h1>LiTime 12V 200Ah Xtra Mini Group 31 Bluetooth Lithium Battery for Truck - 1 Pack</h1><p class="lede">This 200Ah · 2,560Wh LiFePO4 battery from LiTime is listed at $680 in the maker's own store - $0.266/Wh ($266/kWh). It ranks #6 of 18 in the 180-235Ah class by $/Wh, below the class median of $0.269/Wh. Prices refreshed December 15, 2026.</p><div class="disclosure">Prices below come from the manufacturers' own stores and were last refreshed <span id="fetched" data-ts="2026-12-15T13:51:46Z">December 15, 2026</span>. We rank by price per watt-hour ($/Wh) - the fairest way to compare batteries of different sizes. Listings are data, not reviews: we have not hands-on tested these batteries.</div><div id="stale">These prices are more than 72 hours old, so we have hidden the numbers - click through to the maker's store for the current price.</div><div class="stats"><div class="stat"><b class="pricedata">$680</b><span>price at the maker's store</span></div><div class="stat"><b class="pricedata">$0.266/Wh</b><span>price per watt-hour</span></div><div class="stat"><b class="pricedata">$266/kWh</b><span>price per kilowatt-hour</span></div><div class="stat"><b>200Ah · 2,560Wh</b><span>rated capacity</span></div></div><p class="pricedata">Maker's list price: <span class="was">$920</span> - a struck-through price appears only when the maker's own store lists one.</p><p><a class="buy" href="https://12vlifepo4battery.com/go/litime-12v-200ah-bluetooth/" rel="nofollow sponsored noopener" target="_blank">View at LiTime&#x27;s store</a> <a href="https://12vlifepo4battery.com/go/litime-12v-200ah-bluetooth-amazon/" rel="nofollow sponsored noopener" target="_blank">Search Amazon</a></p><h2>Price trend</h2><div class="trendcard"><svg width="264" height="30" viewBox="0 0 264 30" role="img" aria-label="Recorded price trend"><polyline points="5.0,15.0 6.9,15.0 8.8,15.0 10.7,15.0 12.6,15.0 14.5,15.0 16.5,15.0 18.4,15.0 20.3,15.0 22.2,15.0 24.1,15.0 26.0,15.0 27.9,15.0 29.8,15.0 31.7,15.0 33.6,15.0 35.6,15.0 37.5,15.0 39.4,15.0 41.3,15.0 43.2,15.0 45.1,15.0 47.0,15.0 48.9,15.0 50.8,15.0 52.7,15.0 54.7,15.0 56.6,15.0 58.5,15.0 60.4,15.0 62.3,15.0 64.2,15.0 66.1,15.0 68.0,15.0 69.9,15.0 71.8,15.0 73.8,15.0 75.7,15.0 77.6,15.0 79.5,15.0 81.4,15.0 83.3,15.0 85.2,15.0 87.1,15.0 89.0,15.0 90.9,15.0 92.8,15.0 94.8,15.0 96.7,15.0 98.6,15.0 100.5,15.0 102.4,15.0 104.3,15.0 106.2,15.0 108.1,15.0 110.0,15.0 111.9,15.0 113.9,15.0 115.8,15.0 117.7,15.0 119.6,15.0 121.5,15.0 123.4,15.0 125.3,15.0 127.2,15.0 129.1,15.0 131.0,15.0 133.0,15.0 134.9,15.0 136.8,15.0 138.7,15.0 140.6,15.0 142.5,15.0 144.4,15.0 146.3,15.0 148.2,15.0 150.1,15.0 152.1,15.0 154.0,15.0 155.9,15.0 157.8,15.0 159.7,15.0 161.6,15.0 163.5,15.0 165.4,15.0 167.3,15.0 169.2,15.0 171.2,15.0 173.1,15.0 175.0,15.0 176.9,15.0 178.8,15.0 180.7,15.0 182.6,15.0 184.5,15.0 186.4,15.0 188.3,15.0 190.2,15.0 192.2,15.0 194.1,15.0 196.0,15.0 197.9,15.0 199.8,15.0 201.7,15.0 203.6,15.0 205.5,15.0 207.4,15.0 209.3,15.0 211.3,15.0 213.2,15.0 215.1,15.0 217.0,15.0 218.9,15.0 220.8,15.0 222.7,15.0 224.6,15.0 226.5,15.0 228.4,15.0 230.4,15.0 232.3,15.0 234.2,15.0 236.1,15.0 238.0,15.0 239.9,15.0 241.8,15.0 243.7,15.0 245.6,15.0 247.5,15.0 249.5,15.0 251.4,15.0 253.3,15.0 255.2,15.0 257.1,15.0 259.0,15.0" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="259.0" cy="15.0" r="3.2" fill="#2563eb"/></svg><p>Held steady at $680 across all 134 recorded snapshots since tracking began November 21, 2026.</p></div><h2>Where it ranks in its class</h2><p>Cheapest in class: <a href="https://12vlifepo4battery.com/product/litime-12v-200ah-bluetooth-marine/">LiTime 12V 200Ah Bluetooth Lithium Battery for RVs, Marine - 1 Pack</a> at $0.203/Wh ($520). This model sits 1% below the class median of $0.269/Wh.</p><div class="tw"><table><thead><tr><th>Product</th><th class="num">Price</th><th class="num">$/Wh</th></tr></thead><tbody><tr><td data-l="Product"><a href="https://12vlifepo4battery.com/product/sungoldpower-12v-200ah-heated-bluetooth-c6bfb5/">2 X 12V 200Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65</a></td><td class="num pricedata" data-l="Price" data-v="1170.0">$1,170</td><td class="num pricedata" data-l="$/Wh" data-v="0.229"><span class="ppw">$0.229</span></td></tr><tr><td data-l="Product"><a href="https://12vlifepo4battery.com/product/sungoldpower-12v-200ah-heated-bluetooth/">12V 100Ah/ 200Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65 - 200ah / 1 Unit</a></td><td class="num pricedata" data-l="Price" data-v="589.0">$589</td><td class="num pricedata" data-l="$/Wh" data-v="0.23"><span class="ppw">$0.230</span></td></tr><tr><td data-l="Product"><a href="https://12vlifepo4battery.com/product/renogy-12v-200ah-f35391/">Renogy Core Mini - LiFePO4 12.8V  300/200/100Ah Lithium Batteries - 200Ah Mini / 1 Pack</a></td><td class="num pricedata" data-l="Price" data-v="653.99">$654</td><td class="num pricedata" data-l="$/Wh" data-v="0.255"><span class="ppw">$0.255</span></td></tr><tr><td data-l="Product"><a href="https://12vlifepo4battery.com/product/litime-12v-200ah-bluetooth/">LiTime 12V 200Ah Xtra Mini Group 31 Bluetooth Lithium Battery for Truck - 1 Pack</a> <b style="color:var(--acc)">(this battery)</b></td><td class="num pricedata" data-l="Price" data-v="679.99">$680</td><td class="num pricedata" data-l="$/Wh" data-v="0.266"><span class="ppw">$0.266</span></td></tr><tr><td data-l="Product"><a href="https://12vlifepo4battery.com/product/litime-12v-200ah-trolling-rv-marine/">LiTime Deep Cycle Lithium Batteries for Marine, Solar &amp; RV - 12V 200Ah Mini Trolling Motor</a></td><td class="num pricedata" data-l="Price" data-v="679.99">$680</td><td class="num pricedata" data-l="$/Wh" data-v="0.266"><span class="ppw">$0.266</span></td></tr><tr><td data-l="Product"><a href="https://12vlifepo4battery.com/product/litime-12v-200ah-trolling-marine/">LiTime 12V 200Ah Xtra Mini Group 31  Lithium Battery for Marine and Trolling Motor - 1 Pack</a></td><td class="num pricedata" data-l="Price" data-v="679.99">$680</td><td class="num pricedata" data-l="$/Wh" data-v="0.266"><span class="ppw">$0.266</span></td></tr><tr><td data-l="Product"><a href="https://12vlifepo4battery.com/product/litime-12v-200ah-bluetooth-rv/">LiTime 12V 200Ah Xtra Mini Group 31 Bluetooth Lithium Battery for RV, Camping &amp; Off-Grid - 1 Pack</a></td><td class="num pricedata" data-l="Price" data-v="679.99">$680</td><td class="num pricedata" data-l="$/Wh" data-v="0.266"><span class="ppw">$0.266</span></td></tr></tbody></table></div><h2>Details from the maker's listing</h2><div class="prose"><p><b>Capacity:</b> 200Ah · 2,560Wh (2,560Wh at 12.8V nominal). Capacity computed from the maker&#x27;s rated volts x amp-hours.</p><p><b>Availability:</b> Listed as available at the maker's store.</p><p><b>Seller:</b> LiTime's own store (www.litime.com). The buy link above goes to the maker&#x27;s product page. The Amazon link opens search results.</p></div><h2>Keep comparing</h2><ul class="links"><li><a href="/">All 12V LiFePO4 battery prices</a><p>The full live table, every model ranked by $/Wh.</p></li><li><a href="/12v-200ah-lifepo4-battery/">12V 200Ah LiFePO4 Batteries</a><p>Double-capacity 200Ah-class packs - usually cheaper per Wh than 100Ah.</p></li><li><a href="/brand/litime/">LiTime 12V LiFePO4 Batteries</a><p>Every LiTime model in this tracker, ranked by $/Wh.</p></li><li><a href="/500-to-1000/">12V LiFePO4 Batteries - $500 to $1,000</a><p>Tracked models priced $500 to $1,000, ranked by $/Wh.</p></li><li><a href="/bluetooth-batteries/">12V LiFePO4 Batteries with Bluetooth</a><p>Models whose maker listing names Bluetooth monitoring, ranked by $/Wh.</p></li><li><a href="/group-size-batteries/">12V LiFePO4 Batteries by Group Size</a><p>Drop-in group-size cases (Group 24, 27, 31, 8D and similar), ranked by $/Wh.</p></li></ul><section class="faq"><h2>Frequently asked questions</h2><h3>What does this LiTime battery cost per watt-hour?</h3><p>As of December 15, 2026 it is listed at $680 in LiTime's own store - $0.266/Wh ($266/kWh) for its rated 2,560Wh.</p><h3>How does this LiTime battery rank on value?</h3><p>It ranks #6 of 18 in the 180-235Ah class by $/Wh. The class median is $0.269/Wh and the cheapest in class is a LiTime model at $0.203/Wh ($520).</p><h3>Is this LiTime battery in stock?</h3><p>The maker's store listed it as available when prices were refreshed on December 15, 2026. Stock moves faster than price tracking, so confirm on the maker's page (linked above) before ordering.</p><h3>How current are the prices on this page?</h3><p>Prices were last refreshed December 15, 2026 and are re-checked several times a day against the manufacturers' own stores. If the data ever goes more than 72 hours without a refresh, this page hides the numbers rather than show stale prices.</p></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does this LiTime battery cost per watt-hour?", "acceptedAnswer": {"@type": "Answer", "text": "As of December 15, 2026 it is listed at $680 in LiTime's own store - $0.266/Wh ($266/kWh) for its rated 2,560Wh."}}, {"@type": "Question", "name": "How does this LiTime battery rank on value?", "acceptedAnswer": {"@type": "Answer", "text": "It ranks #6 of 18 in the 180-235Ah class by $/Wh. The class median is $0.269/Wh and the cheapest in class is a LiTime model at $0.203/Wh ($520)."}}, {"@type": "Question", "name": "Is this LiTime battery in stock?", "acceptedAnswer": {"@type": "Answer", "text": "The maker's store listed it as available when prices were refreshed on December 15, 2026. Stock moves faster than price tracking, so confirm on the maker's page (linked above) before ordering."}}, {"@type": "Question", "name": "How current are the prices on this page?", "acceptedAnswer": {"@type": "Answer", "text": "Prices were last refreshed December 15, 2026 and are re-checked several times a day against the manufacturers' own stores. If the data ever goes more than 72 hours without a refresh, this page hides the numbers rather than show stale prices."}}]}</script>
+<div class="phead"><a class="crumb" href="/">12V LiFePO4 Battery price tracker</a><h1>LiTime 12V 200Ah Xtra Mini Group 31 Bluetooth Lithium Battery for Truck - 1 Pack</h1><p class="lede">This 200Ah · 2,560Wh LiFePO4 battery from LiTime is listed at $680 in the maker's own store - $0.266/Wh ($266/kWh). It ranks #6 of 18 in the 180-235Ah class by $/Wh, below the class median of $0.269/Wh. Prices refreshed December 15, 2026.</p></div><div class="disclosure">Prices below come from the manufacturers' own stores and were last refreshed <span id="fetched" data-ts="2026-12-15T13:51:46Z">December 15, 2026</span>. We rank by price per watt-hour ($/Wh) - the fairest way to compare batteries of different sizes. Listings are data, not reviews: we have not hands-on tested these batteries.</div><div id="stale">These prices are more than 72 hours old, so we have hidden the numbers - click through to the maker's store for the current price.</div><div class="buybox"><div class="stats"><div class="stat"><b class="pricedata">$680</b><span>price at the maker's store</span></div><div class="stat"><b class="pricedata">$0.266/Wh</b><span>price per watt-hour</span></div><div class="stat"><b class="pricedata">$266/kWh</b><span>price per kilowatt-hour</span></div><div class="stat"><b>200Ah · 2,560Wh</b><span>rated capacity</span></div></div><p class="pricedata">Maker's list price: <span class="was">$920</span> - a struck-through price appears only when the maker's own store lists one.</p><p class="ctas"><a class="buy" href="https://12vlifepo4battery.com/go/litime-12v-200ah-bluetooth/" rel="nofollow sponsored noopener" target="_blank">View at LiTime&#x27;s store</a> <a class="buy alt" href="https://12vlifepo4battery.com/go/litime-12v-200ah-bluetooth-amazon/" rel="nofollow sponsored noopener" target="_blank">Search Amazon</a></p></div><h2>Price trend</h2><div class="trendcard"><svg width="264" height="30" viewBox="0 0 264 30" role="img" aria-label="Recorded price trend"><polyline points="5.0,15.0 6.9,15.0 8.8,15.0 10.7,15.0 12.6,15.0 14.5,15.0 16.5,15.0 18.4,15.0 20.3,15.0 22.2,15.0 24.1,15.0 26.0,15.0 27.9,15.0 29.8,15.0 31.7,15.0 33.6,15.0 35.6,15.0 37.5,15.0 39.4,15.0 41.3,15.0 43.2,15.0 45.1,15.0 47.0,15.0 48.9,15.0 50.8,15.0 52.7,15.0 54.7,15.0 56.6,15.0 58.5,15.0 60.4,15.0 62.3,15.0 64.2,15.0 66.1,15.0 68.0,15.0 69.9,15.0 71.8,15.0 73.8,15.0 75.7,15.0 77.6,15.0 79.5,15.0 81.4,15.0 83.3,15.0 85.2,15.0 87.1,15.0 89.0,15.0 90.9,15.0 92.8,15.0 94.8,15.0 96.7,15.0 98.6,15.0 100.5,15.0 102.4,15.0 104.3,15.0 106.2,15.0 108.1,15.0 110.0,15.0 111.9,15.0 113.9,15.0 115.8,15.0 117.7,15.0 119.6,15.0 121.5,15.0 123.4,15.0 125.3,15.0 127.2,15.0 129.1,15.0 131.0,15.0 133.0,15.0 134.9,15.0 136.8,15.0 138.7,15.0 140.6,15.0 142.5,15.0 144.4,15.0 146.3,15.0 148.2,15.0 150.1,15.0 152.1,15.0 154.0,15.0 155.9,15.0 157.8,15.0 159.7,15.0 161.6,15.0 163.5,15.0 165.4,15.0 167.3,15.0 169.2,15.0 171.2,15.0 173.1,15.0 175.0,15.0 176.9,15.0 178.8,15.0 180.7,15.0 182.6,15.0 184.5,15.0 186.4,15.0 188.3,15.0 190.2,15.0 192.2,15.0 194.1,15.0 196.0,15.0 197.9,15.0 199.8,15.0 201.7,15.0 203.6,15.0 205.5,15.0 207.4,15.0 209.3,15.0 211.3,15.0 213.2,15.0 215.1,15.0 217.0,15.0 218.9,15.0 220.8,15.0 222.7,15.0 224.6,15.0 226.5,15.0 228.4,15.0 230.4,15.0 232.3,15.0 234.2,15.0 236.1,15.0 238.0,15.0 239.9,15.0 241.8,15.0 243.7,15.0 245.6,15.0 247.5,15.0 249.5,15.0 251.4,15.0 253.3,15.0 255.2,15.0 257.1,15.0 259.0,15.0" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="259.0" cy="15.0" r="3.2" fill="#2563eb"/></svg><p>Held steady at $680 across all 134 recorded snapshots since tracking began November 21, 2026.</p></div><h2>Where it ranks in its class</h2><p>Cheapest in class: <a href="https://12vlifepo4battery.com/product/litime-12v-200ah-bluetooth-marine/">LiTime 12V 200Ah Bluetooth Lithium Battery for RVs, Marine - 1 Pack</a> at $0.203/Wh ($520). This model sits 1% below the class median of $0.269/Wh.</p><div class="tw"><table><thead><tr><th>Product</th><th class="num">Price</th><th class="num">$/Wh</th></tr></thead><tbody><tr><td data-l="Product"><a href="https://12vlifepo4battery.com/product/sungoldpower-12v-200ah-heated-bluetooth-c6bfb5/">2 X 12V 200Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65</a></td><td class="num pricedata" data-l="Price" data-v="1170.0">$1,170</td><td class="num pricedata" data-l="$/Wh" data-v="0.229"><span class="ppw">$0.229</span></td></tr><tr><td data-l="Product"><a href="https://12vlifepo4battery.com/product/sungoldpower-12v-200ah-heated-bluetooth/">12V 100Ah/ 200Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65 - 200ah / 1 Unit</a></td><td class="num pricedata" data-l="Price" data-v="589.0">$589</td><td class="num pricedata" data-l="$/Wh" data-v="0.23"><span class="ppw">$0.230</span></td></tr><tr><td data-l="Product"><a href="https://12vlifepo4battery.com/product/renogy-12v-200ah-f35391/">Renogy Core Mini - LiFePO4 12.8V  300/200/100Ah Lithium Batteries - 200Ah Mini / 1 Pack</a></td><td class="num pricedata" data-l="Price" data-v="653.99">$654</td><td class="num pricedata" data-l="$/Wh" data-v="0.255"><span class="ppw">$0.255</span></td></tr><tr><td data-l="Product"><a href="https://12vlifepo4battery.com/product/litime-12v-200ah-bluetooth/">LiTime 12V 200Ah Xtra Mini Group 31 Bluetooth Lithium Battery for Truck - 1 Pack</a> <b style="color:var(--acc)">(this battery)</b></td><td class="num pricedata" data-l="Price" data-v="679.99">$680</td><td class="num pricedata" data-l="$/Wh" data-v="0.266"><span class="ppw">$0.266</span></td></tr><tr><td data-l="Product"><a href="https://12vlifepo4battery.com/product/litime-12v-200ah-trolling-rv-marine/">LiTime Deep Cycle Lithium Batteries for Marine, Solar &amp; RV - 12V 200Ah Mini Trolling Motor</a></td><td class="num pricedata" data-l="Price" data-v="679.99">$680</td><td class="num pricedata" data-l="$/Wh" data-v="0.266"><span class="ppw">$0.266</span></td></tr><tr><td data-l="Product"><a href="https://12vlifepo4battery.com/product/litime-12v-200ah-trolling-marine/">LiTime 12V 200Ah Xtra Mini Group 31  Lithium Battery for Marine and Trolling Motor - 1 Pack</a></td><td class="num pricedata" data-l="Price" data-v="679.99">$680</td><td class="num pricedata" data-l="$/Wh" data-v="0.266"><span class="ppw">$0.266</span></td></tr><tr><td data-l="Product"><a href="https://12vlifepo4battery.com/product/litime-12v-200ah-bluetooth-rv/">LiTime 12V 200Ah Xtra Mini Group 31 Bluetooth Lithium Battery for RV, Camping &amp; Off-Grid - 1 Pack</a></td><td class="num pricedata" data-l="Price" data-v="679.99">$680</td><td class="num pricedata" data-l="$/Wh" data-v="0.266"><span class="ppw">$0.266</span></td></tr></tbody></table></div><h2>Details from the maker's listing</h2><div class="prose"><p><b>Capacity:</b> 200Ah · 2,560Wh (2,560Wh at 12.8V nominal). Capacity computed from the maker&#x27;s rated volts x amp-hours.</p><p><b>Availability:</b> Listed as available at the maker's store.</p><p><b>Seller:</b> LiTime's own store (www.litime.com). The buy link above goes to the maker&#x27;s product page. The Amazon link opens search results.</p></div><h2>Keep comparing</h2><ul class="links"><li><a href="/">All 12V LiFePO4 battery prices</a><p>The full live table, every model ranked by $/Wh.</p></li><li><a href="/12v-200ah-lifepo4-battery/">12V 200Ah LiFePO4 Batteries</a><p>Double-capacity 200Ah-class packs - usually cheaper per Wh than 100Ah.</p></li><li><a href="/brand/litime/">LiTime 12V LiFePO4 Batteries</a><p>Every LiTime model in this tracker, ranked by $/Wh.</p></li><li><a href="/500-to-1000/">12V LiFePO4 Batteries - $500 to $1,000</a><p>Tracked models priced $500 to $1,000, ranked by $/Wh.</p></li><li><a href="/bluetooth-batteries/">12V LiFePO4 Batteries with Bluetooth</a><p>Models whose maker listing names Bluetooth monitoring, ranked by $/Wh.</p></li><li><a href="/group-size-batteries/">12V LiFePO4 Batteries by Group Size</a><p>Drop-in group-size cases (Group 24, 27, 31, 8D and similar), ranked by $/Wh.</p></li></ul><section class="faq"><h2>Frequently asked questions</h2><h3>What does this LiTime battery cost per watt-hour?</h3><p>As of December 15, 2026 it is listed at $680 in LiTime's own store - $0.266/Wh ($266/kWh) for its rated 2,560Wh.</p><h3>How does this LiTime battery rank on value?</h3><p>It ranks #6 of 18 in the 180-235Ah class by $/Wh. The class median is $0.269/Wh and the cheapest in class is a LiTime model at $0.203/Wh ($520).</p><h3>Is this LiTime battery in stock?</h3><p>The maker's store listed it as available when prices were refreshed on December 15, 2026. Stock moves faster than price tracking, so confirm on the maker's page (linked above) before ordering.</p><h3>How current are the prices on this page?</h3><p>Prices were last refreshed December 15, 2026 and are re-checked several times a day against the manufacturers' own stores. If the data ever goes more than 72 hours without a refresh, this page hides the numbers rather than show stale prices.</p></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does this LiTime battery cost per watt-hour?", "acceptedAnswer": {"@type": "Answer", "text": "As of December 15, 2026 it is listed at $680 in LiTime's own store - $0.266/Wh ($266/kWh) for its rated 2,560Wh."}}, {"@type": "Question", "name": "How does this LiTime battery rank on value?", "acceptedAnswer": {"@type": "Answer", "text": "It ranks #6 of 18 in the 180-235Ah class by $/Wh. The class median is $0.269/Wh and the cheapest in class is a LiTime model at $0.203/Wh ($520)."}}, {"@type": "Question", "name": "Is this LiTime battery in stock?", "acceptedAnswer": {"@type": "Answer", "text": "The maker's store listed it as available when prices were refreshed on December 15, 2026. Stock moves faster than price tracking, so confirm on the maker's page (linked above) before ordering."}}, {"@type": "Question", "name": "How current are the prices on this page?", "acceptedAnswer": {"@type": "Answer", "text": "Prices were last refreshed December 15, 2026 and are re-checked several times a day against the manufacturers' own stores. If the data ever goes more than 72 hours without a refresh, this page hides the numbers rather than show stale prices."}}]}</script>
 </main>
 <footer><div class="fin">
 <div><h4>12V LiFePO4 Battery</h4>
