@@ -479,7 +479,7 @@ GUIDES = {
     },
     {
         "slug": "golf-cart-lithium-conversion-mistakes",
-        "updated": "2026-12-08",
+        "updated": "2026-12-15",
         "title": "Golf Cart Lithium Conversion Mistakes: The 7 That Cost Money",
         "desc": "Most failed 48V golf cart lithium conversions are not battery failures - they are charger, current-rating and wiring mistakes made before the pack ever turns a wheel. The seven, priced against live packs.",
         "h1": "Golf Cart Lithium Conversion Mistakes: The Pack Is Rarely the Problem",
@@ -490,7 +490,7 @@ GUIDES = {
         "sections": [
             ("Mistakes 1–3: the electrical mismatches", [
                 "<p><b>1. Keeping the lead-acid charger.</b> The single most common conversion failure. A 48V lead-acid cart charger is built to push a finishing voltage lead-acid likes and, on many models, to run an automatic equalization stage - voltages a LiFePO4 pack's BMS will (correctly) refuse by disconnecting, mid-charge, every charge. If the old charger has no lithium profile and cannot cap output at <b>58.4V</b> with equalization fully off, it is not a charger for your new pack; it is a recurring fault. Budget the LiFePO4-profile charger as part of the conversion, not as an accessory - the full settings table is in the <a href=\"/how-to-charge-48v-lifepo4-battery/\">48V charging guide</a>.</p>",
-                "<p><b>2. Buying amp-hours and ignoring discharge current.</b> A cart controller does not sip: acceleration and hills ask for short, heavy current draws, and the pack's <i>continuous discharge rating</i> (set by its cells and BMS) is the number that decides whether the cart pulls cleanly or sags and cuts out under load. This is where the table's small rows mislead the unwary: a single 30Ah GC2-format pack is a building block meant to be paralleled into a set, not a whole cart battery, and its current ceiling is a fraction of a 100Ah pack's. Match the pack (or paralleled set) to your controller's rating first; the $/Wh column only gets a vote after the current math passes.</p>",
+                "<p><b>2. Buying amp-hours and ignoring discharge current.</b> A cart controller does not sip: acceleration and hills ask for short, heavy current draws, and the pack's <i>continuous discharge rating</i> (set by its cells and BMS) is the number that decides whether the cart pulls cleanly or sags and cuts out under load. This is where the table's small rows mislead the unwary: a single 30Ah GC2-format pack is a building block meant to be paralleled into a set, not a whole cart battery, and its current ceiling is a fraction of a 100Ah pack's. Match the pack (or paralleled set) to your controller's rating first; the $/Wh column only gets a vote after the current math passes. The <a href=\"/golf-cart-lithium-battery-calculator/\">golf cart lithium battery calculator</a> works out both numbers from your old lead-acid set and your controller's amp limit.</p>",
                 "<p><b>3. Forgetting the cart's own charge gatekeeper.</b> Some carts - Club Car's onboard computer is the famous case - route charging through electronics programmed around lead-acid behavior, and a lithium pack behind them charges erratically or not at all until the conversion addresses it (a bypass or a kit designed for the cart). It is also why complete conversion kits exist as a category: one row in the table below is a battery-plus-hardware kit priced as a single product. Before ordering any pack, search your exact cart model plus 'OBC' and 'lithium conversion' - ten minutes of reading beats a weekend of troubleshooting.</p>",
             ]),
             ("Mistakes 4–7: the physical and system oversights", [
@@ -2480,6 +2480,126 @@ GUIDES["48vlifepo4battery.com"] += [
              "Several modules give redundancy (one can fail while the rest keep running) and let you grow in 5.12kWh steps. One large battery is usually cheaper per watt-hour and simpler to wire. Compare the live $/Wh of each class in the table on this page before you choose."),
         ],
         "related": ["off-grid-48v-battery-bank", "whole-home-battery-backup", "48v-314ah-lifepo4-battery"],
+    },
+]
+
+# Golf cart lithium Ah + range calculator (2026-12-15, growth experiment on a
+# test site; audience research 2026-12-14, Buggies Gone Wild threads). Two Ah
+# answers side by side: the forum's 1/3 rule (quoted, labelled as a rule of
+# thumb) and an energy match (lead-acid at 50% depth vs lithium at the site's
+# 80% usable). No miles-per-Ah constant is printed: range comes from the
+# reader's own Wh per mile or from two cited forum reports. Matching packs are
+# read at run time from the live table rendered under the page (#t), so the
+# picks can never disagree with the table, and prices hide when that table's
+# data is over 72 hours old. The script block has no {placeholders}; fmt()
+# leaves it untouched.
+GUIDES["48vlifepo4battery.com"] += [
+    {
+        "slug": "golf-cart-lithium-battery-calculator",
+        "updated": "2026-12-15",
+        "title": "Golf Cart Lithium Battery Calculator: How Many Ah Replace Your Lead-Acid Set?",
+        "desc": "Free golf cart lithium calculator: enter your lead-acid set, controller amps and daily miles to get the 48V lithium Ah you need, your range, the discharge rating to look for and the cheapest matching packs at live prices. Refreshed {date}.",
+        "h1": "Golf Cart Lithium Battery Calculator: How Many Ah Replace Your Lead-Acid Set?",
+        "blurb": "Old lead-acid set, controller amps and daily miles in; lithium Ah, range, minimum discharge rating and the cheapest matching 48V packs out.",
+        "lede": "Golf cart forums use a rule of thumb: <b>about one third of your lead-acid amp-hours in lithium gives the same range</b> (\"180 ah LA = 60 ah lithium\"). Matching usable energy instead, with lead-acid at half depth and lithium at 80%, lands higher: <b>about 100Ah for a common set of six 8V 170Ah batteries</b>, which is close to what one installer who has converted about 20 carts recommends (\"90aH minimum, 105aH is better\" if you live 2 or more miles from the course). The calculator below works both numbers for your cart, estimates range from your own watt-hours per mile, names the continuous discharge rating to look for, and picks the cheapest in-stock packs from the live table of {n} 48V golf cart models (from <b>${minppw}/Wh</b> today).",
+        "filter": "golf",
+        "table_heading": "48V golf cart lithium packs the calculator picks from, ranked by $/Wh",
+        "sections": [
+            ("The calculator", [
+                "<form id='gcc' class='calc' action='#' onsubmit='return false'>"
+                "<p><label for='gcc-n'><b>Lead-acid batteries in the cart now</b></label><br><input id='gcc-n' type='number' min='1' step='1' inputmode='numeric' value='6'></p>"
+                "<p><label for='gcc-v'><b>Volts per battery</b></label><br><select id='gcc-v'><option value='6'>6V</option><option value='8' selected>8V</option><option value='12'>12V</option></select></p>"
+                "<p><label for='gcc-ah'><b>Amp-hours per battery</b> (on the label; 20-hour rating)</label><br><input id='gcc-ah' type='number' min='0' step='any' inputmode='decimal' value='170'></p>"
+                "<p><label for='gcc-a'><b>Controller current limit</b> (amps; printed on the controller or in its manual, for example 300 or 500 on an upgraded Alltrax)</label><br><input id='gcc-a' type='number' min='0' step='any' inputmode='decimal' placeholder='for example 300'></p>"
+                "<p><label for='gcc-mi'><b>Miles you need on one charge</b> (optional; your longest day, round trip)</label><br><input id='gcc-mi' type='number' min='0' step='any' inputmode='decimal' placeholder='for example 12'></p>"
+                "<p><label for='gcc-lam'><b>Miles the lead-acid set gave when it was healthy</b> (optional; the best source for your cart's energy use)</label><br><input id='gcc-lam' type='number' min='0' step='any' inputmode='decimal' placeholder='for example 20'></p>"
+                "<p><label for='gcc-w'><b>Or watt-hours per mile</b> (optional; used only if the box above is empty)</label><br><select id='gcc-w'><option value=''>I don't know</option>"
+                "<option value='220'>About 220 Wh a mile (one forum report: 30Ah pack, about 7 miles at 15 to 19 mph, mostly flat)</option>"
+                "<option value='128'>About 128 Wh a mile or less (one forum report: 100Ah, at least 40 miles, flat neighbourhood roads)</option>"
+                "<option value='custom'>Type my own</option></select> <input id='gcc-wc' type='number' min='0' step='any' inputmode='decimal' placeholder='Wh per mile' style='display:none;margin-top:6px'></p>"
+                "<p><label><input id='gcc-h' type='checkbox'> <b>Hills, heavy loads or lifted with big tires</b> (adds a 20% reserve to the Ah for your miles; a planning margin, not a measured figure)</label></p>"
+                "</form>"
+                "<div id='gcc-out' class='calc-out' aria-live='polite'><p><b>Result:</b> turn on JavaScript to see live results, or use the method below: lead-acid Ah ÷ 3 for the forum rule; batteries × volts × Ah × 0.5 ÷ 40.96 for the energy match. Six 8V 170Ah batteries: 170 ÷ 3 ≈ 57Ah by the rule, 8,160Wh × 0.5 ÷ 40.96 ≈ 100Ah by energy.</p></div>",
+                "<style>.calc select,.calc input[type=number]{width:100%;max-width:460px}.calc p{margin:10px 0}.calc-out{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;background:#fff}.calc-out table{margin:8px 0}</style>",
+                r"""<script>(function(){
+var f=document.getElementById("gcc"),out=document.getElementById("gcc-out");if(!f||!out)return;
+function q(id){return document.getElementById(id);}
+function num(id){var v=parseFloat(q(id).value);return isFinite(v)&&v>0?v:0;}
+function r1(x){return (Math.round(x*10)/10).toString();}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function usd(x){return "$"+Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function stale(){var e=q("fetched");if(!e)return true;var t=new Date(e.getAttribute("data-ts")).getTime();return !isFinite(t)||(Date.now()-t)/36e5>72;}
+function packs(){var list=[],t=q("t");if(!t)return list;var trs=t.querySelectorAll("tbody tr");
+for(var i=0;i<trs.length;i++){var tr=trs[i],c=tr.querySelector("td[data-l=Capacity]"),p=tr.querySelector("td[data-l=Price]"),w=tr.querySelector("td[data-l='$/Wh']"),a=tr.querySelector("td[data-l=Product] a");
+if(!c||!a)continue;if(tr.querySelector(".oos"))continue;
+list.push({ah:parseFloat(c.getAttribute("data-v")),price:p?parseFloat(p.getAttribute("data-v")):NaN,ppw:w?parseFloat(w.getAttribute("data-v")):NaN,href:a.getAttribute("href"),title:a.textContent});}
+return list;}
+q("gcc-w").addEventListener("change",function(){q("gcc-wc").style.display=this.value==="custom"?"":"none";});
+function calc(){
+var n=num("gcc-n"),v=parseFloat(q("gcc-v").value),ah=num("gcc-ah"),amps=num("gcc-a"),mi=num("gcc-mi"),lam=num("gcc-lam"),hills=q("gcc-h").checked;
+if(!(n>0)||!(ah>0)){out.innerHTML="<p><b>Result:</b> enter how many lead-acid batteries the cart has and their amp-hours.</p>";return;}
+var setV=n*v,laWh=setV*ah,usableLi=51.2*0.8;
+var ruleAh=ah*(setV/48)/3,energyAh=laWh*0.5/usableLi;
+var whpm=0,src="";
+if(lam>0){whpm=laWh*0.5/lam;src="from the "+r1(lam)+" miles your lead-acid set gave: "+Math.round(laWh*0.5)+"Wh usable ÷ "+r1(lam);}
+else{var sel=q("gcc-w").value;if(sel==="custom"){whpm=num("gcc-wc");src="your figure";}else if(sel){whpm=parseFloat(sel);src="a single forum report, so treat it as a rough guide";}}
+var needAh=(mi>0&&whpm>0)?mi*whpm/usableLi*(hills?1.2:1):0;
+var target=needAh>0?needAh:energyAh;
+var h="";
+if(Math.abs(setV-48)>0.5)h+="<p class='note'>Your set is "+setV+"V. This calculator and the packs under it are 48V; for a "+setV+"V cart, use the Ah figures only as a guide and buy a pack made for "+setV+"V.</p>";
+h+="<p><b>Your lead-acid set:</b> "+n+" × "+v+"V × "+r1(ah)+"Ah = <b>"+setV+"V, "+Math.round(laWh).toLocaleString("en-US")+"Wh</b> on the label, about "+Math.round(laWh*0.5).toLocaleString("en-US")+"Wh usable at half depth.</p>";
+h+="<table><thead><tr><th>Method</th><th>48V lithium Ah</th></tr></thead><tbody>"
++"<tr><td>Forum rule of thumb (one third of lead-acid Ah)</td><td class='num'>"+Math.round(ruleAh)+"Ah</td></tr>"
++"<tr><td>Energy match (lead-acid 50% usable, lithium 80% usable)</td><td class='num'>"+Math.round(energyAh)+"Ah</td></tr>"
++(needAh>0?"<tr><td>For "+r1(mi)+" miles at "+Math.round(whpm)+" Wh a mile"+(hills?", plus 20% reserve":"")+"</td><td class='num'><b>"+Math.round(needAh)+"Ah</b></td></tr>":"")
++"</tbody></table>";
+if(whpm>0){h+="<p><b>Range estimate</b> at "+Math.round(whpm)+" Wh a mile, "+src+". 60Ah about "+Math.round(60*usableLi/whpm)+" miles, 100Ah about "+Math.round(100*usableLi/whpm)+" miles, 150Ah about "+Math.round(150*usableLi/whpm)+" miles, using 80% of the pack.</p>";}
+else{h+="<p class='note'>Add the miles your lead-acid set gave, or a watt-hours-per-mile figure, to see range in miles.</p>";}
+if(amps>0){h+="<p><b>Discharge rating to look for:</b> a pack (or a parallel set of one model) whose <b>continuous</b> rating is at least <b>"+Math.round(amps)+"A</b>, your controller's limit. A short peak rating does not count. If the pack you want is rated lower, set the controller's current limit down to the pack's continuous rating, or choose a bigger pack."+(amps>=300?" At "+Math.round(amps)+"A you are in upgraded-controller territory, where 100A packs trip.":"")+"</p>";}
+else{h+="<p class='note'>Add your controller's amp limit to see the discharge rating to look for. Forum figure for a stock cart: up to about 150 to 160A on a hard start, about 60A cruising.</p>";}
+var ps=packs().filter(function(p){return p.ah>=target-0.5;}).sort(function(a,b){return a.price-b.price;}).slice(0,3),old=stale();
+if(ps.length){h+="<p><b>Cheapest in-stock 48V golf packs with at least "+Math.round(target)+"Ah</b> (from the live table below"+(old?"; prices hidden because the data is over 72 hours old":"")+"):</p><table><thead><tr><th>Pack</th><th>Ah</th>"+(old?"":"<th>Price</th><th>$/Wh</th>")+(whpm>0?"<th>Range</th>":"")+"</tr></thead><tbody>";
+for(var i=0;i<ps.length;i++){var p=ps[i];h+="<tr><td><a href='"+esc(p.href)+"'>"+esc(p.title)+"</a></td><td class='num'>"+Math.round(p.ah)+"</td>"+(old?"":"<td class='num'>"+(isFinite(p.price)?usd(p.price):"")+"</td><td class='num'>"+(isFinite(p.ppw)?"$"+p.ppw.toFixed(3):"")+"</td>")+(whpm>0?"<td class='num'>about "+Math.round(p.ah*usableLi/whpm)+" mi</td>":"")+"</tr>";}
+h+="</tbody></table><p class='note'>Check each pack's continuous discharge rating and low-temperature charge protection on its product page; this table does not track them.</p>";}
+else{h+="<p class='note'>No single in-stock pack in the table below reaches "+Math.round(target)+"Ah. Look at a parallel set of one model, or lower the miles.</p>";}
+h+="<p class='note'>Planning estimate on the method below. Lead-acid capacity falls with age and heavy current, so a tired set gave less than its label; your own range on the old set is the best input.</p>";
+out.innerHTML=h;}
+f.addEventListener("input",calc);f.addEventListener("change",calc);
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",calc);else calc();})();</script>""",
+            ]),
+            ("Where the two Ah numbers come from", [
+                "<p>The question in nearly every conversion thread is the same: my lead-acid set was so many amp-hours, how much lithium do I need? There are two honest ways to answer it, and the calculator shows both.</p>",
+                "<ol><li><b>The forum rule of thumb: one third.</b> On Buggies Gone Wild, a reply to a 2003 EZGO TXT owner put it plainly: <a href='https://buggiesgonewild.com/showthread.php?p=1988346' rel='nofollow noopener' target='_blank'>\"You need about 1/3 the ah in lithium of what your LA batteries were to give equal range. Example, 180 ah LA = 60 ah lithium.\"</a> (Capt. Lenny, 2024-05-31). The owner, who had six 8V 170Ah batteries, did the math: \"The 1/3rd # should be about 60ah.\" It is a rule people use because lead-acid gives up far less than its label under a cart's heavy current, but it is a rule of thumb, not a measurement.</li>"
+                "<li><b>The energy match.</b> Multiply out the old set (batteries × volts × Ah), take half of it as usable, because deep-cycle lead-acid is normally run to about half depth to protect its life, and divide by what a 48V lithium pack gives per amp-hour at the 80% usable this site uses for every 48V sizing page (51.2V × 0.8 = 40.96Wh per Ah). Six 8V 170Ah batteries: 8,160Wh × 0.5 ÷ 40.96 ≈ <b>100Ah</b>.</li></ol>",
+                "<p>The gap between the two is the real-world wiggle room, and installers tend to buy toward the top of it. One who has converted about 20 carts wrote that if the owner plays golf and lives 2 or more miles from the course, <a href='https://www.buggiesgonewild.com/showthread.php?t=195675' rel='nofollow noopener' target='_blank'>\"I will recommend 90aH minimum, 105aH is better\"</a>, and that closer to the course \"they can get away with 60aH batteries\" (Evans224, 2024-05-05). He also notes an EZGO RXV \"needs at least 90aH because of the stupid motor braking system.\"</p>",
+            ]),
+            ("Range: why there is no miles-per-amp-hour number here", [
+                "<p>Range depends on speed, hills, tires, weight and stop-and-go, so any single \"miles per Ah\" figure is a guess. The calculator uses <b>watt-hours per mile</b> instead, and the best source is your own cart: the miles your lead-acid set gave when it was healthy, divided into its usable energy. If you do not know it, two forum reports give a rough band, and they are only that:</p>",
+                "<ul><li>About <b>220Wh a mile</b>: \"I got about 7 miles on a 30ah epoch running 15-19mph in an RXV on mostly flat land\" (TheCartBoy, <a href='https://buggiesgonewild.com/showthread.php?p=1988346' rel='nofollow noopener' target='_blank'>Buggies Gone Wild</a>, 2024-05-31). A 48V 30Ah pack holds 1,536Wh; ÷ 7 miles ≈ 220Wh a mile, assuming the pack was run close to empty.</li>"
+                "<li>About <b>128Wh a mile or less</b>: four 12V 100Ah lithium batteries, \"a range of at least 40 miles\" on \"flat roads\" in south Florida (zipperman19, same thread, 2024-06-01). Four 12.8V × 100Ah = 5,120Wh; ÷ 40 miles = 128Wh a mile, and less if the range is longer.</li></ul>",
+                "<p>Those two carts differ by more than 1.5 times in energy per mile, which is exactly why the calculator asks for your own number first. Once you have it, range is simple: pack Ah × 51.2V × 0.8 ÷ watt-hours per mile.</p>",
+            ]),
+            ("The discharge rating matters as much as the Ah", [
+                "<p>Lead-acid never refuses current; it just sags. A lithium pack's BMS cuts off above its rated current, so a pack with plenty of Ah can still shut the cart down on a hill. In a 2022 thread about a 48V 100Ah pack with a 100A BMS, an experienced member answered: <a href='https://www.buggiesgonewild.com/showthread.php?t=187889' rel='nofollow noopener' target='_blank'>\"100 amp BMS that battery will never work in a golf cart. You'll constantly be tripping the BMS and shutting the cart down, especially with a 500A alltrax.\"</a> (CP241, 2022-11-29). The same member's numbers for a stock cart: \"up to about 150-160 amps from a hard heavy accel from a stop. Cruising amperage in the 60 amp range at full speed.\"</p>",
+                "<p>So the check is: the pack's <b>continuous</b> discharge rating should be at least your controller's current limit, the number printed on the controller or in its manual. A short peak rating (\"300A for 1 second\") is not the same thing. If you love a pack that is rated lower, the thread's fix is to lower the controller's current limit to match. Some listings in the table below state the rating in the title (the LiTime 48V 150Ah says 300A, the 60Ah says 120A BMS); for the rest, check the product page before you buy.</p>",
+            ]),
+            ("Before you order", [
+                "<p>The Ah and the discharge rating pick the pack; the charger decides whether the conversion works. A lead-acid charger without a LiFePO4 profile will fight the pack's BMS at every charge, which is mistake number one in the <a href='/golf-cart-lithium-conversion-mistakes/'>golf cart lithium conversion mistakes</a> guide, and the settings a 48V lithium pack needs (58.4V cap, no equalization) are in the <a href='/how-to-charge-48v-lifepo4-battery/'>48V LiFePO4 charging guide</a>. For the full list of golf packs and their buying notes, see the <a href='/golf-cart-batteries/'>48V LiFePO4 golf cart batteries</a> page; if the cart will charge in a cold garage, confirm low-temperature charge protection on the product page.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("How many amp-hours of lithium do I need to replace my golf cart's lead-acid batteries?",
+             "Golf cart forums use a rule of thumb of about one third of the lead-acid amp-hours (180Ah lead-acid to about 60Ah lithium). Matching usable energy, with lead-acid at half depth and lithium at 80%, gives more: about 100Ah of 48V lithium for six 8V 170Ah batteries. Installers often buy toward the higher number if the cart travels a few miles each way."),
+            ("Is a 100Ah lithium battery enough for a 48V golf cart?",
+             "For most stock carts used for golf and neighbourhood driving, a 48V 100Ah pack matches or beats a six-battery lead-acid set on usable energy. Range still depends on speed, hills and tires, so work it from your cart's watt-hours per mile, and check that the pack's continuous discharge rating covers your controller's current limit."),
+            ("How far will a 48V 100Ah lithium battery go in a golf cart?",
+             "Divide its usable energy, about 4,100Wh at 80% of 5,120Wh, by your cart's watt-hours per mile. Two forum reports put carts at roughly 128 to 220Wh a mile, which would mean about 19 to 32 miles, but carts vary that much, so your own lead-acid range is the better input."),
+            ("What BMS or discharge rating does a golf cart lithium battery need?",
+             "At least your controller's current limit as a continuous rating, not a short peak. A forum member measured a stock cart at up to about 150 to 160A on hard acceleration and about 60A cruising, and warned that a 100A BMS will trip in a cart, especially one with an upgraded 500A controller."),
+            ("Can I use the calculator for a 36V cart?",
+             "The Ah methods work at any voltage, but the packs in the table are 48V. For a 36V cart, use the Ah figures as a guide and buy a pack built for 36V."),
+        ],
+        "related": ["golf-cart-batteries", "golf-cart-lithium-conversion-mistakes", "how-to-charge-48v-lifepo4-battery"],
     },
 ]
 
