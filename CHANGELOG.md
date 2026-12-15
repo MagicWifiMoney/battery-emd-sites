@@ -50,3 +50,5 @@
 2026-12-14 02:39 CST [Codex] 48V homepage — enabled keyboard sorting and accessible sort announcements while preserving the complete table and other pages.
 
 2026-12-14 14:45 CST [Codex] 12V comparison — disclose when the lowest-price offer was not listed as available in the last catalog snapshot.
+
+2026-12-14 17:34 CST [Claude Code] 48V calculator: added /48v-battery-bank-calculator/ (how many 48V batteries, daily kWh x days / 0.8, live $/Wh cost) with links from the homepage, off-grid guide and solar storage page.

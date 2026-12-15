@@ -337,7 +337,7 @@ GUIDES = {
                 "<tr><td>Typical homestead (well pump, workshop, laundry)</td><td>~15kWh</td><td>~37kWh nameplate</td><td>8</td></tr>"
                 "<tr><td>Comfort off-grid (mini-splits, EV top-ups)</td><td>25kWh+</td><td>62kWh+ nameplate</td><td>12+</td></tr>"
                 "</tbody></table>",
-                "<p>Nameplate includes the two off-grid realities: you plan to use ~80% of rated capacity day-to-day (LiFePO4 allows it, but headroom extends life), and autonomy is calculated on usable energy. The other half of the design is generation: the array must refill a day's use in a winter day's sun, or the biggest bank only delays the generator.</p>",
+                "<p>Nameplate includes the two off-grid realities: you plan to use ~80% of rated capacity day-to-day (LiFePO4 allows it, but headroom extends life), and autonomy is calculated on usable energy. The other half of the design is generation: the array must refill a day's use in a winter day's sun, or the biggest bank only delays the generator. To run the same rule on your own daily kWh, the <a href=\"/48v-battery-bank-calculator/\">48V battery bank calculator</a> returns the count of 100Ah, 200Ah or 314Ah batteries and a live cost.</p>",
             ]),
             ("Why 48V is the off-grid default", [
                 "<ul><li><b>Current stays sane:</b> a 5kW load draws ~100A at 48V vs ~400A at 12V — thinner cables, smaller breakers, less heat.</li><li><b>Inverter selection:</b> the serious off-grid inverter-chargers (and every hybrid worth its warranty) are 48V machines.</li><li><b>Daily cycling economics:</b> at one cycle a day, cycle life is calendar life — a 6,000-cycle bank is a 16-year asset, which is why the $/Wh you pay for it matters more off-grid than anywhere else. The table's sort is the whole argument — the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page shows the calculation behind it.</li></ul>",
@@ -2417,3 +2417,92 @@ GUIDES["12vlifepo4battery.com"] += [
 # "card": False so the homepage lists only the hub.
 from content_runtime_matrix import runtime_pages as _runtime_pages
 GUIDES["12vlifepo4battery.com"] += _runtime_pages()
+
+# 48V battery bank size calculator (2026-12-14, growth experiment on a test
+# site; rolls the 12V runtime calculator out to the 48V flagship). Uses the
+# 48V site's own sizing method from the off-grid guide (nameplate = daily
+# kWh x days / 0.8 usable), so the calculator and the off-grid sizing table
+# agree. The JS block contains no {placeholders}; fmt() leaves it untouched.
+# Live $/Wh reaches the script through data- attributes on the form string,
+# which fmt() does fill.
+GUIDES["48vlifepo4battery.com"] += [
+    {
+        "slug": "48v-battery-bank-calculator",
+        "updated": "2026-12-14",
+        "title": "How Many 48V LiFePO4 Batteries Do I Need? Battery Bank Size Calculator",
+        "desc": "Free 48V battery bank calculator: enter your daily kWh and the days the bank must carry you, and get the nameplate kWh plus how many 48V 100Ah, 200Ah or 314Ah batteries that takes, priced at live $/Wh. Refreshed {date}.",
+        "h1": "How Many 48V Batteries Do I Need? 48V Battery Bank Size Calculator",
+        "blurb": "Daily kWh and days of autonomy in, number of 48V 100Ah, 200Ah or 314Ah batteries out, with a live batteries-only cost. The formula is on the page.",
+        "lede": "<b>Nameplate kWh needed = daily kWh × days the bank must carry you ÷ 0.8</b>, then divide by one battery's energy: 5.12kWh for a 48V 100Ah, 10.24kWh for a 200Ah, about 16.1kWh for a 314Ah, and round up. So a home using 10kWh a day that wants two sunless days needs 25kWh of nameplate: <b>five 48V 100Ah batteries</b>, three 200Ah or two 314Ah. The calculator below does that math for your numbers and prices the bank at today's live floor of <b>${minppw}/Wh</b> across the {n} tracked 48V models.",
+        "filter": "ah90_330",
+        "table_heading": "48V LiFePO4 batteries from 100Ah to 314Ah, ranked by $/Wh",
+        "sections": [
+            ("The calculator", [
+                "<form id='bbc' class='calc' action='#' onsubmit='return false' data-low='{minppw}' data-med='{medppw}'>",
+                "<p><label for='bbc-use'><b>Start from a typical household</b> (optional; the same planning figures as the <a href='/off-grid-48v-battery-bank/'>off-grid sizing table</a>)</label><br>"
+                "<select id='bbc-use'><option value=''>Pick a starting point, or type your own kWh below</option>"
+                "<option value='3'>Weekend cabin or outage essentials: lights, fridge, internet, phones (about 3kWh a day)</option>"
+                "<option value='8'>Frugal full-time home, gas heat and cooking (about 8kWh a day)</option>"
+                "<option value='15'>Homestead with well pump, workshop, laundry (about 15kWh a day)</option>"
+                "<option value='25'>Comfort off-grid with mini-splits or EV top-ups (about 25kWh a day)</option>"
+                "</select></p>"
+                "<p><label for='bbc-kwh'><b>Energy used per day</b> (kWh)</label><br><input id='bbc-kwh' type='number' min='0' step='any' inputmode='decimal' value='10'></p>"
+                "<p><label for='bbc-d'><b>Days the bank must carry you</b> (outage length, or sunless days off-grid)</label><br><input id='bbc-d' type='number' min='0' step='any' inputmode='decimal' value='2'></p>"
+                "<p><label><input id='bbc-inv' type='checkbox'> <b>Add inverter loss</b> (about 15%; tick it if your kWh figure is the 120/240V side, such as a utility bill)</label></p>"
+                "</form>"
+                "<div id='bbc-out' class='calc-out' aria-live='polite'><p><b>Result:</b> turn on JavaScript to see live results, or use the formula: nameplate kWh = daily kWh × days ÷ 0.8, then divide by 5.12 (100Ah), 10.24 (200Ah) or 16.08 (314Ah) and round up. 10kWh a day for 2 days: 10 × 2 ÷ 0.8 = 25kWh, so five 48V 100Ah batteries.</p></div>",
+                "<style>.calc select,.calc input[type=number]{width:100%;max-width:460px}.calc p{margin:10px 0}.calc-out{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;background:#fff}.calc-out table{margin:8px 0}</style>",
+                "<script>(function(){var f=document.getElementById('bbc'),out=document.getElementById('bbc-out');if(!f||!out)return;"
+                "function q(id){return document.getElementById(id);}"
+                "function num(id,d){var v=parseFloat(q(id).value);return isFinite(v)&&v>=0?v:d;}"
+                "var low=parseFloat(f.getAttribute('data-low')),med=parseFloat(f.getAttribute('data-med'));"
+                "function usd(x){return '$'+Math.round(x).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');}"
+                "var CLS=[[5120,'/48v-100ah-lifepo4-battery/','48V 100Ah (5.12kWh)'],[10240,'/48v-200ah-lifepo4-battery/','48V 200Ah (10.24kWh)'],[16077,'/48v-314ah-lifepo4-battery/','48V 314Ah (about 16.1kWh)']];"
+                "function calc(){var k=num('bbc-kwh',0),d=num('bbc-d',1),inv=q('bbc-inv').checked;"
+                "if(!(k>0)||!(d>0)){out.innerHTML='<p><b>Result:</b> enter the kWh you use per day and the number of days.</p>';return;}"
+                "var need=k*1000*d/0.8/(inv?0.85:1),rows='',big=false;"
+                "for(var i=0;i<CLS.length;i++){var n=Math.ceil(need/CLS[i][0]),wh=n*CLS[i][0];if(n>16)big=true;"
+                "rows+='<tr><td><a href=\\''+CLS[i][1]+'\\'>'+CLS[i][2]+'</a></td><td class=\\'num\\'>'+n+'</td><td class=\\'num\\'>'+(wh/1000).toFixed(1)+' kWh</td>'"
+                "+(isFinite(low)&&low>0?'<td class=\\'num\\'>'+usd(wh*low)+(isFinite(med)&&med>0?' to '+usd(wh*med):'')+'</td>':'')+'</tr>';}"
+                "var costHead=isFinite(low)&&low>0?'<th>Batteries only, floor to median $/Wh</th>':'';"
+                "out.innerHTML='<p><b>Nameplate needed:</b> <b>'+(need/1000).toFixed(1)+' kWh</b> ('+k+' kWh a day × '+d+' day'+(d===1?'':'s')+' ÷ 0.8 usable'+(inv?' ÷ 0.85 inverter':'')+').</p>'"
+                "+'<table><thead><tr><th>Build it from</th><th>Batteries</th><th>Bank nameplate</th>'+costHead+'</tr></thead><tbody>'+rows+'</tbody></table>'"
+                "+(big?'<p class=\\'note\\'>More than 16 batteries in one class: most models list a parallel limit between 4 and 16 units, so check the product page, or use the larger class.</p>':'')"
+                "+'<p class=\\'note\\'>Planning estimate on the method below. Costs use today\\'s live 48V $/Wh across every tracked model in the table under this calculator, batteries only (no inverter, cables or install). Measure your real daily kWh for the exact answer.</p>';}"
+                "q('bbc-use').addEventListener('change',function(){if(!this.value)return;q('bbc-kwh').value=this.value;calc();});"
+                "f.addEventListener('input',calc);f.addEventListener('change',calc);calc();})();</script>",
+            ]),
+            ("The method, stated once", [
+                "<p>Every number in the calculator comes from the same sizing rule as this site's <a href='/off-grid-48v-battery-bank/'>off-grid 48V battery bank</a> guide, so the two can never disagree:</p>",
+                "<ol><li><b>Energy to cover</b> = kWh used per day × the days the bank must carry you. For a grid-tied home that is the outage you plan for; off-grid it is the run of sunless days before the generator starts.</li><li><b>Nameplate needed</b> = energy to cover ÷ 0.8. Planning to use about 80% of rated capacity leaves headroom for the BMS cutoff, cold mornings and an ageing bank, and it extends cycle life on a bank that cycles daily.</li><li><b>Batteries</b> = nameplate needed ÷ one battery's energy, rounded up. A 48V battery is 51.2V nominal, so a 100Ah holds 5.12kWh, a 200Ah holds 10.24kWh and a 314Ah holds about 16.1kWh.</li><li><b>Inverter loss</b> (optional): if your daily kWh is measured on the AC side, such as a utility bill or a smart-panel reading, divide by 0.85 as well, the same inverter figure this battery network uses for runtime tables.</li></ol>",
+                "<p>The input that matters most is the daily kWh, and the best source is a measurement: a utility bill's monthly kWh divided by the days in the period, a smart meter's daily chart, or an energy monitor on the panel. For a backup bank, total only the circuits you will actually run during an outage, which is usually far less than the bill.</p>",
+            ]),
+            ("Worked examples", [
+                "<table><thead><tr><th>Use case</th><th>kWh per day</th><th>Days</th><th>Nameplate needed</th><th>48V 100Ah</th><th>48V 200Ah</th><th>48V 314Ah</th></tr></thead><tbody>"
+                "<tr><td>Outage essentials for one day</td><td class='num'>3</td><td class='num'>1</td><td class='num'>3.75kWh</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td></tr>"
+                "<tr><td>Weekend cabin</td><td class='num'>3</td><td class='num'>2</td><td class='num'>7.5kWh</td><td class='num'>2</td><td class='num'>1</td><td class='num'>1</td></tr>"
+                "<tr><td>Frugal full-time home</td><td class='num'>8</td><td class='num'>2</td><td class='num'>20kWh</td><td class='num'>4</td><td class='num'>2</td><td class='num'>2</td></tr>"
+                "<tr><td>10kWh-a-day home</td><td class='num'>10</td><td class='num'>2</td><td class='num'>25kWh</td><td class='num'>5</td><td class='num'>3</td><td class='num'>2</td></tr>"
+                "<tr><td>Homestead</td><td class='num'>15</td><td class='num'>2</td><td class='num'>37.5kWh</td><td class='num'>8</td><td class='num'>4</td><td class='num'>3</td></tr>"
+                "</tbody></table>",
+                "<p>Each row is the formula above and nothing else. Two patterns stand out. Days multiply everything, so an array big enough to refill the bank on a short winter day does more for an off-grid home than another battery (the batteries sold for that job are on the <a href='/solar-storage-batteries/'>solar storage page</a>). And rounding up favours the bigger classes at some sizes: 25kWh takes five 100Ah modules (25.6kWh) or two 314Ah batteries (32.2kWh), so compare the bank totals, not just the count.</p>",
+            ]),
+            ("From a count to a bank you can buy", [
+                "<p>Once you have a count, compare the classes on price per watt-hour, not price per box. Bigger 48V batteries usually cost less per Wh because one case and one BMS carry more energy; the cheapest stored energy in the table below today is <b>${minppw}/Wh</b> ({cheap_title} at {cheap_price}). Modules win on redundancy and let you grow 5.12kWh at a time; single large batteries win on wiring and cost. That trade-off is laid out on the <a href='/48v-314ah-lifepo4-battery/'>48V 314Ah page</a>, and the wiring and matching rules for more than one battery are in the <a href='/48v-lifepo4-series-parallel-guide/'>48V series and parallel guide</a>. Build a parallel bank from one brand and model bought together, and check that the battery's comms protocol is on your inverter's list; inverter sizing is on the <a href='/what-size-inverter-for-48v-battery-bank/'>what size inverter</a> page. For outage-only backup with a grid connection, the <a href='/whole-home-battery-backup/'>whole-home backup guide</a> sizes the bank against outage loads instead of daily cycling.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("How many 48V batteries do I need?",
+             "Multiply the kWh you use per day by the days the bank must carry you, divide by 0.8, then divide by one battery's energy and round up: 5.12kWh for a 48V 100Ah, 10.24kWh for a 200Ah, about 16.1kWh for a 314Ah. A home using 10kWh a day that wants two days of autonomy needs 25kWh of nameplate: five 100Ah, three 200Ah or two 314Ah batteries."),
+            ("How many kWh is a 48V 100Ah battery?",
+             "A 48V LiFePO4 battery is 51.2V nominal, so 51.2V × 100Ah = 5.12kWh of nameplate energy. Planning at 80% usable gives about 4.1kWh per battery per cycle."),
+            ("How big a 48V battery bank do I need to run a house?",
+             "Start from your daily kWh: a utility bill's monthly kWh divided by the days in the billing period. For whole-home backup through an outage, multiply by the outage days, divide by 0.8 for usable headroom and by 0.85 for inverter loss. For essentials only, total just the circuits you will run, which is often 3 to 8kWh a day."),
+            ("Why does the calculator divide by 0.8?",
+             "Planning to use about 80% of rated capacity leaves a reserve for the BMS low-voltage cutoff, cold weather and capacity lost as the bank ages, and shallower daily cycles extend LiFePO4 cycle life. It is the same figure this site's off-grid sizing table uses."),
+            ("Is it better to buy several 48V 100Ah batteries or one big 314Ah battery?",
+             "Several modules give redundancy (one can fail while the rest keep running) and let you grow in 5.12kWh steps. One large battery is usually cheaper per watt-hour and simpler to wire. Compare the live $/Wh of each class in the table on this page before you choose."),
+        ],
+        "related": ["off-grid-48v-battery-bank", "whole-home-battery-backup", "48v-314ah-lifepo4-battery"],
+    },
+]

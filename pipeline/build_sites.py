@@ -830,7 +830,9 @@ HOME_ANCHORS = {
         'Shopping on price? The <a href="/cheapest-48v-lifepo4-battery/">cheapest 48V LiFePO4 battery</a> '
         'page ranks the live floor, the guide to <a href="/wholesale-48v-lifepo4-batteries/">wholesale 48V LiFePO4 batteries</a> '
         'prices bulk banks and vendor quotes against it, the <a href="/48v-lifepo4-voltage-chart/">48V LiFePO4 voltage chart</a> '
-        'lists full-charge, absorption and float voltages, and cart owners can go straight to '
+        'lists full-charge, absorption and float voltages, the '
+        '<a href="/48v-battery-bank-calculator/">48V battery bank calculator</a> answers how many batteries a home needs, '
+        'and cart owners can go straight to '
         '<a href="/golf-cart-batteries/">48V LiFePO4 golf cart batteries</a>.',
     "12vlifepo4battery.com":
         'For the lowest price per watt-hour right now, see the <a href="/cheapest-12v-lifepo4-battery/">cheapest 12V LiFePO4 battery</a> '
@@ -1105,7 +1107,7 @@ SITES = [
               "48V batteries sold for solar and off-grid home storage, compared on $/Wh.",
               "solar_kw",
               ["For home solar, 48V is the working voltage: it pairs with the mainstream hybrid inverters and keeps cable runs thin. The batteries below are the 48V LiFePO4 models the makers sell for solar and off-grid storage, ranked by $/Wh.",
-               "Sizing rule of thumb: one 5.12kWh module covers lights, fridge, internet and a few outlets overnight. Most homes land between 10kWh (2 modules) and 20kWh (4 modules) for real backup. Still weighing the system voltage itself? The <a href=\"/48v-vs-12v-for-solar/\">48V vs 12V for solar</a> comparison works through the current, cable and inverter math behind the choice."]),
+               "Sizing rule of thumb: one 5.12kWh module covers lights, fridge, internet and a few outlets overnight. Most homes land between 10kWh (2 modules) and 20kWh (4 modules) for real backup. To size from your own daily kWh, the <a href=\"/48v-battery-bank-calculator/\">48V battery bank calculator</a> answers how many 48V batteries you need. Still weighing the system voltage itself? The <a href=\"/48v-vs-12v-for-solar/\">48V vs 12V for solar</a> comparison works through the current, cable and inverter math behind the choice."]),
             C("server-rack-batteries", "Server rack", "48V Server Rack Batteries",
               "Rack-mount 48V modules — the format that usually wins on $/Wh.",
               "rack",
