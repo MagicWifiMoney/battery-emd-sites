@@ -1820,7 +1820,7 @@ GUIDES["serverrackbatteries.com"] += [
             ]),
             ("Why inspectors ask for UL 9540, not only UL 1973", [
                 "<p>Model residential codes in the US (the International Residential Code's energy storage section and NFPA 855) generally call for a home energy storage system to be listed to UL 9540. A module listed to UL 1973 is a listed component; a UL 9540 listing usually names specific battery and inverter combinations. So check whether your battery maker or your inverter maker lists the pairing you plan to install. Which code edition applies, and how strictly, is up to your local authority, so ask them before you buy for a permitted install.</p>",
-                "<p>The same codes limit where a bank can go and how much energy can sit in one place, with separate rules for garages, utility rooms and outdoor walls. Those limits come from your local code, not from the battery, which is why the listing is only half the conversation. Rooms that freeze add their own question, covered on our <a href=\"/rack-battery-winter-heating-guide/\">self-heating guide</a>.</p>",
+                "<p>The same codes limit where a bank can go and how much energy can sit in one place, with separate rules for garages, utility rooms and outdoor walls. Those limits come from your local code, not from the battery, which is why the listing is only half the conversation. The room-by-room version (garage, basement, outdoors, never a bedroom) is on our <a href=\"/where-to-install-server-rack-battery/\">placement and code guide</a>. Rooms that freeze add their own question, covered on our <a href=\"/rack-battery-winter-heating-guide/\">self-heating guide</a>.</p>",
             ]),
             ("How to check a listing claim yourself", [
                 "<ul><li><b>&quot;UL certified cells&quot; is not a listed module.</b> Cell-level certification says nothing about the BMS, the case or the module.</li>"
@@ -2507,5 +2507,75 @@ GUIDES["24vlifepo4battery.com"] += [
             ("Can a battery's voltage or capacity label prove it will run my CPAP?",
              "No. Confirm compatibility and test an approved setup with your equipment supplier before relying on it. A capacity label does not establish runtime."),
         ],
+    },
+]
+
+# ---------- Placement + code guide (2026-12-15, growth worker) ----------
+# Graduated from the Ideas row "Server rack: where can I legally put a rack
+# battery?" (r/SolarDIY 'Battery Placement issues'). Code facts are the model
+# residential rules (2021 IRC R328 / NFPA 855 ch. 15), sourced and dated in
+# the page; local adoption varies, and the copy says so.
+_PLACEMENT_SRC = ("<p class='note'>Sources, checked December 15, 2026: UL's summary of the 2021 IRC R328 and NFPA 855 "
+                  "residential limits (<a href=\"https://code-authorities.ul.com/wp-content/uploads/sites/46/2021/08/ESS-Separation-Max-Quantities-2021-Residential-Requirements-002_TLrev_08272021-002.pdf\">UL Code Authorities, 2021</a>), "
+                  "the Town of Woodside residential ESS handout (<a href=\"https://www.woodsideca.gov/DocumentCenter/View/94/Energy-Storage-system-3-foot-separation-requirements-PDF\">same rules numbered R327 in California</a>) "
+                  "and San Francisco Fire Department Administrative Bulletin 5.12 (<a href=\"https://www.sf-fire.org/512-energy-storage-systems-r-3-occupancies\">a local version with higher outdoor limits</a>). "
+                  "Model code text is not law until your state or city adopts it, and many amend it.</p>")
+
+GUIDES["serverrackbatteries.com"] += [
+    {
+        "slug": "where-to-install-server-rack-battery",
+        "updated": "2026-12-15",
+        "title": "Where Can You Put a Server Rack Battery? Garage, Basement, Outdoors and the Code Limits",
+        "desc": "Where US residential code lets a server rack battery bank go: garages and outdoors up to 80kWh, basements and utility rooms up to 40kWh, never a bedroom. The 3-foot rules, the heat alarm and what to ask your inspector. Live rack prices refreshed {date}.",
+        "h1": "Where to Put a Server Rack Battery: The Room-by-Room Code Rules",
+        "blurb": "Garage, basement, utility room, outside wall or shed: what the model residential code allows, the kWh caps per location, and the 3-foot rules.",
+        "lede": "Under the model US residential rules (the 2021 International Residential Code, section R328, and NFPA 855 chapter 15), a home battery bank can go in <b>a garage, an accessory building, on an exterior wall or outdoors (up to 80kWh in aggregate), or in a basement, utility room or storage space (up to 40kWh)</b>. It <b>cannot</b> go in a bedroom, in a closet or space that opens into a bedroom, or in ordinary living space. Each unit is capped at 20kWh and units sit 3 feet apart unless the maker's UL 9540A test shows they can be closer. A typical 48V 100Ah rack module stores 5.12kWh, so the 40kWh indoor cap is about seven modules and the 80kWh garage cap about fifteen. Your city may have adopted a different edition or amended it, so treat this as the question list for your inspector, not the final answer. The table below prices the {n} rack listings we track from ${minppw}/Wh.",
+        "filter": "all",
+        "table_heading": "Every server rack battery we track, ranked by $/Wh",
+        "sections": [
+            ("Location by location: what the model code allows", [
+                "<table><thead><tr><th>Location</th><th>Allowed?</th><th>Aggregate cap (model code)</th><th>What else applies</th></tr></thead><tbody>"
+                "<tr><td>Attached or detached garage</td><td>Yes</td><td>80kWh</td><td>Barriers where a car could hit it; heat alarm interconnected with the house smoke alarms</td></tr>"
+                "<tr><td>Shed, barn or other detached accessory structure</td><td>Yes</td><td>80kWh</td><td>Same unit spacing; freezing is your problem, not the code's (see below)</td></tr>"
+                "<tr><td>Exterior wall or outdoors on the ground</td><td>Yes</td><td>80kWh</td><td>At least 3 feet from doors and windows that open into the house; an outdoor-rated enclosure</td></tr>"
+                "<tr><td>Basement, utility room, storage space</td><td>Yes</td><td>40kWh</td><td>Finished or noncombustible walls and ceiling; bare wood framing gets 5/8-inch Type X drywall</td></tr>"
+                "<tr><td>Bedroom, or a closet or space opening into one</td><td><b>No</b></td><td>None</td><td>Prohibited outright</td></tr>"
+                "<tr><td>Living room, office, other habitable space</td><td><b>No</b></td><td>None</td><td>Not on the allowed list</td></tr>"
+                "</tbody></table>",
+                "<p>The caps are per area, not per house. A 30kWh bank in the basement and a 60kWh bank in the garage are two compliant installs, as long as each room stays under its own limit. Some jurisdictions go further in either direction: San Francisco's fire department, for example, allows more energy outdoors and in detached buildings set well back from property lines, while others add rules of their own. Ask before you buy, because the location decides how many modules you can actually use.</p>",
+            ]),
+            ("The 20kWh unit cap and the 3-foot spacing, for rack banks", [
+                "<p>The model code caps an individual energy storage unit at 20kWh and wants units 3 feet apart, both unless the manufacturer's UL 9540A fire test report documents larger units or closer spacing. Rack banks make this the confusing part: four 5.12kWh modules in one cabinet total 20.48kWh, just over the line, and whether your inspector treats the cabinet or each module as the unit is a local call. Two practical moves: ask the battery maker whether it has a UL 9540A report covering your module count and spacing, and ask the inspector how they count a rack before you fill one.</p>",
+                "<p>The same listing question runs underneath all of this: residential code generally expects the system to be listed to UL 9540, not only the module to UL 1973. What each of those standards covers is on our <a href=\"/server-rack-battery-ul-listing/\">UL listing guide</a>.</p>",
+            ]),
+            ("Garage installs: barriers and the heat alarm", [
+                "<p>The garage is where most rack banks end up, and it carries two rules a basement does not. First, a bank in a location subject to vehicle damage needs approved barriers, which in practice means bollards or a wheel stop between the parking space and the rack; mounting the bank out of the car's path is the cheaper fix where the wall allows it. Second, a room with an energy storage system needs smoke alarm coverage, and in a garage (where smoke alarms false-alarm) that means a listed heat alarm or detector interconnected with the house's smoke alarms, so a hot battery wakes the bedrooms.</p>",
+                "<p>Garages also freeze. A LiFePO4 bank must not charge below 0&deg;C / 32&deg;F, which matters most for solar-fed banks in unheated garages and sheds; when the heater premium is worth paying is worked out on our <a href=\"/rack-battery-winter-heating-guide/\">self-heating guide</a>.</p>",
+            ]),
+            ("Outdoors and on exterior walls", [
+                "<p>Outdoor installs keep the bank at least 3 feet from doors and windows that open directly into the house, so a battery fire does not vent into the living space. Most server rack modules are built for an indoor rack, not for weather, so an outdoor bank also needs an enclosure the maker approves for outdoor use, plus the temperature range from the spec sheet: summer heat shortens LiFePO4 life just as winter blocks charging.</p>",
+            ]),
+            ("The questions to take to your building department", [
+                "<ul><li>Which edition of the residential code (and NFPA 855) is adopted here, and with what local amendments?</li>"
+                "<li>Is a permit needed for my install (grid-tied, backup-only or off-grid), and does an off-grid outbuilding change that?</li>"
+                "<li>Do you count a rack cabinet as one unit or each module as a unit for the 20kWh cap and the 3-foot spacing?</li>"
+                "<li>Will you accept the battery maker's UL 9540A report for closer spacing?</li>"
+                "<li>Does the system need a UL 9540 listing for my exact battery and inverter pairing?</li>"
+                "<li>What heat detection and vehicle protection do you want to see in a garage?</li></ul>",
+                "<p>Once you know how many kWh the location allows, the <a href=\"/how-many-server-rack-batteries/\">sizing guide</a> turns that into a module count, and the <a href=\"/server-rack-battery-setup-guide/\">setup guide</a> covers addresses, comms cables and the first power-up.</p>",
+                _PLACEMENT_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("Can I put a server rack battery in my basement?",
+             "Under the model residential code, yes: basements, utility rooms and storage spaces are allowed locations, with an aggregate cap of 40kWh (about seven 5.12kWh modules) and finished or noncombustible walls and ceiling. Unfinished wood framing gets 5/8-inch Type X drywall. Your city's adopted code decides the final answer."),
+            ("Can a home battery go in a bedroom or closet?",
+             "No. The model residential code prohibits energy storage systems in sleeping rooms and in closets or spaces that open directly into sleeping rooms, and does not list other habitable rooms as allowed locations."),
+            ("How many kWh of batteries can I put in my garage?",
+             "The model code allows up to 80kWh in an attached or detached garage, about fifteen 5.12kWh rack modules, with each unit capped at 20kWh and units 3 feet apart unless the maker's UL 9540A report allows closer spacing. Expect barriers if a car could hit the bank and a heat alarm interconnected with the house smoke alarms."),
+            ("How far does an outdoor battery have to be from a window?",
+             "At least 3 feet from doors and windows that open directly into the house, under the model residential code. Some jurisdictions add distances from property lines as well."),
+        ],
+        "related": ["server-rack-battery-ul-listing", "rack-battery-winter-heating-guide", "server-rack-battery-setup-guide"],
     },
 ]

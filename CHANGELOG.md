@@ -54,3 +54,5 @@
 2026-12-14 17:34 CST [Claude Code] 48V calculator: added /48v-battery-bank-calculator/ (how many 48V batteries, daily kWh x days / 0.8, live $/Wh cost) with links from the homepage, off-grid guide and solar storage page.
 
 2026-12-14 [codex] Replace CPAP runtime and buying claims with model-specific power and verification guidance on both voltage guides.
+
+2026-12-15 00:32 CST [Claude Code] server-rack guides — added /where-to-install-server-rack-battery/ (model-code placement rules: 40/80kWh area caps, 20kWh unit cap, 3 ft rules, garage barriers + heat alarm, inspector questions, dated sources), linked from the UL listing guide.
