@@ -2430,10 +2430,10 @@ GUIDES["48vlifepo4battery.com"] += [
         "slug": "48v-battery-bank-calculator",
         "updated": "2026-12-14",
         "title": "How Many 48V LiFePO4 Batteries Do I Need? Battery Bank Size Calculator",
-        "desc": "Free 48V battery bank calculator: enter your daily kWh and the days the bank must carry you, and get the nameplate kWh plus how many 48V 100Ah, 200Ah or 314Ah batteries that takes, priced at live $/Wh. Refreshed {date}.",
+        "desc": "Free 48V battery bank calculator: enter your daily kWh and the days the bank must carry you, and get the nameplate kWh plus how many 48V 100Ah, 200Ah or 314Ah batteries that takes, with a dated battery-cost benchmark when available.",
         "h1": "How Many 48V Batteries Do I Need? 48V Battery Bank Size Calculator",
-        "blurb": "Daily kWh and days of autonomy in, number of 48V 100Ah, 200Ah or 314Ah batteries out, with a live batteries-only cost. The formula is on the page.",
-        "lede": "<b>Nameplate kWh needed = daily kWh × days the bank must carry you ÷ 0.8</b>, then divide by one battery's energy: 5.12kWh for a 48V 100Ah, 10.24kWh for a 200Ah, about 16.1kWh for a 314Ah, and round up. So a home using 10kWh a day that wants two sunless days needs 25kWh of nameplate: <b>five 48V 100Ah batteries</b>, three 200Ah or two 314Ah. The calculator below does that math for your numbers and prices the bank at today's live floor of <b>${minppw}/Wh</b> across the {n} tracked 48V models.",
+        "blurb": "Daily kWh and days of autonomy in, number of 48V 100Ah, 200Ah or 314Ah batteries out, with a batteries-only benchmark when recent prices are available. The formula is on the page.",
+        "lede": "<b>Nameplate kWh needed = daily kWh × days the bank must carry you ÷ 0.8</b>, then divide by one battery's energy: 5.12kWh for a 48V 100Ah, 10.24kWh for a 200Ah, about 16.1kWh for a 314Ah, and round up. So a home using 10kWh a day that wants two sunless days needs 25kWh of nameplate: <b>five 48V 100Ah batteries</b>, three 200Ah or two 314Ah. The calculator below does that math for your numbers and shows a dated comparison benchmark when recent prices are available.",
         "filter": "ah90_330",
         "table_heading": "48V LiFePO4 batteries from 100Ah to 314Ah, ranked by $/Wh",
         "sections": [
@@ -2460,17 +2460,17 @@ GUIDES["48vlifepo4battery.com"] += [
                 "var CLS=[[5120,'/48v-100ah-lifepo4-battery/','48V 100Ah (5.12kWh)'],[10240,'/48v-200ah-lifepo4-battery/','48V 200Ah (10.24kWh)'],[16077,'/48v-314ah-lifepo4-battery/','48V 314Ah (about 16.1kWh)']];"
                 "function calc(){var k=num('bbc-kwh',0),d=num('bbc-d',1),inv=q('bbc-inv').checked;"
                 "if(!(k>0)||!(d>0)){out.innerHTML='<p><b>Result:</b> enter the kWh you use per day and the number of days.</p>';return;}"
-                "var need=k*1000*d/0.8/(inv?0.85:1),rows='',big=false;"
+                "var need=k*1000*d/0.8/(inv?0.85:1),rows='',big=false;var ts=q('fetched'),age=ts?Date.now()-Date.parse(ts.getAttribute('data-ts')):NaN;var showCost=age>=0&&age<=72*36e5&&isFinite(low)&&low>0;"
                 "for(var i=0;i<CLS.length;i++){var n=Math.ceil(need/CLS[i][0]),wh=n*CLS[i][0];if(n>16)big=true;"
                 "rows+='<tr><td><a href=\\''+CLS[i][1]+'\\'>'+CLS[i][2]+'</a></td><td class=\\'num\\'>'+n+'</td><td class=\\'num\\'>'+(wh/1000).toFixed(1)+' kWh</td>'"
-                "+(isFinite(low)&&low>0?'<td class=\\'num\\'>'+usd(wh*low)+(isFinite(med)&&med>0?' to '+usd(wh*med):'')+'</td>':'')+'</tr>';}"
-                "var costHead=isFinite(low)&&low>0?'<th>Batteries only, floor to median $/Wh</th>':'';"
+                "+(showCost?'<td class=\\'num\\'>'+usd(wh*low)+(isFinite(med)&&med>0?' to '+usd(wh*med):'')+'</td>':'')+'</tr>';}"
+                "var costHead=showCost?'<th>Battery cost benchmark</th>':'';"
                 "out.innerHTML='<p><b>Nameplate needed:</b> <b>'+(need/1000).toFixed(1)+' kWh</b> ('+k+' kWh a day × '+d+' day'+(d===1?'':'s')+' ÷ 0.8 usable'+(inv?' ÷ 0.85 inverter':'')+').</p>'"
                 "+'<table><thead><tr><th>Build it from</th><th>Batteries</th><th>Bank nameplate</th>'+costHead+'</tr></thead><tbody>'+rows+'</tbody></table>'"
                 "+(big?'<p class=\\'note\\'>More than 16 batteries in one class: most models list a parallel limit between 4 and 16 units, so check the product page, or use the larger class.</p>':'')"
-                "+'<p class=\\'note\\'>Planning estimate on the method below. Costs use today\\'s live 48V $/Wh across every tracked model in the table under this calculator, batteries only (no inverter, cables or install). Measure your real daily kWh for the exact answer.</p>';}"
+                "+'<p class=\\'note\\'>'+(showCost?'Illustrative estimate based on the dated tracked 48V models below, not a quote for this capacity class. Batteries only.':'Price estimate unavailable: the snapshot is missing, invalid or more than 72 hours old. Battery sizing above is unchanged.')+'</p>';}"
                 "q('bbc-use').addEventListener('change',function(){if(!this.value)return;q('bbc-kwh').value=this.value;calc();});"
-                "f.addEventListener('input',calc);f.addEventListener('change',calc);calc();})();</script>",
+                "f.addEventListener('input',calc);f.addEventListener('change',calc);var priceTs=q('fetched');if(priceTs){var priceExpiry=Date.parse(priceTs.getAttribute('data-ts'))+72*36e5+1-Date.now();if(priceExpiry>0&&priceExpiry<=72*36e5+1)setTimeout(calc,priceExpiry);}calc();})();</script>",
             ]),
             ("The method, stated once", [
                 "<p>Every number in the calculator comes from the same sizing rule as this site's <a href='/off-grid-48v-battery-bank/'>off-grid 48V battery bank</a> guide, so the two can never disagree:</p>",
@@ -2488,7 +2488,7 @@ GUIDES["48vlifepo4battery.com"] += [
                 "<p>Each row is the formula above and nothing else. Two patterns stand out. Days multiply everything, so an array big enough to refill the bank on a short winter day does more for an off-grid home than another battery (the batteries sold for that job are on the <a href='/solar-storage-batteries/'>solar storage page</a>). And rounding up favours the bigger classes at some sizes: 25kWh takes five 100Ah modules (25.6kWh) or two 314Ah batteries (32.2kWh), so compare the bank totals, not just the count.</p>",
             ]),
             ("From a count to a bank you can buy", [
-                "<p>Once you have a count, compare the classes on price per watt-hour, not price per box. Bigger 48V batteries usually cost less per Wh because one case and one BMS carry more energy; the cheapest stored energy in the table below today is <b>${minppw}/Wh</b> ({cheap_title} at {cheap_price}). Modules win on redundancy and let you grow 5.12kWh at a time; single large batteries win on wiring and cost. That trade-off is laid out on the <a href='/48v-314ah-lifepo4-battery/'>48V 314Ah page</a>, and the wiring and matching rules for more than one battery are in the <a href='/48v-lifepo4-series-parallel-guide/'>48V series and parallel guide</a>. Build a parallel bank from one brand and model bought together, and check that the battery's comms protocol is on your inverter's list; inverter sizing is on the <a href='/what-size-inverter-for-48v-battery-bank/'>what size inverter</a> page. For outage-only backup with a grid connection, the <a href='/whole-home-battery-backup/'>whole-home backup guide</a> sizes the bank against outage loads instead of daily cycling.</p>",
+                "<p>Once you have a count, compare the classes on price per watt-hour, not price per box. Bigger 48V batteries usually cost less per Wh because one case and one BMS carry more energy; the dated table below compares tracked models when prices are fresh. Modules win on redundancy and let you grow 5.12kWh at a time; single large batteries win on wiring and cost. That trade-off is laid out on the <a href='/48v-314ah-lifepo4-battery/'>48V 314Ah page</a>, and the wiring and matching rules for more than one battery are in the <a href='/48v-lifepo4-series-parallel-guide/'>48V series and parallel guide</a>. Build a parallel bank from one brand and model bought together, and check that the battery's comms protocol is on your inverter's list; inverter sizing is on the <a href='/what-size-inverter-for-48v-battery-bank/'>what size inverter</a> page. For outage-only backup with a grid connection, the <a href='/whole-home-battery-backup/'>whole-home backup guide</a> sizes the bank against outage loads instead of daily cycling.</p>",
             ]),
         ],
         "faqs": [

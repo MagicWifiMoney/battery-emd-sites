@@ -52,3 +52,5 @@
 2026-12-14 14:45 CST [Codex] 12V comparison — disclose when the lowest-price offer was not listed as available in the last catalog snapshot.
 
 2026-12-14 17:34 CST [Claude Code] 48V calculator: added /48v-battery-bank-calculator/ (how many 48V batteries, daily kWh x days / 0.8, live $/Wh cost) with links from the homepage, off-grid guide and solar storage page.
+
+2026-12-14 [codex] 48V calculator keeps sizing visible but hides expired price benchmarks.
