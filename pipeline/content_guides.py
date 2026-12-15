@@ -341,7 +341,7 @@ GUIDES = {
             ]),
             ("Why 48V is the off-grid default", [
                 "<ul><li><b>Current stays sane:</b> a 5kW load draws ~100A at 48V vs ~400A at 12V - thinner cables, smaller breakers, less heat.</li><li><b>Inverter selection:</b> the serious off-grid inverter-chargers (and every hybrid worth its warranty) are 48V machines.</li><li><b>Daily cycling economics:</b> at one cycle a day, cycle life is calendar life - a 6,000-cycle bank is a 16-year asset, which is why the $/Wh you pay for it matters more off-grid than anywhere else. The table's sort is the whole argument - the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page shows the calculation behind it.</li></ul>",
-                "<p>For the grid-tied cousin of this math - sizing against outages instead of seasons - see the <a href=\"/whole-home-battery-backup/\">whole-home backup guide</a>; for the solar-first framing, the <a href=\"/solar-storage-batteries/\">solar storage table</a>.</p>",
+                "<p>For the grid-tied cousin of this math - sizing against outages instead of seasons - see the <a href=\"/whole-home-battery-backup/\">whole-home backup guide</a>; for the solar-first framing, the <a href=\"/solar-storage-batteries/\">solar storage table</a>. Far from a service center, it also pays to think about repairs before you buy: the <a href=\"/repairable-48v-lifepo4-battery/\">repairable 48V battery guide</a> covers packs with replaceable cells and BMS, and why a bank of several modules keeps an off-grid home running when one fails.</p>",
             ]),
         ],
         "faqs": [
@@ -464,7 +464,7 @@ GUIDES = {
             ]),
             ("Adding modules later, without unbalancing the bank", [
                 "<ol><li><b>Same brand, same model.</b> A bank is one product repeated; a different model's BMS will not share current or communicate as an equal.</li><li><b>Sooner beats later.</b> Add within the first year or two where you can - a fresh module paralleled with a heavily cycled one will be dragged toward the older bank's behavior.</li><li><b>Match voltage before you connect.</b> Charge (or discharge) the new module until its resting voltage sits within a few tenths of a volt of the bank's, then connect. Skipping this dumps a large equalizing current through the interconnects the moment the terminals meet.</li><li><b>Re-commission the communications.</b> New module gets the next address, the master re-reads the bank, and the inverter's battery capacity setting goes up by 5.12kWh per module.</li><li><b>Re-check the ceiling.</b> The model's parallel limit and the inverter's maximum charge/discharge current both still apply to the enlarged bank.</li></ol>",
-                "<p>Planned from the start, expansion is the format's whole advantage - it is why the <a href=\"/off-grid-48v-battery-bank/\">off-grid bank guide</a> and the <a href=\"/server-rack-batteries/\">rack-format page</a> both build their sizing around parallel steps rather than one heroic battery.</p>",
+                "<p>Planned from the start, expansion is the format's whole advantage - it is why the <a href=\"/off-grid-48v-battery-bank/\">off-grid bank guide</a> and the <a href=\"/server-rack-batteries/\">rack-format page</a> both build their sizing around parallel steps rather than one heroic battery. It is also the practical answer to repairability: a module that fails can be pulled while the rest keep running, and the <a href=\"/repairable-48v-lifepo4-battery/\">repairable 48V battery guide</a> compares that route with packs whose cells and BMS you can replace yourself.</p>",
             ]),
         ],
         "faqs": [
@@ -2800,5 +2800,70 @@ GUIDES["24vlifepo4battery.com"] += [
              "A 24V LiFePO4 charger with about 28.4-29.2V absorption and no equalization. Around 40A (0.2C) refills a 200Ah pack from empty in about 5 hours; check the maker's maximum charge current."),
         ],
         "related": ["24v-230ah-lifepo4-battery", "24v-100ah-lifepo4-battery", "charging-24v-lifepo4-battery"],
+    },
+]
+
+_REPAIR_SRC = ("<p class='note'>Sources, checked December 15, 2026: Fogstar's listing for the "
+               "<a href=\"https://fogstar.co.uk/products/seplos-mason-48v-280ah-diy-kit-14-3kwh\">Seplos Mason 48V 280Ah DIY kit</a> "
+               "(cells sold separately; 16 EVE LF280K or LF304K cells; 200A 16S Seplos BMS; 15 aluminum cell busbars; 14.3kWh, or 15.5kWh with LF304K) and NKON's listing for the "
+               "<a href=\"https://www.nkon.nl/en/nkon-ess-pro-51-2v-16-1kwh-thuisbatterij.html\">NKON ESS Pro 51.2V 16.1kWh</a> "
+               "(assembled; 16 EVE MB31 314Ah cells, Seplos BMS plus active balancer, 119.5kg, six-year warranty with replacement parts sent for covered faults). "
+               "Both are sold in Europe and are not prices this site tracks. Raised by a buyer on r/SolarDIY (November 20, 2026) who could find only these two serviceable 48V options, both larger than the ~10kWh they wanted.</p>")
+
+GUIDES["48vlifepo4battery.com"] += [
+    {
+        "slug": "repairable-48v-lifepo4-battery",
+        "updated": "2026-12-15",
+        "title": "Repairable 48V LiFePO4 Batteries: Replaceable Cells and BMS, and When a Sealed Pack Is Fine",
+        "desc": "Which 48V LiFePO4 batteries can actually be repaired: bolted busbars, standard prismatic cells, a swappable BMS and DIY kits like the Seplos Mason, vs sealed packs where a fault is a warranty claim. Live 48V prices refreshed {date}.",
+        "h1": "Repairable 48V LiFePO4 Batteries: What Can Be Fixed, and What Can Only Be Replaced",
+        "blurb": "Bolted busbars, standard cells and a swappable BMS: the short list of 48V packs you can open and fix, and the modular way to get repairability from sealed batteries.",
+        "lede": "Most finished 48V LiFePO4 batteries are <b>sealed products</b>: the cells are welded or glued in, the BMS is wired to them, and a failed cell or BMS is handled as a warranty swap, not a repair. A <b>repairable</b> 48V battery is a different build: 16 standard prismatic cells joined with <b>bolted busbars</b>, a <b>BMS on its own board</b> that unplugs, and a case held with screws. Today that mostly means DIY kits (the Seplos Mason is the common one) or makers who ship replacement parts. The other route is modular: a bank of several 5kWh rack modules, where the repair is pulling one module. The {n} tracked 48V models below start at <b>${minppw}/Wh</b>, and a 10.24kWh modular bank costs {low10k}–{med10k} in batteries.",
+        "filter": "all",
+        "table_heading": "48V LiFePO4 batteries tracked today - live prices for the modular route",
+        "sections": [
+            ("What makes a 48V battery repairable", [
+                "<table><thead><tr><th>Part</th><th>Repairable build</th><th>Sealed build</th></tr></thead><tbody>"
+                "<tr><td>Cells</td><td>16 standard prismatic cells (EVE LF280K, LF304K and similar) with threaded terminal studs</td><td>Cells laser-welded to busbars or potted in adhesive</td></tr>"
+                "<tr><td>Cell links</td><td>Busbars held by nuts, so one cell can be lifted out</td><td>Welded links: removing a cell means cutting and re-welding</td></tr>"
+                "<tr><td>BMS</td><td>A separate board on a plug-in balance harness, sold as a spare part</td><td>Board glued or wired permanently to the pack</td></tr>"
+                "<tr><td>Case</td><td>Screwed panels, room to work inside</td><td>Sealed or riveted shell</td></tr>"
+                "<tr><td>Maker support</td><td>Sells cells, BMS and busbars individually</td><td>Replaces the whole unit under warranty</td></tr>"
+                "</tbody></table>",
+                "<p>A pack needs all five to be truly serviceable at home. Standard cells alone do not help if they are welded, and a bolted pack is little use if no one sells the matching BMS. Ask the maker two questions before you buy: <b>are the cell links bolted</b>, and <b>do you sell the BMS on its own</b>? If either answer is no, treat it as a sealed battery and judge it on price, warranty length and the maker's swap process.</p>",
+            ]),
+            ("The two serviceable options buyers keep finding", [
+                "<table><thead><tr><th>Option</th><th>How it is built</th><th>Energy</th><th>What to know</th></tr></thead><tbody>"
+                "<tr><td>Seplos Mason 280 DIY kit</td><td>Empty case, 200A 16S Seplos BMS, aluminum cell busbars; you add 16 cells</td><td>14.3kWh with EVE LF280K, 15.5kWh with LF304K</td><td>Cells sold separately; you assemble, top-balance and test it. Grade A and B cells differ in terminals, so busbars depend on the cells you buy</td></tr>"
+                "<tr><td>NKON ESS Pro</td><td>Assembled pack, 16 EVE MB31 314Ah cells, Seplos BMS plus an active balancer</td><td>16.1kWh</td><td>119.5kg; six-year warranty under which NKON sends replacement parts or swaps the unit</td></tr>"
+                "</tbody></table>",
+                "<p>Both are European listings and neither is in the live table below, so treat them as reference builds rather than prices. Both are also large: a single 16-cell string of 280Ah to 314Ah cells is 14 to 16kWh, which is more than many buyers want. That is the real catch with serviceable 48V batteries, covered next.</p>",
+            ]),
+            ("The 10kWh problem, and two ways around it", [
+                "<p>Energy in a 48V battery is fixed by the cell size: 16 cells × 3.2V × the cell's amp-hours. That is why serviceable kits jump straight to 14kWh and up. If you want about 10kWh:</p>",
+                "<table><thead><tr><th>Cell size (16 in series)</th><th>Pack energy</th></tr></thead><tbody>"
+                "<tr><td>100Ah</td><td>5.12kWh</td></tr>"
+                "<tr><td>200Ah</td><td>10.24kWh</td></tr>"
+                "<tr><td>280Ah</td><td>14.34kWh</td></tr>"
+                "<tr><td>314Ah</td><td>16.08kWh</td></tr>"
+                "</tbody></table>",
+                "<ul><li><b>Build around 200Ah cells.</b> 16 cells of 200Ah make 10.24kWh. Check that the kit's case and busbars fit the cell's size and terminal spacing before you order; kits are usually designed around one cell family.</li><li><b>Go modular instead.</b> Two 5.12kWh rack modules in parallel give the same 10.24kWh ({low10k}–{med10k} in batteries today). Each module is sealed, but if one fails you disconnect it, keep running on the other, and send one module back. The <a href=\"/48v-lifepo4-series-parallel-guide/\">parallel guide</a> covers adding and removing modules safely, and the <a href=\"/48v-battery-bank-calculator/\">bank calculator</a> sizes the bank.</li></ul>",
+            ]),
+            ("Before you open any pack", [
+                "<ol><li><b>Read the warranty first.</b> Opening a sealed pack almost always ends its warranty. On a pack still under warranty, the claim is the repair.</li><li><b>Isolate it.</b> Switch off the breaker, disconnect inverter and charger cables, and remove rings and watches. A 48V pack can deliver hundreds of amps into a dropped tool.</li><li><b>Diagnose with the BMS app before tools.</b> Most faults show up as one cell drifting high or low. A cell that will not hold voltage is a cell swap; a BMS that will not wake with healthy cells is a BMS swap.</li><li><b>Match the replacement.</b> Same cell model and grade, charged to within about a tenth of a volt of the others before it goes in. The <a href=\"/how-to-charge-48v-lifepo4-battery/\">charging guide</a> has the voltages.</li><li><b>Re-torque and re-test.</b> Loose busbar nuts are a known cause of heat at terminals; torque to the cell maker's figure and check every cell voltage under load before closing the case.</li></ol>",
+                _REPAIR_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("Can you replace a cell in a 48V LiFePO4 battery?",
+             "Only if the cells are joined with bolted busbars. In DIY-kit style packs you undo two nuts, lift the cell out and fit a matched replacement of the same model and grade, charged to within about 0.1V of the others. In packs with laser-welded busbars, a cell swap means cutting and re-welding, which is a workshop job, so a failed cell is handled as a warranty replacement."),
+            ("Can you replace the BMS in a 48V battery?",
+             "In serviceable designs, yes: the BMS is a separate board on a plug-in balance harness, and makers like Seplos sell boards on their own. Check the version, because a different BMS generation may not fit the same harness or talk to your inverter. In sealed packs the BMS is part of the unit and not sold separately."),
+            ("Is a DIY 48V battery kit cheaper than a finished battery?",
+             "Not always. A kit is an empty case and BMS; the 16 cells are the bulk of the cost and are bought separately. Compare the kit plus cells against the live $/Wh of finished batteries in the table on this page, and count your time, a cell top-balance and the lack of a single warranty on the finished pack."),
+            ("Which is better for repairability: one big serviceable pack or several sealed modules?",
+             "A serviceable pack lets you fix a cell or BMS yourself. A bank of sealed modules lets you keep running while one module goes back under warranty. If you are comfortable with tools and cell matching, the kit route gives the most control; if not, two or more parallel modules give most of the resilience with none of the assembly."),
+        ],
+        "related": ["48v-lifepo4-series-parallel-guide", "server-rack-batteries", "10kwh-battery"],
     },
 ]

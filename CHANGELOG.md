@@ -58,3 +58,5 @@
 2026-12-15 00:32 CST [Claude Code] server-rack guides — added /where-to-install-server-rack-battery/ (model-code placement rules: 40/80kWh area caps, 20kWh unit cap, 3 ft rules, garage barriers + heat alarm, inspector questions, dated sources), linked from the UL listing guide.
 
 2026-12-15 12:10 CST [Claude] redesign: new shared look on all 4 sites (page headers, top picks first on homepages, product buy box, mobile card table, readable guide tables, AA-contrast buttons). Same URLs, titles, headings, schema and links.
+
+2026-12-15 15:40 CST [Claude Code] 48V guides: added /repairable-48v-lifepo4-battery/ (bolted vs welded cells, swappable BMS, Seplos Mason and NKON ESS Pro reference builds with dated sources, the 10kWh cell-size problem, modular bank route), linked from the parallel and off-grid guides; source only, the next refresh run builds it.
