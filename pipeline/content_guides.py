@@ -944,50 +944,26 @@ GUIDES = {
     },
     {
         "slug": "12v-battery-for-cpap",
-        "updated": "2026-12-08",
-        "title": "12V Battery for CPAP Camping: Nights per Charge, by Humidifier Setting",
-        "desc": "A CPAP's battery appetite is set by its heater, not its motor: runtime tables for therapy-only, humidifier and heated-tube settings on 100Ah and 200Ah, priced live.",
-        "h1": "A 12V Battery for CPAP Camping: The Heater Decides Your Nights",
-        "blurb": "Therapy-only sips ~20W; the heated humidifier and tube can quadruple it. Nights per charge, worked openly.",
-        "lede": "The CPAP motor is not the load — the <b>heaters</b> are. Run therapy-only (humidifier off, standard tube) and a typical machine averages roughly <b>15–25W</b>, so a 12V 100Ah battery's ~980Wh of delivered energy lasts <b>about 5–8 nights</b>. Turn the heated humidifier and heated tube up and the same machine can draw <b>60–90W</b> — the same battery is a <b>1–2 night</b> battery. Every camping-CPAP decision is that one settings choice, priced against the {n} 100Ah-class batteries in the live table below (cheapest today: <b>{cheap_title}</b> at {cheap_price}, ${cheap_ppw}/Wh).",
-        "filter": "ah90_115",
-        "table_heading": "The 12V 100Ah batteries this math runs on, ranked by $/Wh",
+        "updated": "2026-12-15",
+        "title": "12V Battery for CPAP: What to Confirm Before Relying on Backup Power",
+        "desc": "Check model-specific CPAP power compatibility and verified runtime before relying on a battery away from home. A voltage or capacity label alone is not enough.",
+        "h1": "12V Power for CPAP: Verify Compatibility and Runtime First",
+        "blurb": "What to check with your equipment supplier before depending on backup power for a CPAP.",
+        "lede": "A battery's voltage and capacity alone do not tell you whether it can safely power your CPAP or last through the night. We do not recommend a battery or promise a runtime here. Confirm the exact setup with your equipment supplier before relying on it.",
+        "editorial_only": True,
         "sections": [
-            ("Nights per charge, by setting (8-hour nights)", [
-                "<table><thead><tr><th>CPAP setup</th><th>Average draw (planning range)</th><th>Energy per night</th><th>Nights on 100Ah (~980Wh delivered)</th><th>Nights on 200Ah (~1,960Wh)</th></tr></thead><tbody>"
-                "<tr><td>Therapy only — humidifier off, standard tube</td><td>15–25W</td><td>120–200Wh</td><td>~5–8</td><td>~10–16</td></tr>"
-                "<tr><td>Heated humidifier on, heated tube off</td><td>35–50W</td><td>280–400Wh</td><td>~2–3</td><td>~5–7</td></tr>"
-                "<tr><td>Humidifier + heated tube, high settings</td><td>60–90W</td><td>480–720Wh</td><td>~1–2</td><td>~3–4</td></tr>"
-                "</tbody></table>",
-                "<p>Draw ranges are planning figures for common travel and home machines (higher pressure settings sit toward the top of each range); your machine's exact appetite is on its power-supply label and in its manual. 'Delivered' energy is worked by the single method in the next section — one usable fraction and one converter loss, applied to every row — and the reserve it leaves is deliberate, because a battery that dies at 4 a.m. on night three is worse than a conservative plan. The 200Ah column is the same math on the <a href=\"/12v-200ah-lifepo4-battery/\">200Ah class</a>. If your rig is 24V, our sister tracker works the same method on <a href=\"https://24vlifepo4battery.com/24v-battery-for-cpap/\">24V CPAP batteries</a>. The sibling runtime question — hours, not nights — is the <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge runtime guide</a>, which works the same delivered-Wh math through an inverter.</p>",
+            ("Check the exact device and power source", [
+                "<p>Use the instructions for your machine and a power configuration supported by its manufacturer. A shared voltage label is not proof of compatibility. For example, <a href=\"https://www.resmed.com/en-us/products/cpap/battery-and-power-converters/\">ResMed lists power accessories by device</a>; its Air11 DC converter manual specifies a suitable vehicle auxiliary outlet. That is not an endorsement of arbitrary battery packs or adapters.</p>",
             ]),
-            ("One method, applied to every row (the usable-Wh table)", [
-                "<p><b>The method, stated once and applied to every row:</b> usable energy = nameplate 1,280Wh × one usable fraction of <b>85%</b> = <b>1,088Wh usable</b>. The maker's DC converter (next section — never an AC inverter for a CPAP) loses a further 10%, so the machine is fed from <b>~980Wh delivered</b>. Nights = delivered Wh ÷ (average draw × 8 hours), and each row names its heated-humidifier assumption — the with/without split is the whole story of CPAP runtime. No other publisher's runtime figures are used.</p>",
-                "<table><thead><tr><th>CPAP setup</th><th>Heated humidifier</th><th>Average draw (method row)</th><th>Energy per 8h night</th><th>Nights on 1 × 100Ah (~980Wh delivered)</th></tr></thead><tbody>"
-                "<tr><td>Therapy only — standard tube</td><td>Off</td><td>20W</td><td>160Wh</td><td>~6.1 nights</td></tr>"
-                "<tr><td>Passive humidifier — water chamber, unheated</td><td>Off (unheated)</td><td>25W</td><td>200Wh</td><td>~4.9 nights</td></tr>"
-                "<tr><td>Heated humidifier on, heated tube off</td><td>On</td><td>40W</td><td>320Wh</td><td>~3.1 nights</td></tr>"
-                "<tr><td>Humidifier + heated tube, high settings</td><td>On, with heated tube</td><td>75W</td><td>600Wh</td><td>~1.6 nights</td></tr>"
-                "</tbody></table>",
-                "<p>Each row's nights figure sits inside the planning range in the table above it — the method does not move the answers, it shows its work: same battery, same fraction, same converter loss, and the only thing that changes between a 6-night battery and a 1.6-night battery is whether the water is heated. The fridge guide runs the identical discipline for a compressor load — <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">one method, applied to every row</a>, with duty cycle and ambient named per row instead of a heater setting. To run the same method on your own machine's label watts, the <a href=\"/battery-runtime-calculator/\">battery runtime calculator</a> has a DC-converter setting that applies the same 10% loss.</p>",
-            ]),
-            ("Use the DC converter, not an inverter", [
-                "<p>Almost every CPAP is a DC machine wearing an AC brick: the therapy unit itself runs on low-voltage DC, and the maker sells a 12V DC converter for vehicle and battery use. Powering it through an AC inverter instead pays three taxes: conversion loss on the way up to AC and back down, the inverter's own idle draw (commonly 10–25W — over an 8-hour night that is 80–200Wh, up to a full therapy-only night, spent powering nothing), and one more box to pack. The DC converter route is why the method above can use a ~980Wh delivered figure at all.</p>",
-                "<ul><li><b>Buy the maker's converter for your exact model</b> — CPAP DC inputs are model-specific (voltage and connector), and a generic adapter that under-volts the machine can fault it mid-night.</li><li><b>Turn the heaters down before you buy a bigger battery:</b> dropping from heated-tube-max to therapy-only is worth more nights than doubling the battery, and it is free. A passive (water-filled, unheated) humidifier is the middle setting many campers settle on.</li><li><b>Test the whole rig at home for a full night first</b>, at the settings you will actually use, and note the battery's state of charge in the morning. That one rehearsal replaces every estimate on this page with your number — do not let the first real test be the trip.</li></ul>",
-            ]),
-            ("Sizing the trip, honestly", [
-                "<p>Work backwards from nights × your row in the table. A weekend (2–3 nights) at therapy-only or modest humidity fits inside one 100Ah battery with reserve — the class in the table below, where the same 1,280Wh in every row makes $/Wh a pure price ranking. A week with the humidifier running is a 200Ah conversation, or a 100Ah plus a way to recharge (vehicle DC-DC on driving days, or a folding panel at camp — the <a href=\"/12v-lifepo4-battery-for-solar/\">solar page</a> prices that pairing). And a note that outranks the math: if your therapy is not optional, carry the reserve — size for the worst row you might actually run, not the best row you hope to. In a van or RV the CPAP is one row of a bigger audit — the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a> counts it alongside the fridge and the heater — and the battery checks behind every row here (low-temperature protection, series limits, monitoring) are the <a href=\"/how-to-choose/\">buying guide's</a> checklist.</p>",
+            ("Verify runtime with your usual therapy settings", [
+                "<p>Ask your equipment supplier how to test an approved setup at home with your usual treatment settings, and plan backup power before travelling. If you have an energy estimate, count only complete nights and allow a reserve. Do not change treatment settings to extend runtime.</p>",
+                "<p>See the <a href=\"https://24vlifepo4battery.com/24v-battery-for-cpap/\">24V CPAP power checklist</a> for the same safeguards at that voltage.</p>",
             ]),
         ],
         "faqs": [
-            ("How long will a 12V 100Ah battery run a CPAP?",
-             "It depends almost entirely on the heaters. Therapy-only (humidifier off), a typical machine averages 15–25W and a 100Ah battery delivers roughly 5–8 eight-hour nights. With a heated humidifier, plan on 2–3 nights; with humidifier and heated tube at high settings, 1–2 nights. The maker's 12V DC converter (not an AC inverter) is assumed in all three figures."),
-            ("Can I run my CPAP straight off a 12V battery?",
-             "Not straight — through the machine maker's 12V DC converter for your exact model. CPAPs run on low-voltage DC internally but at model-specific voltages and connectors; the official converter steps the battery's 12V to what the machine expects. Never improvise the connection with a generic adapter."),
-            ("Is a 100Ah battery enough for a week of CPAP camping?",
-             "At therapy-only settings, yes — 5–8 nights covers most weeks, with the top of the range needing the lower-draw end. With a heated humidifier every night, no: a week needs roughly 2,000–2,800Wh delivered, which means the 200Ah class, a second 100Ah, or a recharge source during the trip."),
+            ("Can a battery's voltage or capacity label prove it will run my CPAP?",
+             "No. Confirm compatibility and test an approved setup with your equipment supplier before relying on it. A capacity label does not establish runtime."),
         ],
-        "related": ["12v-100ah-lifepo4-battery", "12v-200ah-lifepo4-battery", "rv-batteries"],
     },
     {
         "slug": "ice-fishing-battery-guide",
@@ -1302,7 +1278,7 @@ GUIDES = {
                 "<p>24V is a means to an end: it halves the current (and cable size) of a 12V system at the same wattage, which is why it owns three niches — <b>24V trolling motors</b> (70 lb thrust and up), <b>mid-size inverters</b> (roughly 1,500–3,000W, where 12V currents get unwieldy), and <b>24V vehicle systems</b> (trucks, some RVs and military/commercial platforms). If your motor is a 12V or 36V model, or your inverter is a 48V hybrid, no 24V battery belongs in the cart — our sister trackers cover <a href=\"https://12vlifepo4battery.com/\">12V</a> and <a href=\"https://48vlifepo4battery.com/\">48V</a> instead. If you already own 12V packs, the <a href=\"/series-vs-native-24v/\">series vs native 24V guide</a> covers building 24V from pairs.</p>",
             ]),
             ("Step 2 — size in watt-hours, not amp-hours", [
-                "<p>Watt-hours are what your loads consume: watts × hours. A 24V trolling motor at a 45A cruise draw pulls about 1,150W — a 100Ah pack (2,560Wh) is roughly two hours at that draw, a day at mixed speeds. An RV running lights, fans, a fridge and device charging might use 1,500–2,500Wh a day, which is why the 230Ah class (5,888Wh) exists. An overnight CPAP is worked out separately, in nights per charge by humidifier setting, on the <a href=\"/24v-battery-for-cpap/\">24V CPAP battery page</a>. LiFePO4 can use 80–100% of its rating (unlike lead-acid's ~50%), so size to your real daily number plus a weather margin, not to double it.</p>",
+                "<p>Watt-hours are what your loads consume: watts × hours. A 24V trolling motor at a 45A cruise draw pulls about 1,150W — a 100Ah pack (2,560Wh) is roughly two hours at that draw, a day at mixed speeds. An RV running lights, fans, a fridge and device charging might use 1,500–2,500Wh a day, which is why the 230Ah class (5,888Wh) exists. For CPAP, verify equipment compatibility and backup power separately using the <a href=\"/24v-battery-for-cpap/\">24V CPAP battery page</a>. LiFePO4 can use 80–100% of its rating (unlike lead-acid's ~50%), so size to your real daily number plus a weather margin, not to double it.</p>",
                 "<ul><li><b>50–60Ah (1,280–1,536Wh):</b> a morning of trolling, portable power, tight battery boxes.</li><li><b>100Ah (2,560Wh):</b> the default — full-day trolling, weekend RV loads, small solar banks.</li><li><b>230Ah (5,888Wh):</b> multi-day off-grid, trucks and cabins, one-case banks.</li></ul>",
             ]),
             ("Step 3 — the BMS rating is a hard gate, not a feature", [
@@ -2507,57 +2483,29 @@ GUIDES["48vlifepo4battery.com"] += [
     },
 ]
 
-# 24V CPAP nights guide (2026-12-15, growth worker, test site). Rolls the
-# 12V CPAP guide's single method out to 24V: nameplate x 85% usable, -10%
-# for the maker's DC converter, nights = delivered Wh / (avg W x 8h).
-# The 24V hook: ResMed says its AirSense 11 DC/DC converter runs from 12V or
-# 24V DC sockets (resmed.com.au product page, read 2026-12-15).
+# CPAP compatibility notes are editorial only, not battery recommendations.
 GUIDES["24vlifepo4battery.com"] += [
     {
         "slug": "24v-battery-for-cpap",
         "updated": "2026-12-15",
-        "title": "24V Battery for CPAP: Nights per Charge on 50Ah and 100Ah, by Humidifier Setting",
-        "desc": "How many nights a 24V LiFePO4 battery runs a CPAP, worked on one stated method for therapy-only, humidifier and heated-tube settings, with the 24V 100Ah class priced live.",
-        "h1": "A 24V Battery for CPAP: Nights per Charge, Worked Openly",
-        "blurb": "A 24V 100Ah pack delivers about 1,960Wh to a CPAP: roughly 12 therapy-only nights, about 3 with the heated tube on.",
-        "lede": "If your rig is already 24V (a truck, a 24V RV house bank, a 24V trolling-motor pack doing double duty at camp), it can run a CPAP through the maker's DC converter. A 24V 100Ah battery holds <b>2,560Wh</b>, about <b>1,960Wh delivered</b> to the machine after the method below: roughly <b>12 nights</b> at therapy-only settings, about <b>6</b> with the heated humidifier on, and about <b>3</b> with the humidifier and heated tube high. The heaters, not the motor, decide the answer. The {n} 24V 100Ah-class batteries in the live table below start at <b>{cheap_title}</b>, {cheap_price} (${cheap_ppw}/Wh), refreshed {date}.",
-        "filter": "ah90_115",
-        "table_heading": "The 24V 100Ah batteries this math runs on, ranked by $/Wh",
+        "title": "24V Battery for CPAP: What to Confirm Before Relying on Backup Power",
+        "desc": "Check model-specific CPAP power compatibility and verified runtime before relying on a battery away from home. A voltage or capacity label alone is not enough.",
+        "h1": "24V Power for CPAP: Verify Compatibility and Runtime First",
+        "blurb": "What to check with your equipment supplier before depending on backup power for a CPAP.",
+        "lede": "A battery's voltage and capacity alone do not tell you whether it can safely power your CPAP or last through the night. We do not recommend a battery or promise a runtime here. Confirm the exact setup with your equipment supplier before relying on it.",
+        "editorial_only": True,
         "sections": [
-            ("Nights per charge, by setting (8-hour nights)", [
-                "<table><thead><tr><th>CPAP setup</th><th>Average draw (planning range)</th><th>Energy per night</th><th>Nights on 24V 50Ah (~980Wh delivered)</th><th>Nights on 24V 100Ah (~1,960Wh)</th></tr></thead><tbody>"
-                "<tr><td>Therapy only, humidifier off, standard tube</td><td>15 to 25W</td><td>120 to 200Wh</td><td>~5 to 8</td><td>~10 to 16</td></tr>"
-                "<tr><td>Heated humidifier on, heated tube off</td><td>35 to 50W</td><td>280 to 400Wh</td><td>~2 to 3</td><td>~5 to 7</td></tr>"
-                "<tr><td>Humidifier and heated tube, high settings</td><td>60 to 90W</td><td>480 to 720Wh</td><td>~1 to 2</td><td>~3 to 4</td></tr>"
-                "</tbody></table>",
-                "<p>Draw ranges are planning figures for common home and travel machines, with higher pressure settings toward the top of each range. Your own machine's appetite is on its power-supply label and in its manual. A 24V 50Ah pack holds the same 1,280Wh as a 12V 100Ah, so its column matches our sister site's <a href=\"https://12vlifepo4battery.com/12v-battery-for-cpap/\">12V CPAP guide</a> row for row: voltage changes the current, not the nights.</p>",
+            ("Check the exact device and power source", [
+                "<p>Use the instructions for your machine and a power configuration supported by its manufacturer. A shared voltage label is not proof of compatibility. For example, <a href=\"https://www.resmed.com/en-us/products/cpap/battery-and-power-converters/\">ResMed lists power accessories by device</a>; its Air11 DC converter manual specifies a suitable vehicle auxiliary outlet. That is not an endorsement of arbitrary battery packs or adapters.</p>",
             ]),
-            ("One method, applied to every row", [
-                "<p><b>The method:</b> usable energy = nameplate 2,560Wh x one usable fraction of <b>85%</b> = <b>2,176Wh usable</b>. The maker's DC converter loses about 10% more, so the machine is fed from <b>~1,960Wh delivered</b>. Nights = delivered Wh / (average draw x 8 hours). Each row names its humidifier assumption, and no other publisher's runtime figures are used.</p>",
-                "<table><thead><tr><th>CPAP setup</th><th>Heated humidifier</th><th>Average draw (method row)</th><th>Energy per 8h night</th><th>Nights on 1 x 24V 100Ah (~1,960Wh delivered)</th></tr></thead><tbody>"
-                "<tr><td>Therapy only, standard tube</td><td>Off</td><td>20W</td><td>160Wh</td><td>~12.2 nights</td></tr>"
-                "<tr><td>Passive humidifier, water chamber unheated</td><td>Off (unheated)</td><td>25W</td><td>200Wh</td><td>~9.8 nights</td></tr>"
-                "<tr><td>Heated humidifier on, heated tube off</td><td>On</td><td>40W</td><td>320Wh</td><td>~6.1 nights</td></tr>"
-                "<tr><td>Humidifier and heated tube, high settings</td><td>On, with heated tube</td><td>75W</td><td>600Wh</td><td>~3.3 nights</td></tr>"
-                "</tbody></table>",
-                "<p>Same battery, same fraction, same converter loss: the only thing that turns a 12-night battery into a 3-night battery is whether the water and the tube are heated. Turning the heaters down is worth more nights than buying the next size up, and it is free.</p>",
-            ]),
-            ("Connecting a CPAP to 24V", [
-                "<p>Use the machine maker's DC converter for your exact model, never an AC inverter and never a generic adapter. An inverter adds conversion loss plus its own idle draw all night, and a generic adapter that under-volts the machine can fault it mid-therapy. Whether your model's converter accepts 24V input is the one thing to confirm before you buy: ResMed, for example, says its <a href=\"https://www.resmed.com.au/healthcare-professionals/products/accessories/air11-dc-dc-converter\" rel=\"nofollow noopener\">AirSense 11 DC/DC converter</a> works from 12V or 24V DC sockets. If your converter is 12V-only, a 24V-to-12V step-down converter sized for the machine's peak draw sits between them, and costs a few more percent of the delivered figure.</p>",
-                "<ul><li><b>Test one full night at home first</b> at the settings you will actually use, and read the battery's state of charge in the morning. That number replaces every estimate on this page.</li><li><b>Size for the worst night you might run</b>, not the best: if therapy is not optional, carry the reserve.</li><li><b>Cold camps:</b> discharging in the cold is fine, charging below freezing is not, unless the battery has low-temperature protection or heating. The <a href=\"/heated-batteries/\">heated 24V batteries</a> page lists the ones that do.</li></ul>",
-            ]),
-            ("Which 24V size fits the trip", [
-                "<p>A weekend at any setting fits inside one 24V 100Ah with reserve. A week with the heated humidifier on every night needs about 2,000 to 2,800Wh delivered, which is a 100Ah pack plus a recharge source, or the <a href=\"/24v-230ah-lifepo4-battery/\">230Ah class</a> (5,888Wh) on its own. If the same pack also runs a trolling motor or an RV fridge, add those loads first: the <a href=\"/how-to-choose-24v-lifepo4-battery/\">24V buying guide</a> sizes the whole day in watt-hours, and the <a href=\"/24v-100ah-lifepo4-battery/\">24V 100Ah page</a> ranks the class this table is built on.</p>",
+            ("Verify runtime with your usual therapy settings", [
+                "<p>Ask your equipment supplier how to test an approved setup at home with your usual treatment settings, and plan backup power before travelling. If you have an energy estimate, count only complete nights and allow a reserve. Do not change treatment settings to extend runtime.</p>",
+                "<p>See the <a href=\"https://12vlifepo4battery.com/12v-battery-for-cpap/\">12V CPAP power checklist</a> for the same safeguards at that voltage.</p>",
             ]),
         ],
         "faqs": [
-            ("How long will a 24V 100Ah battery run a CPAP?",
-             "About 1,960Wh reaches the machine after an 85% usable fraction and a 10% DC-converter loss. That is roughly 10 to 16 eight-hour nights at therapy-only settings, 5 to 7 with the heated humidifier on, and 3 to 4 with humidifier and heated tube high."),
-            ("Can a CPAP run on a 24V battery?",
-             "Yes, through the maker's DC converter for your model if it accepts 24V input (ResMed says its AirSense 11 converter works from 12V or 24V DC sockets), or through a properly sized 24V-to-12V step-down converter feeding a 12V-only converter. Avoid running it through an AC inverter."),
-            ("Is a 24V 50Ah battery the same as a 12V 100Ah for a CPAP?",
-             "In energy, yes: both hold 1,280Wh and deliver about 980Wh to the machine, roughly 6 therapy-only nights. The 24V pack draws half the current for the same watts, which matters only if the rest of your system is already 24V."),
+            ("Can a battery's voltage or capacity label prove it will run my CPAP?",
+             "No. Confirm compatibility and test an approved setup with your equipment supplier before relying on it. A capacity label does not establish runtime."),
         ],
-        "related": ["how-to-choose-24v-lifepo4-battery", "charging-24v-lifepo4-battery", "series-vs-native-24v"],
     },
 ]
