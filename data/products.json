@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-16T10:04:40Z",
+  "fetched_at": "2026-12-16T12:24:49Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -14,7 +14,7 @@
     {
       "store": "BLUETTI",
       "enabled": true,
-      "kept": 170
+      "kept": 169
     },
     {
       "store": "Jackery",
@@ -34,7 +34,7 @@
     {
       "store": "Eco-Worthy",
       "enabled": true,
-      "kept": 12
+      "kept": 13
     },
     {
       "store": "Renogy",
@@ -78,6 +78,23 @@
       "price_per_wh": 0.118,
       "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-lifepo4-lithium-battery-bluetooth-with-soc-leds-and-low-temp-protection",
       "variant_id": 47134639063289,
+      "source_store": "https://www.eco-worthy.com",
+      "image": null,
+      "wh_method": "v-times-ah"
+    },
+    {
+      "brand": "Eco-Worthy",
+      "title": "ECO-WORTHY EnergyRock 12V 392AH Metal Case LiFePO4 Lithium Battery with Bluetooth and Low-Temp Protection",
+      "type": "bare-battery",
+      "wh": 5018,
+      "voltage": 12.8,
+      "ah": 392.0,
+      "price": 612.0,
+      "compare_at": 799.99,
+      "available": true,
+      "price_per_wh": 0.122,
+      "url": "https://www.eco-worthy.com/products/eco-worthy12v-392ah-metal-case-lifepo4-lithium-battery-with-bluetooth-built-in-250a-bms-low-temp-protection-5120wh-max-for-rv-camper-travel-trailer-off-grid",
+      "variant_id": 48538954301689,
       "source_store": "https://www.eco-worthy.com",
       "image": null,
       "wh_method": "v-times-ah"
@@ -3036,23 +3053,6 @@
       "price_per_wh": 0.39,
       "url": "https://www.bluettipower.com/products/b500k-for-ac300-ac200l",
       "variant_id": 47914931847387,
-      "source_store": "https://www.bluettipower.com",
-      "image": null,
-      "wh_method": "body-mode-wh"
-    },
-    {
-      "brand": "BLUETTI",
-      "title": "B500K for Apex 300/200",
-      "type": "expansion",
-      "wh": 5120,
-      "voltage": null,
-      "ah": null,
-      "price": 1999.0,
-      "compare_at": 1999.0,
-      "available": true,
-      "price_per_wh": 0.39,
-      "url": "https://www.bluettipower.com/products/b500k-expansion-battery",
-      "variant_id": 47893756903643,
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "body-mode-wh"
