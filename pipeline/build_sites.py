@@ -1287,7 +1287,7 @@ SITES = [
               "Lightweight 24V packs for 70–112 lb-thrust trolling motors, ranked by $/Wh.",
               "marine",
               ["A 24V trolling motor is the classic reason a 24V battery exists. Lithium changes the day on the water twice over: a 24V 100Ah LiFePO4 weighs roughly a third of the two lead-acids it replaces, and it holds voltage flat to empty, so the thrust you get at 90% charge is the thrust you get at 20%. The packs below are the ones makers sell for trolling and marine use, ranked by $/Wh.",
-               "Size by thrust: 70–80 lb motors draw about 40–55A at full throttle (a 50–60Ah pack covers a morning; 100Ah covers a day), and 112 lb motors want the 100Ah class. Confirm the BMS continuous rating covers your motor's max draw, and prefer low-temperature protection if you fish early-season cold water."]),
+               "Size by thrust: 70–80 lb motors draw about 40–55A at full throttle (a 50–60Ah pack covers a morning; 100Ah covers a day), and 112 lb motors want the 100Ah class. Confirm the BMS continuous rating covers your motor's max draw, and prefer low-temperature protection if you fish early-season cold water. For hours on the water with your own motor, battery size and pace, use the <a href=\"/24v-trolling-motor-battery-runtime-calculator/\">24V trolling motor runtime calculator</a>."]),
             C("rv-batteries", "RV", "24V LiFePO4 Batteries for RVs & Trucks",
               "24V house banks for larger RVs, trucks and off-grid rigs - the models makers sell for vehicle systems, by $/Wh.",
               "rv",
