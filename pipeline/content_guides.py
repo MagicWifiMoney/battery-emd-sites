@@ -1944,6 +1944,7 @@ GUIDES["12vlifepo4battery.com"] += [
                 "<li><b>Cold-weather charging</b> needs low-temperature protection or a heater, which the floor models often skip - a frozen charge damages the cells.</li>"
                 "<li><b>Series strings</b> (24V/48V from 12V units) need a model explicitly rated for series connection; not all are.</li>"
                 "<li><b>You need Bluetooth state-of-charge</b> rather than a voltmeter guess - LiFePO4's flat curve makes voltage a poor gauge, as the <a href=\"/12v-lifepo4-voltage-chart/\">voltage chart</a> shows.</li></ul>",
+                "<p>Worried the floor models cut corners on safety? <a href=\"/are-cheap-lifepo4-batteries-safe/\">Are cheap LiFePO4 batteries safe?</a> collects what teardowns and reported fires show, with a 7-point check before you buy.</p>",
                 "<p>Shoppers cross-checking the premium end should read the <a href=\"/battle-born-alternatives/\">Battle Born alternatives</a> page; shoppers chasing a falling price should watch the <a href=\"/deals/\">deals page</a>, which ranks the same catalog by price drop instead of $/Wh.</p>",
             ]),
         ],
@@ -3352,7 +3353,7 @@ GUIDES["12vlifepo4battery.com"] += [
                 "<li><b>Only one main fuse on a parallel bank.</b> It cannot see a fault between two batteries. Each battery needs its own fuse at its own post.</li>"
                 "<li><b>Fuse at the wrong end of the cable.</b> A fuse at the inverter end leaves the whole cable run unprotected from the battery side. Fuse at the source.</li>"
                 "<li><b>A cheap no-name Class T or MRBF.</b> The interrupt rating is the whole point, and you cannot test it at home. Buy from a maker that publishes it on a data sheet.</li>"
-                "<li><b>Assuming the BMS is the fuse.</b> A BMS switches off overloads, but it is a set of transistors that can fail shorted. The fuse is the last line if it does.</li></ul>",
+                "<li><b>Assuming the BMS is the fuse.</b> A BMS switches off overloads, but it is a set of transistors that can fail shorted, and teardowns have found <a href=\"/are-cheap-lifepo4-batteries-safe/\">budget batteries with no overcurrent protection at all</a>. The fuse is the last line if it does.</li></ul>",
                 _FUSE_SRC,
             ]),
         ],
@@ -3477,5 +3478,89 @@ GUIDES["serverrackbatteries.com"] += [
              "Planning to use about 80% of rated capacity leaves a reserve for the BMS low-voltage cutoff, cold weather and capacity lost as the bank ages. It is the same figure our 48V sister site's bank calculator uses, so the two agree."),
         ],
         "related": ["where-to-install-server-rack-battery", "server-rack-battery-vs-powerwall-cost", "10kwh-battery-bank"],
+    },
+]
+
+# ---------- Are cheap LiFePO4 batteries safe? (2026-12-16, growth worker) ----------
+# Growth experiment on a test site (Notion Open Items row "12vlifepo4battery.com:
+# 'Are cheap LiFePO4 batteries safe?' guide", graduated from Wally's
+# 2026-11-22 idea). Every external fact below is from a dated, linked source in
+# _SAFE_SRC; numbers about the live market come from placeholders only.
+_SAFE_SRC = ("<p class='note'>Sources, checked December 16, 2026: The Cool Down, "
+             "<a href=\"https://www.thecooldown.com/green-tech/cheap-lifepo4-battery-fire-risk-solar-diy/\" rel=\"nofollow noopener\">Off-grid owner says cheap battery burned shed down</a> "
+             "(September 12, 2026, reporting an r/SolarDIY post); DIY Solar Power Forum, "
+             "<a href=\"https://diysolarforum.com/threads/total-catastrophic-failure-and-fire-and-exploding-cells-vemdia-12v-100ah-lifepo4-group-31-battery.127230/\" rel=\"nofollow noopener\">Total catastrophic failure and fire</a> "
+             "(July 9, 2026) and "
+             "<a href=\"https://diysolarforum.com/threads/kanavano-conundrum.6325/\" rel=\"nofollow noopener\">Kanavano conundrum</a> (April 15, 2020); "
+             "Hackaday, <a href=\"https://hackaday.com/2025/08/07/buying-large-lifepo4-batteries-how-cheap-is-too-cheap/\" rel=\"nofollow noopener\">Buying large LiFePO4 batteries: how cheap is too cheap?</a> "
+             "(August 7, 2025), summarizing Will Prowse's "
+             "<a href=\"https://www.youtube.com/watch?v=r9Ob5kk3qoQ\" rel=\"nofollow noopener\">$125 100Ah teardown</a>; Will Prowse, "
+             "<a href=\"https://www.youtube.com/watch?v=9gLIv7wa01Q\" rel=\"nofollow noopener\">The $132 \"Dumfume\" LiFePO4 battery tested</a>; "
+             "UL Standards &amp; Engagement, <a href=\"https://www.shopulstandards.com/ProductDetail.aspx?productId=UL1973\" rel=\"nofollow noopener\">UL 1973 scope</a> "
+             "(edition of February 25, 2022, sections 1.3, 1.5 and 1.6); BatteryTrail, "
+             "<a href=\"https://www.batterytrail.com/posts/rv-battery-safety-certifications-explained/\" rel=\"nofollow noopener\">RV battery safety certifications explained</a> "
+             "(September 2, 2026). Prices in the teardowns are what the testers paid at the time, not today's prices. "
+             "This page is general information, not a safety certification of any battery listed: your battery's manual, "
+             "local code and a qualified electrician override it.</p>")
+
+GUIDES["12vlifepo4battery.com"] += [
+    {
+        "slug": "are-cheap-lifepo4-batteries-safe",
+        "updated": "2026-12-16",
+        "title": "Are Cheap LiFePO4 Batteries Safe? What Teardowns and Fires Show (2026)",
+        "desc": "Cheap 12V LiFePO4 batteries are not all unsafe, but teardowns keep finding missing cells, no overcurrent protection and missing BMS boards. What the evidence shows, a 7-point buyer check, and live 100Ah prices {date}.",
+        "h1": "Are Cheap LiFePO4 Batteries Safe? The Evidence, Then a Buyer Check",
+        "blurb": "Reported fires, what teardowns of budget 100Ah batteries found inside, what UL 1973 and UN 38.3 do and do not prove, and a 7-point check before you buy.",
+        "lede": "<b>Short answer: the chemistry is safe, the cheapest packaging often is not.</b> LiFePO4 is the most thermally stable lithium chemistry sold for 12V use, so a well-built budget battery is a reasonable buy. The risk at the bottom of the market is what goes around the cells: teardowns of no-name 100Ah batteries have found <b>missing or recycled cells</b>, a <b>BMS with no overcurrent protection</b>, and in some cases <b>no real BMS at all</b>. In 2026 alone, one r/SolarDIY owner lost a shed to a 2019 AliExpress 100Ah battery and a forum member watched a months-old 100Ah battery burst cell by cell. Price is not the test: one $132 battery passed the same tests that a $125 battery failed. The check below is. Underneath, the {n} 12V 100Ah-class models we track from the makers' own stores are ranked by $/Wh, from <b>${minppw}/Wh</b> against a ${medppw}/Wh median.",
+        "filter": "ah90_115_native",
+        "table_heading": "12V 100Ah-class LiFePO4 batteries from maker stores, ranked by $/Wh",
+        "sections": [
+            ("What went wrong in the reported fires", [
+                "<p><b>The shed fire (reported September 2026).</b> An off-grid owner posted on r/SolarDIY that a 100Ah LiFePO4 battery bought on AliExpress in 2019, charging from one solar panel inside a small waterside shed, caught fire and destroyed it: <i>\"The shed is gone, nothing left but a 20ft wide burn mark.\"</i> He added that he had always thought warnings about cheap Chinese LiFePO4 were overreacting.</p>",
+                "<p><b>The exploding cells (July 2026).</b> On the DIY Solar Power Forum, a member described a 12V 100Ah group 31 battery bought new from an Amazon vendor the previous November, running a 34 lb thrust trolling motor and charged from two 315W panels through a charge controller. Ten days after it was connected: <i>\"After about ten cell explosions in about 6 minutes, I investigated and found the battery box to be compromised.\"</i> He smothered it with sand; cells kept failing under the sand.</p>",
+                "<p>Neither post includes a teardown, so the root cause is unknown, and two posts are not a failure rate. What they show is that a LiFePO4 battery can still burn when something inside it fails, and that the first line of defence is the battery's own protection, then yours: a fuse and a safe place to mount it.</p>",
+            ]),
+            ("What teardowns of budget 100Ah batteries found", [
+                "<table><thead><tr><th>Battery (as tested)</th><th>What the tester found</th></tr></thead><tbody>"
+                "<tr><td>No-brand 12V 100Ah, $125 on Amazon (Will Prowse, summarized by Hackaday, August 2025)</td><td>98.5Ah and 98.8Ah in two capacity tests; <b>no overcurrent protection</b>, surging to over 400A until over-temperature shut it off; a row of <b>missing cells</b>, the rest re-sleeved; low-temperature charge protection did work. A near-identical $78 unit tested by another channel gave 88.9Ah with a different BMS.</td></tr>"
+                "<tr><td>\"Dumfume\" 12V 100Ah, $132 (Will Prowse)</td><td>104.8Ah; <b>overcurrent protection on a dead short worked</b>, charge overcurrent protection worked, low-temperature charge cutoff worked, temperature sensor on the cells, insulation pads between cells. A 200A load ran until over-temperature, not overcurrent, cut it off.</td></tr>"
+                "<tr><td>Kanavano 12V 100Ah, AliExpress (forum teardown, April 2020)</td><td>Sold and labeled as 100Ah, built from <b>four 90Ah cells</b>; the cells later drifted out of balance under a 10A charge. The seller refunded 10%.</td></tr>"
+                "<tr><td>Several sub-$200 unknown-brand 100Ah batteries (forum thread, June 2024)</td><td>One member reported a teardown with <b>no BMS, just a balancer</b>; others reported budget brands that tested over 104Ah with working cutoffs.</td></tr>"
+                "</tbody></table>",
+                "<p>The pattern across the table: two batteries at nearly the same price behave completely differently. The one constant in the bad results is a pack sold under an unknown or rotating brand name, where, as Will Prowse put it of the $125 battery, the parts change from batch to batch. That is why a single good review of a no-name battery tells you little about the one you will receive.</p>",
+            ]),
+            ("What certifications prove, and what they do not", [
+                "<ul><li><b>UN 38.3</b> is a transport test. Every lithium battery must pass it to be shipped legally, so seeing it on a listing tells you almost nothing extra.</li>"
+                "<li><b>UL 1973</b> is the safety standard for stationary batteries, and its scope explicitly includes vehicle auxiliary power batteries used in RVs. It evaluates whether the battery system safely withstands simulated abuse, and it states that it does <i>not</i> evaluate capacity or reliability. A real UL 1973 listing is the strongest safety signal a 12V battery can carry; it says nothing about whether you get 100Ah.</li>"
+                "<li><b>A UL logo without a listing</b> is not proof. A genuine listing can be looked up in UL's own product database by maker or model; a logo on a product photo cannot.</li></ul>",
+                "<p>Few batteries at the bottom of the $/Wh table carry UL 1973. That does not make them dangerous, but it means the safety work falls to you: the checks below and a fuse.</p>",
+            ]),
+            ("A 7-point check before you buy a cheap 12V LiFePO4 battery", [
+                "<ol><li><b>A maker you can name and reach.</b> Buy from the maker's own store or an authorized seller, so the warranty and any recall reach you. Every row in the table below links to a maker's own store.</li>"
+                "<li><b>A published BMS spec with overcurrent protection.</b> Look for a continuous rating and a short-circuit or surge cutoff in the manual, not just \"BMS protected\".</li>"
+                "<li><b>Low-temperature charge protection</b> if the battery will ever charge below freezing. Our <a href=\"/lifepo4-cold-weather-charging/\">cold-weather charging guide</a> explains why.</li>"
+                "<li><b>Independent tests of the same model.</b> A capacity test and a teardown of the exact model, recent enough to be the same build, beat any number of star ratings.</li>"
+                "<li><b>A real certification listing</b>, if you need one (RV builders, insurers, some inspectors). Check it in UL's database, not on the box.</li>"
+                "<li><b>A price that makes sense.</b> A 100Ah battery far below the floor of the table below is the profile of the bad teardowns, not a deal.</li>"
+                "<li><b>Your own fuse.</b> Testers recommend a fuse on every budget battery, even ones whose BMS passed. Our <a href=\"/how-to-fuse-parallel-lifepo4-batteries/\">fusing guide</a> covers MRBF vs Class T and sizing.</li></ol>",
+            ]),
+            ("Install it so a failure stays small", [
+                "<p>Mount the battery where a fire would not reach anything you cannot lose: not next to fuel, not in a wooden box packed with insulation, and not where nobody would notice smoke. Fuse it at the positive post. Check the case for swelling and the terminals for heat in the first weeks, and if a cell ever bulges or the case gets hot at rest, disconnect it and stop using it. The cheapest stored energy is only cheap if the battery is still there in five years; the <a href=\"/cheapest-12v-lifepo4-battery/\">cheapest 12V page</a> ranks the whole 12V field by $/Wh, and the <a href=\"/battle-born-alternatives/\">Battle Born alternatives</a> page weighs what the premium end pays for.</p>",
+                _SAFE_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("Are cheap LiFePO4 batteries safe?",
+             "Many are. LiFePO4 is a stable chemistry, and teardowns have found budget 100Ah batteries with working overcurrent and low-temperature protection. Others had missing cells, no overcurrent protection or no real BMS. The safe ones are from a maker you can name, with a published BMS spec, independent tests of the same model, and a fuse you add yourself."),
+            ("Can a LiFePO4 battery catch fire?",
+             "Yes, though it is less likely than with other lithium chemistries. In 2026 an r/SolarDIY owner reported a shed fire from a 2019 AliExpress 100Ah battery, and a DIY Solar Power Forum member reported cells exploding in a months-old 100Ah battery. A fuse and a safe mounting spot limit the damage if a battery does fail."),
+            ("Do cheap 12V LiFePO4 batteries have a BMS?",
+             "Most do, but testers have found budget batteries whose BMS had no overcurrent protection, so it kept delivering over 400A until it overheated, and one forum teardown reported no BMS at all, just a balancer. Check the manual for a short-circuit cutoff, and fuse the battery either way."),
+            ("Does UL 1973 mean a battery is good?",
+             "It means the battery system passed safety abuse testing, and its scope covers RV auxiliary batteries. The standard says it does not evaluate capacity or reliability, so a listed battery can still be short of its rated amp-hours. Verify the listing in UL's database rather than trusting a logo."),
+            ("What is a safe price for a 12V 100Ah LiFePO4 battery?",
+             "There is no safe price, only safe signs: one $132 battery passed tests that a $125 one failed. The live table on this page shows today's 100Ah-class prices from maker stores, cheapest at ${minppw}/Wh as of {date}. Treat a price far below that floor from an unknown seller as a warning."),
+        ],
+        "related": ["cheapest-12v-lifepo4-battery", "how-to-fuse-parallel-lifepo4-batteries", "lifepo4-cold-weather-charging"],
     },
 ]

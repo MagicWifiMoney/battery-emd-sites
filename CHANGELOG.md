@@ -67,3 +67,5 @@
 2026-12-15 23:55 CST [Claude Code] 24V tool — Added /24v-trolling-motor-battery-runtime-calculator/ (motor thrust or measured amps, pace, Ah -> hours and Ah needed; Minn Kota max-draw figures sourced and dated) with links from the trolling, how-to-choose and 200Ah pages; renders on the next refresh build.
 
 2026-12-16 03:45 CST [Claude Code] server-rack tool — /how-many-server-rack-batteries/ is now a home backup calculator (loads x outage hours or daily kWh x days -> 48V 100Ah module count; 0.8 usable, optional 0.85 inverter, same rule as the 48V bank calculator; batteries-only cost at live floor/median $/Wh, hidden when data is over 72h old; 40/80kWh placement-cap notes; worked examples, 5 FAQs). Replaces the short cluster page; source only, the next refresh run builds it.
+
+2026-12-16 11:45 CST [Claude Code] 12V guides: added /are-cheap-lifepo4-batteries-safe/ (two reported 2026 fires, four budget-100Ah teardowns in a sourced table, what UL 1973 and UN 38.3 do and do not prove, 7-point buyer check, 5 FAQs, live 100Ah-class $/Wh table); linked from the cheapest-12V and fusing guides. Source only, the next refresh run builds it.
