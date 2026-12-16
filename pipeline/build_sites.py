@@ -1322,7 +1322,7 @@ SITES = [
                "Budget beyond the modules: a rack cabinet or wall bracket, a compatible hybrid inverter, and heavy-gauge interconnect cables. The modules' parallel limit (often 16+) leaves room to grow to 20kWh later.",
                "Starting smaller? The first step of the ladder is a single 5.12kWh module - our 48V sister site prices the <a href=\"https://48vlifepo4battery.com/5kwh-battery/\">5kWh battery class</a> and the full 5 → 10 → 20kWh ladder from the same live data."]),
             C("inverter-compatibility", "Inverter pairing", "Server Rack Battery Inverter Compatibility",
-              "CAN/RS485 closed-loop pairing with Growatt, Deye, Sol-Ark, Victron and more.",
+              "Why closed-loop comms fail, what EG4 and Growatt error codes mean, and which inverters each rack brand names.",
               "all",
               ["Nearly every rack module ships with CAN and RS485 ports and a published inverter compatibility list - Growatt, Deye, Sol-Ark, Luxpower, Victron, Schneider, SMA and Voltronic-based brands recur across brands. Closed-loop mode lets the battery's BMS set charge parameters directly; it is worth having, but every module also runs fine on voltage-based settings with any 48V inverter-charger.",
                "Before ordering, find your exact inverter model on the module maker's compatibility list (linked from each product page) and confirm the communication cable is included or available."]),
@@ -2210,7 +2210,13 @@ def build():
             f'Compare {len(pool)} {site["phrase"]} models by price per watt-hour. Prices from the makers\' own stores, refreshed {date_str}.',
             body, extra_head=itemlist_ld(pool, site)))
         # cluster pages
+        guide_owned = {g["slug"] for g in GUIDES.get(site["domain"], [])}
         for c in site["clusters"]:
+            # A full guide with the same slug replaces the short cluster page
+            # (2026-12-16, /inverter-compatibility/); the cluster entry stays
+            # for homepage cards and sibling links.
+            if c["slug"] in guide_owned:
+                continue
             sub = FILTERS[c["filter"]](pool)
             sub = sorted(sub, key=ppw)[:30]
             if not sub:
