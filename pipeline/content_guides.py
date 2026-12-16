@@ -830,7 +830,7 @@ GUIDES = {
                 "<p>Before ordering for a wired bank, open the product page for your exact model and find its series/parallel line - the <a href=\"/12v-100ah-lifepo4-battery/\">100Ah table</a> and the <a href=\"/12v-200ah-lifepo4-battery/\">200Ah table</a> link every tracked model to its maker page, which is where that line lives.</p>",
             ]),
             ("Parallel wiring that shares current fairly", [
-                "<ol><li><b>Charge every battery individually to full</b> with a 12V LiFePO4 charger (14.2–14.6V - the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a> has the profile), let them rest, and confirm the resting voltages sit within about a tenth of a volt of each other. Paralleling a full pack with an empty one sends a large equalizing current through the interconnects the moment the terminals meet.</li><li><b>Connect negatives, then positives</b>, with the bank disconnected from loads and charger.</li><li><b>Take power off diagonally</b>: the main positive lead on the first battery, the main negative lead on the last. Diagonal take-off forces current through every interconnect instead of letting the nearest battery do all the work. On banks of three or more, a busbar with equal-length leads per battery does the same job better.</li><li><b>Fuse the bank</b> - a fuse on the main positive sized to your cabling and loads, as close to the batteries as practical.</li></ol>",
+                "<ol><li><b>Charge every battery individually to full</b> with a 12V LiFePO4 charger (14.2–14.6V - the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a> has the profile), let them rest, and confirm the resting voltages sit within about a tenth of a volt of each other. Paralleling a full pack with an empty one sends a large equalizing current through the interconnects the moment the terminals meet.</li><li><b>Connect negatives, then positives</b>, with the bank disconnected from loads and charger.</li><li><b>Take power off diagonally</b>: the main positive lead on the first battery, the main negative lead on the last. Diagonal take-off forces current through every interconnect instead of letting the nearest battery do all the work. On banks of three or more, a busbar with equal-length leads per battery does the same job better.</li><li><b>Fuse the bank</b> - a fuse on the main positive sized to your cabling and loads, as close to the batteries as practical, plus a fuse at each battery's own positive post so one faulted battery can't be fed by the others. Which fuse type goes where (MRBF or Class T) and how to size it is worked in the <a href=\"/how-to-fuse-parallel-lifepo4-batteries/\">parallel battery fusing guide</a>.</li></ol>",
                 "<p>Done this way, a parallel bank behaves like one big battery: one charger, one state of charge, current shared roughly evenly. Done carelessly - mismatched voltages, corner take-off, mixed models - the nearest or strongest pack cycles hardest, ages fastest, and quietly caps the whole bank. The same fairness logic is why the <a href=\"/12v-lifepo4-battery-for-solar/\">solar sizing guide</a> treats the bank, not the individual battery, as the unit the panels must fill.</p>",
             ]),
             ("Series strings: the two ways they fail", [
@@ -886,7 +886,7 @@ GUIDES = {
                 "<p>Option 1 or 3 is where the $/Wh table on this page earns its keep: the price that matters is the price per matched battery, which is how every row is ranked. If you are not sure how much capacity you actually need before you buy, the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a> and the <a href=\"/12v-lifepo4-battery-for-solar/\">solar sizing guide</a> work it out from your loads.</p>",
             ]),
             ("If you parallel a mixed bank anyway: the checklist", [
-                "<ol><li><b>Same chemistry and nominal voltage only.</b> LiFePO4 with LiFePO4, 12.8V with 12.8V. Never parallel lithium with lead-acid.</li><li><b>Charge every battery to full on its own first</b>, let them rest, and connect only when resting voltages are within about a tenth of a volt. LiTime's figures (0.5V causes circulating current, over 1V can damage the BMS) are the outer limits, not the target. The <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a> has the charge profile.</li><li><b>Size the load and the charger to the smallest battery's BMS limit</b>, so the bank survives any one battery dropping out.</li><li><b>Fuse each battery</b> on its own positive lead, and use equal-length cables to a busbar so no battery is favored by wiring.</li><li><b>Watch it for the first weeks</b> with a shunt-based monitor or the batteries' own apps: check each battery's state of charge after a full charge and after a deep discharge. If one is consistently far ahead or behind, separate it (option 2).</li><li><b>Re-check every few months</b>: charge each battery on its own to full, as you would for a series string.</li></ol>",
+                "<ol><li><b>Same chemistry and nominal voltage only.</b> LiFePO4 with LiFePO4, 12.8V with 12.8V. Never parallel lithium with lead-acid.</li><li><b>Charge every battery to full on its own first</b>, let them rest, and connect only when resting voltages are within about a tenth of a volt. LiTime's figures (0.5V causes circulating current, over 1V can damage the BMS) are the outer limits, not the target. The <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a> has the charge profile.</li><li><b>Size the load and the charger to the smallest battery's BMS limit</b>, so the bank survives any one battery dropping out.</li><li><b>Fuse each battery</b> on its own positive lead, and use equal-length cables to a busbar so no battery is favored by wiring. The <a href=\"/how-to-fuse-parallel-lifepo4-batteries/\">fusing guide</a> covers MRBF vs Class T and fuse sizing.</li><li><b>Watch it for the first weeks</b> with a shunt-based monitor or the batteries' own apps: check each battery's state of charge after a full charge and after a deep discharge. If one is consistently far ahead or behind, separate it (option 2).</li><li><b>Re-check every few months</b>: charge each battery on its own to full, as you would for a series string.</li></ol>",
             ]),
         ],
         "faqs": [
@@ -1525,7 +1525,7 @@ GUIDES["12vlifepo4battery.com"] += [
                 "<p>A battery that shuts off the moment a load starts, then comes back, is usually the BMS tripping on surge. The fixes are a battery with a higher rating, a second battery in parallel, or a soft-start on the offending appliance, in that order of cost.</p>",
             ]),
             ("Cable and fuse: the part that gets undersized", [
-                "<p>Current at 12V is high: a 2,000W inverter at full output pulls about 156A at 12.8V before losses, and more once they are counted. Use the cable size in the inverter's manual for your run length, keep the run short, and put a fuse sized to that cable at the battery positive. Undersized cable wastes power as heat and makes the voltage sag that trips low-voltage alarms.</p>",
+                "<p>Current at 12V is high: a 2,000W inverter at full output pulls about 156A at 12.8V before losses, and more once they are counted. Use the cable size in the inverter's manual for your run length, keep the run short, and put a fuse sized to that cable at the battery positive (MRBF vs Class T, and the per-battery fuses a parallel bank needs, are in the <a href=\"/how-to-fuse-parallel-lifepo4-batteries/\">fusing guide</a>). Undersized cable wastes power as heat and makes the voltage sag that trips low-voltage alarms.</p>",
                 "<p>Past roughly 2,000W, the copper and fusing a 12V system needs get expensive fast. That is the line where 24V or 48V takes over, worked with a current table on our sister site's <a href=\"https://48vlifepo4battery.com/48v-vs-12v-for-solar/\">48V vs 12V page</a>. To check what a sagging reading means for charge, use the <a href=\"/12v-lifepo4-voltage-chart/\">12V voltage chart</a>.</p>",
             ]),
         ],
@@ -3274,5 +3274,100 @@ GUIDES["serverrackbatteries.com"] += [
              "No. Every rack module runs on voltage-based charge settings with any 48V inverter-charger, and its BMS still protects the cells. Closed loop gives you a true state of charge and BMS-controlled charge current, and some makers allow more modules in parallel with it (LiTime: 16 with, 4 without)."),
         ],
         "related": ["server-rack-battery-setup-guide", "how-many-server-rack-batteries", "48v-100ah-server-rack-battery"],
+    },
+]
+
+
+# Audience research 2026-12-16 (persona pain 15): DIY builders paralleling
+# 2 to 8 12V packs can't tell whether an MRBF on each post is enough or a
+# Class T is required (DIY Solar Forum threads linked in the Notion row,
+# r/SolarDIY question 2026-12-11). Fuse ratings come only from Blue Sea's
+# own product pages and catalog; forum rules of thumb are quoted and
+# attributed as forum advice, never as specs.
+_FUSE_SRC = ("<p class='note'>Sources, checked December 16, 2026: Blue Sea Systems "
+             "<a href=\"https://www.bluesea.com/products/5175/MRBF_Terminal_Fuse_-_30A\" rel=\"nofollow noopener\">MRBF terminal fuse</a> "
+             "(30A to 300A; interrupt capacity 10,000A at 14V DC, 5,000A at 32V DC, 2,000A at 58V DC; 58V DC maximum; "
+             "requires an MRBF terminal fuse block, not mounted directly on the post), "
+             "<a href=\"https://www.bluesea.com/products/5117/Class_T_Fuse_-_225_Amp\" rel=\"nofollow noopener\">Class T fuse</a> "
+             "(20,000A interrupt capacity at 125V DC; Blue Sea sells 110A to 400A) and the "
+             "<a href=\"https://electerm.com/catalog/2024BlueSea.pdf\" rel=\"nofollow noopener\">2024 Blue Sea catalog</a> "
+             "fuse table (MEGA/AMG 2,000A at 32V DC; ANL 6,000A at 32V DC; ABYC E-11 seven-inch rule). "
+             "Forum quotes are from the DIY Solar Power Forum threads "
+             "<a href=\"https://diysolarforum.com/threads/fuse-confusion.100205/\" rel=\"nofollow noopener\">Fuse confusion</a> (February 21, 2025) and "
+             "<a href=\"https://diysolarforum.com/threads/fusing-on-parallel-12v-batteries-t-class-required-for-each-battery-or-just-mrbf.110496/\" rel=\"nofollow noopener\">Fusing on parallel 12V batteries</a> (August 13, 2025). "
+             "Other fuse makers publish different ratings; read the data sheet for the exact fuse you buy. "
+             "This page is general information, not an installation standard: your battery and inverter manuals, "
+             "local code and a qualified electrician override it.</p>")
+
+GUIDES["12vlifepo4battery.com"] += [
+    {
+        "slug": "how-to-fuse-parallel-lifepo4-batteries",
+        "updated": "2026-12-16",
+        "title": "How to Fuse Parallel LiFePO4 Batteries: MRBF vs Class T, Per Battery or Main",
+        "desc": "MRBF or Class T for a 12V LiFePO4 bank? Interrupt ratings from Blue Sea's data sheets, the per-battery vs main-fuse layout, the 125% sizing rule, and worked 2- and 4-battery examples. Live 12V prices {date}.",
+        "h1": "Fusing Parallel LiFePO4 Batteries: MRBF on Each Post, Class T on the Main",
+        "blurb": "Why interrupt rating (AIC) decides MRBF vs Class T, where each fuse goes in a parallel bank, how to size it, and two worked 12V examples.",
+        "lede": "For a parallel bank of <b>12V</b> LiFePO4 batteries, the common answer is an <b>MRBF fuse on a terminal block at each battery's positive post</b>, sized to that battery's BMS and cable, plus a <b>Class T fuse on the main positive</b> between the busbar and the inverter once the bank gets large. The deciding number is not the amp rating but the <b>interrupt capacity (AIC)</b>: the fault current a fuse can actually stop. Blue Sea rates its MRBF at 10,000A at 14V DC but only 2,000A at 58V DC, and its Class T at 20,000A at 125V DC. That is why MRBF is the usual pick at 12V, and Class T takes over as voltage and battery count rise. The rules, the layout and two worked examples are below; the {n} tracked 12V models from 100Ah to 314Ah are ranked by $/Wh underneath, cheapest stored energy today <b>${minppw}/Wh</b>.",
+        "filter": "ah90_330",
+        "table_heading": "12V LiFePO4 batteries from 100Ah to 314Ah, ranked by $/Wh",
+        "sections": [
+            ("Why there are so many opinions", [
+                "<p>Search any DIY solar forum and you will find the same question asked over and over. One builder wrote in February 2025: <i>\"I've seen so many different opinions about fuses that I don't know what to think.\"</i> Another, paralleling four 12V packs that August: <i>\"Originally I was going to run all 4 batteries, each with t-class fuse, to the bus bar. But it seems that might be overkill for 100Ah 12V batteries.\"</i></p>",
+                "<p>The opinions differ because they answer two different jobs a fuse does. The <b>amp rating</b> decides when the fuse opens on an overload, and it is sized to protect the cable. The <b>interrupt rating</b> decides whether the fuse can actually stop a dead short without arcing across. A lithium bank can deliver a very large current into a short, so for the fuse nearest the battery the second number matters as much as the first. Sort those two out and most of the disagreement goes away.</p>",
+            ]),
+            ("MRBF vs Class T vs the rest: interrupt ratings from the data sheets", [
+                "<table><thead><tr><th>Fuse type (Blue Sea)</th><th>Amp range</th><th>Interrupt capacity (AIC)</th><th>Max voltage</th><th>Typical place in a LiFePO4 bank</th></tr></thead><tbody>"
+                "<tr><td><b>MRBF</b> (terminal fuse)</td><td>30A to 300A</td><td>10,000A at 14V DC; 5,000A at 32V DC; 2,000A at 58V DC</td><td>58V DC</td><td>On a terminal block at each 12V battery's positive post</td></tr>"
+                "<tr><td><b>Class T</b></td><td>110A to 400A</td><td>20,000A at 125V DC</td><td>125V DC</td><td>Main positive of a large bank; per battery at 24V/48V or in big 12V banks</td></tr>"
+                "<tr><td>MEGA / AMG</td><td>100A to 300A</td><td>2,000A at 32V DC</td><td>32V DC</td><td>Branch circuits off the busbar, not the battery fuse</td></tr>"
+                "<tr><td>ANL</td><td>35A to 750A</td><td>6,000A at 32V DC</td><td>32V DC</td><td>Branch circuits; below MRBF at 12V on both AIC and voltage</td></tr>"
+                "</tbody></table>",
+                "<p>Read the MRBF row from left to right: the same fuse that stops 10,000A at 12V is good for 5,000A at 24V and 2,000A at 48V. Higher voltage sustains an arc more easily, so a fuse's interrupt capacity falls as voltage rises. Class T keeps a 20,000A rating up to 125V DC, which is why it is the default for 48V banks and for the main fuse of large banks at any voltage.</p>",
+                "<p>Two placement details from Blue Sea's own pages: the MRBF must sit in an MRBF terminal fuse block, not bolted straight onto the battery post, and the boating standard it cites (ABYC E-11) wants the overcurrent device within <b>seven inches</b> of the battery along the cable. Off a boat, \"as close to the battery as practical\" is the same idea: every inch of unfused cable is cable the fuse cannot protect.</p>",
+            ]),
+            ("Where the fuses go in a parallel bank", [
+                "<p>A parallel bank has two kinds of fault to protect against, and they need fuses in two places:</p>",
+                "<ul><li><b>A short downstream</b> (in the main cable, the inverter or a branch). Every battery feeds it at once. The <b>main fuse</b>, between the busbar and the inverter, opens it, and it must be able to interrupt what all the batteries together can deliver.</li>"
+                "<li><b>A fault in one battery or its own cable.</b> Now the <i>other</i> batteries in the bank dump current into the faulted one through its cable. A main fuse never sees this current, because it does not flow through the main cable. Only a <b>fuse on each battery's own lead</b>, at the battery end, can stop it.</li></ul>",
+                "<p>That second case is the reason per-battery fuses exist, and the reason a single main fuse is not enough for a parallel bank. The usual layout is: <b>battery &gt; its own fuse at the post &gt; equal-length cable &gt; positive busbar &gt; main fuse (and a disconnect) &gt; inverter</b>, with smaller branch fuses off the busbar for the charger and solar controller. Equal-length cables from each battery to the busbars also keep the current sharing even; our <a href=\"/12v-lifepo4-series-parallel-guide/\">series and parallel guide</a> covers that wiring.</p>",
+            ]),
+            ("The rule of thumb owners use (and where it comes from)", [
+                "<p>The most-quoted rule on the DIY Solar Power Forum, from member robbob2112 in that February 2025 thread, is worth reading as it was written: <i>\"Use a mrbf fuse on the positive battery post rated at 125% of the bms output.\"</i> And for the type of fuse: <i>\"12v - 4 or less batteries in parallel - MRBF -- more class T\"</i>, MRBF or Class T at 24V, and Class T above 24V.</p>",
+                "<p>That is forum advice from experienced builders, not a standard, but it lines up with the data sheet numbers above: MRBF has its full 10,000A rating at 12V, and the more batteries can pour current into one fault, or the higher the voltage, the more the 20,000A Class T makes sense. How we would apply it:</p>",
+                "<table><thead><tr><th>Bank</th><th>Fuse at each battery</th><th>Main fuse</th></tr></thead><tbody>"
+                "<tr><td>12V, 1 to 4 batteries in parallel</td><td>MRBF on a terminal block</td><td>Sized to the main cable; Class T is the cautious choice, especially as the bank grows</td></tr>"
+                "<tr><td>12V, 5 or more in parallel</td><td>Class T per battery (the forum rule)</td><td>Class T</td></tr>"
+                "<tr><td>24V (2S strings, or native 24V)</td><td>MRBF or Class T (MRBF's AIC is 5,000A at 32V)</td><td>Class T</td></tr>"
+                "<tr><td>48V (4S strings, or native 48V)</td><td>Class T, or the battery's own built-in breaker where the maker provides one</td><td>Class T</td></tr>"
+                "</tbody></table>",
+                "<p><b>Sizing the amp rating:</b> the fuse protects the cable, so the cable must be rated to carry at least the fuse's amps. Start from about 125% of the battery's BMS continuous current (the forum rule), round up to the next fuse size, then size the cable to that fuse. For the main fuse, start from your inverter's maximum DC input current in its manual and size the main cable and fuse to it. Never \"fix\" nuisance blowing by fitting a bigger fuse on the same cable.</p>",
+            ]),
+            ("Worked examples: two and four 12V 100Ah batteries", [
+                "<p><b>Two 12V 100Ah batteries, each with a 100A BMS, running a 1,000W-class inverter.</b> The bank can deliver about 200A continuous (2 &times; 100A), and the inverter needs roughly 1,000W / 12.8V = 78A before losses. Fuse each battery with a 125A MRBF on a terminal block (125% of 100A), with cable from each battery to the busbar rated for at least 125A. Fuse the main positive to the inverter's input current and its cable; at this size an MRBF or Class T on the main both have the AIC at 12V, and many builders still choose Class T for the main.</p>",
+                "<p><b>Four 12V 100Ah batteries, each with a 100A BMS, running a 2,000W-class inverter.</b> Each battery still gets a 125A MRBF at its own post, sized to its own cable. The difference is the main: four batteries can together feed about 400A continuous and far more into a short, and a 2,000W inverter pulls around 156A at 12.8V before losses. Put a Class T on the main positive between the busbar and the inverter, sized to the inverter's maximum input current and the main cable from its manual. This is the layout the August 2025 thread arrived at: an MRBF per battery on the busbar, then a Class T toward the inverter. At five or more batteries, move each battery to Class T as well.</p>",
+                "<p>Both examples assume identical batteries bought together; mixing capacities changes how the current splits, which is why the <a href=\"/add-different-capacity-lifepo4-battery/\">adding a different-capacity battery</a> page tells you to fuse each battery on its own lead. To check what the BMS rating means for your inverter size in the first place, use the <a href=\"/what-size-inverter-for-12v-lifepo4-battery/\">inverter sizing guide</a>.</p>",
+            ]),
+            ("Common mistakes", [
+                "<ul><li><b>A MEGA or ANL as the battery fuse.</b> At 32V DC Blue Sea rates MEGA at 2,000A and ANL at 6,000A interrupt capacity. Fine for branch circuits off the busbar; not the fuse to put at a lithium battery's post.</li>"
+                "<li><b>Only one main fuse on a parallel bank.</b> It cannot see a fault between two batteries. Each battery needs its own fuse at its own post.</li>"
+                "<li><b>Fuse at the wrong end of the cable.</b> A fuse at the inverter end leaves the whole cable run unprotected from the battery side. Fuse at the source.</li>"
+                "<li><b>A cheap no-name Class T or MRBF.</b> The interrupt rating is the whole point, and you cannot test it at home. Buy from a maker that publishes it on a data sheet.</li>"
+                "<li><b>Assuming the BMS is the fuse.</b> A BMS switches off overloads, but it is a set of transistors that can fail shorted. The fuse is the last line if it does.</li></ul>",
+                _FUSE_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("Do I need a fuse on each battery in a parallel LiFePO4 bank?",
+             "Yes. A main fuse only protects against faults downstream of the busbar. If one battery or its cable faults, the other batteries feed current into it through its own cable, and only a fuse on that battery's lead at the battery end can stop it. The usual choice at 12V is an MRBF on a terminal block at each post."),
+            ("Is an MRBF fuse good enough for a LiFePO4 battery?",
+             "At 12V, usually yes: Blue Sea rates its MRBF at 10,000A interrupt capacity at 14V DC. That falls to 5,000A at 32V DC and 2,000A at 58V DC, so at 48V, or for the main fuse of a large bank, a Class T (20,000A at 125V DC) is the safer choice."),
+            ("When do I need a Class T fuse?",
+             "Use Class T where the possible fault current is highest: the main positive of a large bank, any 48V bank, and, by the common forum rule, on each battery once you parallel more than four 12V batteries. Its 20,000A interrupt rating holds up to 125V DC."),
+            ("What size fuse for a 12V 100Ah LiFePO4 battery?",
+             "Size it to the BMS and the cable, not the amp-hours. A common rule is about 125% of the BMS continuous rating, so a 100A BMS gets a 125A fuse, with cable rated for at least 125A. Check your battery's manual: some makers specify the fuse size."),
+            ("Can I use an ANL or MEGA fuse on a lithium battery?",
+             "Not as the battery fuse. Blue Sea rates ANL at 6,000A and MEGA at 2,000A interrupt capacity at 32V DC, below MRBF at 12V. They are fine for branch circuits off the busbar, such as a charger or solar controller lead."),
+        ],
+        "related": ["12v-lifepo4-series-parallel-guide", "add-different-capacity-lifepo4-battery", "what-size-inverter-for-12v-lifepo4-battery"],
     },
 ]
