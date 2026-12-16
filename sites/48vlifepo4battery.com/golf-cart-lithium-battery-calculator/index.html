@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golf Cart Lithium Battery Calculator: How Many Ah Replace Your Lead-Acid Set?</title>
+<meta name="description" content="Free golf cart lithium calculator: enter your lead-acid set, controller amps and daily miles to get the 48V lithium Ah you need, your range, the discharge rating to look for and the cheapest matching packs at live prices. Refreshed December 16, 2026.">
+<link rel="canonical" href="https://48vlifepo4battery.com/golf-cart-lithium-battery-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Golf Cart Lithium Battery Calculator: How Many Ah Replace Your Lead-Acid Set?">
+<meta property="og:description" content="Free golf cart lithium calculator: enter your lead-acid set, controller amps and daily miles to get the 48V lithium Ah you need, your range, the discharge rating to look for and the cheapest matching packs at live prices. Refreshed December 16, 2026.">
+<meta property="og:url" content="https://48vlifepo4battery.com/golf-cart-lithium-battery-calculator/">
+<meta property="og:site_name" content="48V LiFePO4 Battery">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28'%3E%3Crect width='44' height='28' rx='7' fill='%23d97706'/%3E%3Cpath d='M23 5 14 16h6l-2 7 9-11h-6z' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';src:url('/fonts/inter-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/fonts/spacegrotesk-var.woff2') format('woff2');font-weight:300 700;font-display:swap}
+:root{--ink:#111a24;--ink2:#334155;--mut:#5f6c7b;--line:#e3e8ee;--line2:#eef1f5;--acc:#0b6e4f;--accs:#0b6e4f;--accsoft:#e6f4ee;--hero2:#0b2e23;--bg:#f6f7f9;--surf:#fff;--warn:#8a5a00;--warnbg:#fff4d6;--good:#0b6e4f;--bad:#b03a2e;--r:16px;--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);--sh2:0 2px 4px rgba(16,24,40,.05),0 12px 28px -8px rgba(16,24,40,.14);--disp:'Space Grotesk','Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;font:16px/1.65 'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--accsoft);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accs);outline-offset:2px;border-radius:6px}
+header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line)}
+header.site .in{max-width:1160px;margin:0 auto;padding:0 20px;min-height:62px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:-.015em;white-space:nowrap}
+.brand svg{flex:none;display:block}
+.brand b{color:var(--accs)}
+header.site nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+header.site nav::-webkit-scrollbar{display:none}
+header.site nav a{color:var(--ink2);text-decoration:none;font-size:14px;font-weight:550;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
+header.site nav a:hover{background:var(--accsoft);color:var(--accs)}
+header.site nav a:last-child{color:var(--mut)}
+main{max-width:1160px;margin:0 auto;padding:28px 20px 16px}
+h1{font-family:var(--disp);font-size:36px;line-height:1.12;letter-spacing:-.025em;margin:4px 0 12px;font-weight:700;text-wrap:balance}
+h2{color:var(--ink);font-family:var(--disp);font-size:24px;line-height:1.25;letter-spacing:-.018em;margin:48px 0 14px;font-weight:700;text-wrap:balance}
+h3{font-size:16.5px;line-height:1.35;margin:18px 0 6px}
+a{color:var(--accs);text-underline-offset:2px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+b,strong{font-weight:650}
+.lede{font-size:18px;line-height:1.6;color:var(--ink2);max-width:70ch;margin:0 0 6px}
+.lede b{color:var(--ink)}
+.updated{font-size:13.5px;color:var(--mut);margin:14px 0 10px}
+.muted{font-size:13.5px;color:var(--mut);margin:6px 0}
+.phead{position:relative;background:linear-gradient(180deg,var(--accsoft),rgba(255,255,255,0) 92%),var(--surf);border:1px solid var(--line);border-radius:22px;padding:30px 34px 26px;margin:0 0 22px;box-shadow:var(--sh);overflow:hidden}
+.phead::after{content:'';position:absolute;right:-90px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,var(--acc),transparent);opacity:.13;pointer-events:none}
+.crumb{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--accs);text-decoration:none;margin-bottom:6px}
+.crumb::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
+.crumb:hover{text-decoration:underline}
+.phead h1{margin-top:2px;max-width:28ch}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:44px 44px 40px;margin:0 0 22px;color:#fff;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:36px;align-items:center;background:radial-gradient(620px 360px at 100% 0%,var(--acc) 0%,rgba(0,0,0,0) 62%),radial-gradient(420px 260px at 0% 110%,var(--hero2) 0%,rgba(0,0,0,0) 70%),linear-gradient(135deg,#0b1420 0%,#111d2b 55%,var(--hero2) 140%);box-shadow:var(--sh2)}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse at 75% 30%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 75% 30%,#000 0%,transparent 70%);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{color:#fff;font-size:42px;margin:16px 0 14px;max-width:21ch}
+.hero .lede{color:rgba(226,235,244,.86);font-size:17px}
+.hero .lede b{color:#fff}
+.kick{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#e8f0f7;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px}
+.kick i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.25);flex:none;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(61,220,132,.06)}}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:16px 18px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.chip b{display:block;font-family:var(--disp);font-size:25px;line-height:1.15;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+.chip span{font-size:12.5px;color:rgba(226,235,244,.66)}
+.chip:nth-child(2){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24)}
+.disclosure{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:11px 14px 11px 42px;font-size:13px;line-height:1.55;margin:14px 0;color:var(--mut)}
+.disclosure::before{content:'i';position:absolute;left:14px;top:12px;width:18px;height:18px;border-radius:50%;background:var(--accsoft);color:var(--accs);font:700 12px/18px Georgia,serif;text-align:center}
+#stale{display:none;background:var(--warnbg);color:var(--warn);border:1px solid #ecd28f;border-radius:12px;padding:11px 14px;font-size:14px;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surf);box-shadow:var(--sh);position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc)}
+.stat b{display:block;font-family:var(--disp);font-size:22px;line-height:1.2;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--mut)}
+.buybox{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--sh2);margin:18px 0 8px}
+.buybox .stats{margin:0 0 12px}
+.buybox .stat{box-shadow:none;background:var(--bg)}
+.buybox .stat:first-child{background:var(--accsoft);border-color:transparent}
+.buybox .stat:first-child b{font-size:28px;color:var(--accs)}
+.buybox p{margin:8px 0}
+.buybox .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--surf);box-shadow:var(--sh);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:transparent}
+.card h3{align-self:flex-start;margin:0 0 12px;font-family:var(--disp);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accs);background:var(--accsoft);padding:5px 10px;border-radius:999px}
+.card p{margin:4px 0;font-size:14px;color:var(--ink2)}
+.card .pt{font-weight:650;color:var(--ink);font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.2em}
+.card .big{font-family:var(--disp);font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.025em;color:var(--ink);margin:14px 0 2px;font-variant-numeric:tabular-nums}
+.card .big small{font-size:15px;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:6px}
+.card .why{color:var(--mut);font-size:13.5px;flex:1}
+.card .go{margin-top:16px}
+.card .go a.buy{display:flex;width:100%;padding:12px 16px;font-size:14.5px}
+.card:first-child{border:1.5px solid var(--acc);box-shadow:0 0 0 4px var(--accsoft),var(--sh2)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);margin:14px 0;background:var(--surf)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:13px 14px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:middle}
+thead th{background:var(--surf);color:var(--mut);font-size:11.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;cursor:pointer;user-select:none;border-bottom:1px solid var(--line)}
+thead th:hover{color:var(--ink)}
+#t th[aria-sort]{color:var(--accs)}
+#t th[aria-sort=ascending] .sort-button::after{content:' \2191'}
+#t th[aria-sort=descending] .sort-button::after{content:' \2193'}
+tbody tr{transition:background .12s ease}
+tbody tr:hover{background:#f8fafc}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.best td{background:var(--accsoft)}
+tbody tr.best td:first-child{box-shadow:inset 4px 0 0 var(--acc)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td a{color:var(--ink);text-decoration:none;font-weight:600}
+td:first-child a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:46ch;line-height:1.4}
+td a:hover{color:var(--accs);text-decoration:underline}
+td a.buy{background:var(--accsoft);color:var(--accs);box-shadow:none;padding:8px 14px;font-size:13.5px}
+td a.buy:hover{background:var(--accs);color:#fff}
+tr.best td a.buy{background:var(--accs);color:#fff}
+.ppw{display:inline-block;background:var(--accsoft);color:var(--accs);font-weight:700;padding:3px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.best .ppw{background:var(--surf);box-shadow:inset 0 0 0 1px var(--acc)}
+.besttag{display:inline-block;background:var(--accs);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.was{color:var(--mut);text-decoration:line-through;font-size:12.5px;font-weight:400}
+.oos{display:inline-block;color:var(--bad);background:#fdecea;font-size:11px;font-weight:650;padding:1px 7px;border-radius:999px;margin-top:3px}
+a.buy{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--accs);color:#fff;text-decoration:none;padding:9px 16px;border-radius:12px;font-family:var(--disp);font-size:14px;font-weight:650;white-space:nowrap;box-shadow:0 1px 2px rgba(16,24,40,.12),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .12s ease,filter .12s ease,box-shadow .12s}
+a.buy::after{content:'\2197';font-size:.9em;opacity:.85}
+a.buy:hover{filter:brightness(1.08);color:#fff;text-decoration:none;transform:translateY(-1px);box-shadow:0 6px 16px -6px var(--acc)}
+a.buy.alt{background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+a.buy.alt:hover{color:var(--accs);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.buybox a.buy{padding:13px 22px;font-size:15.5px;border-radius:14px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px}
+.controls input,.controls select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--surf);color:var(--ink);box-shadow:var(--sh)}
+.controls input{flex:1;min-width:220px;padding-left:40px;background:var(--surf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235f6c7b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5.5'/%3E%3Cpath d='m11.5 11.5 3 3'/%3E%3C/svg%3E") 14px 50% no-repeat}
+.controls input:focus,.controls select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accsoft)}
+.faq{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:4px 22px 10px;box-shadow:var(--sh)}
+.faq h3{font-family:var(--disp);font-weight:650;font-size:17px;margin:0;padding:18px 0 4px;border-top:1px solid var(--line2)}
+.faq h2{margin:22px 0 4px}
+.faq h2+h3,.faq h3:first-child{border-top:none}
+.faq p{margin:2px 0 14px;max-width:76ch;color:var(--ink2)}
+ul.links{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+ul.links li{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px 44px 16px 18px;background:var(--surf);box-shadow:var(--sh);transition:transform .16s ease,box-shadow .16s ease,border-color .16s}
+ul.links li:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:transparent}
+ul.links a{font-family:var(--disp);font-weight:650;font-size:16px;line-height:1.3;color:var(--ink);text-decoration:none}
+ul.links a::before{content:'';position:absolute;inset:0;border-radius:16px}
+ul.links a::after{content:'\2192';position:absolute;right:18px;top:16px;color:var(--accs);transition:transform .16s}
+ul.links li:hover a::after{transform:translateX(3px)}
+ul.links li:hover a{color:var(--accs)}
+ul.links p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.trendcard{border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh);background:var(--surf);max-width:600px}
+.trendcard svg{max-width:100%;height:auto}
+.trendcard p{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.tdown{color:var(--good);font-weight:700}
+.tup{color:var(--bad);font-weight:700}
+.alertbox{border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:36px 0;background:linear-gradient(135deg,var(--accsoft),var(--surf) 70%);box-shadow:var(--sh);max-width:760px}
+.alertbox h2{margin:0 0 6px;font-size:21px}
+.alertbox p{margin:4px 0;color:var(--ink2)}
+.alertform{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.alertform input[type=email]{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--surf);color:var(--ink)}
+.alertform input[type=email]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accsoft)}
+.alertform button{background:var(--accs);color:#fff;border:0;padding:12px 22px;border-radius:12px;font-family:var(--disp);font-size:15px;font-weight:650;cursor:pointer;box-shadow:var(--sh)}
+.alertform button:hover{filter:brightness(1.08)}
+.alertbox .fine{font-size:12.5px;color:var(--mut);margin-top:10px}
+.alertbox .done{font-weight:600;color:var(--accs)}
+footer{background:#0b1420;color:#9fb1c4;margin-top:64px;font-size:13.5px;border-top:3px solid var(--acc)}
+footer .fin{max-width:1160px;margin:0 auto;padding:40px 20px 34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
+footer h4{font-family:var(--disp);color:#fff;font-size:13px;letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px}
+footer p{margin:0 0 8px;line-height:1.65}
+footer a{color:#d7e5f2}
+footer b{color:#e3ecf5}
+.sisters{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.sisters a{display:inline-flex;align-items:center;gap:8px;border:1px solid #23344a;background:rgba(255,255,255,.03);padding:7px 13px;border-radius:999px;color:#d7e5f2;text-decoration:none;font-weight:600}
+.sisters a:hover{border-color:#3d5a76;color:#fff;background:rgba(255,255,255,.07)}
+.sisters i{width:8px;height:8px;border-radius:50%;flex:none}
+.prose{max-width:72ch;font-size:16.5px;line-height:1.75;color:var(--ink2)}
+.prose h2{margin-top:44px}
+.prose h3{font-family:var(--disp);font-size:18.5px;margin:26px 0 6px;color:var(--ink)}
+.prose p{margin:0 0 16px}
+.prose ul,.prose ol{padding-left:1.3em;margin:0 0 16px}
+.prose li{margin:6px 0}
+.prose li::marker{color:var(--acc)}
+.prose b,.prose strong{color:var(--ink)}
+.prose table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;font-size:14.5px;line-height:1.5;margin:18px 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--surf);box-shadow:var(--sh)}
+.prose table th{position:static;cursor:default;background:var(--bg);color:var(--ink2)}
+.prose table td{border-bottom:1px solid var(--line2)}
+.prose table tbody tr:nth-child(even){background:#fafbfc}
+.prose .note,.note{font-size:13.5px;color:var(--mut);line-height:1.6}
+.prose blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--acc);background:var(--surf);border-radius:0 12px 12px 0}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;gap:24px;padding:34px 28px 28px}
+.hero h1{font-size:36px;max-width:none}
+}
+@media(max-width:760px){
+html{scroll-padding-top:110px}
+body{font-size:15.5px}
+header.site .in{flex-wrap:wrap;gap:0;padding:0 14px;min-height:0}
+.brand{padding:11px 0 6px;font-size:17px}
+header.site nav{flex-basis:100%;margin:0 -14px;padding:0 10px 9px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+header.site nav a{font-size:13.5px;padding:6px 11px;background:var(--bg);margin-right:6px}
+main{padding:18px 14px 10px}
+h1{font-size:28px}
+h2{font-size:21px;margin-top:38px}
+.lede{font-size:16.5px}
+.phead{padding:22px 18px 18px;border-radius:18px}
+.hero{padding:26px 20px 20px;border-radius:20px;gap:20px}
+.hero h1{font-size:29px;margin:14px 0 10px}
+.kick{font-size:11px;padding:5px 11px}
+.hero .lede{font-size:15.5px}
+.chips{gap:8px}
+.chip{padding:12px 14px;border-radius:14px}
+.chip b{font-size:20px}
+.stats{grid-template-columns:1fr 1fr;gap:8px}
+.stat{padding:12px 13px}
+.stat b{font-size:18px}
+.buybox{padding:14px;border-radius:18px}
+.buybox .ctas a.buy{flex:1 1 100%}
+.cards{grid-template-columns:1fr;gap:12px}
+.card .pt{min-height:0}
+.faq{padding:2px 16px 6px}
+.tw{overflow:visible;border:none;box-shadow:none;background:transparent;border-radius:0}
+.tw table,.tw tbody{display:block;width:100%}
+.tw thead{display:none}
+.tw tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;border:1px solid var(--line);border-radius:16px;margin:0 0 12px;padding:14px 16px;background:var(--surf);box-shadow:var(--sh)}
+.tw tr.best{border:1.5px solid var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
+.tw tr.best td,.tw tbody tr.best td:first-child{background:transparent;box-shadow:none}
+.tw td{display:block;border:none;padding:0;text-align:left;white-space:normal;min-width:0}
+.tw td::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin-bottom:1px}
+.tw td:first-child{grid-column:1/-1}
+.tw td:first-child::before{display:none}
+.tw td:first-child a{font-family:var(--disp);font-size:16px;max-width:none}
+.tw td[data-l="$/kWh"]{display:none}
+.tw td.num{font-weight:600}
+.tw td.buy-cell{grid-column:1/-1}
+.tw td.buy-cell::before{display:none}
+.tw td.buy-cell a.buy{display:flex;width:100%;padding:12px}
+.prose{font-size:16px}
+.prose table{display:block;overflow-x:auto;font-size:13.5px}
+footer .fin{padding:32px 16px 28px;gap:22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>:root{--acc:#d97706;--accs:#a84f07;--accsoft:#fdf0dc;--hero2:#3d1e02}</style>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "LiTime 48V 100Ah Bluetooth Lithium Battery | For Golf Carts and Lawn Mowers - 1 Pack 51.2V 100Ah", "brand": {"@type": "Brand", "name": "LiTime"}, "offers": {"@type": "Offer", "url": "https://www.litime.com/products/48v-100ah-lithium-golf-cart-bluetooth-battery", "priceCurrency": "USD", "price": 999.99, "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "LiTime 48V 100Ah LiFePO4 Lithium Battery \u2013 Golf Cart / Lawn Mower / Off-Grid Energy Storage | Smart Bluetooth BMS - 48V 100Ah Bluetooth Battery(ABS Case)", "brand": {"@type": "Brand", "name": "LiTime"}, "offers": {"@type": "Offer", "url": "https://www.litime.com/products/48v-lithium-lawn-mower-battery", "priceCurrency": "USD", "price": 999.99, "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Product", "name": "LiTime 48V(51.2V) 100Ah Bluetooth Golf Cart & Lawn Mower Lithium Battery - 1 Pack 51.2V 100Ah COM", "brand": {"@type": "Brand", "name": "LiTime"}, "offers": {"@type": "Offer", "url": "https://www.litime.com/products/48v-100ah-bluetooth-golf-cart-lithium-battery", "priceCurrency": "USD", "price": 1097.99, "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Product", "name": "LiTime 48V (51.2V) 150Ah Lithium Golf Cart and UTV Battery \uff5c300A High Power - 1 Pack 51.2V 150Ah", "brand": {"@type": "Brand", "name": "LiTime"}, "offers": {"@type": "Offer", "url": "https://www.litime.com/products/48v-150ah-lithium-golf-cart-utv-battery", "priceCurrency": "USD", "price": 1699.99, "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Product", "name": "LiTime 48V 30Ah GC2 Metal Case RS485 Monitor Lithium Battery for Golf Cart & Lawn Mower - 1 Pack 51.2V 30Ah COM", "brand": {"@type": "Brand", "name": "LiTime"}, "offers": {"@type": "Offer", "url": "https://www.litime.com/products/48v-30ah-gc2-golf-cart-battery", "priceCurrency": "USD", "price": 339.99, "availability": "https://schema.org/OutOfStock"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Product", "name": "LiTime 48V 100Ah Lithium Battery Conversion Kit for Golf Cart & Lawn Mower - 51.2V 100Ah Golf Cart Complete Install Kit (Save 10%)", "brand": {"@type": "Brand", "name": "LiTime"}, "offers": {"@type": "Offer", "url": "https://www.litime.com/products/48v-100ah-golf-cart-battery-kit", "priceCurrency": "USD", "price": 1281.66, "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Product", "name": "LiTime 48V 60Ah Lithium Battery for Golf Cart, Lawn Mower, Off-Grid, Home Backup & Trolling Motor \u2013 120A BMS & Real-Time Monitoring - 1 Pack 48V 60Ah", "brand": {"@type": "Brand", "name": "LiTime"}, "offers": {"@type": "Offer", "url": "https://www.litime.com/products/48v-60ah-golf-cart-lithium-rs485-battery", "priceCurrency": "USD", "price": 799.99, "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Product", "name": "LiTime 48V 30Ah GC2 Lithium  Bluetooth Battery for Golf Cart & Lawn Mower - 1 Pack 48V 30Ah GC2", "brand": {"@type": "Brand", "name": "LiTime"}, "offers": {"@type": "Offer", "url": "https://www.litime.com/products/48v-30ah-lithium-golf-cart-battery-gc2", "priceCurrency": "USD", "price": 409.99, "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "Product", "name": "Golf Cart 48V 105Ah Lithium Iron Phosphate Battery", "brand": {"@type": "Brand", "name": "Renogy"}, "offers": {"@type": "Offer", "url": "https://www.renogy.com/products/48v-105ah-golf-cart-lithium-iron-phosphate-battery", "priceCurrency": "USD", "price": 1583.99, "availability": "https://schema.org/InStock"}}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Golf Cart Lithium Battery Calculator: How Many Ah Replace Your Lead-Acid Set?", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "Quiet Coyote"}, "publisher": {"@type": "Organization", "name": "Quiet Coyote"}}</script>
+</head>
+<body>
+<header class="site"><div class="in">
+<a class="brand" href="/"><svg width="40" height="26" viewBox="0 0 44 28" aria-hidden="true"><rect x="1.6" y="4" width="35.5" height="20" rx="5.5" fill="none" stroke="#d97706" stroke-width="3"/><rect x="39.6" y="10" width="3.4" height="8" rx="1.7" fill="#d97706"/><path d="M20.6 6.6 13.2 15.4h4.8l-1.8 5.8 7.6-8.8h-4.9z" fill="#d97706"/></svg><span><b>48V</b>&nbsp;LiFePO4 Battery</span></a>
+<nav><a href="/48v-100ah-lifepo4-battery/">100Ah</a><a href="/golf-cart-batteries/">Golf cart</a><a href="/solar-storage-batteries/">Solar storage</a><a href="/server-rack-batteries/">Server rack</a><a href="/home-battery-backup/">Home backup</a><a href="/about/">About &amp; method</a></nav>
+</div></header>
+<main>
+<div class="phead"><a class="crumb" href="/">48V LiFePO4 Battery price tracker</a><h1>Golf Cart Lithium Battery Calculator: How Many Ah Replace Your Lead-Acid Set?</h1><p class="lede">Golf cart forums use a rule of thumb: <b>about one third of your lead-acid amp-hours in lithium gives the same range</b> ("180 ah LA = 60 ah lithium"). Matching usable energy instead, with lead-acid at half depth and lithium at 80%, lands higher: <b>about 100Ah for a common set of six 8V 170Ah batteries</b>, which is close to what one installer who has converted about 20 carts recommends ("90aH minimum, 105aH is better" if you live 2 or more miles from the course). The calculator below works both numbers for your cart, estimates range from your own watt-hours per mile, names the continuous discharge rating to look for, and picks the cheapest in-stock packs from the live table of 9 48V golf cart models (from <b>$0.195/Wh</b> today).</p></div><div class="disclosure">Prices below come from the manufacturers' own stores and were last refreshed <span id="fetched" data-ts="2026-12-16T00:39:07Z">December 16, 2026</span>. We rank by price per watt-hour ($/Wh) - the fairest way to compare batteries of different sizes. Listings are data, not reviews: we have not hands-on tested these batteries.</div><div id="stale">These prices are more than 72 hours old, so we have hidden the numbers - click through to the maker's store for the current price.</div><p class="updated">Guide last updated December 15, 2026. The advice is reviewed when it changes; the prices and rankings on this page refresh several times a day.</p><div class="stats"><div class="stat"><b>9</b><span>batteries tracked</span></div><div class="stat"><b>$0.195/Wh</b><span>lowest price per Wh (LiTime)</span></div><div class="stat"><b>$0.221/Wh</b><span>median price per Wh</span></div><div class="stat"><b>$340–$1,700</b><span>price range</span></div></div><div class="prose"><h2>The calculator</h2><form id='gcc' class='calc' action='#' onsubmit='return false'><p><label for='gcc-n'><b>Lead-acid batteries in the cart now</b></label><br><input id='gcc-n' type='number' min='1' step='1' inputmode='numeric' value='6'></p><p><label for='gcc-v'><b>Volts per battery</b></label><br><select id='gcc-v'><option value='6'>6V</option><option value='8' selected>8V</option><option value='12'>12V</option></select></p><p><label for='gcc-ah'><b>Amp-hours per battery</b> (on the label; 20-hour rating)</label><br><input id='gcc-ah' type='number' min='0' step='any' inputmode='decimal' value='170'></p><p><label for='gcc-a'><b>Controller current limit</b> (amps; printed on the controller or in its manual, for example 300 or 500 on an upgraded Alltrax)</label><br><input id='gcc-a' type='number' min='0' step='any' inputmode='decimal' placeholder='for example 300'></p><p><label for='gcc-mi'><b>Miles you need on one charge</b> (optional; your longest day, round trip)</label><br><input id='gcc-mi' type='number' min='0' step='any' inputmode='decimal' placeholder='for example 12'></p><p><label for='gcc-lam'><b>Miles the lead-acid set gave when it was healthy</b> (optional; the best source for your cart's energy use)</label><br><input id='gcc-lam' type='number' min='0' step='any' inputmode='decimal' placeholder='for example 20'></p><p><label for='gcc-w'><b>Or watt-hours per mile</b> (optional; used only if the box above is empty)</label><br><select id='gcc-w'><option value=''>I don't know</option><option value='220'>About 220 Wh a mile (one forum report: 30Ah pack, about 7 miles at 15 to 19 mph, mostly flat)</option><option value='128'>About 128 Wh a mile or less (one forum report: 100Ah, at least 40 miles, flat neighbourhood roads)</option><option value='custom'>Type my own</option></select> <input id='gcc-wc' type='number' min='0' step='any' inputmode='decimal' placeholder='Wh per mile' style='display:none;margin-top:6px'></p><p><label><input id='gcc-h' type='checkbox'> <b>Hills, heavy loads or lifted with big tires</b> (adds a 20% reserve to the Ah for your miles; a planning margin, not a measured figure)</label></p></form><div id='gcc-out' class='calc-out' aria-live='polite'><p><b>Result:</b> turn on JavaScript to see live results, or use the method below: lead-acid Ah ÷ 3 for the forum rule; batteries × volts × Ah × 0.5 ÷ 40.96 for the energy match. Six 8V 170Ah batteries: 170 ÷ 3 ≈ 57Ah by the rule, 8,160Wh × 0.5 ÷ 40.96 ≈ 100Ah by energy.</p></div><style>.calc select,.calc input[type=number]{width:100%;max-width:460px}.calc p{margin:10px 0}.calc-out{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;background:#fff}.calc-out table{margin:8px 0}</style><script>(function(){
+var f=document.getElementById("gcc"),out=document.getElementById("gcc-out");if(!f||!out)return;
+function q(id){return document.getElementById(id);}
+function num(id){var v=parseFloat(q(id).value);return isFinite(v)&&v>0?v:0;}
+function r1(x){return (Math.round(x*10)/10).toString();}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function usd(x){return "$"+Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function stale(){var e=q("fetched");if(!e)return true;var t=new Date(e.getAttribute("data-ts")).getTime();return !isFinite(t)||(Date.now()-t)/36e5>72;}
+function packs(){var list=[],t=q("t");if(!t)return list;var trs=t.querySelectorAll("tbody tr");
+for(var i=0;i<trs.length;i++){var tr=trs[i],c=tr.querySelector("td[data-l=Capacity]"),p=tr.querySelector("td[data-l=Price]"),w=tr.querySelector("td[data-l='$/Wh']"),a=tr.querySelector("td[data-l=Product] a");
+if(!c||!a)continue;if(tr.querySelector(".oos"))continue;
+list.push({ah:parseFloat(c.getAttribute("data-v")),price:p?parseFloat(p.getAttribute("data-v")):NaN,ppw:w?parseFloat(w.getAttribute("data-v")):NaN,href:a.getAttribute("href"),title:a.textContent});}
+return list;}
+q("gcc-w").addEventListener("change",function(){q("gcc-wc").style.display=this.value==="custom"?"":"none";});
+function calc(){
+var n=num("gcc-n"),v=parseFloat(q("gcc-v").value),ah=num("gcc-ah"),amps=num("gcc-a"),mi=num("gcc-mi"),lam=num("gcc-lam"),hills=q("gcc-h").checked;
+if(!(n>0)||!(ah>0)){out.innerHTML="<p><b>Result:</b> enter how many lead-acid batteries the cart has and their amp-hours.</p>";return;}
+var setV=n*v,laWh=setV*ah,usableLi=51.2*0.8;
+var ruleAh=ah*(setV/48)/3,energyAh=laWh*0.5/usableLi;
+var whpm=0,src="";
+if(lam>0){whpm=laWh*0.5/lam;src="from the "+r1(lam)+" miles your lead-acid set gave: "+Math.round(laWh*0.5)+"Wh usable ÷ "+r1(lam);}
+else{var sel=q("gcc-w").value;if(sel==="custom"){whpm=num("gcc-wc");src="your figure";}else if(sel){whpm=parseFloat(sel);src="a single forum report, so treat it as a rough guide";}}
+var needAh=(mi>0&&whpm>0)?mi*whpm/usableLi*(hills?1.2:1):0;
+var target=needAh>0?needAh:energyAh;
+var h="";
+if(Math.abs(setV-48)>0.5)h+="<p class='note'>Your set is "+setV+"V. This calculator and the packs under it are 48V; for a "+setV+"V cart, use the Ah figures only as a guide and buy a pack made for "+setV+"V.</p>";
+h+="<p><b>Your lead-acid set:</b> "+n+" × "+v+"V × "+r1(ah)+"Ah = <b>"+setV+"V, "+Math.round(laWh).toLocaleString("en-US")+"Wh</b> on the label, about "+Math.round(laWh*0.5).toLocaleString("en-US")+"Wh usable at half depth.</p>";
+h+="<table><thead><tr><th>Method</th><th>48V lithium Ah</th></tr></thead><tbody>"
++"<tr><td>Forum rule of thumb (one third of lead-acid Ah)</td><td class='num'>"+Math.round(ruleAh)+"Ah</td></tr>"
++"<tr><td>Energy match (lead-acid 50% usable, lithium 80% usable)</td><td class='num'>"+Math.round(energyAh)+"Ah</td></tr>"
++(needAh>0?"<tr><td>For "+r1(mi)+" miles at "+Math.round(whpm)+" Wh a mile"+(hills?", plus 20% reserve":"")+"</td><td class='num'><b>"+Math.round(needAh)+"Ah</b></td></tr>":"")
++"</tbody></table>";
+if(whpm>0){h+="<p><b>Range estimate</b> at "+Math.round(whpm)+" Wh a mile, "+src+". 60Ah about "+Math.round(60*usableLi/whpm)+" miles, 100Ah about "+Math.round(100*usableLi/whpm)+" miles, 150Ah about "+Math.round(150*usableLi/whpm)+" miles, using 80% of the pack.</p>";}
+else{h+="<p class='note'>Add the miles your lead-acid set gave, or a watt-hours-per-mile figure, to see range in miles.</p>";}
+if(amps>0){h+="<p><b>Discharge rating to look for:</b> a pack (or a parallel set of one model) whose <b>continuous</b> rating is at least <b>"+Math.round(amps)+"A</b>, your controller's limit. A short peak rating does not count. If the pack you want is rated lower, set the controller's current limit down to the pack's continuous rating, or choose a bigger pack."+(amps>=300?" At "+Math.round(amps)+"A you are in upgraded-controller territory, where 100A packs trip.":"")+"</p>";}
+else{h+="<p class='note'>Add your controller's amp limit to see the discharge rating to look for. Forum figure for a stock cart: up to about 150 to 160A on a hard start, about 60A cruising.</p>";}
+var ps=packs().filter(function(p){return p.ah>=target-0.5;}).sort(function(a,b){return a.price-b.price;}).slice(0,3),old=stale();
+if(ps.length){h+="<p><b>Cheapest in-stock 48V golf packs with at least "+Math.round(target)+"Ah</b> (from the live table below"+(old?"; prices hidden because the data is over 72 hours old":"")+"):</p><table><thead><tr><th>Pack</th><th>Ah</th>"+(old?"":"<th>Price</th><th>$/Wh</th>")+(whpm>0?"<th>Range</th>":"")+"</tr></thead><tbody>";
+for(var i=0;i<ps.length;i++){var p=ps[i];h+="<tr><td><a href='"+esc(p.href)+"'>"+esc(p.title)+"</a></td><td class='num'>"+Math.round(p.ah)+"</td>"+(old?"":"<td class='num'>"+(isFinite(p.price)?usd(p.price):"")+"</td><td class='num'>"+(isFinite(p.ppw)?"$"+p.ppw.toFixed(3):"")+"</td>")+(whpm>0?"<td class='num'>about "+Math.round(p.ah*usableLi/whpm)+" mi</td>":"")+"</tr>";}
+h+="</tbody></table><p class='note'>Check each pack's continuous discharge rating and low-temperature charge protection on its product page; this table does not track them.</p>";}
+else{h+="<p class='note'>No single in-stock pack in the table below reaches "+Math.round(target)+"Ah. Look at a parallel set of one model, or lower the miles.</p>";}
+h+="<p class='note'>Planning estimate on the method below. Lead-acid capacity falls with age and heavy current, so a tired set gave less than its label; your own range on the old set is the best input.</p>";
+out.innerHTML=h;}
+f.addEventListener("input",calc);f.addEventListener("change",calc);
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",calc);else calc();})();</script><h2>Where the two Ah numbers come from</h2><p>The question in nearly every conversion thread is the same: my lead-acid set was so many amp-hours, how much lithium do I need? There are two honest ways to answer it, and the calculator shows both.</p><ol><li><b>The forum rule of thumb: one third.</b> On Buggies Gone Wild, a reply to a 2003 EZGO TXT owner put it plainly: <a href='https://buggiesgonewild.com/showthread.php?p=1988346' rel='nofollow noopener' target='_blank'>"You need about 1/3 the ah in lithium of what your LA batteries were to give equal range. Example, 180 ah LA = 60 ah lithium."</a> (Capt. Lenny, 2024-05-31). The owner, who had six 8V 170Ah batteries, did the math: "The 1/3rd # should be about 60ah." It is a rule people use because lead-acid gives up far less than its label under a cart's heavy current, but it is a rule of thumb, not a measurement.</li><li><b>The energy match.</b> Multiply out the old set (batteries × volts × Ah), take half of it as usable, because deep-cycle lead-acid is normally run to about half depth to protect its life, and divide by what a 48V lithium pack gives per amp-hour at the 80% usable this site uses for every 48V sizing page (51.2V × 0.8 = 40.96Wh per Ah). Six 8V 170Ah batteries: 8,160Wh × 0.5 ÷ 40.96 ≈ <b>100Ah</b>.</li></ol><p>The gap between the two is the real-world wiggle room, and installers tend to buy toward the top of it. One who has converted about 20 carts wrote that if the owner plays golf and lives 2 or more miles from the course, <a href='https://www.buggiesgonewild.com/showthread.php?t=195675' rel='nofollow noopener' target='_blank'>"I will recommend 90aH minimum, 105aH is better"</a>, and that closer to the course "they can get away with 60aH batteries" (Evans224, 2024-05-05). He also notes an EZGO RXV "needs at least 90aH because of the stupid motor braking system."</p><h2>Range: why there is no miles-per-amp-hour number here</h2><p>Range depends on speed, hills, tires, weight and stop-and-go, so any single "miles per Ah" figure is a guess. The calculator uses <b>watt-hours per mile</b> instead, and the best source is your own cart: the miles your lead-acid set gave when it was healthy, divided into its usable energy. If you do not know it, two forum reports give a rough band, and they are only that:</p><ul><li>About <b>220Wh a mile</b>: "I got about 7 miles on a 30ah epoch running 15-19mph in an RXV on mostly flat land" (TheCartBoy, <a href='https://buggiesgonewild.com/showthread.php?p=1988346' rel='nofollow noopener' target='_blank'>Buggies Gone Wild</a>, 2024-05-31). A 48V 30Ah pack holds 1,536Wh; ÷ 7 miles ≈ 220Wh a mile, assuming the pack was run close to empty.</li><li>About <b>128Wh a mile or less</b>: four 12V 100Ah lithium batteries, "a range of at least 40 miles" on "flat roads" in south Florida (zipperman19, same thread, 2024-06-01). Four 12.8V × 100Ah = 5,120Wh; ÷ 40 miles = 128Wh a mile, and less if the range is longer.</li></ul><p>Those two carts differ by more than 1.5 times in energy per mile, which is exactly why the calculator asks for your own number first. Once you have it, range is simple: pack Ah × 51.2V × 0.8 ÷ watt-hours per mile.</p><h2>The discharge rating matters as much as the Ah</h2><p>Lead-acid never refuses current; it just sags. A lithium pack's BMS cuts off above its rated current, so a pack with plenty of Ah can still shut the cart down on a hill. In a 2022 thread about a 48V 100Ah pack with a 100A BMS, an experienced member answered: <a href='https://www.buggiesgonewild.com/showthread.php?t=187889' rel='nofollow noopener' target='_blank'>"100 amp BMS that battery will never work in a golf cart. You'll constantly be tripping the BMS and shutting the cart down, especially with a 500A alltrax."</a> (CP241, 2022-11-29). The same member's numbers for a stock cart: "up to about 150-160 amps from a hard heavy accel from a stop. Cruising amperage in the 60 amp range at full speed."</p><p>So the check is: the pack's <b>continuous</b> discharge rating should be at least your controller's current limit, the number printed on the controller or in its manual. A short peak rating ("300A for 1 second") is not the same thing. If you love a pack that is rated lower, the thread's fix is to lower the controller's current limit to match. Some listings in the table below state the rating in the title (the LiTime 48V 150Ah says 300A, the 60Ah says 120A BMS); for the rest, check the product page before you buy.</p><h2>Before you order</h2><p>The Ah and the discharge rating pick the pack; the charger decides whether the conversion works. A lead-acid charger without a LiFePO4 profile will fight the pack's BMS at every charge, which is mistake number one in the <a href='/golf-cart-lithium-conversion-mistakes/'>golf cart lithium conversion mistakes</a> guide, and the settings a 48V lithium pack needs (58.4V cap, no equalization) are in the <a href='/how-to-charge-48v-lifepo4-battery/'>48V LiFePO4 charging guide</a>. For the full list of golf packs and their buying notes, see the <a href='/golf-cart-batteries/'>48V LiFePO4 golf cart batteries</a> page; if the cart will charge in a cold garage, confirm low-temperature charge protection on the product page.</p></div><h2>48V golf cart lithium packs the calculator picks from, ranked by $/Wh</h2><div class="tw"><table id="t"><thead><tr><th data-k="0">Product</th><th data-k="1">Brand</th><th data-k="2" data-n="1" class="num">Capacity</th><th data-k="3" data-n="1" class="num">Price</th><th data-k="4" data-n="1" class="num">$/Wh</th><th data-k="5" data-n="1" class="num">$/kWh</th><th></th></tr></thead><tbody><tr data-brand="LiTime" class="best"><td data-l="Product" data-v="LiTime 48V 100Ah Bluetooth Lithium Battery | For Golf Carts and Lawn Mowers - 1 Pack 51.2V 100Ah"><a href="https://48vlifepo4battery.com/product/litime-48v-100ah-bluetooth-golf-76de24/">LiTime 48V 100Ah Bluetooth Lithium Battery | For Golf Carts and Lawn Mowers - 1 Pack 51.2V 100Ah</a></td><td data-l="Brand" data-v="LiTime">LiTime</td><td class="num" data-l="Capacity" data-v="100.0">100Ah · 5,120Wh</td><td class="num pricedata" data-l="Price" data-v="999.99">$1,000 <span class="was">$1,530</span></td><td class="num pricedata" data-l="$/Wh" data-v="0.195"><span class="ppw">$0.195</span><span class="besttag">Best value</span></td><td class="num pricedata" data-l="$/kWh" data-v="195.0">$195</td><td class="buy-cell"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-100ah-bluetooth-golf-76de24/" rel="nofollow sponsored noopener" target="_blank">View at maker</a><span class="checkonly" style="display:none"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-100ah-bluetooth-golf-76de24/" rel="nofollow sponsored noopener" target="_blank">View at maker</a></span></td></tr><tr data-brand="LiTime"><td data-l="Product" data-v="LiTime 48V 100Ah LiFePO4 Lithium Battery – Golf Cart / Lawn Mower / Off-Grid Energy Storage | Smart Bluetooth BMS - 48V 100Ah Bluetooth Battery(ABS Case)"><a href="https://48vlifepo4battery.com/product/litime-48v-100ah-bluetooth-golf-smart/">LiTime 48V 100Ah LiFePO4 Lithium Battery – Golf Cart / Lawn Mower / Off-Grid Energy Storage | Smart Bluetooth BMS - 48V 100Ah Bluetooth Battery(ABS Case)</a></td><td data-l="Brand" data-v="LiTime">LiTime</td><td class="num" data-l="Capacity" data-v="100.0">100Ah · 5,120Wh</td><td class="num pricedata" data-l="Price" data-v="999.99">$1,000 <span class="was">$1,530</span></td><td class="num pricedata" data-l="$/Wh" data-v="0.195"><span class="ppw">$0.195</span></td><td class="num pricedata" data-l="$/kWh" data-v="195.0">$195</td><td class="buy-cell"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-100ah-bluetooth-golf-smart/" rel="nofollow sponsored noopener" target="_blank">View at maker</a><span class="checkonly" style="display:none"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-100ah-bluetooth-golf-smart/" rel="nofollow sponsored noopener" target="_blank">View at maker</a></span></td></tr><tr data-brand="LiTime"><td data-l="Product" data-v="LiTime 48V(51.2V) 100Ah Bluetooth Golf Cart &amp; Lawn Mower Lithium Battery - 1 Pack 51.2V 100Ah COM"><a href="https://48vlifepo4battery.com/product/litime-48v-100ah-bluetooth-golf-44efad/">LiTime 48V(51.2V) 100Ah Bluetooth Golf Cart &amp; Lawn Mower Lithium Battery - 1 Pack 51.2V 100Ah COM</a></td><td data-l="Brand" data-v="LiTime">LiTime</td><td class="num" data-l="Capacity" data-v="100.0">100Ah · 5,120Wh</td><td class="num pricedata" data-l="Price" data-v="1097.99">$1,098 <span class="was">$1,600</span></td><td class="num pricedata" data-l="$/Wh" data-v="0.214"><span class="ppw">$0.214</span></td><td class="num pricedata" data-l="$/kWh" data-v="214.0">$214</td><td class="buy-cell"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-100ah-bluetooth-golf-44efad/" rel="nofollow sponsored noopener" target="_blank">View at maker</a><span class="checkonly" style="display:none"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-100ah-bluetooth-golf-44efad/" rel="nofollow sponsored noopener" target="_blank">View at maker</a></span></td></tr><tr data-brand="LiTime"><td data-l="Product" data-v="LiTime 48V (51.2V) 150Ah Lithium Golf Cart and UTV Battery ｜300A High Power - 1 Pack 51.2V 150Ah"><a href="https://48vlifepo4battery.com/product/litime-48v-150ah-golf/">LiTime 48V (51.2V) 150Ah Lithium Golf Cart and UTV Battery ｜300A High Power - 1 Pack 51.2V 150Ah</a></td><td data-l="Brand" data-v="LiTime">LiTime</td><td class="num" data-l="Capacity" data-v="150.0">150Ah · 7,680Wh</td><td class="num pricedata" data-l="Price" data-v="1699.99">$1,700 <span class="was">$2,500</span></td><td class="num pricedata" data-l="$/Wh" data-v="0.221"><span class="ppw">$0.221</span></td><td class="num pricedata" data-l="$/kWh" data-v="221.0">$221</td><td class="buy-cell"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-150ah-golf/" rel="nofollow sponsored noopener" target="_blank">View at maker</a><span class="checkonly" style="display:none"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-150ah-golf/" rel="nofollow sponsored noopener" target="_blank">View at maker</a></span></td></tr><tr data-brand="LiTime"><td data-l="Product" data-v="LiTime 48V 30Ah GC2 Metal Case RS485 Monitor Lithium Battery for Golf Cart &amp; Lawn Mower - 1 Pack 51.2V 30Ah COM"><a href="https://48vlifepo4battery.com/product/litime-48v-30ah-golf/">LiTime 48V 30Ah GC2 Metal Case RS485 Monitor Lithium Battery for Golf Cart &amp; Lawn Mower - 1 Pack 51.2V 30Ah COM</a> <span class="oos">check stock</span></td><td data-l="Brand" data-v="LiTime">LiTime</td><td class="num" data-l="Capacity" data-v="30.0">30Ah · 1,536Wh</td><td class="num pricedata" data-l="Price" data-v="339.99">$340 <span class="was">$610</span></td><td class="num pricedata" data-l="$/Wh" data-v="0.221"><span class="ppw">$0.221</span></td><td class="num pricedata" data-l="$/kWh" data-v="221.0">$221</td><td class="buy-cell"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-30ah-golf/" rel="nofollow sponsored noopener" target="_blank">View at maker</a><span class="checkonly" style="display:none"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-30ah-golf/" rel="nofollow sponsored noopener" target="_blank">View at maker</a></span></td></tr><tr data-brand="LiTime"><td data-l="Product" data-v="LiTime 48V 100Ah Lithium Battery Conversion Kit for Golf Cart &amp; Lawn Mower - 51.2V 100Ah Golf Cart Complete Install Kit (Save 10%)"><a href="https://48vlifepo4battery.com/product/litime-48v-100ah-golf/">LiTime 48V 100Ah Lithium Battery Conversion Kit for Golf Cart &amp; Lawn Mower - 51.2V 100Ah Golf Cart Complete Install Kit (Save 10%)</a></td><td data-l="Brand" data-v="LiTime">LiTime</td><td class="num" data-l="Capacity" data-v="100.0">100Ah · 5,120Wh</td><td class="num pricedata" data-l="Price" data-v="1281.66">$1,282 <span class="was">$1,650</span></td><td class="num pricedata" data-l="$/Wh" data-v="0.25"><span class="ppw">$0.250</span></td><td class="num pricedata" data-l="$/kWh" data-v="250.0">$250</td><td class="buy-cell"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-100ah-golf/" rel="nofollow sponsored noopener" target="_blank">View at maker</a><span class="checkonly" style="display:none"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-100ah-golf/" rel="nofollow sponsored noopener" target="_blank">View at maker</a></span></td></tr><tr data-brand="LiTime"><td data-l="Product" data-v="LiTime 48V 60Ah Lithium Battery for Golf Cart, Lawn Mower, Off-Grid, Home Backup &amp; Trolling Motor – 120A BMS &amp; Real-Time Monitoring - 1 Pack 48V 60Ah"><a href="https://48vlifepo4battery.com/product/litime-48v-60ah-trolling-golf/">LiTime 48V 60Ah Lithium Battery for Golf Cart, Lawn Mower, Off-Grid, Home Backup &amp; Trolling Motor – 120A BMS &amp; Real-Time Monitoring - 1 Pack 48V 60Ah</a></td><td data-l="Brand" data-v="LiTime">LiTime</td><td class="num" data-l="Capacity" data-v="60.0">60Ah · 3,072Wh</td><td class="num pricedata" data-l="Price" data-v="799.99">$800 <span class="was">$850</span></td><td class="num pricedata" data-l="$/Wh" data-v="0.26"><span class="ppw">$0.260</span></td><td class="num pricedata" data-l="$/kWh" data-v="260.0">$260</td><td class="buy-cell"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-60ah-trolling-golf/" rel="nofollow sponsored noopener" target="_blank">View at maker</a><span class="checkonly" style="display:none"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-60ah-trolling-golf/" rel="nofollow sponsored noopener" target="_blank">View at maker</a></span></td></tr><tr data-brand="LiTime"><td data-l="Product" data-v="LiTime 48V 30Ah GC2 Lithium  Bluetooth Battery for Golf Cart &amp; Lawn Mower - 1 Pack 48V 30Ah GC2"><a href="https://48vlifepo4battery.com/product/litime-48v-30ah-bluetooth-golf/">LiTime 48V 30Ah GC2 Lithium  Bluetooth Battery for Golf Cart &amp; Lawn Mower - 1 Pack 48V 30Ah GC2</a></td><td data-l="Brand" data-v="LiTime">LiTime</td><td class="num" data-l="Capacity" data-v="30.0">30Ah · 1,536Wh</td><td class="num pricedata" data-l="Price" data-v="409.99">$410 <span class="was">$560</span></td><td class="num pricedata" data-l="$/Wh" data-v="0.267"><span class="ppw">$0.267</span></td><td class="num pricedata" data-l="$/kWh" data-v="267.0">$267</td><td class="buy-cell"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-30ah-bluetooth-golf/" rel="nofollow sponsored noopener" target="_blank">View at maker</a><span class="checkonly" style="display:none"><a class="buy" href="https://48vlifepo4battery.com/go/litime-48v-30ah-bluetooth-golf/" rel="nofollow sponsored noopener" target="_blank">View at maker</a></span></td></tr><tr data-brand="Renogy"><td data-l="Product" data-v="Golf Cart 48V 105Ah Lithium Iron Phosphate Battery"><a href="https://48vlifepo4battery.com/product/renogy-48v-105ah-golf/">Golf Cart 48V 105Ah Lithium Iron Phosphate Battery</a></td><td data-l="Brand" data-v="Renogy">Renogy</td><td class="num" data-l="Capacity" data-v="105.0">105Ah · 5,376Wh</td><td class="num pricedata" data-l="Price" data-v="1583.99">$1,584</td><td class="num pricedata" data-l="$/Wh" data-v="0.295"><span class="ppw">$0.295</span></td><td class="num pricedata" data-l="$/kWh" data-v="295.0">$295</td><td class="buy-cell"><a class="buy" href="https://48vlifepo4battery.com/go/renogy-48v-105ah-golf/" rel="nofollow sponsored noopener" target="_blank">Search Amazon</a><span class="checkonly" style="display:none"><a class="buy" href="https://48vlifepo4battery.com/go/renogy-48v-105ah-golf/" rel="nofollow sponsored noopener" target="_blank">Search Amazon</a></span></td></tr></tbody></table></div><h2>Keep comparing</h2><ul class="links"><li><a href="/">All 48V LiFePO4 battery prices</a><p>The full live table, every model ranked by $/Wh.</p></li><li><a href="/golf-cart-batteries/">48V LiFePO4 Golf Cart Batteries</a><p>Drop-in 48V lithium conversions for golf carts, ranked by $/Wh.</p></li><li><a href="/golf-cart-lithium-conversion-mistakes/">Golf Cart Lithium Conversion Mistakes: The Pack Is Rarely the Problem</a><p>Seven conversion mistakes - the wrong charger, an undersized discharge rating, reused corroded cables - and the checklist that avoids all of them.</p></li><li><a href="/how-to-charge-48v-lifepo4-battery/">Charging a 48V LiFePO4 Battery: The 58.4V Rule</a><p>One voltage to remember, three ways to deliver it, and the lead-acid settings to never use.</p></li></ul><section class="faq"><h2>Frequently asked questions</h2><h3>How many amp-hours of lithium do I need to replace my golf cart&#x27;s lead-acid batteries?</h3><p>Golf cart forums use a rule of thumb of about one third of the lead-acid amp-hours (180Ah lead-acid to about 60Ah lithium). Matching usable energy, with lead-acid at half depth and lithium at 80%, gives more: about 100Ah of 48V lithium for six 8V 170Ah batteries. Installers often buy toward the higher number if the cart travels a few miles each way.</p><h3>Is a 100Ah lithium battery enough for a 48V golf cart?</h3><p>For most stock carts used for golf and neighbourhood driving, a 48V 100Ah pack matches or beats a six-battery lead-acid set on usable energy. Range still depends on speed, hills and tires, so work it from your cart's watt-hours per mile, and check that the pack's continuous discharge rating covers your controller's current limit.</p><h3>How far will a 48V 100Ah lithium battery go in a golf cart?</h3><p>Divide its usable energy, about 4,100Wh at 80% of 5,120Wh, by your cart's watt-hours per mile. Two forum reports put carts at roughly 128 to 220Wh a mile, which would mean about 19 to 32 miles, but carts vary that much, so your own lead-acid range is the better input.</p><h3>What BMS or discharge rating does a golf cart lithium battery need?</h3><p>At least your controller's current limit as a continuous rating, not a short peak. A forum member measured a stock cart at up to about 150 to 160A on hard acceleration and about 60A cruising, and warned that a 100A BMS will trip in a cart, especially one with an upgraded 500A controller.</p><h3>Can I use the calculator for a 36V cart?</h3><p>The Ah methods work at any voltage, but the packs in the table are 48V. For a 36V cart, use the Ah figures as a guide and buy a pack built for 36V.</p></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many amp-hours of lithium do I need to replace my golf cart's lead-acid batteries?", "acceptedAnswer": {"@type": "Answer", "text": "Golf cart forums use a rule of thumb of about one third of the lead-acid amp-hours (180Ah lead-acid to about 60Ah lithium). Matching usable energy, with lead-acid at half depth and lithium at 80%, gives more: about 100Ah of 48V lithium for six 8V 170Ah batteries. Installers often buy toward the higher number if the cart travels a few miles each way."}}, {"@type": "Question", "name": "Is a 100Ah lithium battery enough for a 48V golf cart?", "acceptedAnswer": {"@type": "Answer", "text": "For most stock carts used for golf and neighbourhood driving, a 48V 100Ah pack matches or beats a six-battery lead-acid set on usable energy. Range still depends on speed, hills and tires, so work it from your cart's watt-hours per mile, and check that the pack's continuous discharge rating covers your controller's current limit."}}, {"@type": "Question", "name": "How far will a 48V 100Ah lithium battery go in a golf cart?", "acceptedAnswer": {"@type": "Answer", "text": "Divide its usable energy, about 4,100Wh at 80% of 5,120Wh, by your cart's watt-hours per mile. Two forum reports put carts at roughly 128 to 220Wh a mile, which would mean about 19 to 32 miles, but carts vary that much, so your own lead-acid range is the better input."}}, {"@type": "Question", "name": "What BMS or discharge rating does a golf cart lithium battery need?", "acceptedAnswer": {"@type": "Answer", "text": "At least your controller's current limit as a continuous rating, not a short peak. A forum member measured a stock cart at up to about 150 to 160A on hard acceleration and about 60A cruising, and warned that a 100A BMS will trip in a cart, especially one with an upgraded 500A controller."}}, {"@type": "Question", "name": "Can I use the calculator for a 36V cart?", "acceptedAnswer": {"@type": "Answer", "text": "The Ah methods work at any voltage, but the packs in the table are 48V. For a 36V cart, use the Ah figures as a guide and buy a pack built for 36V."}}]}</script>
+</main>
+<footer><div class="fin">
+<div><h4>48V LiFePO4 Battery</h4>
+<p><b>How prices are gathered:</b> automatically from the manufacturers' own online stores, refreshed several times a day. We compute price per watt-hour from each battery's rated capacity. We never invent ratings or discounts - a struck-through price appears only when the maker's own store lists one. Full method on the <a href="/about/">about page</a>.</p></div>
+<div><h4>Affiliate disclosure</h4>
+<p>Some outbound links on this site are affiliate links. If you buy through them we may earn a commission at no extra cost to you. Prices shown come from the makers' stores, not from affiliate feeds. As an Amazon Associate I earn from qualifying purchases.</p></div>
+<div><h4>Sister trackers</h4><div class="sisters"><a href="https://12vlifepo4battery.com/"><i style="background:#2563eb"></i>12V LiFePO4 Battery prices</a><a href="https://24vlifepo4battery.com/"><i style="background:#0d9488"></i>24V LiFePO4 Battery prices</a><a href="https://serverrackbatteries.com/"><i style="background:#7c3aed"></i>Server Rack Batteries prices</a></div></div>
+</div></footer>
+
+<script>
+(function(){
+  var f=document.getElementById('fetched');
+  if(f){var age=(Date.now()-new Date(f.dataset.ts).getTime())/36e5;
+    if(age>72){document.getElementById('stale').style.display='block';
+      document.querySelectorAll('.pricedata').forEach(function(e){e.style.display='none';});
+      document.querySelectorAll('.checkonly').forEach(function(e){e.style.display='';});}}
+  var q=document.getElementById('q'), brand=document.getElementById('brandf');
+  function filt(){var s=(q?q.value:'').toLowerCase(), b=brand?brand.value:'';
+    document.querySelectorAll('tbody tr').forEach(function(r){
+      var ok=(!s||r.textContent.toLowerCase().indexOf(s)>=0)&&(!b||r.dataset.brand===b);
+      r.style.display=ok?'':'none';});}
+  if(q)q.addEventListener('input',filt); if(brand)brand.addEventListener('change',filt);
+  document.querySelectorAll('th[data-k]').forEach(function(th){
+    th.addEventListener('click',function(){
+      var tb=th.closest('table').querySelector('tbody'),k=th.dataset.k,num=th.dataset.n==='1',dir=th.dataset.d==='a'?-1:1;
+      th.dataset.d=dir===1?'a':'d';
+      var rows=[].slice.call(tb.querySelectorAll('tr'));
+      rows.sort(function(a,b){var x=a.children[k].dataset.v||a.children[k].textContent,y=b.children[k].dataset.v||b.children[k].textContent;
+        return (num?parseFloat(x)-parseFloat(y):x.localeCompare(y))*dir;});
+      rows.forEach(function(r){tb.appendChild(r);});});});
+})();
+</script>
+
+</body>
+</html>
