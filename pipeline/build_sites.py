@@ -1185,6 +1185,8 @@ FILTERS = {
     "rv": lambda rows: [p for p in rows if title_has(p, "rv", "caravan", "camper", "motorhome")],
     "marine": lambda rows: [p for p in rows if title_has(p, "marine", "trolling", "boat", "kayak", "fish")],
     "top15": lambda rows: rows[:15],
+    # listings whose own title names self-heating (same words as the heated hub)
+    "heated": lambda rows: [p for p in rows if title_has(p, "heated", "self-heating", "self heating", "liheat")],
     # listings whose own title names a UL standard (UL1973 / UL9540 / UL9540A)
     "ul": lambda rows: [p for p in rows if re.search(r"\bul ?(1973|9540)", p["title"], re.I)],
 }
@@ -1253,7 +1255,7 @@ SITES = [
               "Batteries marketed for RV and camper use, ranked by $/Wh.",
               "rv",
               ["For RV house power, LiFePO4 wins on usable capacity (nearly 100% vs ~50% for lead-acid), weight, and charge speed from solar or a converter. The packs below are the ones makers sell specifically for RV use, ranked by $/Wh.",
-               "Before you buy: confirm your converter/charger has a lithium profile (or budget for one), and get low-temperature protection if you camp below freezing - charging a frozen LiFePO4 battery damages it. The three RV runtime questions are worked separately: <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge hours</a>, <a href=\"/12v-battery-for-cpap/\">CPAP nights</a>, and the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a> for van conversions. Converter settings live in the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a>, and the swap economics are priced in the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>."]),
+               "Before you buy: confirm your converter/charger has a lithium profile (or budget for one), and get low-temperature protection if you camp below freezing - charging a frozen LiFePO4 battery damages it. What the BMS cutoff does in a parked rig, and how to store the batteries over winter, is in the <a href=\"/lifepo4-cold-weather-charging/\">cold-weather charging guide</a>. The three RV runtime questions are worked separately: <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge hours</a>, <a href=\"/12v-battery-for-cpap/\">CPAP nights</a>, and the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a> for van conversions. Converter settings live in the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a>, and the swap economics are priced in the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>."]),
             C("marine-trolling-motor-batteries", "Marine", "12V LiFePO4 Trolling Motor & Marine Batteries",
               "Lightweight 12V packs for trolling motors and boats, by $/Wh.",
               "marine",
