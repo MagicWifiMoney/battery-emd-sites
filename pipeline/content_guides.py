@@ -3075,3 +3075,101 @@ GUIDES["12vlifepo4battery.com"] += [
         "related": ["heated-batteries", "12v-lifepo4-charging-guide", "ice-fishing-battery-guide"],
     },
 ]
+
+
+# Audience research 2026-12-16: rack owners whose new modules won't talk to
+# their inverter (DIY Solar Forum threads on EG4 + Eco-Worthy, EG4 3000EHV +
+# Ruixu "Error 19", Growatt SPH CAN, linked in the Notion row). This guide
+# replaces the two-paragraph /inverter-compatibility/ cluster page (the
+# builder skips a cluster whose slug a guide claims). Every code and menu
+# number is quoted from the inverter maker's manual; every pairing claim is
+# what the battery maker's own page names, dated. Unknown stays unknown.
+_COMMS_SRC = ("<p class='note'>Sources, checked December 16, 2026: EG4 6000XP manual v1.7.3 "
+              "(<a href=\"https://eg4electronics.com/wp-content/uploads/2024/04/EG4-6000XP-Manual.pdf\">eg4electronics.com</a>; setting 3, warning codes 00 and 04, comm port pinout), "
+              "EG4 3000EHV-48 manual v1.3.5 (<a href=\"https://eg4electronics.com/wp-content/uploads/2024/05/EG4-3000EHV-48-V2-Manual.pdf\">eg4electronics.com</a>; program 05, warning 19, RS485 pinout), "
+              "Growatt SPF 3500/5000 ES manual v4.0 (<a href=\"https://us.growatt.com/upload/file/SPF_3500-5000_ES_User_Manual_EN_202109.pdf\">us.growatt.com</a>; programs 05 and 36, warning 20) "
+              "and Growatt USA's off-grid FAQ on warning 20 (<a href=\"https://us.growatt.com/support/faq/off-grid-inverter?page=2\">us.growatt.com</a>); "
+              "Eco-Worthy Cubix 100 manual v4.0.0 (port and protocol table) and the "
+              "<a href=\"https://www.eco-worthy.com/products/eco-worthy-cubix100-pro-v3-48v-100ah-self-heating-server-rack-battery-active-balancing-low-temp-charge-10-years-warranty-ul1973\">Cubix100 Pro V3 listing</a>; "
+              "LiTime's <a href=\"https://www.litime.com/products/48v-100ah-lithium-home-storage-battery\">ComFlex Edition</a> and "
+              "<a href=\"https://www.litime.com/products/litime-48v-100ah-smart-comflex-lithium-battery\">Smart ComFlex</a> listings; "
+              "SunGoldPower's <a href=\"https://sungoldpower.com/products/48v-100ah-server-rack-lifepo4-lithium-battery-sg48100p\">SG48100P</a> and "
+              "<a href=\"https://sungoldpower.com/products/sgh48100t-sever-rack-48v-100ah-lithium-battery-self-heating\">SGH48100T</a> listings; "
+              "Vatrer's <a href=\"https://www.vatrerpower.ca/products/vatrer-48v-100ah-heated-lifepo4-server-rack-battery-with-wifi\">heated WiFi rack listing</a>, "
+              "<a href=\"https://www.vatrerpower.com/collections/home-energy-storage-battery\">home storage collection page</a> and "
+              "<a href=\"https://www.vatrerpower.de/blogs/knowledges/wechselrichter-kompatibilitat-victron-deye-growatt-mit-vatrer-batterien-koppeln\">Victron/Deye/Growatt pairing guide</a> (German, August 25, 2026). "
+              "Makers change firmware and lists; your two manuals override every line here.</p>")
+
+GUIDES["serverrackbatteries.com"] += [
+    {
+        "slug": "inverter-compatibility",
+        "updated": "2026-12-16",
+        "title": "Server Rack Battery Not Communicating With Inverter? Fixes, Error Codes and a Compatibility Table",
+        "desc": "Why a server rack battery won't talk to an EG4, Growatt, Victron or Deye inverter: wrong RJ45 port, cable pinout, DIP switches, protocol and firmware, in the order to check them. Which inverters Eco-Worthy, LiTime, SunGoldPower and Vatrer name, sourced. Live rack prices refreshed {date}.",
+        "h1": "Server Rack Battery Not Talking to Your Inverter? Fix It in This Order",
+        "blurb": "Why closed-loop comms fail (port, pinout, DIP switches, protocol, firmware), what EG4 and Growatt error codes mean, and which inverters each rack brand names.",
+        "lede": "When a server rack battery won't communicate with the inverter, it is almost always one of six things: <b>the cable is in the wrong RJ45 port, the cable's pinout doesn't match, the DIP switches were set wrong or after power-on, the inverter is still set to lead-acid, the battery and inverter are speaking different protocols, or one side needs a firmware update</b>. The inverter's error code tells you which side to look at: EG4's 6000XP shows warning 00 (\"communication failure with battery\"), the EG4 3000EHV-48 shows warning 19 (\"lithium battery communication failure\"), and Growatt's SPF 5000 ES shows warning 20 (\"BMS communication error\"). Work the checklist below in order. If nothing fixes it, the bank still runs safely in open loop on voltage settings. The {n} rack modules we track are priced per watt-hour underneath.",
+        "filter": "all",
+        "table_heading": "Every server rack battery we track, ranked by $/Wh",
+        "sections": [
+            ("The 6-step comms checklist, in the order that finds the fault fastest", [
+                "<ol>"
+                "<li><b>Right port on the battery.</b> Rack modules have several RJ45 sockets that look identical. Only the inverter-facing ones (often labelled CAN and RS485 or RS485-1) talk to the inverter; the others are for module-to-module links. On Eco-Worthy's Cubix 100, for example, RS485-1 and CAN go to the inverter, while RS485-2 and RS485-3 are only for the batteries' own bus. The cable goes into the <b>master</b> module, never a slave.</li>"
+                "<li><b>Right port on the inverter, and the right pins.</b> A plain Ethernet patch cable only works when both ends put the same signals on the same pins. EG4's 6000XP carries CAN-H/CAN-L on pins 4 and 5 and RS485 B/A on pins 1 and 2; Growatt's SPF ES BMS port uses the same layout. Victron's BMS-Can port uses different pins, so a straight cable often fails there and a custom-crimped one works. Compare both manuals' pin tables before you blame the battery, and buy or build the cable to them.</li>"
+                "<li><b>DIP switches set with the power off.</b> The master address (and on many brands, the protocol) is read from the DIP switches when the module boots. Flip them on a running module and nothing changes until you power it fully off and on again. A bank where two modules share an address, or none is master, also throws comm errors.</li>"
+                "<li><b>Inverter set to lithium, then the battery's protocol.</b> Leaving the inverter on a lead-acid or user-defined type means it never looks for the BMS. On the EG4 6000XP you set setting 3 to lithium and then pick the brand (0 = EG4, 2 = Pylon, 6 = LuxPower, 8 = Dyness). On the EG4 3000EHV-48 it is program 05 (LI 1 to LI 5). On the Growatt SPF ES it is program 05 = LI, then program 36 picks the protocol: L01 to L50 are RS485, L51 to L99 are CAN.</li>"
+                "<li><b>Battery set to a protocol the inverter speaks.</b> Many rack modules carry a dozen protocols and default to one. Eco-Worthy's Cubix 100 defaults to Pylontech and switches protocol in its app; LiTime's ComFlex picks it on the touchscreen. When in doubt, Pylontech is the most widely shared language: put both ends on it (Pylon on the battery, the Pylon brand code on the inverter) and on the matching port type, CAN to CAN or RS485 to RS485.</li>"
+                "<li><b>Firmware.</b> If every setting is right and it still fails, ask the battery maker whether your firmware version supports your inverter. LiTime says its ComFlex batteries add protocols such as SMA, Deye and Growatt by over-the-air update, and EG4 says its own LifePower4 V1 batteries need a firmware update for closed loop with the 6000XP.</li>"
+                "</ol>",
+                "<p>Doing the setup in the right order prevents most of this. Our <a href=\"/server-rack-battery-setup-guide/\">setup guide</a> walks the addresses, link cables and first power-up step by step.</p>",
+            ]),
+            ("What the error codes mean", [
+                "<table><thead><tr><th>Inverter</th><th>Code</th><th>What the maker's manual says</th><th>Look at</th></tr></thead><tbody>"
+                "<tr><td>EG4 6000XP</td><td>Warning 00</td><td>Communication failure with battery: no CAN or RS485 data</td><td>Cable pinout, which port, DIP switches, supported protocol</td></tr>"
+                "<tr><td>EG4 6000XP</td><td>Warning 04</td><td>Battery fault: comms work, but the BMS is not allowing charge or discharge</td><td>A fault light on the battery; restart the batteries; the protocol</td></tr>"
+                "<tr><td>EG4 3000EHV-48</td><td>Warning 19</td><td>Lithium battery communication failure</td><td>Program 05 protocol; the RS485 pinout (this model's manual describes BMS comms over RS485)</td></tr>"
+                "<tr><td>EG4 3000EHV-48</td><td>Warning 16</td><td>CAN communication loss</td><td>Cables unplugged; full shutdown and restart</td></tr>"
+                "<tr><td>Growatt SPF 3500/5000 ES</td><td>Warning 20</td><td>BMS communication error: the lithium battery can't communicate</td><td>The cable, then program 36 protocol; Growatt says use US2 if the battery isn't on its list</td></tr>"
+                "<tr><td>Growatt SPF 3500/5000 ES</td><td>Warning 04</td><td>Low battery voltage or SOC</td><td>With lithium, Growatt's FAQ says to first confirm the battery is actually communicating</td></tr>"
+                "</tbody></table>",
+                "<p>On Deye hybrids the screen shows a BMS communication fault until the battery mode is set to lithium with the right protocol; Vatrer's Deye pairing guide walks that menu. On Victron, closed loop runs through a GX device (Cerbo GX or similar) with the VE.Can port set to CAN-bus BMS at 500 kbit/s, a terminator in the free port, and DVCC switched on.</p>",
+            ]),
+            ("Which inverters each rack brand names (sourced, dated)", [
+                "<p>This table records only what each battery maker's own listing or manual names, checked December 16, 2026. A blank does not mean it can't work; it means the maker doesn't say so on the page we checked. A name on the list doesn't guarantee your exact inverter model and firmware either: one DIY Solar Forum thread is titled <a href=\"https://diysolarforum.com/threads/eg4-6000xp-communications-not-possible-with-eco-worthy-server-rack-48v-battery.106801/\">EG4 6000XP communications not possible with Eco-Worthy server rack 48v battery</a>. Before ordering, find your exact inverter model on the maker's current list or ask their support in writing.</p>",
+                "<table><thead><tr><th>Battery (maker's page)</th><th>EG4</th><th>Growatt</th><th>Victron</th><th>Sol-Ark</th><th>Deye</th><th>LuxPower</th></tr></thead><tbody>"
+                "<tr><td>Eco-Worthy Cubix100 Pro V3</td><td>Named</td><td>Named</td><td>Named</td><td>Named</td><td>Named</td><td>Named</td></tr>"
+                "<tr><td>Eco-Worthy Cubix 100 (manual protocol table)</td><td>Not listed</td><td>RS485 + CAN</td><td>CAN</td><td>Not listed</td><td>RS485 + CAN</td><td>RS485 + CAN</td></tr>"
+                "<tr><td>LiTime 48V 100Ah ComFlex Edition</td><td>Not listed</td><td>Named</td><td>Named (CAN, native)</td><td>Not listed</td><td>Named</td><td>Not listed</td></tr>"
+                "<tr><td>SunGoldPower SGH48100T (self-heating)</td><td>Named</td><td>Named</td><td>Named</td><td>Named</td><td>Named</td><td>Named</td></tr>"
+                "<tr><td>SunGoldPower SG48100P</td><td>Not listed</td><td>Named</td><td>Named</td><td>Not listed</td><td>Named</td><td>Named</td></tr>"
+                "<tr><td>Vatrer 48V 100Ah heated WiFi rack</td><td>Named</td><td>Named</td><td>Named</td><td>Not listed</td><td>Named</td><td>Not listed</td></tr>"
+                "</tbody></table>",
+                "<p>Other names the makers list: Eco-Worthy adds SRNE, GoodWe, Voltronic and SMA; LiTime adds SMA and GoodWe; SunGoldPower adds its own inverters, Schneider, SMA, Solis and Phocos; Vatrer adds Solis, GoodWe, SMA, SRNE and Sofar. EG4's own rack batteries are not in the table because EG4 publishes no scrapeable price for us to track.</p>",
+            ]),
+            ("When it still won't talk: run it open loop", [
+                "<p>Closed loop is worth having (the inverter shows the BMS's real state of charge and charges at the current the battery asks for), but it is not required. Every rack module also runs on voltage-based settings: set the inverter to its user-defined lithium type (Growatt calls it US2; EG4 and others call it user-defined) and enter the charge and cut-off voltages from the battery's manual. The battery's own BMS still protects the cells from overcharge, overdischarge and cold. Two limits to know: the inverter's state-of-charge reading becomes a voltage guess, and some makers allow fewer modules in parallel without comms (LiTime: 4 without communication, 16 with).</p>",
+                "<p>Typical 16-cell LiFePO4 charge values are on our sister site's <a href=\"https://48vlifepo4battery.com/how-to-charge-48v-lifepo4-battery/\">48V charging guide</a>. If your modules sit in a cold garage, the inverter also needs to stop charging below freezing on its own in open loop; our <a href=\"/rack-battery-winter-heating-guide/\">heating guide</a> covers when a self-heating module is worth it.</p>",
+            ]),
+            ("Before you buy: the three questions", [
+                "<ul><li>Is my exact inverter model (not just the brand) on this battery's current compatibility list, and on which port, CAN or RS485?</li>"
+                "<li>Does the battery ship with the inverter cable, or do I need a custom pinout?</li>"
+                "<li>Which DIP switch setting and battery-side protocol does the maker specify for my inverter, and is a firmware update needed?</li></ul>",
+                "<p>Once the pairing is settled, the <a href=\"/how-many-server-rack-batteries/\">sizing guide</a> turns your loads into a module count, and the table below ranks every module we track by price per watt-hour.</p>",
+                _COMMS_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("Why won't my server rack battery communicate with my inverter?",
+             "Usually one of six things: the cable is in a module-to-module port instead of the inverter port, the cable's pinout doesn't match the inverter's, the DIP switches were set after power-on or two modules share an address, the inverter is still set to lead-acid, the battery and inverter are on different protocols, or one side needs a firmware update. Check them in that order."),
+            ("What does error 19 mean on an EG4 3000EHV inverter?",
+             "EG4's 3000EHV-48 manual lists warning 19 as \"lithium battery communication failure\": the inverter isn't hearing the battery's BMS. Check program 05 is set to the right lithium protocol and that the RS485 cable has RS485-B on pin 1 and RS485-A on pin 2 at both ends."),
+            ("What is warning 20 on a Growatt inverter?",
+             "On the Growatt SPF 3500/5000 ES it is a BMS communication error. Growatt says to replace or check the BMS cable and confirm the battery is on its compatibility list; set program 05 to LI and pick the protocol in program 36 (L01 to L50 are RS485, L51 to L99 are CAN). If the battery isn't supported, Growatt says to set US2 and run without communication."),
+            ("Can I use a regular Ethernet cable between my battery and inverter?",
+             "Only if both ends put CAN or RS485 on the same pins. EG4's 6000XP and Growatt's SPF ES use pins 4 and 5 for CAN and 1 and 2 for RS485, which matches many rack batteries, but Victron's BMS-Can port does not, so a straight patch cable often fails there. Compare both manuals' pin tables."),
+            ("Do I need closed-loop communication with a server rack battery?",
+             "No. Every rack module runs on voltage-based charge settings with any 48V inverter-charger, and its BMS still protects the cells. Closed loop gives you a true state of charge and BMS-controlled charge current, and some makers allow more modules in parallel with it (LiTime: 16 with, 4 without)."),
+        ],
+        "related": ["server-rack-battery-setup-guide", "how-many-server-rack-batteries", "48v-100ah-server-rack-battery"],
+    },
+]
