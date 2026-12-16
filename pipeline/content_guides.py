@@ -752,7 +752,7 @@ GUIDES = {
                 "<p>LiFePO4's flat voltage curve is why the times are nearly linear: unlike lead-acid, it accepts full current until ~90% charged, so a 20A charger really does halve the 10A time. It's also why voltage alone can't tell you the state of charge - a resting 13.3V and 13.1V can be 60% and 25%. Use a shunt monitor or a Bluetooth BMS readout, not a voltmeter guess. These times are per battery: a bank wired in series charges at the string's voltage, not 14.4V - the <a href=\"/12v-lifepo4-series-parallel-guide/\">series-parallel guide</a> covers bank wiring and string charging.</p>",
             ]),
             ("The cold rule, and the charger you already own", [
-                "<p><b>Never charge below freezing without protection.</b> Charging a frozen LiFePO4 plates lithium metal onto the cells - permanent capacity loss, invisible until the battery fades early. If the battery will live anywhere that gets cold (RV, boat shed, ice season), low-temperature charge protection in the BMS is the feature that matters most; it is called out per-model in our <a href=\"/12v-100ah-lifepo4-battery/\">100Ah comparison</a>. The <a href=\"/ice-fishing-battery-guide/\">ice fishing guide</a> works the same rule from the other side - discharge cold, charge warm.</p>",
+                "<p><b>Never charge below freezing without protection.</b> Charging a frozen LiFePO4 plates lithium metal onto the cells - permanent capacity loss, invisible until the battery fades early. If the battery will live anywhere that gets cold (RV, boat shed, ice season), low-temperature charge protection in the BMS is the feature that matters most; it is called out per-model in our <a href=\"/12v-100ah-lifepo4-battery/\">100Ah comparison</a>. The <a href=\"/ice-fishing-battery-guide/\">ice fishing guide</a> works the same rule from the other side - discharge cold, charge warm. What the cutoff does to your solar controller and converter, and how to store the pack over winter, is in the <a href=\"/lifepo4-cold-weather-charging/\">cold-weather charging guide</a>.</p>",
                 "<p>Your existing lead-acid charger is fine <i>if</i> it has a lithium mode or its voltages land in the table above with equalization off. Many RV converters have a lithium switch on newer models; older ones charge to ~13.6–14.4V without equalizing and will fill a LiFePO4 to roughly 90% - usable, not ideal. When in doubt, the battery maker's listed profile wins over any generic advice, including this page.</p>",
             ]),
         ],
@@ -2985,5 +2985,93 @@ GUIDES["48vlifepo4battery.com"] += [
              "A serviceable pack lets you fix a cell or BMS yourself. A bank of sealed modules lets you keep running while one module goes back under warranty. If you are comfortable with tools and cell matching, the kit route gives the most control; if not, two or more parallel modules give most of the resilience with none of the assembly."),
         ],
         "related": ["48v-lifepo4-series-parallel-guide", "server-rack-batteries", "10kwh-battery"],
+    },
+]
+
+# Audience research 2026-12-16: RV, boat and cabin owners asking why their
+# LiFePO4 stopped charging in a freeze, whether it can stay in the rig all
+# winter, and what the BMS does (RVForums, iRV2, Forest River Forums and DIY
+# Solar Forum threads, linked in the Notion row). Maker figures below are
+# quoted from the makers' own pages; where two Battle Born pages disagree,
+# both are shown.
+_COLD_SRC = ("<p class='note'>Sources, checked December 16, 2026: Battle Born BB10012 data sheet "
+             "(battlebornbatteries.com; charge 25°F to 135°F, discharge -4°F to 135°F, storage -10°F to 140°F, "
+             "low-temp cutoff listed without a number) and Battle Born's winterizing FAQ (charge blocked below an "
+             "internal 24°F; storage range -15°F to 140°F; store full, above freezing if possible, disconnected). "
+             "LiTime, Renogy, Eco-Worthy, SunGoldPower and BLUETTI figures are from this site's "
+             "<a href=\"/12v-lifepo4-charging-guide/\">charging guide</a> (makers' pages, checked November 24, 2026). "
+             "Your battery's own manual overrides every figure here.</p>")
+
+GUIDES["12vlifepo4battery.com"] += [
+    {
+        "slug": "lifepo4-cold-weather-charging",
+        "updated": "2026-12-16",
+        "title": "Can You Charge a LiFePO4 Battery Below Freezing? Cold Limits, BMS Cutoffs and Winter Storage",
+        "desc": "Why a 12V LiFePO4 stops charging at 32°F, what the low-temp BMS cutoff does to solar and your RV converter, the three fixes, and how to store lithium batteries over winter. Heated packs priced live {date}.",
+        "h1": "Charging a LiFePO4 Battery Below Freezing: What Happens and What to Do",
+        "blurb": "Charge, discharge and storage limits by maker, why your solar seems to quit on cold mornings, and how to leave lithium in an RV over winter.",
+        "lede": "No: a LiFePO4 battery <b>should not be charged below about 0°C / 32°F</b>. It can still <b>discharge</b> well below freezing (Battle Born rates its 100Ah pack to -4°F) and can be <b>stored</b> colder still, but charge current into frozen cells plates lithium and permanently costs capacity. That is why most packs carry a <b>low-temperature cutoff</b> in the BMS: on a cold morning the battery simply refuses the charge, and the solar controller or converter looks broken when it isn't. The fixes are a self-heating battery, a heat pad on a thermostat, or a warm place for the battery. The {n} self-heating 12V models we track start at <b>${minppw}/Wh</b>; the cheapest right now is the {cheap_title} at {cheap_price}.",
+        "filter": "heated",
+        "table_heading": "Self-heating 12V LiFePO4 batteries, ranked by $/Wh",
+        "sections": [
+            ("Three temperature limits, not one", [
+                "<p>Owners often hear \"lithium doesn't like the cold\" and assume the battery is useless in winter. It isn't. A LiFePO4 pack has three separate limits, and only one of them bites in an ordinary freeze:</p>",
+                "<table><thead><tr><th>What the battery is doing</th><th>Typical limit</th><th>Battle Born BB10012, as published</th></tr></thead><tbody>"
+                "<tr><td><b>Charging</b></td><td>About 0°C / 32°F and up; most makers' BMS blocks charge below that</td><td>25°F to 135°F on the data sheet; the FAQ says charge is refused below an internal 24°F</td></tr>"
+                "<tr><td><b>Discharging</b></td><td>Well below freezing, with less capacity while cold</td><td>-4°F to 135°F</td></tr>"
+                "<tr><td><b>Storage</b> (disconnected)</td><td>Colder than either</td><td>-10°F to 140°F on the data sheet; -15°F to 140°F in the FAQ</td></tr>"
+                "</tbody></table>",
+                "<p>Note the word <i>internal</i>. The BMS reads the cell temperature, not the air. A battery inside a coach or a battery box lags the outdoor temperature by hours, so a 20°F night does not always mean a 20°F battery, and a sunny 40°F afternoon does not mean the cells have warmed yet.</p>",
+                "<p>The makers we track draw the charge line in slightly different places:</p>",
+                "<table><thead><tr><th>Maker (12V 100Ah class)</th><th>Low-temperature charge behavior, maker's own wording</th></tr></thead><tbody>"
+                "<tr><td><a href=\"/brand/litime/\">LiTime</a></td><td>Charging cut off below 0°C / 32°F; resumes at 5°C / 41°F</td></tr>"
+                "<tr><td><a href=\"/brand/renogy/\">Renogy</a></td><td>Charging prevented below 32°F / 0°C</td></tr>"
+                "<tr><td><a href=\"/brand/eco-worthy/\">Eco-Worthy</a> (low-temp model)</td><td>Charging cut off below -7°C ±5°C (19.4°F ±9°F); resumes above 0°C / 32°F</td></tr>"
+                "<tr><td><a href=\"/brand/sungoldpower/\">SunGoldPower</a></td><td>Self-heating: heater on below 33.8°F / 1°C, charge range -20°C to 45°C with heating</td></tr>"
+                "<tr><td><a href=\"/brand/bluetti/\">BLUETTI</a> (B1210)</td><td>Charging from 0°C / 32°F; self-heating below 0°C with a charger connected</td></tr>"
+                "</tbody></table>",
+                "<p>LiTime's gap between cutoff (32°F) and resume (41°F) matters on a marginal day: a battery that stopped charging at dawn may not start again until the cells reach 41°F, well after the air does.</p>",
+            ]),
+            ("Why your solar or converter seems to stop working", [
+                "<p>This is the question RV and cabin owners ask most each winter, usually as \"my batteries won't charge, is the controller broken?\" When the BMS blocks charging, it opens the charge path inside the battery. What you then see depends on the charger:</p>",
+                "<ul><li><b>Solar charge controller (MPPT):</b> some controllers see the battery voltage vanish or jump and stop, fault, or retry in a loop, so the panel looks dead on a bright morning. Owners on the DIY Solar Forum describe exactly this cycling behavior. Once the cells warm past the resume point, charging restarts on its own.</li>"
+                "<li><b>RV converter on shore power:</b> with the battery refusing charge, the converter keeps running the coach's 12V loads directly, so lights and the furnace fan still work while the battery is not filling. That can make the cutoff invisible until you unplug.</li>"
+                "<li><b>DC-DC charger from the alternator:</b> the same refusal, so a cold morning drive may add little until the battery compartment warms.</li></ul>",
+                "<p>None of this is a fault. If you want to confirm it, a Bluetooth BMS readout shows cell temperature and a charge-disabled flag, which settles it in seconds. If the BMS says charge is allowed and the battery still won't take current, then check the charger's lithium profile in the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a>.</p>",
+                "<p>Not every BMS has the cutoff, and owners do report packs that kept accepting charge well below freezing. A pack without it will take the charge and lose capacity quietly, which is worse than a pack that refuses. Check the listing or manual before winter, not after.</p>",
+            ]),
+            ("Three fixes, cheapest first", [
+                "<table><thead><tr><th>Fix</th><th>How it works</th><th>Best for</th><th>Catch</th></tr></thead><tbody>"
+                "<tr><td><b>Move it or warm the space</b></td><td>Battery lives inside the heated coach, cabin or house, or comes indoors for the season</td><td>RVs used in winter with the furnace running; anyone storing over winter</td><td>Moving batteries means disconnecting and lifting them; an indoor location still needs proper fusing and venting rules for the rig</td></tr>"
+                "<tr><td><b>Heat pad on a thermostat</b></td><td>A 12V silicone pad under or around the battery switches on below a set temperature</td><td>Existing non-heated batteries in a battery box or bay</td><td>The pad draws from the battery or charger, so on a cold, cloudy day it uses energy the battery needed; wire it so it runs from the charge source where you can</td></tr>"
+                "<tr><td><b>Self-heating battery</b></td><td>The BMS diverts incoming charge to internal heaters, then charges once the cells pass a safe temperature</td><td>Solar-charged rigs, sheds, ice houses and cabins that sit below freezing</td><td>Higher $/Wh than a standard pack, and the warm-up delays the first charge of the day; it only heats when a charger is connected</td></tr>"
+                "</tbody></table>",
+                "<p>A self-heating pack is the hands-off answer for a battery that must take solar charge in an unheated space. If the battery only has to <i>run</i> loads in the cold, and charging can wait for shore power or a warm afternoon, a standard pack with a low-temp cutoff is usually enough. The table below ranks the self-heating 12V packs we track by price per watt-hour; the full list, including the non-heated rows, is on the <a href=\"/heated-batteries/\">heated batteries</a> page.</p>",
+                "<p>Bigger banks have the same problem at a larger scale. A 48V rack bank in a garage or shed is covered on our sister site's <a href=\"https://serverrackbatteries.com/rack-battery-winter-heating-guide/\">rack battery winter heating guide</a>.</p>",
+            ]),
+            ("Leaving lithium in an RV over winter", [
+                "<ol><li><b>Charge it first.</b> Battle Born recommends storing fully charged, while the general advice in our <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a> is about 50-80% for long storage, so follow your own manual. The one rule that holds for every pack: do not store it empty, because a drained pack that keeps self-discharging can fall far enough to damage cells or put the BMS to sleep.</li>"
+                "<li><b>Disconnect it.</b> Use the battery disconnect or remove the main positive cable. RV parasitic loads (propane detector, radio memory, the converter's own draw) can empty a lithium pack over a few months. LiFePO4 does not need a trickle charger in storage.</li>"
+                "<li><b>Check the storage limit for your climate.</b> Battle Born advises bringing batteries somewhere warmer if temperatures will drop below -10°F, and warns that the case can crack in extreme cold. In a Minnesota or Canadian winter that means a garage or basement, not the coach.</li>"
+                "<li><b>Warm it before the first charge in spring.</b> A battery pulled from a cold rig should reach above freezing before you charge it, which takes longer than you expect for a 25 lb block. Leave it inside overnight.</li></ol>",
+                _COLD_SRC,
+            ]),
+            ("Using lithium in the cold anyway", [
+                "<p>Plenty of owners run LiFePO4 all winter: ice fishing, winter camping, a cabin on solar. The working rule is <b>discharge cold, charge warm</b>. Run the flasher, heater fan or lights from a cold battery, then charge it when it is warm, or use a pack that warms itself. The <a href=\"/ice-fishing-battery-guide/\">ice fishing guide</a> sizes that day, the <a href=\"/rv-batteries/\">RV batteries</a> page ranks the RV-marketed packs, and the <a href=\"/how-to-choose/\">buying guide</a> lists low-temperature protection among the checks to make before you buy.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("Can you charge a LiFePO4 battery below freezing?",
+             "Not safely without heating. Charging below about 32°F / 0°C plates lithium on the cells and permanently reduces capacity. Most LiFePO4 batteries have a BMS cutoff that blocks charging in the cold, and self-heating models warm the cells first and then charge."),
+            ("Why won't my lithium battery charge when it's cold?",
+             "The battery's low-temperature protection is refusing the charge to protect the cells. It resumes once the cells warm past the maker's resume point (LiTime, for example, cuts off below 32°F and resumes at 41°F). Your charger or solar controller is usually fine."),
+            ("Can I leave my lithium batteries in my RV over the winter?",
+             "Yes, within the maker's storage range: charge them, disconnect them so parasitic loads can't drain them, and check the low limit. Battle Born publishes -10°F on its data sheet and -15°F in its winterizing FAQ, and advises moving batteries somewhere warmer below -10°F."),
+            ("Can a LiFePO4 battery power things below freezing?",
+             "Yes. Discharge limits are much lower than charge limits; Battle Born rates its 100Ah battery to discharge down to -4°F. Expect less capacity while the cells are cold, which comes back as they warm."),
+            ("Is a heated LiFePO4 battery worth it?",
+             "It is worth it when the battery must accept solar or alternator charge in an unheated space below freezing. If the battery stays in a heated coach, comes inside for winter, or only needs to run loads in the cold, a standard pack with a low-temperature cutoff is the cheaper buy."),
+        ],
+        "related": ["heated-batteries", "12v-lifepo4-charging-guide", "ice-fishing-battery-guide"],
     },
 ]
