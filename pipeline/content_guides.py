@@ -1278,7 +1278,7 @@ GUIDES = {
                 "<p>24V is a means to an end: it halves the current (and cable size) of a 12V system at the same wattage, which is why it owns three niches - <b>24V trolling motors</b> (70 lb thrust and up), <b>mid-size inverters</b> (roughly 1,500–3,000W, where 12V currents get unwieldy), and <b>24V vehicle systems</b> (trucks, some RVs and military/commercial platforms). If your motor is a 12V or 36V model, or your inverter is a 48V hybrid, no 24V battery belongs in the cart - our sister trackers cover <a href=\"https://12vlifepo4battery.com/\">12V</a> and <a href=\"https://48vlifepo4battery.com/\">48V</a> instead. If you already own 12V packs, the <a href=\"/series-vs-native-24v/\">series vs native 24V guide</a> covers building 24V from pairs.</p>",
             ]),
             ("Step 2 - size in watt-hours, not amp-hours", [
-                "<p>Watt-hours are what your loads consume: watts × hours. A 24V trolling motor at a 45A cruise draw pulls about 1,150W - a 100Ah pack (2,560Wh) is roughly two hours at that draw, a day at mixed speeds. An RV running lights, fans, a fridge and device charging might use 1,500–2,500Wh a day, which is why the 230Ah class (5,888Wh) exists. For CPAP, verify equipment compatibility and backup power separately using the <a href=\"/24v-battery-for-cpap/\">24V CPAP battery page</a>. LiFePO4 can use 80–100% of its rating (unlike lead-acid's ~50%), so size to your real daily number plus a weather margin, not to double it.</p>",
+                "<p>Watt-hours are what your loads consume: watts × hours. A 24V trolling motor at a 45A cruise draw pulls about 1,150W - a 100Ah pack (2,560Wh) is roughly two hours at that draw, a day at mixed speeds (the <a href=\"/24v-trolling-motor-battery-runtime-calculator/\">trolling motor runtime calculator</a> works it for your motor). An RV running lights, fans, a fridge and device charging might use 1,500–2,500Wh a day, which is why the 230Ah class (5,888Wh) exists. For CPAP, verify equipment compatibility and backup power separately using the <a href=\"/24v-battery-for-cpap/\">24V CPAP battery page</a>. LiFePO4 can use 80–100% of its rating (unlike lead-acid's ~50%), so size to your real daily number plus a weather margin, not to double it.</p>",
                 "<ul><li><b>50–60Ah (1,280–1,536Wh):</b> a morning of trolling, portable power, tight battery boxes.</li><li><b>100Ah (2,560Wh):</b> the default - full-day trolling, weekend RV loads, small solar banks.</li><li><b>230Ah (5,888Wh):</b> multi-day off-grid, trucks and cabins, one-case banks.</li></ul>",
             ]),
             ("Step 3 - the BMS rating is a hard gate, not a feature", [
@@ -2897,7 +2897,7 @@ GUIDES["24vlifepo4battery.com"] += [
                 "<tr><td>500W average</td><td class='num'>~9 hrs</td><td class='num'>~10 hrs</td></tr>"
                 "<tr><td>1,000W average</td><td class='num'>~4 hrs</td><td class='num'>~5 hrs</td></tr>"
                 "</tbody></table>",
-                "<p>For a 24V trolling motor, this class is more than a day on the water; the <a href=\"/trolling-motor-batteries/\">trolling motor page</a> covers the lighter packs most boats use.</p>",
+                "<p>For a 24V trolling motor, this class is more than a day on the water; the <a href=\"/trolling-motor-batteries/\">trolling motor page</a> covers the lighter packs most boats use, and the <a href=\"/24v-trolling-motor-battery-runtime-calculator/\">runtime calculator</a> shows the hours for your motor and pace.</p>",
             ]),
             ("One 200Ah pack or two 100Ah packs?", [
                 "<table><thead><tr><th></th><th>1 × 200Ah-class</th><th>2 × 100Ah in parallel</th></tr></thead><tbody>"
@@ -2920,6 +2920,109 @@ GUIDES["24vlifepo4battery.com"] += [
              "A 24V LiFePO4 charger with about 28.4-29.2V absorption and no equalization. Around 40A (0.2C) refills a 200Ah pack from empty in about 5 hours; check the maker's maximum charge current."),
         ],
         "related": ["24v-230ah-lifepo4-battery", "24v-100ah-lifepo4-battery", "charging-24v-lifepo4-battery"],
+    },
+]
+
+# 24V trolling motor runtime calculator (2026-12-16, growth experiment on a
+# test site; rolls the 12V runtime and 48V bank calculators out to the 24V
+# site). Same 85% usable planning figure as the 12V calculator. Max-draw
+# presets are Minn Kota's published figures (checked 2026-12-16); the
+# throttle presets are labeled planning assumptions, not maker data. The JS
+# block contains no {placeholders}; fmt() leaves it untouched.
+_TM_SRC = ("<p class='note'>Sources, checked December 16, 2026: Minn Kota's "
+           "<a href=\"https://minnkota-help.johnsonoutdoors.com/hc/en-us/articles/44251283735703-Fuse-Size-Current-Draw-and-Power-Cable-Extension-Requirements\">fuse size and current draw table</a> "
+           "(70 lb: 42A, 80 lb: 56A, QUEST 24V: 60A maximum draw at 24V; maximum draw occurs only intermittently and is not a continuous load) and "
+           "<a href=\"https://minnkota-help.johnsonoutdoors.com/hc/en-us/articles/6470890831895\">Trolling Motor Power Considerations</a> "
+           "(110Ah per battery for 6 to 8 hours as a general rule; the battery's continuous discharge rating must cover the motor's maximum draw; "
+           "brushed motors on lithium should stay at speed 8.5 or lower). Other makers publish their own figures; use your motor's manual if it is not a Minn Kota.</p>")
+
+GUIDES["24vlifepo4battery.com"] += [
+    {
+        "slug": "24v-trolling-motor-battery-runtime-calculator",
+        "updated": "2026-12-16",
+        "title": "24V Trolling Motor Battery Runtime Calculator: Hours on the Water per Charge",
+        "desc": "Free 24V trolling motor runtime calculator: pick your motor's thrust or enter measured amps, set how hard you run it and your battery's amp-hours, and get hours on the water plus the Ah you need. Formula shown. Prices refreshed {date}.",
+        "h1": "24V Trolling Motor Battery Runtime Calculator",
+        "blurb": "How long a 24V LiFePO4 battery runs a 70 lb, 80 lb or QUEST trolling motor, and how many amp-hours a full day takes. Formula on the page.",
+        "lede": "<b>Runtime (hours) = battery amp-hours × 0.85 ÷ the motor's average amp draw.</b> The voltage cancels out because a 24V motor runs on a 24V battery, so only amp-hours and amps matter. At full throttle a 70 lb motor can pull up to 42A (Minn Kota's published maximum), so a 24V 100Ah LiFePO4 battery lasts about <b>2 hours</b> flat out; at a slow trolling pace of about 13A the same battery lasts about <b>6.7 hours</b>. The calculator below works it for your motor, and the live table under it ranks the {n} 24V trolling packs we track by price per watt-hour (cheapest stored energy today: <b>${minppw}/Wh</b>).",
+        "filter": "marine",
+        "table_heading": "24V LiFePO4 trolling motor batteries, ranked by $/Wh",
+        "sections": [
+            ("The calculator", [
+                "<form id='tmc' class='calc' action='#' onsubmit='return false'>"
+                "<p><label for='tmc-motor'><b>Your motor</b> (maximum draw at 24V)</label><br>"
+                "<select id='tmc-motor'><option value='42'>70 lb thrust, 24V (up to 42A)</option>"
+                "<option value='56'>80 lb thrust, 24V (up to 56A)</option>"
+                "<option value='60'>Minn Kota QUEST 24V (up to 60A)</option>"
+                "<option value='m'>I measured my own draw in amps</option></select></p>"
+                "<p><label for='tmc-use'><b>How you run it</b> (planning assumption, not a maker figure)</label><br>"
+                "<select id='tmc-use'><option value='0.3'>Slow trolling or Spot-Lock in calm water (about 30% of max)</option>"
+                "<option value='0.5'>Mixed speeds, some wind or current (about 50% of max)</option>"
+                "<option value='1'>Wide open all day (100% of max, worst case)</option></select></p>"
+                "<p id='tmc-mrow' hidden><label for='tmc-amps'><b>Measured average draw</b> (amps)</label><br><input id='tmc-amps' type='number' min='0' step='any' inputmode='decimal' value='15'></p>"
+                "<p><label for='tmc-ah'><b>Battery capacity</b> (amp-hours at 24V)</label><br><input id='tmc-ah' type='number' min='0' step='any' inputmode='decimal' value='100'></p>"
+                "<p><label for='tmc-hrs'><b>Hours you want on the water</b></label><br><input id='tmc-hrs' type='number' min='0' max='24' step='any' inputmode='decimal' value='8'></p>"
+                "</form>"
+                "<div id='tmc-out' class='calc-out' aria-live='polite'><p><b>Result:</b> turn on JavaScript to see live results, or use the formula: hours = Ah × 0.85 ÷ average amps. A 70 lb motor at full throttle (42A) on a 24V 100Ah battery: 100 × 0.85 ÷ 42 = about 2.0 hours.</p></div>",
+                "<style>.calc select,.calc input{width:100%;max-width:440px}.calc p{margin:10px 0}.calc-out{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;background:#fff}.calc-out table{margin:8px 0}</style>",
+                "<script>(function(){var f=document.getElementById('tmc'),out=document.getElementById('tmc-out');if(!f||!out)return;"
+                "function q(id){return document.getElementById(id);}"
+                "function num(id,d){var v=parseFloat(q(id).value);return isFinite(v)&&v>=0?v:d;}"
+                "function hrs(h){return h.toFixed(1)+' hours';}"
+                "var CLS=[[50,'/trolling-motor-batteries/','24V 50Ah'],[60,'/trolling-motor-batteries/','24V 60Ah'],[100,'/24v-100ah-lifepo4-battery/','24V 100Ah'],[200,'/24v-200ah-lifepo4-battery/','24V 200Ah'],[230,'/24v-230ah-lifepo4-battery/','24V 230Ah']];"
+                "function calc(){var m=q('tmc-motor').value,meas=m==='m';q('tmc-mrow').hidden=!meas;q('tmc-use').disabled=meas;"
+                "var max=meas?0:parseFloat(m),amps=meas?num('tmc-amps',0):max*parseFloat(q('tmc-use').value),ah=num('tmc-ah',0),want=Math.min(num('tmc-hrs',0),24);"
+                "if(!(amps>0)){out.innerHTML='<p><b>Result:</b> enter an average draw in amps.</p>';return;}"
+                "var rows='';for(var i=0;i<CLS.length;i++){rows+='<tr><td><a href=\\''+CLS[i][1]+'\\'>'+CLS[i][2]+'</a></td><td class=\\'num\\'>'+hrs(CLS[i][0]*0.85/amps)+'</td></tr>';}"
+                "var need=amps*want/0.85,pick='';for(var j=0;need>0&&j<CLS.length;j++){if(need<=CLS[j][0]){pick='<a href=\\''+CLS[j][1]+'\\'>'+CLS[j][2]+'</a>';break;}}"
+                "if(need>0&&!pick){pick=Math.ceil(need/100)+' × 24V 100Ah batteries in parallel (or a mix of larger packs)';}"
+                "var s='<p><b>Average draw:</b> '+(Math.round(amps*10)/10)+' A. ';"
+                "s+=ah>0?'<b>Runtime on your '+ah+'Ah battery:</b> about <b>'+hrs(ah*0.85/amps)+'</b>. ':'';"
+                "s+=want>0?'<b>Amp-hours needed for '+want+' hour'+(want===1?'':'s')+':</b> '+Math.ceil(need)+' Ah. <b>Smallest pack that covers it:</b> '+pick+'.':'';"
+                "s+='</p><table><thead><tr><th>Battery</th><th>Runtime at '+(Math.round(amps*10)/10)+' A</th></tr></thead><tbody>'+rows+'</tbody></table>';"
+                "if(!meas){s+='<p class=\\'note\\'>Check the battery: its BMS continuous discharge rating must be at least '+max+'A, this motor\\'s maximum draw, or it can cut out at full throttle.</p>';}"
+                "s+='<p class=\\'note\\'>Planning estimate on the method below (85% of rated Ah usable). Wind, current, boat weight and Spot-Lock time change real draw; a clamp meter on the motor lead gives your own number.</p>';"
+                "out.innerHTML=s;}"
+                "q('tmc-motor').addEventListener('change',calc);f.addEventListener('input',calc);f.addEventListener('change',calc);calc();})();</script>",
+            ]),
+            ("The method, stated once", [
+                "<ol><li><b>Usable amp-hours</b> = rated Ah × 0.85. LiFePO4 can be run deep, but planning at 85% leaves a reserve for the BMS low-voltage cutoff, cold water and an ageing pack. It is the same figure this network's <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">12V runtime calculator</a> uses.</li>"
+                "<li><b>Average draw</b> = the motor's maximum draw × how hard you run it, or your own measured amps. The maximum figures are Minn Kota's published ones: 42A for a 70 lb motor, 56A for an 80 lb motor and 60A for the QUEST 24V. Minn Kota notes that maximum draw happens only intermittently and that it cannot state draws below maximum, because wind, current and boat weight change them.</li>"
+                "<li><b>Runtime</b> = usable Ah ÷ average amps. <b>Amp-hours needed</b> = average amps × hours ÷ 0.85.</li></ol>",
+                "<p>The throttle presets (30%, 50%, 100% of maximum) are our planning assumptions, not maker data. A cross-check: Minn Kota's general rule of 110Ah per battery for 6 to 8 hours works out to an average of roughly 14 to 18A over the day, about a third of a 70 lb motor's 42A maximum. That is why the slow-trolling preset sits at 30%. If you fish in wind or hold on Spot-Lock against current, use the 50% line or measure your own draw.</p>",
+            ]),
+            ("Worked examples", [
+                "<table><thead><tr><th>Motor and use</th><th>Average draw</th><th>24V 50Ah</th><th>24V 100Ah</th><th>24V 200Ah</th></tr></thead><tbody>"
+                "<tr><td>70 lb, slow trolling (30%)</td><td class='num'>~12.6A</td><td class='num'>~3.4 hrs</td><td class='num'>~6.7 hrs</td><td class='num'>~13.5 hrs</td></tr>"
+                "<tr><td>70 lb, mixed (50%)</td><td class='num'>~21A</td><td class='num'>~2.0 hrs</td><td class='num'>~4.0 hrs</td><td class='num'>~8.1 hrs</td></tr>"
+                "<tr><td>70 lb, wide open</td><td class='num'>42A</td><td class='num'>~1.0 hr</td><td class='num'>~2.0 hrs</td><td class='num'>~4.0 hrs</td></tr>"
+                "<tr><td>80 lb, slow trolling (30%)</td><td class='num'>~16.8A</td><td class='num'>~2.5 hrs</td><td class='num'>~5.1 hrs</td><td class='num'>~10.1 hrs</td></tr>"
+                "<tr><td>80 lb, mixed (50%)</td><td class='num'>~28A</td><td class='num'>~1.5 hrs</td><td class='num'>~3.0 hrs</td><td class='num'>~6.1 hrs</td></tr>"
+                "<tr><td>80 lb, wide open</td><td class='num'>56A</td><td class='num'>~0.8 hr</td><td class='num'>~1.5 hrs</td><td class='num'>~3.0 hrs</td></tr>"
+                "</tbody></table>",
+                "<p>Each row is the formula above and nothing else. The pattern: for an 8-hour day of slow trolling, a 70 lb motor needs about 119Ah and an 80 lb motor about 159Ah, so a single 24V 100Ah battery is a long morning, not a full day, and the <a href=\"/24v-200ah-lifepo4-battery/\">200Ah class</a> is the one-battery answer for tournament days. Two 24V 100Ah packs in parallel do the same job in lighter lifts.</p>",
+            ]),
+            ("Before you buy for a trolling motor", [
+                "<ul><li><b>Continuous discharge rating.</b> Minn Kota's guidance is that a lithium battery's continuous discharge rating must cover the motor's maximum draw; a BMS that trips at full throttle shows up as a motor that cuts out or a Spot-Lock that wanders. Check each listing's rating against the 42A, 56A or 60A figure for your motor.</li>"
+                "<li><b>Brushed motors on lithium.</b> Minn Kota advises keeping brushed motors at speed 8.5 (85%) or lower on lithium, because LiFePO4 holds a higher voltage than the lead-acid those motors were built around. QUEST motors are built for lithium.</li>"
+                "<li><b>Charging.</b> A 24V bank needs a 24V lithium profile on the charger or a 24V bank output on an onboard charger; the <a href=\"/charging-24v-lifepo4-battery/\">24V charging guide</a> has the voltages.</li>"
+                "<li><b>One 24V pack or two 12V in series.</b> Both work; the <a href=\"/series-vs-native-24v/\">series vs native 24V guide</a> covers matching and balancing.</li></ul>",
+                _TM_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("How long will a 24V 100Ah lithium battery run a trolling motor?",
+             "About 2 hours at a 70 lb motor's 42A maximum draw, and about 6.7 hours at a slow trolling pace of roughly 13A, using 85% of the rated capacity. The formula is Ah × 0.85 ÷ average amps."),
+            ("How many amp-hours do I need for a 24V trolling motor?",
+             "Multiply your average draw in amps by the hours you want on the water and divide by 0.85. For 8 hours of slow trolling with a 70 lb motor (about 12.6A), that is about 119Ah, so a 24V 200Ah-class battery or two 100Ah packs in parallel."),
+            ("How many amps does a 24V trolling motor draw?",
+             "Minn Kota publishes maximum draws of 42A for a 70 lb motor, 56A for an 80 lb motor and 60A for the QUEST 24V. Those maximums occur only intermittently; average draw while trolling is much lower and depends on speed, wind, current and boat weight."),
+            ("Can I use a 24V 50Ah battery for a trolling motor?",
+             "Yes for short trips: on the method above a 50Ah pack runs a 70 lb motor about 3.4 hours at a slow pace or about 1 hour wide open. Check that its continuous discharge rating covers your motor's maximum draw, because small packs are often rated lower."),
+            ("Why does the calculator use 85% of the battery's capacity?",
+             "Planning on 100% leaves nothing for the BMS low-voltage cutoff, cold water or an ageing battery. 85% is the single figure this network uses for every runtime number, so the calculators and guides agree."),
+        ],
+        "related": ["trolling-motor-batteries", "24v-100ah-lifepo4-battery", "24v-200ah-lifepo4-battery"],
     },
 ]
 
