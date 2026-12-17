@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-17T07:50:31Z",
+  "fetched_at": "2026-12-17T12:23:31Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -39,7 +39,7 @@
     {
       "store": "Renogy",
       "enabled": true,
-      "kept": 58
+      "kept": 60
     },
     {
       "store": "SunGoldPower",
@@ -64,23 +64,6 @@
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "variant-ah-x-title-v"
-    },
-    {
-      "brand": "Eco-Worthy",
-      "title": "ECO-WORTHY EnergyTrek 12V 314Ah LiFePO4 Lithium Battery with SOC LEDs and Low-temp Protection",
-      "type": "bare-battery",
-      "wh": 4019,
-      "voltage": 12.8,
-      "ah": 314.0,
-      "price": 476.0,
-      "compare_at": 629.0,
-      "available": true,
-      "price_per_wh": 0.118,
-      "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-lifepo4-lithium-battery-bluetooth-with-soc-leds-and-low-temp-protection",
-      "variant_id": 47134639063289,
-      "source_store": "https://www.eco-worthy.com",
-      "image": null,
-      "wh_method": "v-times-ah"
     },
     {
       "brand": "Eco-Worthy",
@@ -112,6 +95,23 @@
       "price_per_wh": 0.124,
       "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-metal-case-lifepo4-lithium-battery-with-bluetooth-and-low-temp-protection",
       "variant_id": 48539244921081,
+      "source_store": "https://www.eco-worthy.com",
+      "image": null,
+      "wh_method": "v-times-ah"
+    },
+    {
+      "brand": "Eco-Worthy",
+      "title": "ECO-WORTHY EnergyTrek 12V 314Ah LiFePO4 Lithium Battery with SOC LEDs and Low-temp Protection",
+      "type": "bare-battery",
+      "wh": 4019,
+      "voltage": 12.8,
+      "ah": 314.0,
+      "price": 520.0,
+      "compare_at": 629.0,
+      "available": true,
+      "price_per_wh": 0.129,
+      "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-lifepo4-lithium-battery-bluetooth-with-soc-leds-and-low-temp-protection",
+      "variant_id": 47134639063289,
       "source_store": "https://www.eco-worthy.com",
       "image": null,
       "wh_method": "v-times-ah"
@@ -203,6 +203,23 @@
     },
     {
       "brand": "Eco-Worthy",
+      "title": "ECO-WORTHY Cubix100 48V 100Ah Server Rack Battery | Bluetooth & WiFi | 10 Years Warranty | UL9540 | UL1973 | UL9540A | CEC Listed \u2014 1 Pack",
+      "type": "rack-battery",
+      "wh": 5120,
+      "voltage": 51.2,
+      "ah": 100.0,
+      "price": 860.0,
+      "compare_at": 1299.0,
+      "available": true,
+      "price_per_wh": 0.168,
+      "url": "https://www.eco-worthy.com/products/eco-worthy-51-2v-100ah-lifepo4-lithium-battery-5-12kwh-capacity-server-rack-battery",
+      "variant_id": 45599081890041,
+      "source_store": "https://www.eco-worthy.com",
+      "image": null,
+      "wh_method": "v-times-ah"
+    },
+    {
+      "brand": "Eco-Worthy",
       "title": "ECO-WORTHY 12V 100Ah LiFePO4 Lithium Battery with SOC Display",
       "type": "bare-battery",
       "wh": 1280,
@@ -248,23 +265,6 @@
       "price_per_wh": 0.172,
       "url": "https://www.eco-worthy.com/products/eco-worthy-24v-100ah-bluetooth-lithium-battery-with-soc-led-display-built-in-bms-with-low-temperature-protection",
       "variant_id": 46964520419577,
-      "source_store": "https://www.eco-worthy.com",
-      "image": null,
-      "wh_method": "v-times-ah"
-    },
-    {
-      "brand": "Eco-Worthy",
-      "title": "ECO-WORTHY Cubix100 48V 100Ah Server Rack Battery | Bluetooth & WiFi | 10 Years Warranty | UL9540 | UL1973 | UL9540A | CEC Listed \u2014 1 Pack",
-      "type": "rack-battery",
-      "wh": 5120,
-      "voltage": 51.2,
-      "ah": 100.0,
-      "price": 890.0,
-      "compare_at": 1299.0,
-      "available": true,
-      "price_per_wh": 0.174,
-      "url": "https://www.eco-worthy.com/products/eco-worthy-51-2v-100ah-lifepo4-lithium-battery-5-12kwh-capacity-server-rack-battery",
-      "variant_id": 45599081890041,
       "source_store": "https://www.eco-worthy.com",
       "image": null,
       "wh_method": "v-times-ah"
@@ -1189,23 +1189,6 @@
     },
     {
       "brand": "Renogy",
-      "title": "Mini Size 12V 300Ah LiFePO4 Battery w/ Low-Temperature Protection \u2014 1 Pack",
-      "type": "bare-battery",
-      "wh": 3840,
-      "voltage": 12.8,
-      "ah": 300.0,
-      "price": 879.99,
-      "compare_at": 879.99,
-      "available": true,
-      "price_per_wh": 0.229,
-      "url": "https://www.renogy.com/products/core-mini-12-8v-300ah-lithium-iron-phosphate-battery-w-low-temperature-protection",
-      "variant_id": 43178669015155,
-      "source_store": "https://www.renogy.com",
-      "image": null,
-      "wh_method": "v-times-ah"
-    },
-    {
-      "brand": "Renogy",
       "title": "12V 300Ah LiFePO4 Battery w/ Low-Temperature Protection \u2014 \ud83d\udd25300Ah Mini / 1 Pack",
       "type": "bare-battery",
       "wh": 3840,
@@ -1409,6 +1392,23 @@
       "wh_method": "explicit-wh"
     },
     {
+      "brand": "Renogy",
+      "title": "Mini Size 12V 300Ah LiFePO4 Battery w/ Low-Temperature Protection \u2014 \ud83d\udd2514.4kWh (4x3.6kWh)",
+      "type": "bare-battery",
+      "wh": 14400,
+      "voltage": null,
+      "ah": null,
+      "price": 3419.99,
+      "compare_at": 3419.99,
+      "available": true,
+      "price_per_wh": 0.237,
+      "url": "https://www.renogy.com/products/core-mini-12-8v-300ah-lithium-iron-phosphate-battery-w-low-temperature-protection",
+      "variant_id": 43178669080691,
+      "source_store": "https://www.renogy.com",
+      "image": null,
+      "wh_method": "explicit-wh"
+    },
+    {
       "brand": "LiTime",
       "title": "LiTime 36V 100Ah  Lithium Battery for Trolling Motors & Electric Outboard Motors with Bluetooth \u2014 1 Pack 36V 100Ah OBM",
       "type": "bare-battery",
@@ -1478,6 +1478,23 @@
     },
     {
       "brand": "Renogy",
+      "title": "Mini Size 12V 300Ah LiFePO4 Battery w/ Low-Temperature Protection \u2014 7.2kWh (2x3.6kWh)",
+      "type": "bare-battery",
+      "wh": 7200,
+      "voltage": null,
+      "ah": null,
+      "price": 1739.99,
+      "compare_at": 1739.99,
+      "available": true,
+      "price_per_wh": 0.242,
+      "url": "https://www.renogy.com/products/core-mini-12-8v-300ah-lithium-iron-phosphate-battery-w-low-temperature-protection",
+      "variant_id": 43178669047923,
+      "source_store": "https://www.renogy.com",
+      "image": null,
+      "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "Renogy",
       "title": "12V 100Ah Trolling Motor Lithium Iron Phosphate Battery with Bluetooth | Core Series \u2014 4.8 kWh (4x1.2kWh)",
       "type": "bare-battery",
       "wh": 4800,
@@ -1509,6 +1526,23 @@
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "v-times-ah"
+    },
+    {
+      "brand": "Renogy",
+      "title": "Mini Size 12V 300Ah LiFePO4 Battery w/ Low-Temperature Protection \u2014 3.6kWh (1x3.6kWh)",
+      "type": "bare-battery",
+      "wh": 3600,
+      "voltage": null,
+      "ah": null,
+      "price": 879.99,
+      "compare_at": 879.99,
+      "available": true,
+      "price_per_wh": 0.244,
+      "url": "https://www.renogy.com/products/core-mini-12-8v-300ah-lithium-iron-phosphate-battery-w-low-temperature-protection",
+      "variant_id": 43178669015155,
+      "source_store": "https://www.renogy.com",
+      "image": null,
+      "wh_method": "explicit-wh"
     },
     {
       "brand": "LiTime",
