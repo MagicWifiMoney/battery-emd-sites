@@ -77,3 +77,5 @@
 2026-12-17 09:00 CST [Claude] accessibility + font loading: screen reader labels on homepage search and brand filter, size-matched fallback fonts and display font preload (from closed PR #7). No content or link changes.
 
 2026-12-17 10:10 CST [Claude Code] 12V guide: added /starlink-mini-12v-battery/ (why the Mini drops out on 12V with the 15 m cable, three fixes: short heavy cable, 100W USB-C PD, 12-to-24V boost; 12V vs 20V draw; overnight Ah for 100/200/314Ah). Inbound links from /van-life-battery-sizing/ and the three Starlink Mini runtime pages.
+
+2026-12-17 15:20 CST [Claude Code] 12V guide: added /lifepo4-state-of-charge-wrong/ (why LiFePO4 percentages drift, the four causes of a big app-vs-shunt gap, Victron SmartShunt/BMV sync settings with defaults, SOK/Renogy/LiTime app recalibration, which reading to trust, 5 FAQs, dated owner quotes); linked from the voltage chart, charging and series/parallel guides. Source only, the next refresh run builds it.
