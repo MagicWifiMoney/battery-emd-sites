@@ -1028,7 +1028,7 @@ GUIDES = {
                 "<tr><td>Starlink / mobile router</td><td>~40–75W while on</td><td>6–10</td><td>~300–600</td></tr>"
                 "<tr><td>Water pump, USB, standby odds and ends</td><td>mixed</td><td>varies</td><td>~50–100</td></tr>"
                 "</tbody></table>",
-                "<p>Planning ranges, not measurements - your fridge's duty cycle in a hot van and your heater's in a cold one move their rows the most, which is why winter full-timers audit a second, colder version of this table. Two rows deserve emphasis: the fridge is the only load that never sleeps, and the satellite internet row rivals it - a remote-work van's battery is mostly a fridge-and-Starlink battery. The fridge row's own math, by fridge class and ambient temperature, is worked in the <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge runtime guide</a>. Inverter-powered loads (an induction hob, a kettle) draw hard but briefly; count them at their real minutes, not their sticker watts × a guessed hour.</p>",
+                "<p>Planning ranges, not measurements - your fridge's duty cycle in a hot van and your heater's in a cold one move their rows the most, which is why winter full-timers audit a second, colder version of this table. Two rows deserve emphasis: the fridge is the only load that never sleeps, and the satellite internet row rivals it - a remote-work van's battery is mostly a fridge-and-Starlink battery. If a Starlink Mini keeps dropping offline on 12V with its long cable, that is voltage drop, not battery size: the <a href=\"/starlink-mini-12v-battery/\">Starlink Mini on 12V guide</a> covers the three fixes. The fridge row's own math, by fridge class and ambient temperature, is worked in the <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge runtime guide</a>. Inverter-powered loads (an induction hob, a kettle) draw hard but briefly; count them at their real minutes, not their sticker watts × a guessed hour.</p>",
             ]),
             ("Step 2 - the formula, and the class each total lands in", [
                 "<p><b>Amp-hours to buy = daily Wh × days between charges ÷ (12.8V × 0.8)</b>. The 0.8 is deliberate headroom: plan to use about 80% of nameplate so a cloudy day or a long drive-less stretch is an inconvenience, not a dead fridge. If you would rather not do the division by hand, the <a href=\"/battery-runtime-calculator/\">battery runtime calculator</a> takes a load, hours per day and days between charges and names the class. Worked at two days between charges:</p>",
@@ -3732,5 +3732,90 @@ GUIDES["12vlifepo4battery.com"] += [
              "Not usually. New batteries often arrive out of balance and settle over several charges. It points to a bad cell when the cells match after charging but one drops 0.1 to 0.2V below the others after a day of rest, which Victron says rebalancing cannot fix."),
         ],
         "related": ["12v-lifepo4-charging-guide", "lifepo4-battery-wont-charge-bms", "12v-lifepo4-series-parallel-guide"],
+    },
+]
+
+# Starlink Mini on 12V guide (content worker lane B, 2026-12-17). Specs come
+# from Starlink's own spec sheet and help pages; owner figures are dated forum
+# posts listed in _SLM_SRC. Runtime math uses the runtime-matrix method.
+_SLM_SRC = ("<p class='note'>Sources, checked December 17, 2026: Starlink, "
+            "<a href=\"https://starlink.com/public-files/specification_sheet_mini.pdf\" rel=\"nofollow noopener\">Mini specifications</a> (average power 25 to 40W, input rating 12 to 48V 60W, USB PD 100W 20V/5A minimum, 15 m DC cable), "
+            "<a href=\"https://starlink.com/support/article/2ac9f147-2938-d97b-5a39-bd1fc7f6fa10\" rel=\"nofollow noopener\">Mini Kit setup guide</a>, "
+            "<a href=\"https://starlink.com/support/article/7c9fb509-e3c4-c6af-b2f5-ef95e645c046\" rel=\"nofollow noopener\">Mini USB-C cable</a> and "
+            "<a href=\"https://starlink.com/support/article/8a0d11cd-ff87-83a0-5a42-fca892b14cff\" rel=\"nofollow noopener\">Mini Car Adapter</a> help articles. "
+            "Owner reports: Forest River Forums, <a href=\"https://www.forestriverforums.com/threads/just-ordered-the-starlink-mini.385515/page-4\" rel=\"nofollow noopener\">Just ordered the Starlink Mini</a> (August 28 and September 1, 2024); "
+            "iRV2, <a href=\"https://www.irv2.com/threads/starlink-mini-on-12-volt.2072168/\" rel=\"nofollow noopener\">Starlink Mini on 12 volt</a> (thread from October 26, 2024); "
+            "Wander The West, <a href=\"https://www.wanderthewest.com/threads/anyone-move-to-the-starlink-mini-in-your-fwc.781600/\" rel=\"nofollow noopener\">Anyone move to the Starlink Mini in your FWC?</a> (March 23 to 27, 2025); "
+            "MotorhomeFun, <a href=\"https://www.motorhomefun.co.uk/forum/threads/power-supply-for-a-starlink-mini-dish.319398/\" rel=\"nofollow noopener\">Power supply for a Starlink Mini dish</a> (thread from April 4, 2025); "
+            "DIY Solar Power Forum, <a href=\"https://diysolarforum.com/threads/outback-system-question.114921/\" rel=\"nofollow noopener\">Outback system question</a> (October 27, 2025). "
+            "Quotes are as posted. Owner measurements are one person's setup, not a lab test; your Mini's app shows its own draw.</p>")
+
+GUIDES["12vlifepo4battery.com"] += [
+    {
+        "slug": "starlink-mini-12v-battery",
+        "updated": "2026-12-17",
+        "title": "Starlink Mini on a 12V Battery: Why It Drops Out on the Long Cable (and the Fix)",
+        "desc": "Starlink Mini keeps rebooting on 12V? The 15 m cable drops too much voltage at 12V. Three fixes in order (short heavy cable, 100W USB-C PD at 20V, 12-to-24V boost), plus overnight amp-hours for 100, 200 and 314Ah LiFePO4.",
+        "h1": "Starlink Mini on a 12V Battery: Why It Drops Out, and How to Fix It",
+        "blurb": "Why the Mini works on 12V with a short cable but not the 15 m one, the three fixes owners use, what it draws at 12V vs 20V, and how many amp-hours a night costs on a LiFePO4 battery.",
+        "lede": "<b>Short answer: Starlink Mini does run on 12V, but not reliably through the 15 m (49 ft) cable in the box.</b> Starlink rates the Mini for <b>12 to 48V</b> at up to <b>60W</b>, and at 12V that power has to come through as current, so a long thin cable drops the voltage below what the Mini will hold. Starlink's own setup guide says it: <i>\"If you have issues while using a 12 V power supply or battery, reduce the cable length or use a thicker gauge cable.\"</i> The fixes, in order: a short heavy-gauge 12V cable, a 100W USB-C PD source at 20V, or a 12-to-24V boost converter that lets you keep the long cable. On a 12V LiFePO4 the Mini costs about <b>2 to 3Ah an hour</b>, so a 100Ah battery runs it close to two days on its own. One RV owner put the cable problem plainly in August 2024: <i>\"The mini works great on 12V with a shorter cable. So far, I have heard reports that 3m cables work great on 12V. I just know that the 15m cord does not work on 12V.\"</i>",
+        "filter": None,
+        "sections": [
+            ("Why the Mini drops out on 12V and the long cable", [
+                "<p>Power is volts times amps. The Mini's mains power supply feeds it at about 30V; a 12V battery has to deliver the same watts at less than half the voltage, so well over twice the current flows down the cable. Voltage lost in a wire rises with current and with length, and the Mini's 15 m cable is long. At the far end the Mini sees something well under 12V, especially while it starts up or melts snow and pulls toward its 60W rating. When the voltage sags too far it reboots, which owners see as the dish dropping offline over and over.</p>",
+                "<p>The battery matters too. A lead-acid or AGM battery sags into the 11s under other loads, which leaves no room for cable loss. An iRV2 owner listed it as the worst of his options in October 2024: wiring straight to lead-acid means <i>\"if you put any other significant load on lead acid battery the voltage can easily dip into 11.x range which will ultimately cause starlink to shutdown/reset.\"</i> A LiFePO4 battery holds about 13.0 to 13.4V through most of its charge, which is why owners on lithium have far fewer drop-outs. It narrows the problem to the cable. It does not remove it.</p>",
+                "<p>Owner experience splits on this. One iRV2 member wrote that Starlink support told him the Mini would not work on 12V, and he fixed it with a 12-to-24V converter on a short 14AWG lead. On a Wander The West thread in 2025 another owner wrote the opposite: <i>\"With the mini, you can run it from a 12v lithium battery without a converter. You just need to use a larger gauge wire. The factory cable was not meant to run from 12v.\"</i> Both fit the same rule: 12V works when the cable is short and heavy enough.</p>",
+            ]),
+            ("The three fixes, in order", [
+                "<table><thead><tr><th>Fix</th><th>How it works</th><th>Keeps the 15 m cable?</th><th>Trade-off</th></tr></thead><tbody>"
+                "<tr><td><b>1. Short, heavy 12V cable</b></td><td>A 12V plug or direct wiring to a 5.5 x 2.1mm barrel lead of about 3 m or less, in 14AWG or heavier. Less length and more copper means less voltage lost.</td><td>No: the dish has to sit near the battery or a 12V outlet</td><td>Cheapest. The Mini draws more at 12V than at 20V (see below), and you lose placement range</td></tr>"
+                "<tr><td><b>2. 100W USB-C PD at 20V</b></td><td>Starlink's 5 m USB-C cable, or its Car Adapter, from a 100W (20V/5A) USB-C PD source such as a 12V PD charger or a power station's USB-C port.</td><td>No: the USB-C cable is 5 m (16.4 ft)</td><td>Starlink says the source must be 100W, 20V/5A; a 60W port will not do. The cable's 20V end gives headroom for voltage drop</td></tr>"
+                "<tr><td><b>3. 12-to-24V boost converter</b></td><td>A DC-DC converter (owners name the Victron Orion-Tr 12/24) steps battery voltage up to about 24V before the cable, so the current, and the drop, roughly halve.</td><td>Yes</td><td>Costs a converter and about 10% conversion loss. The fix to choose if the dish has to sit away from the rig for a clear sky</td></tr>"
+                "</tbody></table>",
+                "<p>Owners who need the long run go up in voltage. One owner wrote in March 2025: <i>\"I installed a Victron 12v converter ... to boost 12v to 25-30 between the battery and Starlink. 12v alone might power Starlink with a shorter cable.\"</i> Another on the same thread noted that their 2025 Four Wheel Camper came from the factory with a Victron Orion-Tr 12/24-5 behind its Starlink Mini port. A UK motorhome owner runs his at 48V for the same reason: <i>\"I would be wary of running it off a 12V battery if you need to use a long cable.\"</i></p>",
+                "<p>What to avoid: the Mini's AC power supply on an inverter works with the long cable, but an inverter left on all night has its own idle draw. A DIY Solar Forum cabin owner who ran Starlink through the inverter overnight in October 2025 wrote that it <i>\"basically brought the battery down to 30% and then shut off the inverter\"</i>. Starlink lists the Mini for DC input, so on a battery, DC is the better path.</p>",
+            ]),
+            ("What it draws: 12V vs 20V", [
+                "<p>Starlink's spec sheet gives an average of <b>25 to 40W</b>. Owner readings sit at the low end of that. One Forest River owner put a Mini on a bench supply with a 3 m Starlink cable in September 2024 and logged:</p>",
+                "<table><thead><tr><th>Input voltage</th><th>Idle</th><th>During a speed test</th></tr></thead><tbody>"
+                "<tr><td>12.6V</td><td class='num'>18 to 20W</td><td class='num'>30 to 32W</td></tr>"
+                "<tr><td>20V</td><td class='num'>15 to 16W</td><td class='num'>20 to 22W</td></tr>"
+                "<tr><td>30V</td><td colspan='2'>No real change from 20V, per the same owner</td></tr>"
+                "</tbody></table>",
+                "<p>His conclusion was that <i>\"the ideal way to power the Mini is with a 20V USB C PD connection.\"</i> Another member replied that a bench test leaves out the USB-C charger's own loss, so the battery-side saving is smaller than the table suggests. A UK owner reported <i>\"20-30 watts, usually around 20-25 watts\"</i>, which they worked out as <i>\"approximately 2 Ah per hour\"</i>. Use 25W for light use and 40W for heavy use or snow melt, the same planning figures as this site's runtime pages.</p>",
+            ]),
+            ("How much battery overnight: 100Ah, 200Ah and 314Ah", [
+                "<p>Same method as every runtime page here: 12.8V × Ah × 85% usable, less about 10% if a boost converter or USB-C PD charger sits in between, divided by average watts. At 12.8V, 25W is about 2Ah an hour and 40W about 3.1Ah an hour.</p>",
+                "<table><thead><tr><th>Battery</th><th>Direct 12V, 25W</th><th>Direct 12V, 40W</th><th>Through a boost or PD charger, 25W</th><th>Runtime page</th></tr></thead><tbody>"
+                "<tr><td>12V 100Ah (1,280Wh)</td><td class='num'>~44 hrs</td><td class='num'>~27 hrs</td><td class='num'>~39 hrs</td><td><a href=\"/how-long-will-12v-100ah-run-starlink-mini/\">100Ah worked</a></td></tr>"
+                "<tr><td>12V 200Ah (2,560Wh)</td><td class='num'>~87 hrs</td><td class='num'>~54 hrs</td><td class='num'>~78 hrs</td><td><a href=\"/how-long-will-12v-200ah-run-starlink-mini/\">200Ah worked</a></td></tr>"
+                "<tr><td>12V 314Ah (4,019Wh)</td><td class='num'>~137 hrs</td><td class='num'>~85 hrs</td><td class='num'>~123 hrs</td><td><a href=\"/how-long-will-12v-314ah-run-starlink-mini/\">314Ah worked</a></td></tr>"
+                "</tbody></table>",
+                "<p>A 12-hour night at 25W costs about <b>24Ah</b>; running it 24 hours costs about 47Ah at 25W and 75Ah at 40W. That is the Mini alone. In a real rig it shares the battery with a fridge, and a Wander The West owner's rule of thumb from March 2025 is that most campers already use around 45Ah a day before Starlink: <i>\"Add the mini and your typical 75AH AGM in a FWC hasn't got much of a chance. 200AH Lithium is a nice middle of the road power supply.\"</i> Switching the Mini off or to sleep overnight is the biggest single saving; size the rest in the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a> or the <a href=\"/battery-runtime-calculator/\">runtime calculator</a>.</p>",
+            ]),
+            ("Which fix fits your rig", [
+                "<ul>"
+                "<li><b>Dash or roof spot within a few metres of a 12V outlet, LiFePO4 house battery:</b> a short 14AWG 12V cable. Cheapest, and fine on lithium.</li>"
+                "<li><b>You already have a 100W USB-C PD charger or a power station:</b> Starlink's USB-C cable. 20V at the dish, 5 m of reach.</li>"
+                "<li><b>The dish has to go out on a pole or under a clear patch of sky away from the rig:</b> a 12-to-24V boost converter and the 15 m cable, or Starlink's 30 m cable at the higher voltage.</li>"
+                "<li><b>Lead-acid or AGM house battery:</b> fix the battery first. The voltage sag under other loads is what pushes the Mini over the edge, and a <a href=\"/12v-100ah-lifepo4-battery/\">12V 100Ah LiFePO4</a> holds its voltage far better. The <a href=\"/rv-batteries/\">RV battery guide</a> covers the swap.</li>"
+                "</ul>",
+                "<p>Whatever you choose, fuse the new 12V lead close to the battery, and if your rig's battery also goes flat in cold weather, the <a href=\"/lifepo4-cold-weather-charging/\">cold-weather charging guide</a> explains why the BMS stops charging below freezing.</p>",
+                _SLM_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("Can Starlink Mini run directly off a 12V battery?",
+             "Yes. Starlink rates the Mini for 12 to 48V input at 60W. It works reliably on 12V with a short, heavy cable; the 15 m cable in the box often drops too much voltage at 12V, and Starlink's setup guide says to shorten the cable, use a thicker one, or supply a higher voltage."),
+            ("Why does my Starlink Mini keep rebooting on 12V?",
+             "Usually voltage drop. At 12V the Mini pulls more than twice the current it does from its 30V power supply, and over 15 m of cable the voltage at the dish sags below what it will hold, especially during startup or on a lead-acid battery that dips into the 11s."),
+            ("How many amp-hours does Starlink Mini use overnight?",
+             "About 2Ah an hour at 25W, so roughly 24Ah for a 12-hour night, and about 3.1Ah an hour at 40W. A 12V 100Ah LiFePO4 runs it about 44 hours on its own at 25W on this site's method."),
+            ("Do I need a 12V to 24V converter for Starlink Mini?",
+             "Only if you want to keep the long cable. A boost converter roughly halves the current, so the 15 m cable works. If the dish can sit within about 3 m of the battery, a heavy 12V cable or 100W USB-C PD is simpler."),
+            ("What USB-C charger works with Starlink Mini?",
+             "Starlink says its USB-C cable needs a 100W source that supplies 20V at 5A. A 60W or 65W USB-C port is not enough, and the USB-C cable only powers the Mini, not phones."),
+        ],
+        "related": ["how-long-will-12v-100ah-run-starlink-mini", "van-life-battery-sizing", "12v-200ah-lifepo4-battery"],
     },
 ]
