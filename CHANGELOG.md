@@ -75,3 +75,5 @@
 2026-12-17 05:30 CST [Claude Code] 12V guide: added /lifepo4-cell-imbalance/ (why one cell runs ahead and the BMS stops charging at 13.8-14.2V, each maker's published balancing threshold, a step-by-step balance procedure, imbalance vs defective-cell test, 5 FAQs, sourced owner quotes); linked from the wake-BMS, 12V charging and series/parallel guides. Source only, the next refresh run builds it.
 
 2026-12-17 09:00 CST [Claude] accessibility + font loading: screen reader labels on homepage search and brand filter, size-matched fallback fonts and display font preload (from closed PR #7). No content or link changes.
+
+2026-12-17 10:10 CST [Claude Code] 12V guide: added /starlink-mini-12v-battery/ (why the Mini drops out on 12V with the 15 m cable, three fixes: short heavy cable, 100W USB-C PD, 12-to-24V boost; 12V vs 20V draw; overnight Ah for 100/200/314Ah). Inbound links from /van-life-battery-sizing/ and the three Starlink Mini runtime pages.
