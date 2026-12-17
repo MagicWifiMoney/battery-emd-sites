@@ -2806,7 +2806,7 @@ GUIDES["12vlifepo4battery.com"] += [
             ]),
             ("Can you use a lead-acid charger?", [
                 "<p>Sometimes, for a while. A lead-acid charger whose charge voltage lands in the range above, with equalization and desulfation switched off, will charge a LiFePO4 pack, though older units may stop short of full. The problems are the extras: equalization and desulfation pulses push the voltage higher than LiFePO4 wants, and LiTime's guide warns a lead-acid charger should not exceed 14.6V on a 12V pack. If your charger can't turn those modes off, it is the wrong charger.</p>",
-                "<p>There is a second catch. If a pack's BMS has shut it off after a deep discharge, the terminals can read close to 0V, and LiTime notes that many lead-acid chargers see that as a dead battery and refuse to start. Chargers with a lithium \"wake-up\" or 0V function can restart a pack in that state, which is worth having if the battery will sit in storage or run flat on the water.</p>",
+                "<p>There is a second catch. If a pack's BMS has shut it off after a deep discharge, the terminals can read close to 0V, and LiTime notes that many lead-acid chargers see that as a dead battery and refuse to start. Chargers with a lithium \"wake-up\" or 0V function can restart a pack in that state, which is worth having if the battery will sit in storage or run flat on the water. How to wake a pack in that state, step by step, is in the <a href=\"/lifepo4-battery-wont-charge-bms/\">BMS wake-up guide</a>.</p>",
             ]),
             ("Cold-weather charging", [
                 "<p>No charger setting makes it safe to charge LiFePO4 below 0°C / 32°F. Packs with low-temperature protection block charging in the cold and resume once they warm up, and self-heating packs warm themselves from the charger first. If your battery lives in an unheated garage, boat or trailer, that feature matters more than the charger, and the <a href=\"/heated-batteries/\">heated batteries</a> page ranks the packs that have it.</p>",
@@ -3141,7 +3141,7 @@ GUIDES["12vlifepo4battery.com"] += [
                 "<ul><li><b>Solar charge controller (MPPT):</b> some controllers see the battery voltage vanish or jump and stop, fault, or retry in a loop, so the panel looks dead on a bright morning. Owners on the DIY Solar Forum describe exactly this cycling behavior. Once the cells warm past the resume point, charging restarts on its own.</li>"
                 "<li><b>RV converter on shore power:</b> with the battery refusing charge, the converter keeps running the coach's 12V loads directly, so lights and the furnace fan still work while the battery is not filling. That can make the cutoff invisible until you unplug.</li>"
                 "<li><b>DC-DC charger from the alternator:</b> the same refusal, so a cold morning drive may add little until the battery compartment warms.</li></ul>",
-                "<p>None of this is a fault. If you want to confirm it, a Bluetooth BMS readout shows cell temperature and a charge-disabled flag, which settles it in seconds. If the BMS says charge is allowed and the battery still won't take current, then check the charger's lithium profile in the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a>.</p>",
+                "<p>None of this is a fault. If you want to confirm it, a Bluetooth BMS readout shows cell temperature and a charge-disabled flag, which settles it in seconds. If the BMS says charge is allowed and the battery still won't take current, then check the charger's lithium profile in the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a>. If the battery reads near 0V instead, the cold is not the problem: the pack has gone into low-voltage protection, and the <a href=\"/lifepo4-battery-wont-charge-bms/\">BMS wake-up guide</a> covers bringing it back.</p>",
                 "<p>Not every BMS has the cutoff, and owners do report packs that kept accepting charge well below freezing. A pack without it will take the charge and lose capacity quietly, which is worse than a pack that refuses. Check the listing or manual before winter, not after.</p>",
             ]),
             ("Three fixes, cheapest first", [
@@ -3562,5 +3562,91 @@ GUIDES["12vlifepo4battery.com"] += [
              "There is no safe price, only safe signs: one $132 battery passed tests that a $125 one failed. The live table on this page shows today's 100Ah-class prices from maker stores, cheapest at ${minppw}/Wh as of {date}. Treat a price far below that floor from an unknown seller as a warning."),
         ],
         "related": ["cheapest-12v-lifepo4-battery", "how-to-fuse-parallel-lifepo4-batteries", "lifepo4-cold-weather-charging"],
+    },
+]
+
+# Wake-up guide (content worker lane B, 2026-12-17). Every number below is a
+# maker's published figure or a dated owner report in _WAKE_SRC.
+_WAKE_SRC = ("<p class='note'>Sources, checked December 17, 2026: Battle Born Batteries, "
+             "<a href=\"https://battlebornbatteries.com/blogs/articles/low-voltage-disconnect\" rel=\"nofollow noopener\">All About Low-Voltage Disconnect</a> (May 3, 2024); "
+             "Renogy, <a href=\"https://www.renogy.com/learning-center/solar-battery-troubleshoot-maintain/libattery-not-charging\" rel=\"nofollow noopener\">How to troubleshoot a lithium battery that is not charging</a> "
+             "and <a href=\"https://www.renogy.com/blogs/buyers-guide/how-to-wake-up-a-lithium-battery\" rel=\"nofollow noopener\">How to wake up a lithium battery safely</a> (November 26, 2025); "
+             "LiTime, <a href=\"https://www.lithiumion-batteries.com/uploads/files/16860/LiTime12.8V100AhGroup27SmartBattery-UserManual.pdf\" rel=\"nofollow noopener\">12.8V 100Ah Group 27 Smart user manual</a>. "
+             "Owner reports: Forest River Forums, <a href=\"https://www.forestriverforums.com/threads/wattcycle-lifepo4-shows-100-but-no-terminal-voltage.2193277/\" rel=\"nofollow noopener\">Wattcycle LiFePO4 shows 100% but no terminal voltage</a> (April 8 to May 5, 2026); "
+             "Sportsmobile Forum, <a href=\"https://www.sportsmobileforum.com/threads/jumpin-lipo4-house-battery.1448617/\" rel=\"nofollow noopener\">Jumpin LiPO4 house battery</a> (October 1, 2025); "
+             "DIY Solar Power Forum, <a href=\"https://diysolarforum.com/threads/brand-new-litime-230ah-shows-charge-of-0-01-wont-charge.104901/\" rel=\"nofollow noopener\">Brand new LiTime 230Ah shows 0.01, won't charge</a> (May 14 to 19, 2025), "
+             "<a href=\"https://diysolarforum.com/threads/lifepo4-battery-wake-up.104092/\" rel=\"nofollow noopener\">LiFePO4 battery wake-up</a> (April 29, 2025) and "
+             "<a href=\"https://diysolarforum.com/threads/lifepo4-wont-charge.88758/\" rel=\"nofollow noopener\">LiFePO4 won't charge</a> (August 9, 2024); "
+             "iRV2, <a href=\"https://www.irv2.com/threads/how-to-revive-sleeping-lithium-house-batteries-after-deep-discharge.2184871/\" rel=\"nofollow noopener\">How to revive sleeping lithium house batteries</a> (January 30, 2026). "
+             "VW T6 Forum, <a href=\"https://www.t6forum.com/threads/charging-up-a-lifepo4-battery-from-a-state-of-deep-discharge.64108/\" rel=\"nofollow noopener\">Charging up a LiFePO4 battery from deep discharge</a> (January 11, 2026, quoting the Victron Blue Smart IP22 manual). "
+             "Quotes are as posted. This page is general information, not your maker's instructions: follow your battery's manual where it differs.</p>")
+
+GUIDES["12vlifepo4battery.com"] += [
+    {
+        "slug": "lifepo4-battery-wont-charge-bms",
+        "updated": "2026-12-17",
+        "title": "LiFePO4 Battery Won't Charge or Reads 0V? How to Wake It From BMS Protection",
+        "desc": "Why a flat 12V LiFePO4 battery reads 0V and your charger refuses it, how makers say to wake the BMS (with their voltages), the order to try them in, and the signs the battery is really dead.",
+        "h1": "LiFePO4 Battery Won't Charge After Going Flat: How to Wake the BMS",
+        "blurb": "The 0V reading, why smart chargers and alternators ignore a sleeping pack, the makers' wake-up steps in safe order, and when to call it a warranty claim.",
+        "lede": "<b>Short answer: it is usually asleep, not dead.</b> When a 12V LiFePO4 battery runs down to about <b>10V</b>, its BMS disconnects the cells to protect them (Battle Born and Renogy both publish 10V). The terminals can then read <b>0V or close to it</b>, and most smart chargers, RV converters and DC-DC chargers see that as a shorted or missing battery and never start. The fix is to give the BMS a few seconds to minutes of charge voltage from something that does not check first: a charger with a lithium <b>0V or activation</b> mode, a bench power supply, or another 12V battery. Do it soon: Battle Born says to wake a pack <b>within five days</b> of the shutdown. Owners describe the moment the same way. One RV owner wrote in April 2026: <i>\"it was as if someone had stolen the battery\"</i>, and <i>\"it's so low that my chargers don't even recognize that a battery is connected.\"</i>",
+        "filter": None,
+        "sections": [
+            ("Asleep or dead? What the reading means", [
+                "<p>Measure the battery with a multimeter at its own posts, with every wire removed. Then match what you see:</p>",
+                "<table><thead><tr><th>What you see</th><th>Most likely cause</th><th>Where to start</th></tr></thead><tbody>"
+                "<tr><td>0V to a few volts, battery was run flat or sat for weeks</td><td>Low-voltage (undervoltage) protection: the BMS has opened</td><td>Wake it, below</td></tr>"
+                "<tr><td>About 0V on a brand-new battery straight from the box</td><td>Some Bluetooth packs ship switched off and need activating first (LiTime support said this of a 230Ah unit in May 2025)</td><td>Wake it, below</td></tr>"
+                "<tr><td>Voltage looks normal but nothing charges, and it is near freezing</td><td>Low-temperature charge protection, not a flat battery</td><td>Warm it above about 41°F (Renogy's figure); see the <a href=\"/lifepo4-cold-weather-charging/\">cold-weather guide</a></td></tr>"
+                "<tr><td>App says 100%, terminals read 0V</td><td>The BMS tripped on something else (high voltage, current or temperature) and shows a protection flag</td><td>Read the flag in the app; clear the cause first</td></tr>"
+                "<tr><td>Under 10V, wakes, then drops again in minutes</td><td>A weak or unbalanced cell, or a fault</td><td>Warranty claim, see the last section</td></tr>"
+                "</tbody></table>",
+                "<p>A rested 12V LiFePO4 reads about 10.0V at empty and 12.0V at 10% on Renogy's chart, as the <a href=\"/12v-lifepo4-voltage-chart/\">12V voltage chart</a> shows. Anything far below 10V at the posts is the BMS hiding the cells, not the cells themselves.</p>",
+            ]),
+            ("Why your charger, converter or alternator won't start", [
+                "<p>A smart charger tests the battery before it sends current. A pack in protection shows it nothing, so the charger waits forever. One owner on the same Forest River thread put it plainly: <i>\"Many 'smart charges' will not apply 14 volts until it sees the battery voltage so it they will not wake up the BMS. A dumb charger will likely do better.\"</i> A Sportsmobile Forum member explained the van version in October 2025: built-in chargers and alternators <i>\"see the Li battery sub 10volts as a shorted / bad battery since the BMS has gone into protect. They will not charge what they see as a 'dead' battery.\"</i></p>",
+                "<p>That is also why a rig can look completely dead after a tripped shore-power breaker: the inverter faults, the DC-DC charger never engages, and the solar controller has nothing to regulate against. Nothing is broken. The house battery just needs a nudge.</p>",
+            ]),
+            ("How to wake it, in the order makers recommend", [
+                "<ol>"
+                "<li><b>Disconnect everything and wait.</b> Take every load, charger and parallel battery off the pack. LiTime's manual says to leave it 30 minutes, after which many packs recover to above 10V on their own; Battle Born says the same 30 minutes before you measure. In a parallel bank, wake and charge each battery alone.</li>"
+                "<li><b>Use a charger with a lithium activation or 0V mode.</b> This is every maker's first choice. Renogy says to charge with a lithium activation charger until the battery reaches 12.4V, at above 41°F. Victron's Blue Smart IP22 is sold with a fully discharged battery recovery function; several budget lithium chargers advertise the same feature. Stay with it until the voltage climbs, which can take minutes: one forum member needed nearly 3 minutes at 10A from a bench supply before his pack woke and reported its true voltage.</li>"
+                "<li><b>Or a regulated bench power supply.</b> Renogy's wake-up guide sets it near the pack's nominal voltage (about 12 to 13V for a 12V battery) with current limited to 0.1 to 0.5A, then switches to a normal lithium charger once the BMS reconnects.</li>"
+                "<li><b>Or another 12V battery, briefly.</b> Battle Born's own procedure for a pack below 11.5V is to connect it to a car like a jump start and let the car idle for 15 minutes, then charge it alone with a lithium charger. Owners do the same with jumper cables: the DIY Solar Forum owner with a 0.01V battery fresh from the box reported <i>\"Jump started with truck, that did the trick\"</i>, and a van owner had his house bank running on solar after <i>\"less than a minute\"</i> off the starter battery. Renogy calls lithium-to-lithium jumping a last resort, because a full battery dumping into an empty one can push heavy current: keep it short and watch for heat.</li>"
+                "<li><b>Check the app.</b> On a Bluetooth battery, the app may show the protection flag or offer a switch. In May 2026 a Wattcycle owner was told by the maker to press the discharge button in the app, which brought a 314Ah pack back.</li>"
+                "</ol>",
+                "<p>Once it wakes, charge it fully on a proper LiFePO4 profile before you reconnect it to the system. The <a href=\"/lifepo4-battery-charger/\">LiFePO4 charger guide</a> covers the settings, and the <a href=\"/12v-lifepo4-charging-guide/\">12V charging guide</a> lists each maker's voltages.</p>",
+            ]),
+            ("What not to do", [
+                "<ul>"
+                "<li><b>Don't leave it flat.</b> Battle Born warns that a pack left at 0% too long can be damaged and lose its warranty, hence the five-day window. A battery that self-discharged over a winter in storage is the classic case.</li>"
+                "<li><b>Don't use desulfation or equalize modes</b> on a lead-acid charger to force it. A plain lead-acid charger without those modes is what several owners used to wake a pack; take it off once the battery is awake.</li>"
+                "<li><b>Don't charge it below freezing.</b> A wake-up is still a charge. If the battery is cold, warm it first.</li>"
+                "<li><b>Be careful with over-voltage tricks.</b> Some owners and one RV maker's support line have used an 18-20V cordless drill battery for a second to wake a pack (iRV2, January 2026). That is above the 14.6V a 12V LiFePO4 is built to see, so use it only if your battery maker approves it, and never hold it on.</li>"
+                "</ul>",
+            ]),
+            ("When it is really dead", [
+                "<p>Not every pack comes back. In an April 2025 DIY Solar Forum thread, a boat owner woke one of two LiTime 100Ah batteries in a minute on a 13.2V float charger; the other refused every charger he tried, and he took it to the maker. Signs it is time for a warranty claim, per Renogy's guidance and those threads:</p>",
+                "<ul><li>The voltage stays at zero after a proper activation attempt.</li>"
+                "<li>It wakes, then falls back into protection within minutes under a small load.</li>"
+                "<li>The case is swollen, smells, or gets warm at rest. Disconnect it and stop.</li>"
+                "<li>Inside a DIY pack, one cell sits far below the others even after balancing.</li></ul>",
+                "<p>Before you call, write down the rested voltage, what you tried and for how long. Battle Born's procedure ends with a call to tech support if the pack is still under 11.5V after the car-jump step, and makers move faster with numbers in hand. If the same battery keeps going into protection, the bank is too small for the load: the <a href=\"/battery-runtime-calculator/\">runtime calculator</a> sizes it, and the <a href=\"/how-to-fuse-parallel-lifepo4-batteries/\">fusing guide</a> covers adding a second battery safely.</p>",
+                _WAKE_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("Why does my LiFePO4 battery read 0 volts?",
+             "Its BMS has disconnected the cells, usually after the battery ran down to about 10V (Battle Born and Renogy both publish that cutoff). The cells still hold some charge behind the BMS, so the battery is usually asleep, not dead."),
+            ("How do I wake up a LiFePO4 battery in BMS protection?",
+             "Disconnect everything and wait about 30 minutes. Then use a charger with a lithium activation or 0V mode, a current-limited bench supply, or briefly another 12V battery. Battle Born's own method for a 12V pack below 11.5V is to jump it from a car idling for 15 minutes, then charge it alone with a lithium charger."),
+            ("Why won't my smart charger charge my lithium battery?",
+             "A smart charger checks for a battery before sending current, and a pack in low-voltage protection shows it almost nothing, so it never starts. A charger with a 0V or activation function, or a plain charger without that check, will wake it."),
+            ("Can I jump a LiFePO4 battery with my truck?",
+             "Battle Born's published procedure does exactly that for a pack under 11.5V: connect it like a jump start and let the vehicle idle for 15 minutes. Renogy treats lithium-to-lithium jumping as a last resort because of the current a full battery can push, so keep any jump short and watch for heat."),
+            ("How long can a LiFePO4 battery sit in BMS shutdown?",
+             "Battle Born says to wake it within five days, and warns that leaving a battery at 0% too long can damage it and void the warranty. Wake it and recharge it as soon as you find it."),
+        ],
+        "related": ["lifepo4-battery-charger", "lifepo4-cold-weather-charging", "12v-lifepo4-voltage-chart"],
     },
 ]
