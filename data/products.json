@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-17T06:27:55Z",
+  "fetched_at": "2026-12-17T07:50:31Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -7326,23 +7326,6 @@
     },
     {
       "brand": "BLUETTI",
-      "title": "BLUETTI Elite 10 Mini Power Station | 200W 128Wh \u2014 Gray",
-      "type": "station",
-      "wh": 128,
-      "voltage": null,
-      "ah": null,
-      "price": 129.99,
-      "compare_at": 129.99,
-      "available": false,
-      "price_per_wh": 1.016,
-      "url": "https://www.bluettipower.com/products/elite-10-mini-portable-power-station",
-      "variant_id": 47915127439579,
-      "source_store": "https://www.bluettipower.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "BLUETTI",
       "title": "BLUETTI Elite 10 Mini Power Station | 200W 128Wh (Green)",
       "type": "station",
       "wh": 128,
@@ -7561,6 +7544,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
+    },
+    {
+      "brand": "BLUETTI",
+      "title": "BLUETTI Elite 10 Mini Power Station | 200W 128Wh \u2014 Gray",
+      "type": "station",
+      "wh": 128,
+      "voltage": null,
+      "ah": null,
+      "price": 149.0,
+      "compare_at": 149.0,
+      "available": false,
+      "price_per_wh": 1.164,
+      "url": "https://www.bluettipower.com/products/elite-10-mini-portable-power-station",
+      "variant_id": 47915127439579,
+      "source_store": "https://www.bluettipower.com",
+      "image": null,
+      "wh_method": "explicit-wh"
     },
     {
       "brand": "BLUETTI",

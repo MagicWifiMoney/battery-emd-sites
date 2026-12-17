@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiFePO4 Battery Won&#x27;t Charge or Reads 0V? How to Wake It From BMS Protection</title>
+<meta name="description" content="Why a flat 12V LiFePO4 battery reads 0V and your charger refuses it, how makers say to wake the BMS (with their voltages), the order to try them in, and the signs the battery is really dead.">
+<link rel="canonical" href="https://12vlifepo4battery.com/lifepo4-battery-wont-charge-bms/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LiFePO4 Battery Won&#x27;t Charge or Reads 0V? How to Wake It From BMS Protection">
+<meta property="og:description" content="Why a flat 12V LiFePO4 battery reads 0V and your charger refuses it, how makers say to wake the BMS (with their voltages), the order to try them in, and the signs the battery is really dead.">
+<meta property="og:url" content="https://12vlifepo4battery.com/lifepo4-battery-wont-charge-bms/">
+<meta property="og:site_name" content="12V LiFePO4 Battery">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28'%3E%3Crect width='44' height='28' rx='7' fill='%232563eb'/%3E%3Cpath d='M23 5 14 16h6l-2 7 9-11h-6z' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';src:url('/fonts/inter-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/fonts/spacegrotesk-var.woff2') format('woff2');font-weight:300 700;font-display:swap}
+:root{--ink:#111a24;--ink2:#334155;--mut:#5f6c7b;--line:#e3e8ee;--line2:#eef1f5;--acc:#0b6e4f;--accs:#0b6e4f;--accsoft:#e6f4ee;--hero2:#0b2e23;--bg:#f6f7f9;--surf:#fff;--warn:#8a5a00;--warnbg:#fff4d6;--good:#0b6e4f;--bad:#b03a2e;--r:16px;--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);--sh2:0 2px 4px rgba(16,24,40,.05),0 12px 28px -8px rgba(16,24,40,.14);--disp:'Space Grotesk','Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;font:16px/1.65 'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--accsoft);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accs);outline-offset:2px;border-radius:6px}
+header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line)}
+header.site .in{max-width:1160px;margin:0 auto;padding:0 20px;min-height:62px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:-.015em;white-space:nowrap}
+.brand svg{flex:none;display:block}
+.brand b{color:var(--accs)}
+header.site nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+header.site nav::-webkit-scrollbar{display:none}
+header.site nav a{color:var(--ink2);text-decoration:none;font-size:14px;font-weight:550;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
+header.site nav a:hover{background:var(--accsoft);color:var(--accs)}
+header.site nav a:last-child{color:var(--mut)}
+main{max-width:1160px;margin:0 auto;padding:28px 20px 16px}
+h1{font-family:var(--disp);font-size:36px;line-height:1.12;letter-spacing:-.025em;margin:4px 0 12px;font-weight:700;text-wrap:balance}
+h2{color:var(--ink);font-family:var(--disp);font-size:24px;line-height:1.25;letter-spacing:-.018em;margin:48px 0 14px;font-weight:700;text-wrap:balance}
+h3{font-size:16.5px;line-height:1.35;margin:18px 0 6px}
+a{color:var(--accs);text-underline-offset:2px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+b,strong{font-weight:650}
+.lede{font-size:18px;line-height:1.6;color:var(--ink2);max-width:70ch;margin:0 0 6px}
+.lede b{color:var(--ink)}
+.updated{font-size:13.5px;color:var(--mut);margin:14px 0 10px}
+.muted{font-size:13.5px;color:var(--mut);margin:6px 0}
+.phead{position:relative;background:linear-gradient(180deg,var(--accsoft),rgba(255,255,255,0) 92%),var(--surf);border:1px solid var(--line);border-radius:22px;padding:30px 34px 26px;margin:0 0 22px;box-shadow:var(--sh);overflow:hidden}
+.phead::after{content:'';position:absolute;right:-90px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,var(--acc),transparent);opacity:.13;pointer-events:none}
+.crumb{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--accs);text-decoration:none;margin-bottom:6px}
+.crumb::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
+.crumb:hover{text-decoration:underline}
+.phead h1{margin-top:2px;max-width:28ch}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:44px 44px 40px;margin:0 0 22px;color:#fff;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:36px;align-items:center;background:radial-gradient(620px 360px at 100% 0%,var(--acc) 0%,rgba(0,0,0,0) 62%),radial-gradient(420px 260px at 0% 110%,var(--hero2) 0%,rgba(0,0,0,0) 70%),linear-gradient(135deg,#0b1420 0%,#111d2b 55%,var(--hero2) 140%);box-shadow:var(--sh2)}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse at 75% 30%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 75% 30%,#000 0%,transparent 70%);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{color:#fff;font-size:42px;margin:16px 0 14px;max-width:21ch}
+.hero .lede{color:rgba(226,235,244,.86);font-size:17px}
+.hero .lede b{color:#fff}
+.kick{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#e8f0f7;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px}
+.kick i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.25);flex:none;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(61,220,132,.06)}}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:16px 18px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.chip b{display:block;font-family:var(--disp);font-size:25px;line-height:1.15;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+.chip span{font-size:12.5px;color:rgba(226,235,244,.66)}
+.chip:nth-child(2){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24)}
+.disclosure{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:11px 14px 11px 42px;font-size:13px;line-height:1.55;margin:14px 0;color:var(--mut)}
+.disclosure::before{content:'i';position:absolute;left:14px;top:12px;width:18px;height:18px;border-radius:50%;background:var(--accsoft);color:var(--accs);font:700 12px/18px Georgia,serif;text-align:center}
+#stale{display:none;background:var(--warnbg);color:var(--warn);border:1px solid #ecd28f;border-radius:12px;padding:11px 14px;font-size:14px;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surf);box-shadow:var(--sh);position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc)}
+.stat b{display:block;font-family:var(--disp);font-size:22px;line-height:1.2;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--mut)}
+.buybox{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--sh2);margin:18px 0 8px}
+.buybox .stats{margin:0 0 12px}
+.buybox .stat{box-shadow:none;background:var(--bg)}
+.buybox .stat:first-child{background:var(--accsoft);border-color:transparent}
+.buybox .stat:first-child b{font-size:28px;color:var(--accs)}
+.buybox p{margin:8px 0}
+.buybox .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--surf);box-shadow:var(--sh);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:transparent}
+.card h3{align-self:flex-start;margin:0 0 12px;font-family:var(--disp);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accs);background:var(--accsoft);padding:5px 10px;border-radius:999px}
+.card p{margin:4px 0;font-size:14px;color:var(--ink2)}
+.card .pt{font-weight:650;color:var(--ink);font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.2em}
+.card .big{font-family:var(--disp);font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.025em;color:var(--ink);margin:14px 0 2px;font-variant-numeric:tabular-nums}
+.card .big small{font-size:15px;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:6px}
+.card .why{color:var(--mut);font-size:13.5px;flex:1}
+.card .go{margin-top:16px}
+.card .go a.buy{display:flex;width:100%;padding:12px 16px;font-size:14.5px}
+.card:first-child{border:1.5px solid var(--acc);box-shadow:0 0 0 4px var(--accsoft),var(--sh2)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);margin:14px 0;background:var(--surf)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:13px 14px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:middle}
+thead th{background:var(--surf);color:var(--mut);font-size:11.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;cursor:pointer;user-select:none;border-bottom:1px solid var(--line)}
+thead th:hover{color:var(--ink)}
+#t th[aria-sort]{color:var(--accs)}
+#t th[aria-sort=ascending] .sort-button::after{content:' \2191'}
+#t th[aria-sort=descending] .sort-button::after{content:' \2193'}
+tbody tr{transition:background .12s ease}
+tbody tr:hover{background:#f8fafc}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.best td{background:var(--accsoft)}
+tbody tr.best td:first-child{box-shadow:inset 4px 0 0 var(--acc)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td a{color:var(--ink);text-decoration:none;font-weight:600}
+td:first-child a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:46ch;line-height:1.4}
+td a:hover{color:var(--accs);text-decoration:underline}
+td a.buy{background:var(--accsoft);color:var(--accs);box-shadow:none;padding:8px 14px;font-size:13.5px}
+td a.buy:hover{background:var(--accs);color:#fff}
+tr.best td a.buy{background:var(--accs);color:#fff}
+.ppw{display:inline-block;background:var(--accsoft);color:var(--accs);font-weight:700;padding:3px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.best .ppw{background:var(--surf);box-shadow:inset 0 0 0 1px var(--acc)}
+.besttag{display:inline-block;background:var(--accs);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.was{color:var(--mut);text-decoration:line-through;font-size:12.5px;font-weight:400}
+.oos{display:inline-block;color:var(--bad);background:#fdecea;font-size:11px;font-weight:650;padding:1px 7px;border-radius:999px;margin-top:3px}
+a.buy{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--accs);color:#fff;text-decoration:none;padding:9px 16px;border-radius:12px;font-family:var(--disp);font-size:14px;font-weight:650;white-space:nowrap;box-shadow:0 1px 2px rgba(16,24,40,.12),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .12s ease,filter .12s ease,box-shadow .12s}
+a.buy::after{content:'\2197';font-size:.9em;opacity:.85}
+a.buy:hover{filter:brightness(1.08);color:#fff;text-decoration:none;transform:translateY(-1px);box-shadow:0 6px 16px -6px var(--acc)}
+a.buy.alt{background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+a.buy.alt:hover{color:var(--accs);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.buybox a.buy{padding:13px 22px;font-size:15.5px;border-radius:14px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px}
+.controls input,.controls select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--surf);color:var(--ink);box-shadow:var(--sh)}
+.controls input{flex:1;min-width:220px;padding-left:40px;background:var(--surf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235f6c7b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5.5'/%3E%3Cpath d='m11.5 11.5 3 3'/%3E%3C/svg%3E") 14px 50% no-repeat}
+.controls input:focus,.controls select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accsoft)}
+.faq{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:4px 22px 10px;box-shadow:var(--sh)}
+.faq h3{font-family:var(--disp);font-weight:650;font-size:17px;margin:0;padding:18px 0 4px;border-top:1px solid var(--line2)}
+.faq h2{margin:22px 0 4px}
+.faq h2+h3,.faq h3:first-child{border-top:none}
+.faq p{margin:2px 0 14px;max-width:76ch;color:var(--ink2)}
+ul.links{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+ul.links li{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px 44px 16px 18px;background:var(--surf);box-shadow:var(--sh);transition:transform .16s ease,box-shadow .16s ease,border-color .16s}
+ul.links li:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:transparent}
+ul.links a{font-family:var(--disp);font-weight:650;font-size:16px;line-height:1.3;color:var(--ink);text-decoration:none}
+ul.links a::before{content:'';position:absolute;inset:0;border-radius:16px}
+ul.links a::after{content:'\2192';position:absolute;right:18px;top:16px;color:var(--accs);transition:transform .16s}
+ul.links li:hover a::after{transform:translateX(3px)}
+ul.links li:hover a{color:var(--accs)}
+ul.links p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.trendcard{border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh);background:var(--surf);max-width:600px}
+.trendcard svg{max-width:100%;height:auto}
+.trendcard p{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.tdown{color:var(--good);font-weight:700}
+.tup{color:var(--bad);font-weight:700}
+.alertbox{border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:36px 0;background:linear-gradient(135deg,var(--accsoft),var(--surf) 70%);box-shadow:var(--sh);max-width:760px}
+.alertbox h2{margin:0 0 6px;font-size:21px}
+.alertbox p{margin:4px 0;color:var(--ink2)}
+.alertform{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.alertform input[type=email]{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--surf);color:var(--ink)}
+.alertform input[type=email]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accsoft)}
+.alertform button{background:var(--accs);color:#fff;border:0;padding:12px 22px;border-radius:12px;font-family:var(--disp);font-size:15px;font-weight:650;cursor:pointer;box-shadow:var(--sh)}
+.alertform button:hover{filter:brightness(1.08)}
+.alertbox .fine{font-size:12.5px;color:var(--mut);margin-top:10px}
+.alertbox .done{font-weight:600;color:var(--accs)}
+footer{background:#0b1420;color:#9fb1c4;margin-top:64px;font-size:13.5px;border-top:3px solid var(--acc)}
+footer .fin{max-width:1160px;margin:0 auto;padding:40px 20px 34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
+footer h4{font-family:var(--disp);color:#fff;font-size:13px;letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px}
+footer p{margin:0 0 8px;line-height:1.65}
+footer a{color:#d7e5f2}
+footer b{color:#e3ecf5}
+.sisters{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.sisters a{display:inline-flex;align-items:center;gap:8px;border:1px solid #23344a;background:rgba(255,255,255,.03);padding:7px 13px;border-radius:999px;color:#d7e5f2;text-decoration:none;font-weight:600}
+.sisters a:hover{border-color:#3d5a76;color:#fff;background:rgba(255,255,255,.07)}
+.sisters i{width:8px;height:8px;border-radius:50%;flex:none}
+.prose{max-width:72ch;font-size:16.5px;line-height:1.75;color:var(--ink2)}
+.prose h2{margin-top:44px}
+.prose h3{font-family:var(--disp);font-size:18.5px;margin:26px 0 6px;color:var(--ink)}
+.prose p{margin:0 0 16px}
+.prose ul,.prose ol{padding-left:1.3em;margin:0 0 16px}
+.prose li{margin:6px 0}
+.prose li::marker{color:var(--acc)}
+.prose b,.prose strong{color:var(--ink)}
+.prose table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;font-size:14.5px;line-height:1.5;margin:18px 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--surf);box-shadow:var(--sh)}
+.prose table th{position:static;cursor:default;background:var(--bg);color:var(--ink2)}
+.prose table td{border-bottom:1px solid var(--line2)}
+.prose table tbody tr:nth-child(even){background:#fafbfc}
+.prose .note,.note{font-size:13.5px;color:var(--mut);line-height:1.6}
+.prose blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--acc);background:var(--surf);border-radius:0 12px 12px 0}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;gap:24px;padding:34px 28px 28px}
+.hero h1{font-size:36px;max-width:none}
+}
+@media(max-width:760px){
+html{scroll-padding-top:110px}
+body{font-size:15.5px}
+header.site .in{flex-wrap:wrap;gap:0;padding:0 14px;min-height:0}
+.brand{padding:11px 0 6px;font-size:17px}
+header.site nav{flex-basis:100%;margin:0 -14px;padding:0 10px 9px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+header.site nav a{font-size:13.5px;padding:6px 11px;background:var(--bg);margin-right:6px}
+main{padding:18px 14px 10px}
+h1{font-size:28px}
+h2{font-size:21px;margin-top:38px}
+.lede{font-size:16.5px}
+.phead{padding:22px 18px 18px;border-radius:18px}
+.hero{padding:26px 20px 20px;border-radius:20px;gap:20px}
+.hero h1{font-size:29px;margin:14px 0 10px}
+.kick{font-size:11px;padding:5px 11px}
+.hero .lede{font-size:15.5px}
+.chips{gap:8px}
+.chip{padding:12px 14px;border-radius:14px}
+.chip b{font-size:20px}
+.stats{grid-template-columns:1fr 1fr;gap:8px}
+.stat{padding:12px 13px}
+.stat b{font-size:18px}
+.buybox{padding:14px;border-radius:18px}
+.buybox .ctas a.buy{flex:1 1 100%}
+.cards{grid-template-columns:1fr;gap:12px}
+.card .pt{min-height:0}
+.faq{padding:2px 16px 6px}
+.tw{overflow:visible;border:none;box-shadow:none;background:transparent;border-radius:0}
+.tw table,.tw tbody{display:block;width:100%}
+.tw thead{display:none}
+.tw tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;border:1px solid var(--line);border-radius:16px;margin:0 0 12px;padding:14px 16px;background:var(--surf);box-shadow:var(--sh)}
+.tw tr.best{border:1.5px solid var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
+.tw tr.best td,.tw tbody tr.best td:first-child{background:transparent;box-shadow:none}
+.tw td{display:block;border:none;padding:0;text-align:left;white-space:normal;min-width:0}
+.tw td::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin-bottom:1px}
+.tw td:first-child{grid-column:1/-1}
+.tw td:first-child::before{display:none}
+.tw td:first-child a{font-family:var(--disp);font-size:16px;max-width:none}
+.tw td[data-l="$/kWh"]{display:none}
+.tw td.num{font-weight:600}
+.tw td.buy-cell{grid-column:1/-1}
+.tw td.buy-cell::before{display:none}
+.tw td.buy-cell a.buy{display:flex;width:100%;padding:12px}
+.prose{font-size:16px}
+.prose table{display:block;overflow-x:auto;font-size:13.5px}
+footer .fin{padding:32px 16px 28px;gap:22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>:root{--acc:#2563eb;--accs:#1d4ed8;--accsoft:#e3ecfd;--hero2:#12275e}</style>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LiFePO4 Battery Won't Charge After Going Flat: How to Wake the BMS", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "Quiet Coyote"}, "publisher": {"@type": "Organization", "name": "Quiet Coyote"}}</script>
+</head>
+<body>
+<header class="site"><div class="in">
+<a class="brand" href="/"><svg width="40" height="26" viewBox="0 0 44 28" aria-hidden="true"><rect x="1.6" y="4" width="35.5" height="20" rx="5.5" fill="none" stroke="#2563eb" stroke-width="3"/><rect x="39.6" y="10" width="3.4" height="8" rx="1.7" fill="#2563eb"/><path d="M20.6 6.6 13.2 15.4h4.8l-1.8 5.8 7.6-8.8h-4.9z" fill="#2563eb"/></svg><span><b>12V</b>&nbsp;LiFePO4 Battery</span></a>
+<nav><a href="/12v-100ah-lifepo4-battery/">100Ah</a><a href="/12v-200ah-lifepo4-battery/">200Ah</a><a href="/12v-314ah-lifepo4-battery/">314Ah</a><a href="/rv-batteries/">RV</a><a href="/marine-trolling-motor-batteries/">Marine</a><a href="/about/">About &amp; method</a></nav>
+</div></header>
+<main>
+<div class="phead"><a class="crumb" href="/">12V LiFePO4 Battery price tracker</a><h1>LiFePO4 Battery Won&#x27;t Charge After Going Flat: How to Wake the BMS</h1><p class="lede"><b>Short answer: it is usually asleep, not dead.</b> When a 12V LiFePO4 battery runs down to about <b>10V</b>, its BMS disconnects the cells to protect them (Battle Born and Renogy both publish 10V). The terminals can then read <b>0V or close to it</b>, and most smart chargers, RV converters and DC-DC chargers see that as a shorted or missing battery and never start. The fix is to give the BMS a few seconds to minutes of charge voltage from something that does not check first: a charger with a lithium <b>0V or activation</b> mode, a bench power supply, or another 12V battery. Do it soon: Battle Born says to wake a pack <b>within five days</b> of the shutdown. Owners describe the moment the same way. One RV owner wrote in April 2026: <i>"it was as if someone had stolen the battery"</i>, and <i>"it's so low that my chargers don't even recognize that a battery is connected."</i></p></div><div class="disclosure">Prices below come from the manufacturers' own stores and were last refreshed <span id="fetched" data-ts="2026-12-17T07:50:31Z">December 17, 2026</span>. We rank by price per watt-hour ($/Wh) - the fairest way to compare batteries of different sizes. Listings are data, not reviews: we have not hands-on tested these batteries.</div><div id="stale">These prices are more than 72 hours old, so we have hidden the numbers - click through to the maker's store for the current price.</div><p class="updated">Guide last updated December 17, 2026. The advice is reviewed when it changes; the prices and rankings on this page refresh several times a day.</p><div class="prose"><h2>Asleep or dead? What the reading means</h2><p>Measure the battery with a multimeter at its own posts, with every wire removed. Then match what you see:</p><table><thead><tr><th>What you see</th><th>Most likely cause</th><th>Where to start</th></tr></thead><tbody><tr><td>0V to a few volts, battery was run flat or sat for weeks</td><td>Low-voltage (undervoltage) protection: the BMS has opened</td><td>Wake it, below</td></tr><tr><td>About 0V on a brand-new battery straight from the box</td><td>Some Bluetooth packs ship switched off and need activating first (LiTime support said this of a 230Ah unit in May 2025)</td><td>Wake it, below</td></tr><tr><td>Voltage looks normal but nothing charges, and it is near freezing</td><td>Low-temperature charge protection, not a flat battery</td><td>Warm it above about 41°F (Renogy's figure); see the <a href="/lifepo4-cold-weather-charging/">cold-weather guide</a></td></tr><tr><td>App says 100%, terminals read 0V</td><td>The BMS tripped on something else (high voltage, current or temperature) and shows a protection flag</td><td>Read the flag in the app; clear the cause first</td></tr><tr><td>Under 10V, wakes, then drops again in minutes</td><td>A weak or unbalanced cell, or a fault</td><td>Warranty claim, see the last section</td></tr></tbody></table><p>A rested 12V LiFePO4 reads about 10.0V at empty and 12.0V at 10% on Renogy's chart, as the <a href="/12v-lifepo4-voltage-chart/">12V voltage chart</a> shows. Anything far below 10V at the posts is the BMS hiding the cells, not the cells themselves.</p><h2>Why your charger, converter or alternator won&#x27;t start</h2><p>A smart charger tests the battery before it sends current. A pack in protection shows it nothing, so the charger waits forever. One owner on the same Forest River thread put it plainly: <i>"Many 'smart charges' will not apply 14 volts until it sees the battery voltage so it they will not wake up the BMS. A dumb charger will likely do better."</i> A Sportsmobile Forum member explained the van version in October 2025: built-in chargers and alternators <i>"see the Li battery sub 10volts as a shorted / bad battery since the BMS has gone into protect. They will not charge what they see as a 'dead' battery."</i></p><p>That is also why a rig can look completely dead after a tripped shore-power breaker: the inverter faults, the DC-DC charger never engages, and the solar controller has nothing to regulate against. Nothing is broken. The house battery just needs a nudge.</p><h2>How to wake it, in the order makers recommend</h2><ol><li><b>Disconnect everything and wait.</b> Take every load, charger and parallel battery off the pack. LiTime's manual says to leave it 30 minutes, after which many packs recover to above 10V on their own; Battle Born says the same 30 minutes before you measure. In a parallel bank, wake and charge each battery alone.</li><li><b>Use a charger with a lithium activation or 0V mode.</b> This is every maker's first choice. Renogy says to charge with a lithium activation charger until the battery reaches 12.4V, at above 41°F. Victron's Blue Smart IP22 is sold with a fully discharged battery recovery function; several budget lithium chargers advertise the same feature. Stay with it until the voltage climbs, which can take minutes: one forum member needed nearly 3 minutes at 10A from a bench supply before his pack woke and reported its true voltage.</li><li><b>Or a regulated bench power supply.</b> Renogy's wake-up guide sets it near the pack's nominal voltage (about 12 to 13V for a 12V battery) with current limited to 0.1 to 0.5A, then switches to a normal lithium charger once the BMS reconnects.</li><li><b>Or another 12V battery, briefly.</b> Battle Born's own procedure for a pack below 11.5V is to connect it to a car like a jump start and let the car idle for 15 minutes, then charge it alone with a lithium charger. Owners do the same with jumper cables: the DIY Solar Forum owner with a 0.01V battery fresh from the box reported <i>"Jump started with truck, that did the trick"</i>, and a van owner had his house bank running on solar after <i>"less than a minute"</i> off the starter battery. Renogy calls lithium-to-lithium jumping a last resort, because a full battery dumping into an empty one can push heavy current: keep it short and watch for heat.</li><li><b>Check the app.</b> On a Bluetooth battery, the app may show the protection flag or offer a switch. In May 2026 a Wattcycle owner was told by the maker to press the discharge button in the app, which brought a 314Ah pack back.</li></ol><p>Once it wakes, charge it fully on a proper LiFePO4 profile before you reconnect it to the system. The <a href="/lifepo4-battery-charger/">LiFePO4 charger guide</a> covers the settings, and the <a href="/12v-lifepo4-charging-guide/">12V charging guide</a> lists each maker's voltages.</p><h2>What not to do</h2><ul><li><b>Don't leave it flat.</b> Battle Born warns that a pack left at 0% too long can be damaged and lose its warranty, hence the five-day window. A battery that self-discharged over a winter in storage is the classic case.</li><li><b>Don't use desulfation or equalize modes</b> on a lead-acid charger to force it. A plain lead-acid charger without those modes is what several owners used to wake a pack; take it off once the battery is awake.</li><li><b>Don't charge it below freezing.</b> A wake-up is still a charge. If the battery is cold, warm it first.</li><li><b>Be careful with over-voltage tricks.</b> Some owners and one RV maker's support line have used an 18-20V cordless drill battery for a second to wake a pack (iRV2, January 2026). That is above the 14.6V a 12V LiFePO4 is built to see, so use it only if your battery maker approves it, and never hold it on.</li></ul><h2>When it is really dead</h2><p>Not every pack comes back. In an April 2025 DIY Solar Forum thread, a boat owner woke one of two LiTime 100Ah batteries in a minute on a 13.2V float charger; the other refused every charger he tried, and he took it to the maker. Signs it is time for a warranty claim, per Renogy's guidance and those threads:</p><ul><li>The voltage stays at zero after a proper activation attempt.</li><li>It wakes, then falls back into protection within minutes under a small load.</li><li>The case is swollen, smells, or gets warm at rest. Disconnect it and stop.</li><li>Inside a DIY pack, one cell sits far below the others even after balancing.</li></ul><p>Before you call, write down the rested voltage, what you tried and for how long. Battle Born's procedure ends with a call to tech support if the pack is still under 11.5V after the car-jump step, and makers move faster with numbers in hand. If the same battery keeps going into protection, the bank is too small for the load: the <a href="/battery-runtime-calculator/">runtime calculator</a> sizes it, and the <a href="/how-to-fuse-parallel-lifepo4-batteries/">fusing guide</a> covers adding a second battery safely.</p><p class='note'>Sources, checked December 17, 2026: Battle Born Batteries, <a href="https://battlebornbatteries.com/blogs/articles/low-voltage-disconnect" rel="nofollow noopener">All About Low-Voltage Disconnect</a> (May 3, 2024); Renogy, <a href="https://www.renogy.com/learning-center/solar-battery-troubleshoot-maintain/libattery-not-charging" rel="nofollow noopener">How to troubleshoot a lithium battery that is not charging</a> and <a href="https://www.renogy.com/blogs/buyers-guide/how-to-wake-up-a-lithium-battery" rel="nofollow noopener">How to wake up a lithium battery safely</a> (November 26, 2025); LiTime, <a href="https://www.lithiumion-batteries.com/uploads/files/16860/LiTime12.8V100AhGroup27SmartBattery-UserManual.pdf" rel="nofollow noopener">12.8V 100Ah Group 27 Smart user manual</a>. Owner reports: Forest River Forums, <a href="https://www.forestriverforums.com/threads/wattcycle-lifepo4-shows-100-but-no-terminal-voltage.2193277/" rel="nofollow noopener">Wattcycle LiFePO4 shows 100% but no terminal voltage</a> (April 8 to May 5, 2026); Sportsmobile Forum, <a href="https://www.sportsmobileforum.com/threads/jumpin-lipo4-house-battery.1448617/" rel="nofollow noopener">Jumpin LiPO4 house battery</a> (October 1, 2025); DIY Solar Power Forum, <a href="https://diysolarforum.com/threads/brand-new-litime-230ah-shows-charge-of-0-01-wont-charge.104901/" rel="nofollow noopener">Brand new LiTime 230Ah shows 0.01, won't charge</a> (May 14 to 19, 2025), <a href="https://diysolarforum.com/threads/lifepo4-battery-wake-up.104092/" rel="nofollow noopener">LiFePO4 battery wake-up</a> (April 29, 2025) and <a href="https://diysolarforum.com/threads/lifepo4-wont-charge.88758/" rel="nofollow noopener">LiFePO4 won't charge</a> (August 9, 2024); iRV2, <a href="https://www.irv2.com/threads/how-to-revive-sleeping-lithium-house-batteries-after-deep-discharge.2184871/" rel="nofollow noopener">How to revive sleeping lithium house batteries</a> (January 30, 2026). VW T6 Forum, <a href="https://www.t6forum.com/threads/charging-up-a-lifepo4-battery-from-a-state-of-deep-discharge.64108/" rel="nofollow noopener">Charging up a LiFePO4 battery from deep discharge</a> (January 11, 2026, quoting the Victron Blue Smart IP22 manual). Quotes are as posted. This page is general information, not your maker's instructions: follow your battery's manual where it differs.</p></div><h2>Keep comparing</h2><ul class="links"><li><a href="/">All 12V LiFePO4 battery prices</a><p>The full live table, every model ranked by $/Wh.</p></li><li><a href="/lifepo4-battery-charger/">LiFePO4 Battery Chargers: Which One You Need</a><p>The five kinds of charger that can fill a LiFePO4 pack, the settings each must hold, and the amp size to buy.</p></li><li><a href="/lifepo4-cold-weather-charging/">Charging a LiFePO4 Battery Below Freezing: What Happens and What to Do</a><p>Charge, discharge and storage limits by maker, why your solar seems to quit on cold mornings, and how to leave lithium in an RV over winter.</p></li><li><a href="/12v-lifepo4-voltage-chart/">12V LiFePO4 Voltage Chart: What Each Reading Means for State of Charge</a><p>Rested voltage at every 10% of charge from a maker&#x27;s published chart, and why a voltmeter can&#x27;t tell 70% from 30%.</p></li></ul><section class="faq"><h2>Frequently asked questions</h2><h3>Why does my LiFePO4 battery read 0 volts?</h3><p>Its BMS has disconnected the cells, usually after the battery ran down to about 10V (Battle Born and Renogy both publish that cutoff). The cells still hold some charge behind the BMS, so the battery is usually asleep, not dead.</p><h3>How do I wake up a LiFePO4 battery in BMS protection?</h3><p>Disconnect everything and wait about 30 minutes. Then use a charger with a lithium activation or 0V mode, a current-limited bench supply, or briefly another 12V battery. Battle Born's own method for a 12V pack below 11.5V is to jump it from a car idling for 15 minutes, then charge it alone with a lithium charger.</p><h3>Why won&#x27;t my smart charger charge my lithium battery?</h3><p>A smart charger checks for a battery before sending current, and a pack in low-voltage protection shows it almost nothing, so it never starts. A charger with a 0V or activation function, or a plain charger without that check, will wake it.</p><h3>Can I jump a LiFePO4 battery with my truck?</h3><p>Battle Born's published procedure does exactly that for a pack under 11.5V: connect it like a jump start and let the vehicle idle for 15 minutes. Renogy treats lithium-to-lithium jumping as a last resort because of the current a full battery can push, so keep any jump short and watch for heat.</p><h3>How long can a LiFePO4 battery sit in BMS shutdown?</h3><p>Battle Born says to wake it within five days, and warns that leaving a battery at 0% too long can damage it and void the warranty. Wake it and recharge it as soon as you find it.</p></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my LiFePO4 battery read 0 volts?", "acceptedAnswer": {"@type": "Answer", "text": "Its BMS has disconnected the cells, usually after the battery ran down to about 10V (Battle Born and Renogy both publish that cutoff). The cells still hold some charge behind the BMS, so the battery is usually asleep, not dead."}}, {"@type": "Question", "name": "How do I wake up a LiFePO4 battery in BMS protection?", "acceptedAnswer": {"@type": "Answer", "text": "Disconnect everything and wait about 30 minutes. Then use a charger with a lithium activation or 0V mode, a current-limited bench supply, or briefly another 12V battery. Battle Born's own method for a 12V pack below 11.5V is to jump it from a car idling for 15 minutes, then charge it alone with a lithium charger."}}, {"@type": "Question", "name": "Why won't my smart charger charge my lithium battery?", "acceptedAnswer": {"@type": "Answer", "text": "A smart charger checks for a battery before sending current, and a pack in low-voltage protection shows it almost nothing, so it never starts. A charger with a 0V or activation function, or a plain charger without that check, will wake it."}}, {"@type": "Question", "name": "Can I jump a LiFePO4 battery with my truck?", "acceptedAnswer": {"@type": "Answer", "text": "Battle Born's published procedure does exactly that for a pack under 11.5V: connect it like a jump start and let the vehicle idle for 15 minutes. Renogy treats lithium-to-lithium jumping as a last resort because of the current a full battery can push, so keep any jump short and watch for heat."}}, {"@type": "Question", "name": "How long can a LiFePO4 battery sit in BMS shutdown?", "acceptedAnswer": {"@type": "Answer", "text": "Battle Born says to wake it within five days, and warns that leaving a battery at 0% too long can damage it and void the warranty. Wake it and recharge it as soon as you find it."}}]}</script>
+</main>
+<footer><div class="fin">
+<div><h4>12V LiFePO4 Battery</h4>
+<p><b>How prices are gathered:</b> automatically from the manufacturers' own online stores, refreshed several times a day. We compute price per watt-hour from each battery's rated capacity. We never invent ratings or discounts - a struck-through price appears only when the maker's own store lists one. Full method on the <a href="/about/">about page</a>.</p></div>
+<div><h4>Affiliate disclosure</h4>
+<p>Some outbound links on this site are affiliate links. If you buy through them we may earn a commission at no extra cost to you. Prices shown come from the makers' stores, not from affiliate feeds. As an Amazon Associate I earn from qualifying purchases.</p></div>
+<div><h4>Sister trackers</h4><div class="sisters"><a href="https://48vlifepo4battery.com/"><i style="background:#d97706"></i>48V LiFePO4 Battery prices</a><a href="https://24vlifepo4battery.com/"><i style="background:#0d9488"></i>24V LiFePO4 Battery prices</a><a href="https://serverrackbatteries.com/"><i style="background:#7c3aed"></i>Server Rack Batteries prices</a></div></div>
+</div></footer>
+
+<script>
+(function(){
+  var f=document.getElementById('fetched');
+  if(f){var age=(Date.now()-new Date(f.dataset.ts).getTime())/36e5;
+    if(age>72){document.getElementById('stale').style.display='block';
+      document.querySelectorAll('.pricedata').forEach(function(e){e.style.display='none';});
+      document.querySelectorAll('.checkonly').forEach(function(e){e.style.display='';});}}
+  var q=document.getElementById('q'), brand=document.getElementById('brandf');
+  function filt(){var s=(q?q.value:'').toLowerCase(), b=brand?brand.value:'';
+    document.querySelectorAll('tbody tr').forEach(function(r){
+      var ok=(!s||r.textContent.toLowerCase().indexOf(s)>=0)&&(!b||r.dataset.brand===b);
+      r.style.display=ok?'':'none';});}
+  if(q)q.addEventListener('input',filt); if(brand)brand.addEventListener('change',filt);
+  document.querySelectorAll('th[data-k]').forEach(function(th){
+    th.addEventListener('click',function(){
+      var tb=th.closest('table').querySelector('tbody'),k=th.dataset.k,num=th.dataset.n==='1',dir=th.dataset.d==='a'?-1:1;
+      th.dataset.d=dir===1?'a':'d';
+      var rows=[].slice.call(tb.querySelectorAll('tr'));
+      rows.sort(function(a,b){var x=a.children[k].dataset.v||a.children[k].textContent,y=b.children[k].dataset.v||b.children[k].textContent;
+        return (num?parseFloat(x)-parseFloat(y):x.localeCompare(y))*dir;});
+      rows.forEach(function(r){tb.appendChild(r);});});});
+})();
+</script>
+
+</body>
+</html>
