@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-17T01:51:04Z",
+  "fetched_at": "2026-12-17T06:27:55Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -84,6 +84,23 @@
     },
     {
       "brand": "Eco-Worthy",
+      "title": "ECO-WORTHY EnergyRock 12V 392AH Metal Case LiFePO4 Lithium Battery with Bluetooth and Low-Temp Protection",
+      "type": "bare-battery",
+      "wh": 5018,
+      "voltage": 12.8,
+      "ah": 392.0,
+      "price": 612.0,
+      "compare_at": 799.99,
+      "available": true,
+      "price_per_wh": 0.122,
+      "url": "https://www.eco-worthy.com/products/eco-worthy12v-392ah-metal-case-lifepo4-lithium-battery-with-bluetooth-built-in-250a-bms-low-temp-protection-5120wh-max-for-rv-camper-travel-trailer-off-grid",
+      "variant_id": 48538954301689,
+      "source_store": "https://www.eco-worthy.com",
+      "image": null,
+      "wh_method": "v-times-ah"
+    },
+    {
+      "brand": "Eco-Worthy",
       "title": "ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetooth | Safety Switch | Low-Temp Protection \u2014 1 Pack",
       "type": "bare-battery",
       "wh": 4019,
@@ -95,23 +112,6 @@
       "price_per_wh": 0.124,
       "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-metal-case-lifepo4-lithium-battery-with-bluetooth-and-low-temp-protection",
       "variant_id": 48539244921081,
-      "source_store": "https://www.eco-worthy.com",
-      "image": null,
-      "wh_method": "v-times-ah"
-    },
-    {
-      "brand": "Eco-Worthy",
-      "title": "ECO-WORTHY EnergyRock 12V 392AH Metal Case LiFePO4 Lithium Battery with Bluetooth and Low-Temp Protection",
-      "type": "bare-battery",
-      "wh": 5018,
-      "voltage": 12.8,
-      "ah": 392.0,
-      "price": 630.0,
-      "compare_at": 799.99,
-      "available": true,
-      "price_per_wh": 0.126,
-      "url": "https://www.eco-worthy.com/products/eco-worthy12v-392ah-metal-case-lifepo4-lithium-battery-with-bluetooth-built-in-250a-bms-low-temp-protection-5120wh-max-for-rv-camper-travel-trailer-off-grid",
-      "variant_id": 48538954301689,
       "source_store": "https://www.eco-worthy.com",
       "image": null,
       "wh_method": "v-times-ah"
@@ -3831,7 +3831,7 @@
       "ah": null,
       "price": 1899.0,
       "compare_at": 2199.0,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.475,
       "url": "https://ecoflow.com/products/ecoflow-delta-3800-gen4-solar-generator",
       "variant_id": 67651083501641,
