@@ -103,10 +103,12 @@ def cap_label(p):
 CSS = """
 @font-face{font-family:'Inter';src:url('/fonts/inter-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Space Grotesk';src:url('/fonts/spacegrotesk-var.woff2') format('woff2');font-weight:300 700;font-display:swap}
-:root{--ink:#111a24;--ink2:#334155;--mut:#5f6c7b;--line:#e3e8ee;--line2:#eef1f5;--acc:#0b6e4f;--accs:#0b6e4f;--accsoft:#e6f4ee;--hero2:#0b2e23;--bg:#f6f7f9;--surf:#fff;--warn:#8a5a00;--warnbg:#fff4d6;--good:#0b6e4f;--bad:#b03a2e;--r:16px;--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);--sh2:0 2px 4px rgba(16,24,40,.05),0 12px 28px -8px rgba(16,24,40,.14);--disp:'Space Grotesk','Inter',system-ui,sans-serif}
+@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.89%;ascent-override:89.79%;descent-override:22.36%;line-gap-override:0%}
+@font-face{font-family:'Grotesk Fallback';src:local('Arial');size-adjust:110.84%;ascent-override:88.78%;descent-override:26.34%;line-gap-override:0%}
+:root{--ink:#111a24;--ink2:#334155;--mut:#5f6c7b;--line:#e3e8ee;--line2:#eef1f5;--acc:#0b6e4f;--accs:#0b6e4f;--accsoft:#e6f4ee;--hero2:#0b2e23;--bg:#f6f7f9;--surf:#fff;--warn:#8a5a00;--warnbg:#fff4d6;--good:#0b6e4f;--bad:#b03a2e;--r:16px;--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);--sh2:0 2px 4px rgba(16,24,40,.05),0 12px 28px -8px rgba(16,24,40,.14);--disp:'Space Grotesk','Grotesk Fallback',system-ui,sans-serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
-body{margin:0;font:16px/1.65 'Inter',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;font:16px/1.65 'Inter','Inter Fallback',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 ::selection{background:var(--accsoft);color:var(--ink)}
 :focus-visible{outline:2px solid var(--accs);outline-offset:2px;border-radius:6px}
 header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line)}
@@ -503,8 +505,8 @@ def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=Fals
     ctrl = ""
     if show_brand_filter:
         opts = "".join(f'<option value="{esc(b)}">{esc(b)}</option>' for b in brands)
-        ctrl = (f'<div class="controls"><input id="q" type="search" placeholder="Search products, e.g. 100Ah, Bluetooth, golf cart">'
-                f'<select id="brandf"><option value="">All brands</option>{opts}</select></div>')
+        ctrl = (f'<div class="controls"><input id="q" type="search" aria-label="Search products" placeholder="Search products, e.g. 100Ah, Bluetooth, golf cart">'
+                f'<select id="brandf" aria-label="Filter by brand"><option value="">All brands</option>{opts}</select></div>')
     best_url = min(rows, key=ppw)["url"] if rows else None
     trs = []
     for p in rows:
@@ -820,6 +822,7 @@ def page(site, path, title, desc, body, extra_head=""):
 <link rel="canonical" href="https://{site['domain']}{path}">
 {og}{favicon_link(th['acc'])}
 <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/spacegrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}</style>
 <style>{theme_css}</style>
 {verify}
