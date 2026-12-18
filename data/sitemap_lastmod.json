@@ -1,7 +1,7 @@
 {
 "12vlifepo4battery.com": {
 "/": {
-"hash": "8285b64af69437b017524e4dceaf170918a266db",
+"hash": "a46e5394f3ebddce0cbee44aac48ed0af35d08f6",
 "lastmod": "2026-12-18"
 },
 "/100ah-lifepo4-battery/": {
@@ -19,6 +19,10 @@
 "/12v-314ah-lifepo4-battery/": {
 "hash": "b42eeba15e07f9147cffd6be2709003b2894ac72",
 "lastmod": "2026-12-18"
+},
+"/12v-400ah-lifepo4-battery/": {
+"hash": "823099b0492b87122daadd968073d87e3a53a6ea",
+"lastmod": "2026-12-17"
 },
 "/12v-50ah-lifepo4-battery/": {
 "hash": "f4825f9b9585e1676095f6fc5d97bccf3b1bd0dd",
@@ -120,12 +124,16 @@
 "hash": "6765b9c5cae370c87d445b852d07bac9184a8b0d",
 "lastmod": "2026-12-08"
 },
+"/group-24-27-31-lithium-battery/": {
+"hash": "cf9d92f68b1382c9b64f2ff826ceb2b3601e9b79",
+"lastmod": "2026-12-17"
+},
 "/group-size-batteries/": {
 "hash": "03ec188d6d1ba4962d9649322b1a99c8b7726e39",
 "lastmod": "2026-12-18"
 },
 "/guides/": {
-"hash": "7546ae06284193c2bae1fb5e31902c2fc53e49d8",
+"hash": "5d17bf6bf6a76265dbcf7eb5e2a8164fd496afac",
 "lastmod": "2026-12-18"
 },
 "/heated-batteries/": {
@@ -268,6 +276,10 @@
 "hash": "6bcd1d290228e7cf05c156a3ddbd015c907f8bdb",
 "lastmod": "2026-12-17"
 },
+"/lifepo4-storage-voltage/": {
+"hash": "08b83ab0afe6619201247ec5409f87fd05d7553d",
+"lastmod": "2026-12-17"
+},
 "/lifepo4-vs-lead-acid-cost/": {
 "hash": "307cfc231b6d9d35b493d6a6370dcbbc190e212e",
 "lastmod": "2026-12-08"
@@ -317,7 +329,7 @@
 "lastmod": "2026-12-18"
 },
 "/product/eco-worthy-12v-392ah-bluetooth-low-temp/": {
-"hash": "af59f2bde09050b0257bc60190da8afcaf9746ab",
+"hash": "4f645dfec35356b0c928baa279553fa66129cb41",
 "lastmod": "2026-12-18"
 },
 "/product/litime-12v-100ah-7c0791/": {
@@ -505,15 +517,15 @@
 "lastmod": "2026-12-18"
 },
 "/product/litime-12v-460ah-8d/": {
-"hash": "f5093ba8f61910fdf36e6bd9f176dbfac4acd2d7",
+"hash": "8eba65689ee4bb30667dbe5e482c2c31d1efc3f1",
 "lastmod": "2026-12-18"
 },
 "/product/litime-12v-460ah-heated-rv/": {
-"hash": "6270fac4a0f9aff344f6e447254febf92d3d12ae",
+"hash": "5b219740672b7d8d75326699ea39096731fbee09",
 "lastmod": "2026-12-18"
 },
 "/product/litime-12v-460ah-rv-8d/": {
-"hash": "6008bbe64150448249be9f878735816bd8196c28",
+"hash": "d8b10a56966590eda0da441b7df2df96f9d80dea",
 "lastmod": "2026-12-18"
 },
 "/product/litime-12v-50ah-bluetooth-trolling/": {
@@ -553,7 +565,7 @@
 "lastmod": "2026-12-18"
 },
 "/product/redodo-12v-410ah-8d/": {
-"hash": "b57bdd1fc950b748ad58f294cd21ca38838e421a",
+"hash": "56e3e2fc17d77ba266c5a550c3d77f32987d378a",
 "lastmod": "2026-12-18"
 },
 "/product/renogy-12v-100ah-11a8b2/": {
@@ -649,11 +661,11 @@
 "lastmod": "2026-12-18"
 },
 "/product/renogy-12v-400ah-heated/": {
-"hash": "f8fce328516fc4166f8ff920bd06fe31515f80c7",
+"hash": "4166c13bbe62499ac07ecd6040f67a9202f262d6",
 "lastmod": "2026-12-18"
 },
 "/product/renogy-12v-400ah/": {
-"hash": "9273bf8e69075b08074347910aa8295369f3b0a6",
+"hash": "76db0d5eb233ebb94cab76ed158a623c5e58ce4c",
 "lastmod": "2026-12-18"
 },
 "/product/renogy-12v-50ah-d5795c/": {
@@ -735,8 +747,12 @@
 },
 "24vlifepo4battery.com": {
 "/": {
-"hash": "39ac3f367a1cd5fe71a5c3301bd67a7530804602",
+"hash": "02e91f50f01f9b9644436a7354c70540dc216272",
 "lastmod": "2026-12-18"
+},
+"/12v-vs-24v-vs-48v-solar-system/": {
+"hash": "859db4b0b7260f81a0dbff5a65d8ed231e0767ff",
+"lastmod": "2026-12-17"
 },
 "/24v-100ah-lifepo4-battery/": {
 "hash": "4715977869354fe1eae1069f6cc1842cc71e6a05",
@@ -787,8 +803,8 @@
 "lastmod": "2026-12-18"
 },
 "/charging-24v-lifepo4-battery/": {
-"hash": "a1f4a32b7efed0568f91a3f9b7e29a9987ea8142",
-"lastmod": "2026-12-08"
+"hash": "a078649b321cfed2633941b2de49742dfe40a917",
+"lastmod": "2026-12-18"
 },
 "/cheapest-24v-lifepo4-battery/": {
 "hash": "710721fd347d1e5a653823cc9fcb60e7abd56b31",
@@ -807,7 +823,7 @@
 "lastmod": "2026-12-09"
 },
 "/guides/": {
-"hash": "4e57203e0e5420fd120b7f711fe8bab8af1e48e4",
+"hash": "281847140e2b64b17df04d789bc04ba5b153983f",
 "lastmod": "2026-12-18"
 },
 "/heated-batteries/": {
@@ -1085,8 +1101,8 @@
 "lastmod": "2026-12-08"
 },
 "/how-to-charge-48v-lifepo4-battery/": {
-"hash": "383b5960ffff654cb5965261246765c33f64c68f",
-"lastmod": "2026-12-08"
+"hash": "f3c446ec3d03d4402badeeade0dc723ae7a20a19",
+"lastmod": "2026-12-18"
 },
 "/how-to-choose/": {
 "hash": "cbec7f749c82f6950da890bde057b433fc73a2ac",

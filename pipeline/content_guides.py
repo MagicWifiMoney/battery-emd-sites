@@ -357,7 +357,7 @@ GUIDES = {
     {
         "slug": "how-to-charge-48v-lifepo4-battery",
         "updated": "2026-12-08",
-        "title": "How to Charge a 48V LiFePO4 Battery: 58.4V Settings, Closed-Loop, Mistakes",
+        "title": "48V Lithium Battery Charger Settings: How to Charge a 48V LiFePO4 at 58.4V",
         "desc": "The correct charge profile for a 51.2V LiFePO4 pack: 58.4V absorption, no equalization, when closed-loop comms matter, and the charger mistakes that shorten battery life.",
         "h1": "Charging a 48V LiFePO4 Battery: The 58.4V Rule",
         "blurb": "One voltage to remember, three ways to deliver it, and the lead-acid settings to never use.",
@@ -1301,7 +1301,7 @@ GUIDES = {
     {
         "slug": "charging-24v-lifepo4-battery",
         "updated": "2026-12-08",
-        "title": "Charging a 24V LiFePO4 Battery: Voltages, Chargers & Solar Settings",
+        "title": "24V Lithium Battery Charger Guide: Charging a 24V LiFePO4 Battery Correctly",
         "desc": "The charge profile a 25.6V LiFePO4 pack actually wants - 29.2V absorption, no equalization - and which chargers deliver it: dedicated 24V, MPPT solar, DC-DC and onboard marine.",
         "h1": "Charging a 24V LiFePO4 Battery, Correctly",
         "blurb": "29.2V absorption, no equalization, no 12V charger. The settings and charger types that charge a 25.6V pack fully without shortening its life.",
@@ -4098,5 +4098,226 @@ GUIDES["12vlifepo4battery.com"] += [
              "Small, about 10 to 15A of output, because the 7-pin charge circuit is usually fused at 20 to 30A and the charger draws more at its input than it delivers. For more current, run a dedicated heavy cable from the tow vehicle battery to the trailer."),
         ],
         "related": ["12v-lifepo4-charging-guide", "van-life-battery-sizing", "lifepo4-battery-charger"],
+    },
+]
+
+# Content-gap pages (2026-12-17). Picked from Serpstat US volumes pulled via
+# Treg on 2026-12-17 (Semrush was out of API units): "group 24/27/31 lithium
+# battery" 480/mo each (KD 5-16), "12v 400ah lithium battery" 170/mo (KD 5),
+# "lifepo4 float voltage" 90 + "lifepo4 storage voltage" 50 (KD 3-7),
+# "24v vs 12v solar" / "24v vs 48v solar system" (KD 2-4). Research write-up:
+# /mnt/project-files/research-2026-12-17/. Prices only via placeholders.
+_GROUP_SRC = ("<p class='note'>Sources, checked December 17, 2026: BatteryStuff, "
+              "<a href=\"https://batterystuff.com/kb/tools/bci-battery-group-sizes.html\" rel=\"nofollow noopener\">BCI Battery Group Size Chart</a> "
+              "(Group 24: 11.13 × 6.60 × 9.25 in; Group 27: 12.00 × 6.63 × 9.06 in; Group 31: 12.9 × 6.75 × 9.27 in; millimetres converted by us); "
+              "LiTime, <a href=\"https://www.litime.com/blogs/blogs/guide-of-group-31-batteries\" rel=\"nofollow noopener\">Full Guide of Group 31 Batteries</a> "
+              "(December 11, 2026: \"about 13 inches long, 6.8 inches wide, and 8.5 inches high\"). Group sizes and capacities in the table come from each maker's own listing title.</p>")
+
+GUIDES["12vlifepo4battery.com"] += [
+    {
+        "slug": "group-24-27-31-lithium-battery",
+        "updated": "2026-12-17",
+        "title": "Group 24, 27 and 31 Lithium Batteries: Sizes, Capacity and Live Prices",
+        "desc": "Which 12V LiFePO4 battery fits a Group 24, 27 or 31 tray: the BCI case sizes side by side, the amp-hours each case holds, and live $/Wh prices refreshed {date}.",
+        "h1": "Group 24, 27 and 31 Lithium Batteries, Sized and Priced",
+        "blurb": "The three common boat and RV tray sizes side by side, with the lithium packs that name them priced by $/Wh.",
+        "lede": "A Group 24, 27 or 31 lithium battery is a 12V LiFePO4 pack built to drop into the battery tray of that BCI size. The three cases share a width of about 6.6-6.75 inches and differ mainly in length: <b>about 11.1 in for Group 24, 12.0 in for Group 27 and 12.9 in for Group 31</b>. Lithium packs this size usually hold 100Ah in a Group 24 or 27 case, and some makers now fit 200Ah into a Group 31. Today the table holds <b>{n} listings that name one of these group sizes, from ${minppw}/Wh</b>; the cheapest stored energy is the {cheap_title} at {cheap_price}.",
+        "filter": "group24_31",
+        "table_heading": "12V LiFePO4 batteries whose listing names Group 24, 27 or 31, ranked by $/Wh",
+        "sections": [
+            ("The three case sizes, side by side", [
+                "<table><thead><tr><th>BCI group</th><th>Length × width × height (in)</th><th>Approx. mm</th><th>Typical lithium capacity in our catalog</th></tr></thead><tbody>"
+                "<tr><td>Group 24</td><td class='num'>11.13 × 6.60 × 9.25</td><td class='num'>283 × 168 × 235</td><td>100Ah</td></tr>"
+                "<tr><td>Group 27</td><td class='num'>12.00 × 6.63 × 9.06</td><td class='num'>305 × 168 × 230</td><td>100Ah</td></tr>"
+                "<tr><td>Group 31</td><td class='num'>12.9 × 6.75 × 9.27</td><td class='num'>328 × 171 × 235</td><td>100-200Ah</td></tr>"
+                "</tbody></table>",
+                "<p>These are the BCI reference sizes. A lithium pack sold as \"Group 31\" will be close to them but rarely identical: LiTime's own Group 31 guide gives about 13 × 6.8 × 8.5 inches, a little longer and shorter than the BCI figure. So the group size tells you which tray to look at, and the maker's spec sheet tells you whether it actually fits. Measure the tray and the hold-down strap, and check the terminal positions, before you order.</p>",
+            ]),
+            ("What the bigger case buys you", [
+                "<p>With lead-acid, a bigger group size meant more capacity. With LiFePO4 the cells are dense enough that the same 100Ah fits in a Group 24 or a Group 27, so the bigger case is often just a fit for an existing tray. The exception is Group 31, where some makers use the extra length for double the energy: LiTime sells a 12V 200Ah pack in a Group 31 case under its \"Xtra Mini\" line, which stores 2,560Wh where a Group 24 100Ah pack stores 1,280Wh.</p>",
+                "<p>That makes the $/Wh column the honest comparison. A Group 31 200Ah pack only needs to cost less than twice a Group 24 100Ah pack to be the better buy per watt-hour, and it saves a second battery, a second set of cables and a fuse. If you have room for a Group 31 tray, price it against two smaller packs on the <a href=\"/12v-200ah-lifepo4-battery/\">12V 200Ah page</a> and the <a href=\"/12v-100ah-lifepo4-battery/\">12V 100Ah page</a> on the same day.</p>",
+            ]),
+            ("Deep cycle or starting battery?", [
+                "<p>Most lithium packs sold in these sizes are deep-cycle house or trolling batteries, not engine starters. A pack is rated to crank an engine only when its maker says so, usually with a cold cranking amps (CCA) figure and a \"dual purpose\" or \"starting\" label in the listing, like LiTime's 900 CCA Group 24 dual-purpose pack. If the listing gives no CCA rating, plan on a separate starting battery.</p>",
+                "<p>For a boat, the <a href=\"/marine-trolling-motor-batteries/\">marine and trolling motor table</a> lists packs sold for that job, and the <a href=\"/rv-batteries/\">RV battery table</a> does the same for campers. Every listing that names any group size, including 8D, is on the <a href=\"/group-size-batteries/\">group size batteries page</a>.</p>",
+                _GROUP_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("What size is a Group 31 lithium battery?",
+             "The BCI reference size for Group 31 is 12.9 × 6.75 × 9.27 inches (about 328 × 171 × 235mm). Lithium packs sold as Group 31 are close to that but vary by maker, so check the spec sheet against your tray."),
+            ("Is a Group 31 lithium battery better than a Group 27?",
+             "Only if it holds more energy for the money. Many Group 27 and Group 31 lithium packs both hold 100Ah, and some Group 31 packs hold 200Ah. Compare the watt-hours and the $/Wh, not the group number."),
+            ("Can I replace a Group 24 lead-acid battery with lithium?",
+             "Yes, if the lithium pack fits the tray and your charger has a LiFePO4 setting (about 14.2-14.6V absorption, no equalization). A 100Ah LiFePO4 pack in a Group 24 case gives roughly twice the usable energy of a 100Ah lead-acid battery."),
+            ("Can a Group 24 lithium battery start an engine?",
+             "Only if the maker rates it for starting, usually with a CCA figure and a dual-purpose label. Most Group 24 lithium packs are deep-cycle only."),
+        ],
+        "related": ["12v-100ah-lifepo4-battery", "12v-200ah-lifepo4-battery", "marine-trolling-motor-batteries"],
+    },
+    {
+        "slug": "12v-400ah-lifepo4-battery",
+        "updated": "2026-12-17",
+        "title": "12V 400Ah LiFePO4 Battery Prices: The 5kWh Class Ranked by $/Wh",
+        "desc": "Every 12V 400Ah-class LiFePO4 battery (about 380-470Ah) in the makers' own stores, ranked live by price per watt-hour, with runtimes and the one-pack vs two-pack math. Refreshed {date}.",
+        "h1": "12V 400Ah LiFePO4 Batteries, Priced per Watt-Hour",
+        "blurb": "About 5kWh in one 12V case: the 390-460Ah packs side by side, priced honestly by the watt-hour.",
+        "lede": "A 12V 400Ah LiFePO4 battery stores <b>5,120Wh</b> (12.8V × 400Ah). Few makers sell exactly 400Ah, so this page covers the class from about 380Ah to 470Ah, where a 460Ah pack stores 5,888Wh and a 392Ah pack about 5,018Wh. Today it holds <b>{n} listings from ${minppw}/Wh</b>; the cheapest stored energy is the {cheap_title} at {cheap_price}.",
+        "filter": "ah380_470",
+        "table_heading": "12V 400Ah-class LiFePO4 batteries (380-470Ah), ranked by $/Wh",
+        "sections": [
+            ("Compare the watt-hours, not the label", [
+                "<p>The amp-hour figures in this class are spread out, so the Wh column does the comparing. A 460Ah pack holds about 17% more energy than a 392Ah pack, so it can cost up to 17% more and still tie on value. The table is sorted by $/Wh for exactly that reason.</p>",
+                "<p>Check the case too. Packs this size are often sold in the long Group 8D format for truck, RV and off-grid battery boxes, and a few makers sell a compact \"mini\" case at a higher price per watt-hour. Measure the space before you order.</p>",
+            ]),
+            ("What 5kWh runs on a 12V system", [
+                "<p>On this site's planning method (12.8V × Ah × 85% usable, divided by average watts), a 400Ah pack delivers about 4,350Wh to a DC load and a 460Ah pack about 5,000Wh. Through an inverter, take off about another 15%.</p>",
+                "<table><thead><tr><th>Average DC load</th><th>12V 400Ah</th><th>12V 460Ah</th></tr></thead><tbody>"
+                "<tr><td>100W average</td><td class='num'>~43 hrs</td><td class='num'>~50 hrs</td></tr>"
+                "<tr><td>250W average</td><td class='num'>~17 hrs</td><td class='num'>~20 hrs</td></tr>"
+                "<tr><td>500W average</td><td class='num'>~9 hrs</td><td class='num'>~10 hrs</td></tr>"
+                "<tr><td>1,000W average</td><td class='num'>~4 hrs</td><td class='num'>~5 hrs</td></tr>"
+                "</tbody></table>",
+                "<p>For your own appliance list, the <a href=\"/battery-runtime-calculator/\">battery runtime calculator</a> does the same math for any load.</p>",
+            ]),
+            ("One 400Ah pack, or two 200Ah packs?", [
+                "<table><thead><tr><th></th><th>1 × 400Ah-class</th><th>2 × 200Ah in parallel</th></tr></thead><tbody>"
+                "<tr><td>Energy</td><td>about 5,000-5,900Wh</td><td>5,120Wh</td></tr>"
+                "<tr><td>Wiring</td><td>One pack, one cable pair, one fuse</td><td>Two packs, matched cables or a busbar, a fuse each</td></tr>"
+                "<tr><td>Handling</td><td>One heavy lift</td><td>Two lighter lifts</td></tr>"
+                "<tr><td>If one pack fails</td><td>The bank is down</td><td>Half the capacity remains</td></tr>"
+                "</tbody></table>",
+                "<p>The single pack wins on simplicity, the pair on redundancy and handling. Price decides the rest, so compare this table with the <a href=\"/12v-200ah-lifepo4-battery/\">12V 200Ah table</a> on the same day, and see the <a href=\"/how-to-fuse-parallel-lifepo4-batteries/\">parallel fusing guide</a> if you go with two.</p>",
+            ]),
+            ("Is 12V still the right voltage at this size?", [
+                "<p>At 5kWh, a 12V bank can feed a large inverter, but the current gets big: 2,000W at 12.8V is about 156A before inverter losses, and 3,000W is about 234A. That means short, heavy cables and a large fuse. If the bank is for a cabin or a home backup rather than a vehicle, the same energy at 48V runs at a quarter of the current; <a href=\"https://48vlifepo4battery.com/48v-vs-12v-for-solar/\">48V vs 12V for solar</a> works through that choice.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("How many kWh is a 12V 400Ah LiFePO4 battery?",
+             "5.12kWh nominal (12.8V × 400Ah). A 460Ah pack is 5.89kWh and a 392Ah pack about 5.02kWh, so go by the Wh column rather than the Ah label."),
+            ("How much does a 12V 400Ah lithium battery cost?",
+             "The cheapest stored energy in this class in the maker stores we track is the {cheap_title} at {cheap_price} (${cheap_ppw}/Wh), as of {date}. The table above refreshes several times a day."),
+            ("What size inverter can a 12V 400Ah battery run?",
+             "It depends on the pack's maximum continuous discharge current, which is on the maker's spec sheet. As a guide, 2,000W draws about 156A at 12.8V before inverter losses, so check the BMS rating before you buy the inverter."),
+            ("How long does a 12V 400Ah battery take to charge?",
+             "About 5 hours from empty at 80A (0.2C), or about 10 hours at 40A. Check the maker's maximum charge current; solar and alternator charging usually run slower."),
+        ],
+        "related": ["12v-314ah-lifepo4-battery", "12v-200ah-lifepo4-battery", "battery-runtime-calculator"],
+    },
+]
+
+_STORE_SRC = ("<p class='note'>Sources, checked December 17, 2026: Battle Born Batteries, "
+              "<a href=\"https://battlebornbatteries.com/blogs/articles/faq-how-to-winterize-your-batteries\" rel=\"nofollow noopener\">How to Winterize and Store LiFePO4 Batteries</a> "
+              "(store fully charged above freezing; 2-3% a month self-discharge; no trickle charge needed; disconnect loads; storage range -15°F to 140°F); "
+              "Victron Energy, <a href=\"https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/operation.html\" rel=\"nofollow noopener\">Lithium Battery Smart manual, Operation</a> "
+              "(absorption 14.2V, float 13.5V for 12.8V; 27V/54V float for 24V/48V; storage mode not needed, set it to the float value if a charger has one; leave batteries almost full when unattended); "
+              "Renogy, <a href=\"https://renogy.com/blog/how-to-store-lithium-batteries-other-battery-maintenance-tips\" rel=\"nofollow noopener\">How to Store Lithium Batteries Safely</a> "
+              "(March 22, 2026: 40-60% state of charge, recharge about every three months, 50-86°F for long-term storage; the page also gives 60-80% in one section). "
+              "Your battery's own manual governs.</p>")
+
+GUIDES["12vlifepo4battery.com"] += [
+    {
+        "slug": "lifepo4-storage-voltage",
+        "updated": "2026-12-17",
+        "title": "LiFePO4 Storage Voltage and Float Voltage: What the Makers Say",
+        "desc": "How full to leave a LiFePO4 battery in storage, whether to float it and at what voltage, and why the makers disagree: Battle Born, Victron and Renogy guidance side by side.",
+        "h1": "LiFePO4 Storage and Float Voltage: What the Makers Actually Say",
+        "blurb": "Full, half or on a charger? Battle Born, Victron and Renogy storage advice side by side, with the one mistake all three warn about.",
+        "lede": "There is no single LiFePO4 storage voltage, because the makers disagree on how full to leave the battery. <b>Battle Born says store it fully charged</b>, <b>Victron says leave it almost full and, if you float it, hold 13.5V</b> on a 12V pack, and <b>Renogy says about 40-60%</b>. All three agree on the part that actually ruins batteries: never store one empty, and never leave a load connected. This page puts their advice side by side so you can pick the method that fits how long you'll be away.",
+        "filter": None,
+        "sections": [
+            ("The makers' advice, side by side", [
+                "<table><thead><tr><th>Maker</th><th>How full to store</th><th>Float or maintenance charge</th><th>Storage temperature</th></tr></thead><tbody>"
+                "<tr><td>Battle Born</td><td>Fully charged</td><td>Not needed (\"do not require a trickle charge\")</td><td>-15°F to 140°F; move indoors below -10°F</td></tr>"
+                "<tr><td>Victron</td><td>Almost full</td><td>Optional; float 13.5V (12V), 27V (24V), 54V (48V)</td><td>Not stated for storage</td></tr>"
+                "<tr><td>Renogy</td><td>About 40-60%</td><td>Recharge about every three months</td><td>50-86°F for long-term storage</td></tr>"
+                "</tbody></table>",
+                "<p>The disagreement is about cell ageing, which is slow either way. LiFePO4 ages a little faster when it sits full and warm, which is why some makers suggest a middle charge for long storage. Battle Born and Victron favour full because a full battery has the most margin against self-discharge and small parasitic loads. For a pack stored a season in a cool garage, either approach is fine; the method you'll actually follow is the right one.</p>",
+            ]),
+            ("The mistake every maker warns about: storing it empty", [
+                "<p>A LiFePO4 battery loses little on its own: Battle Born gives 2-3% a month, which is only about 15-17% over six months. Loads are what drain stored batteries. A small always-on draw, like a propane detector, a stereo memory or a battery monitor, can empty a pack far faster than self-discharge.</p>",
+                "<table><thead><tr><th>Constant draw (example)</th><th>Ah per month</th><th>Time to drain a full 100Ah pack</th></tr></thead><tbody>"
+                "<tr><td>10mA</td><td class='num'>~7Ah</td><td class='num'>more than a year</td></tr>"
+                "<tr><td>50mA</td><td class='num'>~36Ah</td><td class='num'>under 3 months</td></tr>"
+                "<tr><td>200mA</td><td class='num'>~144Ah</td><td class='num'>about 3 weeks</td></tr>"
+                "</tbody></table>",
+                "<p>Once the BMS cuts off, the pack can look dead to a charger; the <a href=\"/lifepo4-battery-wont-charge-bms/\">battery won't charge guide</a> covers waking it. Battle Born recommends switching off every system load, detectors included, or pulling the main battery cables if there is no disconnect switch.</p>",
+            ]),
+            ("Float voltage: when to use it and what to set", [
+                "<p>LiFePO4 doesn't need a float charge the way lead-acid does. A float is useful when the battery stays connected to shore power or solar for weeks, because it covers small loads without cycling the battery. If you float, Victron's figure is <b>13.5V for a 12.8V pack</b> (27V for 24V, 54V for 48V), which holds the battery a little below full. Skip any equalization or desulfation mode; it can push a LiFePO4 pack far above its safe voltage.</p>",
+                "<p>If your charger has a \"storage\" mode, Victron's advice is to set it to the same value as float. For absorption, Victron uses 14.2V on a 12V pack; most other makers allow up to 14.6V. Those settings, and which chargers hold them, are on the <a href=\"/lifepo4-battery-charger/\">LiFePO4 charger guide</a> and the <a href=\"/12v-lifepo4-charging-guide/\">12V charging guide</a>.</p>",
+            ]),
+            ("A simple storage routine", [
+                "<ul><li><b>Charge it first.</b> Full, almost full or about half, by your maker's advice, but never low.</li>"
+                "<li><b>Disconnect every load.</b> Use the battery disconnect switch, or remove the main cables.</li>"
+                "<li><b>Keep it out of extreme cold and heat.</b> A frozen pack can't be charged until it warms; the <a href=\"/lifepo4-cold-weather-charging/\">cold weather charging guide</a> explains why.</li>"
+                "<li><b>Check it every few months.</b> A resting voltage reading tells you roughly where it stands; the <a href=\"/12v-lifepo4-voltage-chart/\">12V LiFePO4 voltage chart</a> converts it to a state of charge.</li></ul>",
+                _STORE_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("What voltage should I store a 12V LiFePO4 battery at?",
+             "It depends on the maker. Battle Born recommends storing fully charged, Victron says almost full (or 13.5V if you keep it on a float charger), and Renogy suggests about 40-60% state of charge. All agree it should never be stored empty or with a load connected."),
+            ("What is the float voltage for a LiFePO4 battery?",
+             "Victron uses 13.5V for a 12.8V LiFePO4 battery, 27V for 24V and 54V for 48V. A float is optional for LiFePO4; Battle Born says its batteries don't need a trickle charge."),
+            ("Can I leave a LiFePO4 battery on a charger all winter?",
+             "Yes, if the charger holds a LiFePO4 profile with a float around 13.5V and no equalization or desulfation mode. Otherwise charge it, disconnect it and check it every few months."),
+            ("How long can a LiFePO4 battery sit unused?",
+             "Months, if nothing is connected. At Battle Born's stated 2-3% a month self-discharge, a full pack still holds over 80% after six months. A connected load is what drains it, sometimes in weeks."),
+        ],
+        "related": ["12v-lifepo4-charging-guide", "lifepo4-battery-wont-charge-bms", "12v-lifepo4-voltage-chart"],
+    },
+]
+
+GUIDES["24vlifepo4battery.com"] += [
+    {
+        "slug": "12v-vs-24v-vs-48v-solar-system",
+        "updated": "2026-12-17",
+        "title": "12V vs 24V vs 48V Solar System: The Current, Cable and Charger Math",
+        "desc": "Which battery voltage to build a solar system on: the current each voltage draws at 1-5kW, what that means for cables and fuses, and how many panel watts one MPPT controller can charge at 12V, 24V and 48V.",
+        "h1": "12V vs 24V vs 48V Solar Systems, Compared by the Math",
+        "blurb": "The amps, the cable and the panel watts per charge controller at each system voltage, so the choice comes down to your inverter size.",
+        "lede": "The system voltage decides how much current your solar bank has to carry. The same 2,000W load draws <b>about 156A at 12V, 78A at 24V and 39A at 48V</b>, and that current sets your cable size, your fuses and how many panel watts one charge controller can handle. As a rule, small vehicle systems stay at 12V, mid-size van, boat and cabin systems suit 24V, and home-scale systems with big inverters go to 48V. The 24V batteries below are ranked live by price per watt-hour, from ${minppw}/Wh across {n} listings.",
+        "filter": "all",
+        "table_heading": "24V LiFePO4 batteries for a solar bank, ranked by $/Wh",
+        "sections": [
+            ("The current at each voltage", [
+                "<p>Current is power divided by voltage. Using the nominal LiFePO4 voltages (12.8V, 25.6V and 51.2V), before inverter losses:</p>",
+                "<table><thead><tr><th>Continuous load</th><th>12V system</th><th>24V system</th><th>48V system</th></tr></thead><tbody>"
+                "<tr><td>1,000W</td><td class='num'>~78A</td><td class='num'>~39A</td><td class='num'>~20A</td></tr>"
+                "<tr><td>2,000W</td><td class='num'>~156A</td><td class='num'>~78A</td><td class='num'>~39A</td></tr>"
+                "<tr><td>3,000W</td><td class='num'>~234A</td><td class='num'>~117A</td><td class='num'>~59A</td></tr>"
+                "<tr><td>5,000W</td><td class='num'>~391A</td><td class='num'>~195A</td><td class='num'>~98A</td></tr>"
+                "</tbody></table>",
+                "<p>Cable loss grows with the square of the current, so on the same cable a 24V system loses a quarter of what a 12V system loses at the same power, and a 48V system a sixteenth. In practice that's the difference between a 3,000W inverter on cables you can bend by hand and one that needs welding-cable-sized runs and a very large fuse.</p>",
+            ]),
+            ("Panel watts per charge controller", [
+                "<p>An MPPT charge controller is rated in output amps, so the same controller charges more panel watts at a higher battery voltage. At typical LiFePO4 charge voltages (about 14.4V, 28.8V and 57.6V):</p>",
+                "<table><thead><tr><th>MPPT output rating</th><th>12V bank</th><th>24V bank</th><th>48V bank</th></tr></thead><tbody>"
+                "<tr><td>30A</td><td class='num'>~430W</td><td class='num'>~860W</td><td class='num'>~1,730W</td></tr>"
+                "<tr><td>50A</td><td class='num'>~720W</td><td class='num'>~1,440W</td><td class='num'>~2,880W</td></tr>"
+                "<tr><td>100A</td><td class='num'>~1,440W</td><td class='num'>~2,880W</td><td class='num'>~5,760W</td></tr>"
+                "</tbody></table>",
+                "<p>Check your controller's manual for its own panel-watt limits at each voltage; some allow modest oversizing. The point stands either way: doubling the battery voltage doubles the solar one controller can charge.</p>",
+            ]),
+            ("Which voltage fits which system", [
+                "<ul><li><b>12V</b> suits vans, small boats and trailers where most loads are 12V DC (fridge, lights, fans) and the inverter is around 1,000-2,000W. Everything plugs in directly, and 12V gear is everywhere.</li>"
+                "<li><b>24V</b> suits larger vans, boats with 24V trolling motors, and cabins with a 2,000-3,000W inverter. You need a 24V-to-12V converter for 12V loads, but cables and fuses get much smaller.</li>"
+                "<li><b>48V</b> suits home backup and off-grid houses with 3,000W-plus inverters. Most hybrid home inverters are 48V-only, so this is usually decided for you; <a href=\"https://48vlifepo4battery.com/48v-vs-12v-for-solar/\">48V vs 12V for solar</a> covers it in depth.</li></ul>",
+                "<p>Battery cost per watt-hour is similar at every voltage, so voltage is an engineering choice, not a price one. If you're building 24V from 12V batteries in series instead of a native 24V pack, the <a href=\"/series-vs-native-24v/\">series vs native 24V page</a> covers that trade-off, and the <a href=\"/what-size-inverter-for-24v-lifepo4-battery/\">24V inverter sizing guide</a> covers the inverter.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("Is a 24V solar system better than 12V?",
+             "For anything with an inverter above about 2,000W, usually yes: a 24V system carries half the current of 12V at the same power, so cables, fuses and losses all shrink, and one charge controller handles twice the panel watts. For small vehicle systems full of 12V appliances, 12V stays simpler."),
+            ("Should I use 24V or 48V for solar?",
+             "48V for home-scale systems and most hybrid home inverters, 24V for mid-size vans, boats and cabins with 2,000-3,000W inverters. At 5,000W a 24V system draws about 195A, which is heavy; 48V halves it."),
+            ("Can I convert a 12V solar system to 24V?",
+             "Yes, but the batteries, charge controller settings, inverter and any 12V loads all have to change or get a 24V-to-12V converter. Wiring two identical 12V LiFePO4 batteries in series is the cheapest way to get the 24V bank."),
+            ("How many amps does a 3,000W inverter draw at 24V?",
+             "About 117A at 25.6V before losses, and around 130A once inverter efficiency is counted. At 12V the same inverter draws over 230A."),
+        ],
+        "related": ["series-vs-native-24v", "what-size-inverter-for-24v-lifepo4-battery", "how-to-choose-24v-lifepo4-battery"],
     },
 ]
