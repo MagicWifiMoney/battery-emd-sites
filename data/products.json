@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-18T01:50:45Z",
+  "fetched_at": "2026-12-18T06:27:36Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3195,23 +3195,6 @@
     },
     {
       "brand": "BLUETTI",
-      "title": "BLUETTI B300K Expansion Battery | 2,764.8Wh",
-      "type": "expansion",
-      "wh": 2765,
-      "voltage": null,
-      "ah": null,
-      "price": 1099.0,
-      "compare_at": 1699.0,
-      "available": true,
-      "price_per_wh": 0.397,
-      "url": "https://www.bluettipower.com/products/bluetti-b300k-expansion-battery",
-      "variant_id": 45969643110619,
-      "source_store": "https://www.bluettipower.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "BLUETTI",
       "title": "BLUETTI Elite 100 mini Portable Power Station |1,004Wh 700W",
       "type": "station",
       "wh": 1004,
@@ -3396,6 +3379,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "body-mode-wh"
+    },
+    {
+      "brand": "BLUETTI",
+      "title": "BLUETTI B300K Expansion Battery | 2,764.8Wh",
+      "type": "expansion",
+      "wh": 2765,
+      "voltage": null,
+      "ah": null,
+      "price": 1199.0,
+      "compare_at": 1699.0,
+      "available": true,
+      "price_per_wh": 0.434,
+      "url": "https://www.bluettipower.com/products/bluetti-b300k-expansion-battery",
+      "variant_id": 45969643110619,
+      "source_store": "https://www.bluettipower.com",
+      "image": null,
+      "wh_method": "explicit-wh"
     },
     {
       "brand": "EcoFlow",
@@ -4460,7 +4460,7 @@
       "ah": 30.0,
       "price": 209.99,
       "compare_at": 229.99,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.547,
       "url": "https://www.litime.com/products/litime-smart-self-heating-lithium-battery-for-winter",
       "variant_id": 52069270651100,
