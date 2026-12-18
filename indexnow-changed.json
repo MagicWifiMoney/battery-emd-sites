@@ -1,10 +1,8 @@
 {
  "key": "bc6f8735fbff4ded8c2d59d70508943f",
- "generated_at": "2026-12-18T00:36:25Z",
+ "generated_at": "2026-12-18T01:50:45Z",
  "sites": {
-  "48vlifepo4battery.com": [
-   "https://48vlifepo4battery.com/how-to-charge-48v-lifepo4-battery/"
-  ],
+  "48vlifepo4battery.com": [],
   "12vlifepo4battery.com": [
    "https://12vlifepo4battery.com/",
    "https://12vlifepo4battery.com/group-24-27-31-lithium-battery/",
@@ -16,12 +14,13 @@
    "https://12vlifepo4battery.com/product/litime-12v-460ah-rv-8d/",
    "https://12vlifepo4battery.com/product/litime-12v-460ah-heated-rv/",
    "https://12vlifepo4battery.com/product/renogy-12v-400ah-heated/",
-   "https://12vlifepo4battery.com/product/renogy-12v-400ah/"
+   "https://12vlifepo4battery.com/product/renogy-12v-400ah/",
+   "https://12vlifepo4battery.com/guides/"
   ],
   "24vlifepo4battery.com": [
    "https://24vlifepo4battery.com/",
-   "https://24vlifepo4battery.com/charging-24v-lifepo4-battery/",
-   "https://24vlifepo4battery.com/12v-vs-24v-vs-48v-solar-system/"
+   "https://24vlifepo4battery.com/12v-vs-24v-vs-48v-solar-system/",
+   "https://24vlifepo4battery.com/guides/"
   ],
   "serverrackbatteries.com": []
  }

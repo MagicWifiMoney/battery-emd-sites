@@ -75,3 +75,17 @@ Every entry cost real time once. Dated, with the evidence.
 - **This repo is public.** Keep credential values out of it and
   out of these docs; refer to where a credential is stored
   instead of copying it.
+
+## Indexing (2026-12-18)
+- **Sitemap lastmod is content-based, not build-date.** Pages without an
+  editorial `updated` date get the date their normalized content last
+  changed (dates and timestamps stripped; prices and copy still count),
+  tracked in `data/sitemap_lastmod.json`. Before this, ~120 URLs per site
+  claimed "changed today" on every refresh, which teaches Google to ignore
+  lastmod. Don't delete the state file; the refresh workflow commits it.
+- **`/go/` is disallowed in robots.txt for every crawler group.** Those are
+  noindex click-redirect pages (one or two per product); crawling them
+  only spends Google's small crawl allowance for a new domain. Users and
+  external links to `/go/` are unaffected.
+- **`/guides/` is the site index** (every sitemap URL in plain links),
+  linked from the header nav and footer of every page.
