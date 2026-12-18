@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-18T13:50:49Z",
+  "fetched_at": "2026-12-18T18:22:42Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -6891,7 +6891,7 @@
       "ah": null,
       "price": 469.0,
       "compare_at": null,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.916,
       "url": "https://ecoflow.com/products/river-2-max-500-portable-power-station",
       "variant_id": 40956039004233,
