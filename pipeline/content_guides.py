@@ -4358,7 +4358,7 @@ GUIDES["48vlifepo4battery.com"] += [
         "golf_ctx": True,
         "updated": "2026-12-18",
         "title": "48V Golf Cart Lithium Batteries: LiFePO4 Packs Ranked by $/Wh",
-        "desc": "Lithium golf cart batteries compared: {golf_n} 48V LiFePO4 golf cart packs from {golf_brands}, {golf_lo_price} to {golf_hi_price} at the makers' stores, with price per kWh, discharge ratings, chargers and a cart sizing table. Refreshed {date}.",
+        "desc": "Lithium golf cart batteries compared: {golf_n} LiFePO4 golf cart packs at 48V from {golf_brands}, {golf_lo_price} to {golf_hi_price} at the makers' stores, with price per kWh, discharge ratings, chargers and a cart sizing table. Refreshed {date}.",
         "h1": "Lithium Golf Cart Batteries: 48V Packs Compared by Price per kWh",
         "blurb": "Every 48V lithium golf cart pack in the makers' price feeds, by price per kWh, with discharge ratings, chargers and a sizing table.",
         "lede": "A 48V lithium golf cart battery replaces the six 8V or four 12V lead-acid batteries in a 48V cart with one pack (or a few matched modules). The makers' own stores list <b>{golf_n} golf cart packs at 48V</b> from {golf_brands} today, from <b>{golf_lo_price} to {golf_hi_price}</b> in stock, or {golf_lo_kwh} to {golf_hi_kwh} per kWh. The 100 to 105Ah size, the one Vatrer's sizing guide calls standard daily use, runs <b>{golf_100_lo} to {golf_100_hi}</b>. Below: every pack by price per kWh with its discharge rating and whether a charger is in the box, a cart sizing table, and what changes range. Prices refreshed {date}.",
