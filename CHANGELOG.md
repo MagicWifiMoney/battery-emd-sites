@@ -81,3 +81,5 @@
 2026-12-17 15:20 CST [Claude Code] 12V guide: added /lifepo4-state-of-charge-wrong/ (why LiFePO4 percentages drift, the four causes of a big app-vs-shunt gap, Victron SmartShunt/BMV sync settings with defaults, SOK/Renogy/LiTime app recalibration, which reading to trust, 5 FAQs, dated owner quotes); linked from the voltage chart, charging and series/parallel guides. Source only, the next refresh run builds it.
 
 2026-12-17 16:20 CST [Claude Code] 12V guide: added /what-size-dc-dc-charger/ (input-current math: a 40A charger pulls ~46-50A; alternator spare-capacity rule with a sizing table for 90A-220A alternators; battery max charge and stacked sources; 7-pin trailer limit; Victron/Renogy fuse and cable tables; driving hours per 100/200/314Ah; 5 FAQs, dated owner quotes). Linked from /lifepo4-battery-charger/ and /van-life-battery-sizing/. Source only, the next refresh run builds it.
+
+2026-12-18 05:10 CST [Claude] clean display names in tables/cards, share previews (OG + Twitter, /og.jpg) on all 4 sites, breadcrumbs + BreadcrumbList on inner pages. Titles, meta, canonicals, headings and existing schema unchanged.

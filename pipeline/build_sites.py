@@ -93,6 +93,34 @@ def fix_display_title(t):
     t = t.replace(" \u2014 ", " - ").replace("\u2014", "-")
     return t
 
+# Display names (Dec 18, 2026): tables, top-pick cards, class tables and
+# deals rows show a short name: sale banners, emoji, trademark marks and
+# repeated variant suffixes ('- 1 Pack ...') are dropped and the brand is
+# prefixed when the maker title omits it. Display only: product page H1s,
+# title tags, JSON-LD, slugs and the catalog keep the full maker title.
+_NOISE = re.compile(r'⚡?\s*flash\s*sale\s*⚡?|[⚡®™]|[\U0001F300-\U0001FAFF\u2600-\u27BF]\ufe0f?', re.I)
+_PACK = re.compile(r'^(?:\d+\s*(?:x\s*)?)?(?:pack|packs|unit|units|pcs|pc|set)\b[\w\s.()/-]*$|^\d+\s*(?:pack|unit)s?\b.*$', re.I)
+def _toks(s): return set(re.findall(r'[a-z0-9]+', s.lower()))
+def short_name(title, brand):
+    s = _NOISE.sub('', title.replace('\u2014', ' - '))
+    parts = re.split(r'\s+-\s+', s)
+    head, tail = parts[0], parts[1:]
+    keep = []
+    for t in tail:
+        tt = _toks(t)
+        if _PACK.match(t.strip()):
+            continue
+        if tt and len(tt & _toks(head)) / len(tt) >= 0.6:
+            continue
+        keep.append(t)
+    s = ' - '.join([head] + keep)
+    s = re.sub(r'\s*[|｜]\s*', ', ', s)
+    s = re.sub(r'\s{2,}', ' ', s).strip(' ,-')
+    if re.sub(r'[^a-z0-9]', '', brand.lower()) not in re.sub(r'[^a-z0-9]', '', s.lower()):
+        s = f'{brand} {s}'
+    return s
+
+
 def money(x): return f"${x:,.0f}" if x >= 100 else f"${x:,.2f}"
 def ppw(p): return p["price_per_wh"]
 def cap_label(p):
@@ -134,7 +162,7 @@ b,strong{font-weight:650}
 .muted{font-size:13.5px;color:var(--mut);margin:6px 0}
 .phead{position:relative;background:linear-gradient(180deg,var(--accsoft),rgba(255,255,255,0) 92%),var(--surf);border:1px solid var(--line);border-radius:22px;padding:30px 34px 26px;margin:0 0 22px;box-shadow:var(--sh);overflow:hidden}
 .phead::after{content:'';position:absolute;right:-90px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,var(--acc),transparent);opacity:.13;pointer-events:none}
-.crumb{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--accs);text-decoration:none;margin-bottom:6px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}\n.crumbs a{color:var(--accs);text-decoration:none}\n.crumbs a:hover{text-decoration:underline}\n.crumbs a:first-child{display:inline-flex;align-items:center;gap:7px}\n.crumbs a:first-child::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}\n.crumb{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--accs);text-decoration:none;margin-bottom:6px}
 .crumb::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
 .crumb:hover{text-decoration:underline}
 .phead h1{margin-top:2px;max-width:28ch}
@@ -332,7 +360,7 @@ JS = """
   var q=document.getElementById('q'), brand=document.getElementById('brandf');
   function filt(){var s=(q?q.value:'').toLowerCase(), b=brand?brand.value:'';
     document.querySelectorAll('tbody tr').forEach(function(r){
-      var ok=(!s||r.textContent.toLowerCase().indexOf(s)>=0)&&(!b||r.dataset.brand===b);
+      var ok=(!s||((r.dataset.s||'')+' '+r.textContent).toLowerCase().indexOf(s)>=0)&&(!b||r.dataset.brand===b);
       r.style.display=ok?'':'none';});}
   if(q)q.addEventListener('input',filt); if(brand)brand.addEventListener('change',filt);
   document.querySelectorAll('th[data-k]').forEach(function(th){
@@ -515,14 +543,14 @@ def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=Fals
         a = ah_of(p)
         plink = PROD_URL.get((segment(p), p["url"]))
         if plink:
-            title_cell = f'<a href="{esc(plink)}">{esc(p["title"])}</a>'
+            title_cell = f'<a href="{esc(plink)}">{esc(short_name(p["title"], p["brand"]))}</a>'
         else:
             title_cell = (f'<a href="{esc(go_url(p))}" rel="nofollow sponsored noopener" '
-                          f'target="_blank">{esc(p["title"])}</a>')
+                          f'target="_blank">{esc(short_name(p["title"], p["brand"]))}</a>')
         is_best = p["url"] == best_url
         tag = '<span class="besttag">Best value</span>' if is_best else ""
         trs.append(
-            f'<tr data-brand="{esc(p["brand"])}"{" class=\"best\"" if is_best else ""}>'
+            f'<tr data-brand="{esc(p["brand"])}" data-s="{esc(p["title"])}"{" class=\"best\"" if is_best else ""}>'
             f'<td data-l="Product" data-v="{esc(p["title"])}">{title_cell}{avail}</td>'
             f'<td data-l="Brand" data-v="{esc(p["brand"])}">{esc(p["brand"])}</td>'
             f'<td class="num" data-l="Capacity" data-v="{a or 0}">{cap_label(p)}</td>'
@@ -728,6 +756,7 @@ def page_file(root, path):
 SITE_INDEX_SLUG = "guides"
 LASTMOD_ALL = {}
 PAGE_H1 = {}   # domain -> {path: plain-text H1}, filled by page()
+CRUMB_PARENT = {}  # (domain, path) -> parent path for the breadcrumb (product -> brand hub)
 
 
 def related_list(items, heading="Related guides"):
@@ -855,13 +884,19 @@ def page(site, path, title, desc, body, extra_head=""):
     _h1 = re.search(r"<h1>(.*?)</h1>", body, re.S)
     PAGE_H1.setdefault(site["domain"], {})[path] = (
         html.unescape(re.sub(r"<[^>]+>", "", _h1.group(1))).strip() if _h1 else title)
-    og = ""
-    if site["domain"] in OG_DOMAINS:
-        og = (f'<meta property="og:type" content="website">\n'
-              f'<meta property="og:title" content="{esc(title)}">\n'
-              f'<meta property="og:description" content="{esc(desc)}">\n'
-              f'<meta property="og:url" content="https://{site["domain"]}{path}">\n'
-              f'<meta property="og:site_name" content="{esc(site["name"])}">\n')
+    # Share previews (Dec 18, 2026): Open Graph + Twitter card tags on every
+    # page of all four sites, with a static per-site share image (/og.jpg,
+    # from pipeline/assets/og/). OG_DOMAINS still gates llms.txt and the
+    # Google-Extended robots line; it no longer gates these tags.
+    og = (f'<meta property="og:type" content="website">\n'
+          f'<meta property="og:title" content="{esc(title)}">\n'
+          f'<meta property="og:description" content="{esc(desc)}">\n'
+          f'<meta property="og:url" content="https://{site["domain"]}{path}">\n'
+          f'<meta property="og:site_name" content="{esc(site["name"])}">\n'
+          f'<meta property="og:image" content="https://{site["domain"]}/og.jpg">\n'
+          f'<meta property="og:image:width" content="1200">\n'
+          f'<meta property="og:image:height" content="630">\n'
+          f'<meta name="twitter:card" content="summary_large_image">\n')
     verify = VERIFY_META.get(site["domain"], "") if path == "/" else ""
     nav = "".join(f'<a href="/{c["slug"]}/">{esc(c["nav"])}</a>' for c in site["clusters"][:5])
     th = THEMES[site["domain"]]
@@ -872,10 +907,29 @@ def page(site, path, title, desc, body, extra_head=""):
         for d, n in SISTER_LINKS if d != site["domain"])
     # Inner pages: the leading H1 (+ lede) sits in a tinted page header
     # with a small link back to the tracker. Markup only; text unchanged.
+    # Breadcrumbs (Dec 18, 2026): Home > [brand hub for product pages] >
+    # this page, as a visible trail in the page header plus BreadcrumbList
+    # JSON-LD. The trail shows the parents; the current page is its H1.
     if path != "/":
+        parent = CRUMB_PARENT.get((site["domain"], path))
+        h1s = PAGE_H1.get(site["domain"], {})
+        trail = [(f'{site["display"]} price tracker', "/")]
+        if parent:
+            trail.append((h1s.get(parent) or parent.strip("/").split("/")[-1].replace("-", " ").title(), parent))
+        crumbs = ('<nav class="crumbs" aria-label="Breadcrumb">'
+                  + '<span aria-hidden="true">\u203a</span>'.join(
+                      f'<a href="{esc(u)}">{esc(n)}</a>' for n, u in trail)
+                  + '</nav>')
+        items = [{"@type": "ListItem", "position": i, "name": n,
+                  "item": f'https://{site["domain"]}{u}'} for i, (n, u) in enumerate(trail, 1)]
+        items.append({"@type": "ListItem", "position": len(items) + 1,
+                      "name": h1s.get(path, title), "item": f'https://{site["domain"]}{path}'})
+        extra_head += ('<script type="application/ld+json">'
+                       + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList",
+                                     "itemListElement": items}) + '</script>')
         m = re.match(r'\s*(<h1>.*?</h1>)((?:<p class="lede">.*?</p>)?)', body, re.S)
         if m:
-            body = (f'<div class="phead"><a class="crumb" href="/">{esc(site["display"])} price tracker</a>'
+            body = (f'<div class="phead">{crumbs}'
                     f'{m.group(1)}{m.group(2)}</div>' + body[m.end():])
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -1138,7 +1192,7 @@ def top_picks(rows, show_buy_destination=False):
                     if p["price"] <= 1000 and p["url"] != cheap["url"]), key=ppw)
     under_distinct = [p for p in under if p["url"] != premium["url"]]
     def card(label, p, why):
-        return (f'<div class="card"><h3>{esc(label)}</h3><p class="pt">{esc(p["title"])}</p>'
+        return (f'<div class="card"><h3>{esc(label)}</h3><p class="pt">{esc(short_name(p["title"], p["brand"]))}</p>'
                 f'<p class="big pricedata">${ppw(p):.3f}/Wh <small>· {money(p["price"])}</small></p>'
                 f'<p class="why">{esc(why)}</p><p class="go"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">'
                 f'{buy_button_label(p, "View deal", show_buy_destination)}</a></p></div>')
@@ -1659,8 +1713,8 @@ def mini_table(rows, self_p):
     for q in rows:
         mark = ' <b style="color:var(--acc)">(this battery)</b>' if q["url"] == self_p["url"] else ""
         link = PROD_URL.get((segment(q), q["url"]))
-        name = (f'<a href="{esc(link)}">{esc(q["title"])}</a>' if link
-                else esc(q["title"]))
+        name = (f'<a href="{esc(link)}">{esc(short_name(q["title"], q["brand"]))}</a>' if link
+                else esc(short_name(q["title"], q["brand"])))
         trs.append(f'<tr><td data-l="Product">{name}{mark}</td>'
                    f'<td class="num pricedata" data-l="Price" data-v="{q["price"]}">{money(q["price"])}</td>'
                    f'<td class="num pricedata" data-l="$/Wh" data-v="{ppw(q)}"><span class="ppw">${ppw(q):.3f}</span></td></tr>')
@@ -2034,7 +2088,7 @@ def runtime_model_table(rt, rows):
     for q in sorted(rows, key=lambda q: -q["wh"]):
         hrs = q["wh"] * RT_USABLE * rt["eff"] / rt["w"]
         plink = PROD_URL.get((segment(q), q["url"]))
-        name = (f'<a href="{esc(plink)}">{esc(q["title"])}</a>' if plink else esc(q["title"]))
+        name = (f'<a href="{esc(plink)}">{esc(short_name(q["title"], q["brand"]))}</a>' if plink else esc(short_name(q["title"], q["brand"])))
         trs.append(f'<tr><td>{name}</td><td class="num">{q["wh"]:,.0f}Wh</td>'
                    f'<td class="num">{_rt_short(hrs, rt["per"], rt["unit"])}</td>'
                    f'<td class="num pricedata">{money(q["price"])}</td></tr>')
@@ -2320,7 +2374,7 @@ def deals_body(site, pool, fetched, date_str):
         for d in drops:
             p = d["p"]
             link = PROD_URL.get((segment(p), p["url"]))
-            name = (f'<a href="{esc(link)}">{esc(p["title"])}</a>' if link else esc(p["title"]))
+            name = (f'<a href="{esc(link)}">{esc(short_name(p["title"], p["brand"]))}</a>' if link else esc(short_name(p["title"], p["brand"])))
             trs.append(f'<tr><td data-l="Product">{name}</td>'
                        f'<td class="num pricedata" data-l="Price then">{money(d["old"])}</td>'
                        f'<td class="num pricedata" data-l="Price now">{money(p["price"])}</td>'
@@ -2743,6 +2797,8 @@ def build():
                          + faq_html(product_faqs(p, cc, site, date_str)))
                 pd = root / "product" / slug
                 pd.mkdir(parents=True, exist_ok=True)
+                if (root / "brand" / brand_slug(p["brand"]) / "index.html").exists():
+                    CRUMB_PARENT[(site["domain"], f"/product/{slug}/")] = f'/brand/{brand_slug(p["brand"])}/'
                 (pd / "index.html").write_text(page(
                     site, f"/product/{slug}/", f'{p["title"]} - Price & $/Wh',
                     f'{p["title"]}: {money(p["price"])} at the maker\'s store, ${myppw:.3f}/Wh for {cap_label(p)}. Ranked #{rank} of {cc["n"]} in its class by $/Wh, refreshed {date_str}.',
@@ -2920,6 +2976,9 @@ def build():
         (root / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
         # Self-hosted variable fonts (no CDN): copied from the committed
         # pipeline assets into every site root at /fonts/.
+        og_src = ROOT / "pipeline" / "assets" / "og" / f'{site["domain"]}.jpg'
+        if og_src.exists():
+            shutil.copyfile(og_src, root / "og.jpg")
         fonts_src = ROOT / "pipeline" / "assets" / "fonts"
         if fonts_src.exists():
             fdir = root / "fonts"; fdir.mkdir(exist_ok=True)
