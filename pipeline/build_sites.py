@@ -1229,9 +1229,9 @@ ABOUT_BODY = """
 
 
 # ---------- cluster definitions ----------
-def C(slug, nav, h1, blurb, filt, intro, title=None):
+def C(slug, nav, h1, blurb, filt, intro, title=None, seo_title=None):
     return {"slug": slug, "nav": nav, "h1": h1, "blurb": blurb, "filter": filt,
-            "intro": intro, "title": title or h1}
+            "intro": intro, "title": title or h1, "seo_title": seo_title}
 
 FILTERS = {
     "all": lambda rows: rows,
@@ -1405,6 +1405,96 @@ SITES = [
         ],
     },
 ]
+
+# ---------- ranking + internal-link pass (2026-12-17) ----------
+# Search-facing <title> overrides for cluster pages whose h1 stays as is.
+# Picked from Serpstat US volumes, Dec 17: "lithium golf cart batteries"
+# 18,100/mo (KD 13), "48v golf cart lithium battery" 2,900 (KD 28),
+# "marine lithium battery" 6,600 (KD 9), "trolling motor lithium battery"
+# 4,400 (KD 10). Research: project files research-2026-12-17/.
+CLUSTER_SEO_TITLES = {
+    ("48vlifepo4battery.com", "golf-cart-batteries"):
+        "48V Golf Cart Lithium Batteries: LiFePO4 Packs Ranked by $/Wh",
+    ("12vlifepo4battery.com", "marine-trolling-motor-batteries"):
+        "Marine Lithium Batteries: 12V LiFePO4 Trolling Motor Batteries by $/Wh",
+}
+for _s in SITES:
+    for _c in _s["clusters"]:
+        _t = CLUSTER_SEO_TITLES.get((_s["domain"], _c["slug"]))
+        if _t:
+            _c["seo_title"] = _t
+
+# Extra same-site "Keep comparing" links, so newer guides get links from the
+# older pages that cover the same question. Unknown slugs are skipped at build.
+EXTRA_RELATED = {
+    "12vlifepo4battery.com": {
+        "12v-100ah-lifepo4-battery": ["group-24-27-31-lithium-battery"],
+        "12v-200ah-lifepo4-battery": ["12v-400ah-lifepo4-battery", "group-24-27-31-lithium-battery"],
+        "12v-314ah-lifepo4-battery": ["12v-400ah-lifepo4-battery"],
+        "marine-trolling-motor-batteries": ["group-24-27-31-lithium-battery", "ice-fishing-battery-guide"],
+        "rv-batteries": ["group-24-27-31-lithium-battery", "lifepo4-storage-voltage"],
+        "12v-lifepo4-charging-guide": ["lifepo4-storage-voltage"],
+        "12v-lifepo4-voltage-chart": ["lifepo4-storage-voltage"],
+        "lifepo4-battery-charger": ["lifepo4-storage-voltage"],
+        "lifepo4-cold-weather-charging": ["lifepo4-storage-voltage", "ice-fishing-battery-guide"],
+        "lifepo4-battery-wont-charge-bms": ["lifepo4-storage-voltage"],
+        "battery-runtime-calculator": ["12v-400ah-lifepo4-battery"],
+        "van-life-battery-sizing": ["12v-400ah-lifepo4-battery"],
+    },
+    "24vlifepo4battery.com": {
+        "how-to-choose-24v-lifepo4-battery": ["12v-vs-24v-vs-48v-solar-system"],
+        "series-vs-native-24v": ["12v-vs-24v-vs-48v-solar-system"],
+        "what-size-inverter-for-24v-lifepo4-battery": ["12v-vs-24v-vs-48v-solar-system"],
+        "solar-batteries": ["12v-vs-24v-vs-48v-solar-system"],
+        "24v-100ah-lifepo4-battery": ["12v-vs-24v-vs-48v-solar-system"],
+    },
+}
+
+# The same guide on the sister sites. Rendered as a short "same guide for
+# other systems" list on each member page; a slug that isn't a guide on that
+# site is skipped at build, so a missing page never makes a dead link.
+CROSS_SITE_GROUPS = [
+    {"12vlifepo4battery.com": "12v-lifepo4-voltage-chart", "24vlifepo4battery.com": "24v-lifepo4-voltage-chart",
+     "48vlifepo4battery.com": "48v-lifepo4-voltage-chart"},
+    {"12vlifepo4battery.com": "what-size-inverter-for-12v-lifepo4-battery",
+     "24vlifepo4battery.com": "what-size-inverter-for-24v-lifepo4-battery",
+     "48vlifepo4battery.com": "what-size-inverter-for-48v-battery-bank",
+     "serverrackbatteries.com": "inverter-compatibility"},
+    {"12vlifepo4battery.com": "12v-lifepo4-charging-guide", "24vlifepo4battery.com": "charging-24v-lifepo4-battery",
+     "48vlifepo4battery.com": "how-to-charge-48v-lifepo4-battery"},
+    {"12vlifepo4battery.com": "cheapest-12v-lifepo4-battery", "24vlifepo4battery.com": "cheapest-24v-lifepo4-battery",
+     "48vlifepo4battery.com": "cheapest-48v-lifepo4-battery", "serverrackbatteries.com": "cheapest-server-rack-battery"},
+    {"12vlifepo4battery.com": "12v-battery-for-cpap", "24vlifepo4battery.com": "24v-battery-for-cpap"},
+    {"12vlifepo4battery.com": "12v-lifepo4-series-parallel-guide", "24vlifepo4battery.com": "series-vs-native-24v",
+     "48vlifepo4battery.com": "48v-lifepo4-series-parallel-guide"},
+    {"12vlifepo4battery.com": "12v-lifepo4-battery-for-solar", "24vlifepo4battery.com": "12v-vs-24v-vs-48v-solar-system",
+     "48vlifepo4battery.com": "48v-vs-12v-for-solar"},
+    {"48vlifepo4battery.com": "price-per-watt-hour", "24vlifepo4battery.com": "price-per-watt-hour",
+     "serverrackbatteries.com": "server-rack-battery-price-per-kwh"},
+    {"48vlifepo4battery.com": "48v-battery-bank-calculator", "serverrackbatteries.com": "how-many-server-rack-batteries"},
+    {"12vlifepo4battery.com": "lifepo4-cold-weather-charging", "serverrackbatteries.com": "rack-battery-winter-heating-guide"},
+]
+_SITE_LABEL = {"12vlifepo4battery.com": "12V", "24vlifepo4battery.com": "24V",
+               "48vlifepo4battery.com": "48V", "serverrackbatteries.com": "Server rack"}
+
+def cross_site_html(domain, slug):
+    """'Same guide for other systems' list for a guide page, or '' if none."""
+    items = []
+    for grp in CROSS_SITE_GROUPS:
+        if grp.get(domain) != slug:
+            continue
+        for d, other in grp.items():
+            if d == domain:
+                continue
+            g = next((x for x in GUIDES.get(d, []) if x["slug"] == other), None)
+            if not g:
+                continue
+            items.append(f'<li><a href="https://{d}/{other}/">{esc(g["h1"])}</a>'
+                         f'<p>{_SITE_LABEL[d]} version, on our sister tracker {d}.</p></li>')
+    if not items:
+        return ""
+    return f'<h2>The same guide for other systems</h2><ul class="links">{"".join(items)}</ul>'
+
 
 
 # ---------- phase 2: product pages, facet hubs, deals ----------
@@ -2389,6 +2479,10 @@ def build():
             paras = "".join(f'<p>{t}</p>' for t in c["intro"])
             sib = [o for o in site["clusters"] if o["slug"] != c["slug"]][:3]
             sib_html = "".join(f'<li><a href="/{o["slug"]}/">{esc(o["h1"])}</a><p>{esc(o["blurb"])}</p></li>' for o in sib)
+            for _x in EXTRA_RELATED.get(site["domain"], {}).get(c["slug"], []):
+                _g = next((x for x in GUIDES.get(site["domain"], []) if x["slug"] == _x), None)
+                if _g:
+                    sib_html += f'<li><a href="/{_x}/">{esc(_g["h1"])}</a><p>{esc(_g["blurb"])}</p></li>'
             cbody = (f'<h1>{esc(c["h1"])}</h1>'
                      f'<p class="lede">{esc(c["blurb"])}</p>'
                      + DISCLOSURE.format(ts=fetched, date=date_str)
@@ -2400,7 +2494,7 @@ def build():
                      + faq_html(cluster_faqs(c, sub, site, date_str)))
             d = root / c["slug"]; d.mkdir(exist_ok=True)
             (d / "index.html").write_text(page(
-                site, f'/{c["slug"]}/', f'{c["h1"]} - Prices by $/Wh',
+                site, f'/{c["slug"]}/', c.get("seo_title") or f'{c["h1"]} - Prices by $/Wh',
                 f'{c["blurb"]} Prices from the makers\' own stores, refreshed {date_str}.', cbody))
         # guide / comparison / blog pages (content_guides.py + wave-2 generated)
         guides = list(GUIDES.get(site["domain"], [])) + alt_guides
@@ -2438,7 +2532,9 @@ def build():
                     or g["slug"] == "wholesale-48v-lifepo4-batteries":
                 parts.append(alert_capture_html(site, pool, f'/{g["slug"]}/'))
             rel = [f'<li><a href="/">All {esc(site["phrase"])} prices</a><p>The full live table, every model ranked by $/Wh.</p></li>']
-            for slug in g.get("related", [])[:6]:
+            _extra = EXTRA_RELATED.get(site["domain"], {}).get(g["slug"], [])
+            _rel_slugs = list(dict.fromkeys(g.get("related", [])[:6] + [x for x in _extra if x != g["slug"]]))
+            for slug in _rel_slugs:
                 o = by_slug.get(slug)
                 if o:
                     rel.append(f'<li><a href="/{slug}/">{esc(o["h1"])}</a><p>{esc(o["blurb"])}</p></li>')
@@ -2455,6 +2551,7 @@ def build():
                                  f'saves, brand by brand: {alt_links}.</p></div>')
             if not editorial_only:
                 parts.append(f'<h2>Keep comparing</h2><ul class="links">{"".join(rel)}</ul>')
+            parts.append(cross_site_html(site["domain"], g["slug"]))
             gfaqs = g.get("faqs") or site["faqs"][:3]
             parts.append(faq_html([(q, fmt(a, ctx)) for q, a in gfaqs]))
             urls.append(f'/{g["slug"]}/')

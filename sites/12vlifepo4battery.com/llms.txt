@@ -12,11 +12,11 @@ Entity statement: This site tracks 12V LiFePO4 battery prices from the manufactu
 
 ## Use-case pages
 - [12V LiFePO4 Batteries for RVs - Prices by $/Wh](https://12vlifepo4battery.com/rv-batteries/): Batteries marketed for RV and camper use, ranked by $/Wh. Prices from the makers' own stores, refreshed December 18, 2026.
-- [12V LiFePO4 Trolling Motor & Marine Batteries - Prices by $/Wh](https://12vlifepo4battery.com/marine-trolling-motor-batteries/): Lightweight 12V packs for trolling motors and boats, by $/Wh. Prices from the makers' own stores, refreshed December 18, 2026.
+- [Marine Lithium Batteries: 12V LiFePO4 Trolling Motor Batteries by $/Wh](https://12vlifepo4battery.com/marine-trolling-motor-batteries/): Lightweight 12V packs for trolling motors and boats, by $/Wh. Prices from the makers' own stores, refreshed December 18, 2026.
 - [12V LiFePO4 Batteries for Solar: Panel-to-Battery Sizing, Live Prices](https://12vlifepo4battery.com/12v-lifepo4-battery-for-solar/): Which 12V LiFePO4 batteries makers sell for solar, how much panel a 100Ah battery can absorb, and live $/Wh prices - refreshed December 18, 2026.
 - [How Long Will a 12V 100Ah Battery Run a Fridge? The Honest Math](https://12vlifepo4battery.com/how-long-will-12v-100ah-run-a-fridge/): Runtime depends on the fridge, not the battery: duty-cycle math for home fridges, 12V compressor fridges and mini fridges on 1,280Wh - plus the batteries, priced live.
 - [12V Battery for CPAP: What to Confirm Before Relying on Backup Power](https://12vlifepo4battery.com/12v-battery-for-cpap/): Check model-specific CPAP power compatibility and verified runtime before relying on a battery away from home. A voltage or capacity label alone is not enough.
-- [LiFePO4 Battery for Ice Fishing: Cold Rules, Sonar Loads, Shuttle Sizes](https://12vlifepo4battery.com/ice-fishing-battery-guide/): Ice fishing runs on small batteries in deep cold: what a flasher, a forward-facing sonar and shanty lights actually draw per day, which pack size covers it, and the below-freezing charging rule.
+- [Lithium Ice Fishing Battery: LiFePO4 Sizes, Cold Rules and Sonar Runtime](https://12vlifepo4battery.com/ice-fishing-battery-guide/): Ice fishing runs on small batteries in deep cold: what a flasher, a forward-facing sonar and shanty lights actually draw per day, which pack size covers it, and the below-freezing charging rule.
 - [Van Life Battery Sizing: The Load-Audit Worksheet, Worked in Amp-Hours](https://12vlifepo4battery.com/van-life-battery-sizing/): Van battery sizing fails on guessed loads, not bad batteries: audit a day's real watt-hours, divide by usable capacity, land on 100Ah, 200Ah or 314Ah - priced live, refreshed December 18, 2026.
 
 ## Guides and comparisons
