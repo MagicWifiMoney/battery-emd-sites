@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-18T07:51:03Z",
+  "fetched_at": "2026-12-18T12:24:43Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -5778,23 +5778,6 @@
       "wh_method": "body-wh-before-capacity-label"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Plus Portable Power Station",
-      "type": "station",
-      "wh": 1024,
-      "voltage": null,
-      "ah": null,
-      "price": 719.0,
-      "compare_at": 799.0,
-      "available": true,
-      "price_per_wh": 0.702,
-      "url": "https://ecoflow.com/products/delta-3-plus-portable-power-station",
-      "variant_id": 41826182496329,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
-    },
-    {
       "brand": "Renogy",
       "title": "Lithium Iron Phosphate Battery 12 Volt 50 Ah",
       "type": "bare-battery",
@@ -6007,7 +5990,7 @@
       "ah": null,
       "price": 1549.0,
       "compare_at": 1549.0,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.747,
       "url": "https://www.bluettipower.com/products/bluetti-premium-200-v2-portable-power-station",
       "variant_id": 46705396678875,
@@ -6793,6 +6776,23 @@
       "price_per_wh": 0.897,
       "url": "https://ecoflow.com/products/delta-3-series-solar-generator-pv220w",
       "variant_id": 41826188886089,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Plus Portable Power Station \u2014 (Members-only) DELTA 3 Plus + 800W Alternator Charger",
+      "type": "station",
+      "wh": 1024,
+      "voltage": null,
+      "ah": null,
+      "price": 919.0,
+      "compare_at": 949.0,
+      "available": true,
+      "price_per_wh": 0.897,
+      "url": "https://ecoflow.com/products/delta-3-plus-portable-power-station",
+      "variant_id": 54510228308041,
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "override-curated"
