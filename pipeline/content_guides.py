@@ -1483,7 +1483,7 @@ GUIDES["12vlifepo4battery.com"] += [
             ]),
             ("The bottom of the chart: where voltage becomes useful again", [
                 "<p>Below about 20% the curve drops off a cliff: 12.8V at 20%, 12.0V at 10%, 10.0V at empty. That steep end is why voltage is a decent low-battery warning even though it is a poor mid-range gauge. The battery's BMS disconnects the output before the cells are damaged; the exact cutoff is each maker's choice (LiTime's guide puts the low-voltage cutoff around 2.5V per cell, about 10V on a 12V pack).</p>",
-                "<p>Do not rely on the BMS as your off switch. Set the inverter's or controller's low-voltage shutdown near the chart's 10% row so the equipment stops before the battery does, and recharge soon after a deep discharge. Running down to cutoff now and then does no harm; doing it every day spends cycles you paid for. How far a full charge goes on a common load is worked on our <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge runtime page</a>.</p>",
+                "<p>Do not rely on the BMS as your off switch. Set the inverter's or controller's low-voltage shutdown near the chart's 10% row so the equipment stops before the battery does (the makers' own cutoff figures and the restart rule are in the <a href=\"/inverter-low-voltage-cutoff-lifepo4/\">inverter low-voltage cutoff guide</a>), and recharge soon after a deep discharge. Running down to cutoff now and then does no harm; doing it every day spends cycles you paid for. How far a full charge goes on a common load is worked on our <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge runtime page</a>.</p>",
             ]),
         ],
         "faqs": [
@@ -1525,7 +1525,7 @@ GUIDES["12vlifepo4battery.com"] += [
                 "<p>A battery that shuts off the moment a load starts, then comes back, is usually the BMS tripping on surge. The fixes are a battery with a higher rating, a second battery in parallel, or a soft-start on the offending appliance, in that order of cost.</p>",
             ]),
             ("Cable and fuse: the part that gets undersized", [
-                "<p>Current at 12V is high: a 2,000W inverter at full output pulls about 156A at 12.8V before losses, and more once they are counted. Use the cable size in the inverter's manual for your run length, keep the run short, and put a fuse sized to that cable at the battery positive (MRBF vs Class T, and the per-battery fuses a parallel bank needs, are in the <a href=\"/how-to-fuse-parallel-lifepo4-batteries/\">fusing guide</a>). Undersized cable wastes power as heat and makes the voltage sag that trips low-voltage alarms.</p>",
+                "<p>Current at 12V is high: a 2,000W inverter at full output pulls about 156A at 12.8V before losses, and more once they are counted. Use the cable size in the inverter's manual for your run length, keep the run short, and put a fuse sized to that cable at the battery positive (MRBF vs Class T, and the per-battery fuses a parallel bank needs, are in the <a href=\"/how-to-fuse-parallel-lifepo4-batteries/\">fusing guide</a>). Undersized cable wastes power as heat and makes the voltage sag that trips low-voltage alarms; what to set the inverter's shutdown and restart to is in the <a href=\"/inverter-low-voltage-cutoff-lifepo4/\">low-voltage cutoff guide</a>.</p>",
                 "<p>Past roughly 2,000W, the copper and fusing a 12V system needs get expensive fast. That is the line where 24V or 48V takes over, worked with a current table on our sister site's <a href=\"https://48vlifepo4battery.com/48v-vs-12v-for-solar/\">48V vs 12V page</a>. To check what a sagging reading means for charge, use the <a href=\"/12v-lifepo4-voltage-chart/\">12V voltage chart</a>.</p>",
             ]),
         ],
@@ -1540,6 +1540,96 @@ GUIDES["12vlifepo4battery.com"] += [
         "related": ["12v-lifepo4-series-parallel-guide", "how-long-will-12v-100ah-run-a-fridge", "12v-lifepo4-voltage-chart"],
     },
 ]
+
+# Inverter low-voltage cutoff guide (content worker lane B, 2026-12-18). Maker
+# figures are Victron's, Battle Born's, Renogy's and LiTime's own manuals;
+# owner reports are dated forum posts listed in _LVC_SRC.
+_LVC_SRC = ("<p class='note'>Sources, checked December 18, 2026: Victron Energy, "
+            "<a href='https://www.victronenergy.com/upload/documents/Inverter_Smart/106668-Inverter_VE_Direct__Smart_and_SUN-pdf-en.pdf' rel='nofollow noopener'>Inverter Smart manual</a> (rev 04, October 2026: low battery shutdown, restart and charge detect defaults, dynamic cut off, restart behaviour) and "
+            "<a href='https://www.victronenergy.com/upload/documents/VictronConnect_configuration_guide_for_VE.Bus_products/15296-VE_Bus_Configuration_guide-pdf-en.pdf' rel='nofollow noopener'>VictronConnect configuration guide for VE.Bus products</a> (rev 04, June 2024: DC input low shut-down, restart and pre-alarm); "
+            "Victron's <a href='https://www.victronenergy.com/live/battery_compatibility:hubble' rel='nofollow noopener'>Hubble Lithium compatibility page</a> (updated August 27, 2026); "
+            "Battle Born, <a href='https://battlebornbatteries.com/cdn/shop/files/BBGC2_Manual.pdf' rel='nofollow noopener'>BBGC2 100Ah manual</a> (revision 029, August 12, 2026); "
+            "Renogy, <a href='https://www.renogy.com/cdn/shop/files/Renogy_Core_Series_12V_100Ah_Battery_Manual.pdf' rel='nofollow noopener'>Core Series 12V 100Ah manual</a> (version A0, May 30, 2024) and 12.8V 240Ah Solid State Pro manual (version A1, September 17, 2025); "
+            "LiTime, <a href='https://au.litime.com/pages/litime-lithium-battery-user-manual' rel='nofollow noopener'>lithium battery user manual</a> and 12.8V 230Ah product manual. "
+            "Owner reports: DIY Solar Power Forum, <a href='https://diysolarforum.com/threads/batteries-shutting-down-long-before-capacity-is-consumed.115049/' rel='nofollow noopener'>Batteries shutting down long before capacity is consumed</a> (October 29, 2025), "
+            "<a href='https://diysolarforum.com/threads/amp-hours-discharging-at-high-c-rate-vs-low-c-rate-with-inverter-low-voltage-protection.111363/' rel='nofollow noopener'>Amp hours discharging at high C rate vs low C rate with inverter low voltage protection</a> (August 27, 2025), "
+            "<a href='https://diysolarforum.com/threads/waking-up-lfp.111813/' rel='nofollow noopener'>Waking up LFP</a> (September 2025), "
+            "<a href='https://diysolarforum.com/threads/is-my-brand-new-victron-multiplus-12-1200-50-16-doa.109952/' rel='nofollow noopener'>Is my brand new Victron Multiplus DOA?</a> (August 4, 2025), "
+            "<a href='https://diysolarforum.com/threads/best-settings-for-12-hybrid.95943/' rel='nofollow noopener'>Best settings for 12 hybrid</a> (December 11, 2024), "
+            "<a href='https://diysolarforum.com/threads/low-voltage-drop-out.4135/' rel='nofollow noopener'>Low voltage drop out</a> (February 8, 2020) and "
+            "<a href='https://diysolarforum.com/threads/battle-born-low-voltage-cut-off.10065/' rel='nofollow noopener'>Battle born low voltage cut off</a> (July 2020); "
+            "Victron Community, <a href='https://communityarchive.victronenergy.com/questions/64155/victron-phoenix-12375-inverter-settings-with-battl.html' rel='nofollow noopener'>Phoenix 12/375 settings with a Battle Born battery</a> (October 6, 2020). "
+            "Quotes are as posted. Your inverter's and your battery's manuals govern where they differ from this page.</p>")
+
+GUIDES["12vlifepo4battery.com"] += [
+    {
+        "slug": "inverter-low-voltage-cutoff-lifepo4",
+        "updated": "2026-12-18",
+        "title": "Inverter Low-Voltage Cutoff for a 12V LiFePO4: What to Set (and the Restart Rule)",
+        "desc": "What low-voltage cutoff to set on an inverter for a 12V LiFePO4 battery: the makers' own figures side by side (Victron, Battle Born, Renogy, LiTime), a recommended 11.5-12.0V band, the restart voltage, and what to do when your inverter's cutoff is fixed at 10.5V.",
+        "h1": "Inverter Low-Voltage Cutoff for a 12V LiFePO4 Battery: What to Set",
+        "blurb": "The makers' published cutoffs side by side, the band most owners settle on, the restart rule, and the fix for inverters stuck at a lead-acid 10.5V.",
+        "lede": "<b>Short answer: set a 12V inverter to shut off between about 11.5V and 12.0V and to restart about 1V higher, so the inverter stops before the battery's BMS has to.</b> Most inverters ship with lead-acid numbers: Victron's Inverter Smart defaults to a 9.3V shutdown, and many budget inverters stop at 10.5V. On LiFePO4 that is almost the very bottom of the tank. The battery makers publish their own figures (Battle Born recommends a 10.5V disconnect, Renogy and LiTime list 10.8V for an inverter's shutdown with a warning at 11.6V to 12.0V), and the forum consensus sits a little higher, at 12.0V, because a 12V LiFePO4 holds only about 10% of its charge below that. Set it too low and the BMS becomes your off switch, which is how owners end up with a dead inverter they cannot power on again. As one DIY Solar Forum member put it in December 2024: <i>\"You need to set the low voltage cutoff setting of your inverter to be higher than the same voltage on your bms. That way you don't lose the ability to power the inverter to change settings!\"</i>",
+        "filter": None,
+        "sections": [
+            ("What the makers publish", [
+                "<table><thead><tr><th>Source</th><th>Low-voltage shutdown</th><th>Warning / restart</th><th>BMS cutoff</th></tr></thead><tbody>"
+                "<tr><td>Victron Inverter Smart, factory default (12V)</td><td class='num'>9.3V</td><td class='num'>Restart and alarm 10.9V</td><td>n/a (inverter)</td></tr>"
+                "<tr><td>Battle Born BBGC2 100Ah manual</td><td class='num'>10.5V recommended disconnect</td><td>Not stated</td><td class='num'>10.0V</td></tr>"
+                "<tr><td>Renogy Core 12V 100Ah manual</td><td class='num'>10.0V undervoltage shutdown</td><td class='num'>Warning 12.0V, reconnect 12.6V</td><td>Cell 2.2V</td></tr>"
+                "<tr><td>Renogy 240Ah Solid State Pro manual (inverter settings)</td><td class='num'>10.8V</td><td class='num'>Warning 12.0V, reconnect 12.6V</td><td>Not stated</td></tr>"
+                "<tr><td>LiTime user manual (inverter settings)</td><td class='num'>About 10.8V</td><td class='num'>Warning about 11.6V, recover 12.4V</td><td>Not stated</td></tr>"
+                "<tr><td>Hubble 12V LFP, on Victron's compatibility page</td><td class='num'>11.6V</td><td class='num'>Restart 12.5V</td><td>Not stated</td></tr>"
+                "</tbody></table>",
+                "<p>Two things stand out. First, the makers' shutdown figures are protection numbers, set a little above their own BMS cutoff so the inverter stops first; they are not targets for everyday use. Second, the warning figures (11.6V to 12.0V) are where makers expect you to stop drawing power in practice. On our <a href=\"/12v-lifepo4-voltage-chart/\">12V voltage chart</a>, 12.0V is roughly 10% and 10.0V is empty: almost all the energy between 12.0V and 10.5V is the last few percent of the battery.</p>",
+                "<p>Victron's own installer guide says the shutdown value <i>\"should be set according to your battery manufacturer specification,\"</i> which is why the factory 9.3V is not a LiFePO4 setting. An owner who asked Battle Born about a Phoenix 12/375 in October 2020 was told to use 11 to 11.5V for shutdown and restart 0.5V higher; that is phone advice to one owner, and Battle Born's current manual gives 10.5V.</p>",
+            ]),
+            ("The band to use: 11.5V to 12.0V", [
+                "<table><thead><tr><th>Your priority</th><th>Shutdown</th><th>Restart</th><th>Why</th></tr></thead><tbody>"
+                "<tr><td>Everyday use, battery life first</td><td class='num'>12.0V</td><td class='num'>13.0V</td><td>Stops near 10% left; a cold morning or a weak cell still has a margin before the BMS</td></tr>"
+                "<tr><td>Heavy loads (microwave, coffee maker, 2,000W+ inverter)</td><td class='num'>11.5V</td><td class='num'>12.5V</td><td>Voltage sags under a big load, so a 12.0V cutoff can trip while the battery still has charge</td></tr>"
+                "<tr><td>Squeeze out every last watt-hour now and then</td><td class='num'>10.8 to 11.0V</td><td class='num'>12.4 to 12.6V</td><td>The makers' figures; above the BMS, but leaves no margin for an out-of-balance cell</td></tr>"
+                "</tbody></table>",
+                "<p>Owners who live on their systems tend to land at 12.0V. A full-timer with a Magnum inverter wrote in February 2020: <i>\"I've been using 12.0v on my Magnum hybrid for the past 4 years.\"</i> The same post shows why heavy loads need the lower figure: his battery pack read 12.83V with a coffee maker running while the inverter read 12.6V, and he warned that the inverter's reading is usually lower than the pack's, because it measures at its own terminals, after the cable. A shutdown set too close to the resting voltage will trip on every big load.</p>",
+                "<p><b>Restart at least 1V above shutdown.</b> Victron's configuration guide recommends it <i>\"to prevent rapid fluctuation between shut-down and start up.\"</i> A LiFePO4 bounces back a few tenths of a volt as soon as the load comes off, so a restart set close to the shutdown turns the inverter back on, re-loads the battery and shuts it down again. Victron's Inverter Smart gives up after three restarts that each end in another low-battery shutdown within 30 seconds, and then needs a manual off and on, or a charge above the charge-detect voltage.</p>",
+                "<p><b>Dynamic cut off: leave it off.</b> Victron's manual says the load-compensated cutoff is <i>\"perhaps even irrelevant for lithium batteries\"</i> because the LiFePO4 curve is nearly flat, and that it should not be used when other loads share the battery. Most RV and van systems have them.</p>",
+            ]),
+            ("Why the BMS should never be the off switch", [
+                "<p>The BMS watches each cell; the inverter only sees the total. If one cell is lower than the others, it reaches the BMS's per-cell limit while the pack voltage still looks fine, and the BMS cuts everything at once: lights, fridge, inverter, and on some systems the charger's ability to see the battery. A forum member explained it in September 2025: <i>\"10.5v is set for most 12v inverter's shutdown. Problem with LFP cells (4 cells in series) is overall battery voltage doesn't assure one of the cells might dip below BMS low cell cutoff voltage.\"</i></p>",
+                "<p>An all-in-one inverter that runs off the battery it protects is the worst case. One owner of a 12V hybrid with a 280Ah DIY pack wrote in December 2024: <i>\"My problem is that my battery run very low and i can no longer run my inverter. Inverter can't run without battery.\"</i> With no grid, the suggested fix was jumper cables from a car. Setting the inverter's cutoff above the BMS means the inverter shuts itself down softly and can still power up to charge. If the BMS has already tripped, the <a href=\"/lifepo4-battery-wont-charge-bms/\">BMS wake-up guide</a> covers getting it back, and Battle Born's manual says to jump-charge a battery within 24 hours of a low-voltage disconnect.</p>",
+                "<p>If the BMS keeps tripping at a high state of charge, the cutoff setting is not the problem. An RV owner with five Battle Born batteries and a MultiPlus-II reported in October 2025 that the inverter alarmed and the bank shut off at 62% on the shunt, with the voltage plunging from about 12.55V to barely over 10V. That pattern points at a weak or unbalanced battery or a shunt counting against the wrong capacity; see <a href=\"/lifepo4-cell-imbalance/\">cell imbalance</a> and <a href=\"/lifepo4-state-of-charge-wrong/\">why the percentage is wrong</a>.</p>",
+            ]),
+            ("When your inverter's cutoff is fixed at 10.5V", [
+                "<p>Many budget inverters have no setting at all. One owner testing a new 100Ah pack on a 2,000W budget inverter in August 2025 found it warned at about 11V and shut off at 10.5V, by which point his shunt had seen the battery dip to 9.82V under a 500W load: <i>\"Once again, it is the inverter that is stopping it... I don't see a way to override the inverter settings.\"</i> If you cannot change the number, move the decision elsewhere:</p>",
+                "<ul>"
+                "<li><b>A battery monitor with an alarm relay</b> (a shunt-based monitor) wired to the inverter's remote on/off terminal, set to open at 12.0V or a state of charge you choose. The relay switches a control wire, not the main current.</li>"
+                "<li><b>A low-voltage disconnect on the inverter's remote switch</b> (a Victron Smart BatteryProtect or similar). Forum advice is to wire it to the inverter's remote terminal rather than put it in the inverter's main cable, where the current is far higher.</li>"
+                "<li><b>A battery with a Bluetooth BMS you can set</b>, raising its own discharge cutoff. This still makes the BMS the off switch, so it suits a battery that runs the inverter and nothing else.</li>"
+                "<li><b>Next time, buy an inverter with an adjustable shutdown.</b> It is the cheapest fix of the four.</li>"
+                "</ul>",
+            ]),
+            ("The low-voltage alarm that isn't the battery", [
+                "<p>An inverter that alarms or shuts off under load while the battery still shows a healthy charge is usually seeing voltage drop in the cable, not an empty battery. An owner who thought his new MultiPlus 12/1200 was faulty in August 2025 had fed it through long 6 AWG leads; at 55 to 90 amps the voltage at the inverter sagged enough to trip it. <i>\"I doubled the #6, and it worked just fine.\"</i> Measure at the inverter's own terminals under load, not just at the battery or in the BMS app.</p>",
+                "<p>Use the cable size in the inverter's manual for your run length, keep the run short, and fuse it at the battery (the <a href=\"/how-to-fuse-parallel-lifepo4-batteries/\">fusing guide</a> covers MRBF vs Class T). How big an inverter a given battery can carry before the BMS current limit is the problem, not the voltage, is worked in <a href=\"/what-size-inverter-for-12v-lifepo4-battery/\">what size inverter for a 12V LiFePO4</a>.</p>",
+                _LVC_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("What low-voltage cutoff should I set on my inverter for a 12V LiFePO4?",
+             "Between about 11.5V and 12.0V, with restart about 1V higher. 12.0V stops near 10% left; 11.5V suits heavy loads that sag the voltage. Makers' own figures run lower (Battle Born recommends 10.5V, Renogy and LiTime list 10.8V for an inverter), and those are the floor, not a daily target."),
+            ("Is 10.5V too low for a LiFePO4 battery?",
+             "It is safe in the sense that the BMS cuts off at about 10V, and Battle Born recommends 10.5V as a disconnect. But a 12V LiFePO4 holds only about 10% of its charge below 12.0V, so a 10.5V cutoff runs the battery nearly empty every time and leaves no margin for an unbalanced cell. Use it as a last line, not the everyday setting."),
+            ("What restart voltage should I use after a low-voltage shutdown?",
+             "At least 1V above the shutdown, as Victron recommends, so the battery's bounce-back after the load comes off does not restart the inverter straight into another shutdown. The makers' reconnect figures are 12.4V (LiTime) to 12.6V (Renogy)."),
+            ("Why does my inverter shut off when my LiFePO4 still shows charge?",
+             "Usually cable voltage drop under a heavy load: the inverter measures at its terminals, after the cable. Check the voltage there under load, then the cable size and connections. If the whole battery shuts off instead, a BMS tripped, often on one low cell."),
+            ("Should I use Victron's dynamic cut off with LiFePO4?",
+             "Generally no. Victron's own manual says it is perhaps irrelevant for lithium batteries, whose voltage curve is nearly flat, and not to use it where other loads share the battery. A fixed shutdown of 11.5 to 12.0V does the job."),
+        ],
+        "related": ["what-size-inverter-for-12v-lifepo4-battery", "12v-lifepo4-voltage-chart", "lifepo4-battery-wont-charge-bms"],
+    },
+]
+
 
 GUIDES["24vlifepo4battery.com"] += [
     {
