@@ -677,6 +677,68 @@ def _hash_tree(root):
     return out
 
 
+# ---------- sitemap lastmod (indexing fix, 2026-12-18) ----------
+# Before this, every page without an editorial "updated" date took the build
+# date as its sitemap <lastmod>, so ~120 URLs per site claimed a change on
+# every 6-hourly refresh even when only the "refreshed <date>" text moved.
+# Google discounts lastmod that is always "today". Now a page's lastmod moves
+# only when its content changes with every date and timestamp normalized
+# out (prices, rankings and copy still count as changes). State persists in
+# data/sitemap_lastmod.json, which the refresh workflow commits back.
+LASTMOD_PATH = ROOT / "data" / "sitemap_lastmod.json"
+_MONTHS = (b"January|February|March|April|May|June|July|August|September|"
+           b"October|November|December")
+_VOLATILE = [
+    re.compile(rb'data-ts="[^"]*"'),
+    re.compile(rb"(?:" + _MONTHS + rb") \d{1,2}, \d{4}"),
+    re.compile(rb"\d{4}-\d{2}-\d{2}(?:T[0-9:.]+Z?)?"),
+]
+
+
+def content_hash(f):
+    raw = f.read_bytes()
+    for rx in _VOLATILE:
+        raw = rx.sub(b"", raw)
+    return hashlib.sha1(raw).hexdigest()
+
+
+def load_lastmods():
+    try:
+        return json.loads(LASTMOD_PATH.read_text())
+    except Exception:
+        return {}
+
+
+def previous_sitemap_lastmods(root):
+    """Seed for URLs the state file has not seen yet: the lastmod the live
+    sitemap already declared, so the first run keeps real history."""
+    try:
+        sm = (root / "sitemap.xml").read_text()
+    except Exception:
+        return {}
+    return {m.group(1): m.group(2) for m in re.finditer(
+        r"<loc>https://[^/]+(/[^<]*)</loc><lastmod>([^<]+)</lastmod>", sm)}
+
+
+def page_file(root, path):
+    return root.joinpath(*[x for x in path.split("/") if x], "index.html")
+
+
+# ---------- site index + related links (indexing fix, 2026-12-18) ----------
+SITE_INDEX_SLUG = "guides"
+LASTMOD_ALL = {}
+PAGE_H1 = {}   # domain -> {path: plain-text H1}, filled by page()
+
+
+def related_list(items, heading="Related guides"):
+    """items: [(path, label, blurb)] -> plain <a href> list (no JS)."""
+    if not items:
+        return ""
+    lis = "".join(f'<li><a href="{esc(u)}">{esc(t)}</a>' + (f'<p>{esc(b)}</p>' if b else "") + '</li>'
+                  for u, t, b in items)
+    return f'<h2>{esc(heading)}</h2><ul class="links">{lis}</ul>'
+
+
 # Site-verification meta tags (homepage only), keyed by domain: Impact
 # affiliate network, Google Search Console, and Bing Webmaster Tools
 # (the Bing msvalidate.01 code is account-wide, identical on every site).
@@ -790,6 +852,9 @@ def page(site, path, title, desc, body, extra_head=""):
                        '#t .sort-button:focus-visible{outline:2px solid currentColor;outline-offset:3px}</style>')
     if site["domain"] in OG_DOMAINS:
         LLMS_REGISTRY.setdefault(site["domain"], []).append((path, title, desc))
+    _h1 = re.search(r"<h1>(.*?)</h1>", body, re.S)
+    PAGE_H1.setdefault(site["domain"], {})[path] = (
+        html.unescape(re.sub(r"<[^>]+>", "", _h1.group(1))).strip() if _h1 else title)
     og = ""
     if site["domain"] in OG_DOMAINS:
         og = (f'<meta property="og:type" content="website">\n'
@@ -831,14 +896,14 @@ def page(site, path, title, desc, body, extra_head=""):
 <body>
 <header class="site"><div class="in">
 <a class="brand" href="/">{logo_svg(th['acc'])}<span>{th['wm']}</span></a>
-<nav>{nav}<a href="/about/">About &amp; method</a></nav>
+<nav>{nav}<a href="/{SITE_INDEX_SLUG}/">All guides</a><a href="/about/">About &amp; method</a></nav>
 </div></header>
 <main>
 {body}
 </main>
 <footer><div class="fin">
 <div><h4>{esc(site['name'])}</h4>
-<p><b>How prices are gathered:</b> automatically from the manufacturers' own online stores, refreshed several times a day. We compute price per watt-hour from each battery's rated capacity. We never invent ratings or discounts - a struck-through price appears only when the maker's own store lists one. Full method on the <a href="/about/">about page</a>.</p></div>
+<p><b>How prices are gathered:</b> automatically from the manufacturers' own online stores, refreshed several times a day. We compute price per watt-hour from each battery's rated capacity. We never invent ratings or discounts - a struck-through price appears only when the maker's own store lists one. Full method on the <a href="/about/">about page</a>. Every page on this site is listed in the <a href="/{SITE_INDEX_SLUG}/">site index</a>.</p></div>
 <div><h4>Affiliate disclosure</h4>
 <p>Some outbound links on this site are affiliate links. If you buy through them we may earn a commission at no extra cost to you. Prices shown come from the makers' stores, not from affiliate feeds. As an Amazon Associate I earn from qualifying purchases.</p></div>
 <div><h4>Sister trackers</h4><div class="sisters">{sisters}</div></div>
@@ -1838,6 +1903,97 @@ CHEAPEST_SLUG = {
     "24vlifepo4battery.com": "cheapest-24v-lifepo4-battery",
     "serverrackbatteries.com": "cheapest-server-rack-battery",
 }
+
+# Evergreen guides offered under every product page (indexing fix,
+# 2026-12-18): only slugs that exist on the site at build time are linked.
+PRODUCT_GUIDES = {
+    "12vlifepo4battery.com": ["12v-lifepo4-charging-guide", "12v-lifepo4-voltage-chart",
+                              "battery-runtime-calculator", "12v-lifepo4-series-parallel-guide"],
+    "24vlifepo4battery.com": ["charging-24v-lifepo4-battery", "24v-lifepo4-voltage-chart",
+                              "how-to-choose-24v-lifepo4-battery", "what-size-inverter-for-24v-lifepo4-battery"],
+    "48vlifepo4battery.com": ["how-to-charge-48v-lifepo4-battery", "48v-lifepo4-voltage-chart",
+                              "48v-battery-bank-calculator", "price-per-watt-hour"],
+    "serverrackbatteries.com": ["server-rack-battery-setup-guide", "inverter-compatibility",
+                                "how-many-server-rack-batteries", "server-rack-battery-price-per-kwh"],
+}
+
+try:
+    import content_runtime_matrix as RTM
+except ImportError:
+    RTM = None
+
+RT_USABLE = 0.85  # same usable fraction as content_runtime_matrix.py
+
+
+def _rt_short(h, per=None, unit=None):
+    if per and unit:
+        return f"{h / per:.1f} {unit}"
+    if h >= 48:
+        return f"{h / 24:.1f} days"
+    return f"{h:.1f} hrs"
+
+
+def runtime_model_table(rt, rows):
+    """Runtime-matrix pages: the page's load worked on every tracked model in
+    its class, from each model's own rated Wh. Real catalog capacities and
+    the page's own stated method; no new figures."""
+    trs = []
+    for q in sorted(rows, key=lambda q: -q["wh"]):
+        hrs = q["wh"] * RT_USABLE * rt["eff"] / rt["w"]
+        plink = PROD_URL.get((segment(q), q["url"]))
+        name = (f'<a href="{esc(plink)}">{esc(q["title"])}</a>' if plink else esc(q["title"]))
+        trs.append(f'<tr><td>{name}</td><td class="num">{q["wh"]:,.0f}Wh</td>'
+                   f'<td class="num">{_rt_short(hrs, rt["per"], rt["unit"])}</td>'
+                   f'<td class="num pricedata">{money(q["price"])}</td></tr>')
+    unit_note = (f' {rt["unit"].capitalize()} assume {rt["per"]} hours each.' if rt["per"] else "")
+    return (f'<h2>Runtime on each tracked 12V {rt["ah"]}Ah battery</h2>'
+            f'<p>Rated capacity varies a little inside a class, so here is the same case '
+            f'({esc(rt["label"])}, {rt["w"]}W average, {esc(rt["path"])}) worked on every '
+            f'tracked model from its own listed watt-hours, multi-battery bundles included. '
+            f'Largest capacity first.{unit_note}</p>'
+            '<div class="tw"><table><thead><tr><th>Battery</th><th class="num">Rated energy</th>'
+            f'<th class="num">Runtime</th><th class="num">Price</th></tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
+
+
+def product_runtime_html(p):
+    """12V product pages: this model's rated Wh on the eight common loads of
+    the runtime matrix (first, typical scenario of each)."""
+    if RTM is None or segment(p) != "12v" or not p.get("wh"):
+        return ""
+    a = ah_of(p) or 0
+    cap = None
+    for ah, _cs, filt in RTM.CAPS:
+        m = re.match(r"ah(\d+)_(\d+)", filt)
+        if m and int(m.group(1)) <= a <= int(m.group(2)):
+            cap = ah
+    trs = []
+    for load in RTM.LOADS:
+        label, w, path = load["scen"][0]
+        hrs = p["wh"] * RT_USABLE * RTM.EFF[path] / w
+        href = f'/{RTM.page_slug(load, cap)}/' if cap else f'/{RTM.HUB_SLUG}/'
+        trs.append(f'<tr><td><a href="{href}">{esc(label)}</a></td><td class="num">{w}W</td>'
+                   f'<td class="num">{_rt_short(hrs, load["per"], load["unit"])}</td></tr>')
+    return ('<h2>How long it runs common loads</h2>'
+            f'<p>Worked from this model\'s rated {p["wh"]:,.0f}Wh on the site\'s one method: 85% usable, '
+            'less about 10% through a DC converter or 15% through an inverter, divided by a typical '
+            'average draw. Check your own equipment\'s label; each row links to the worked page.</p>'
+            '<div class="tw"><table><thead><tr><th>Load (typical)</th><th class="num">Average draw</th>'
+            f'<th class="num">Runtime</th></tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
+
+
+def price_range_html(p):
+    """Lowest and highest maker price in the recorded snapshots (real history
+    only; needs at least three snapshots and some movement)."""
+    pts = price_series(p["url"])
+    if len(pts) < 3:
+        return ""
+    lo = min(pts, key=lambda t: t[1]); hi = max(pts, key=lambda t: t[1])
+    if lo[1] == hi[1]:
+        return ""
+    d = lambda ts: _parse_ts(ts).strftime("%B %d, %Y")
+    return (f'<p class="pricedata">Recorded range: lowest {money(lo[1])} (first seen {d(lo[0])}), '
+            f'highest {money(hi[1])} (first seen {d(hi[0])}), across {len(pts)} snapshots of the '
+            f'maker\'s store.</p>')
 _HEAT_WORDS = ("heated", "self-heating", "self heating", "liheat")
 
 def _feat_n(rows, words):
@@ -2146,6 +2302,8 @@ def build():
 
     summary = {}
     indexnow_changes = {}
+    global LASTMOD_ALL
+    LASTMOD_ALL = load_lastmods()
     for site in SITES:
         pool = []
         for key in site["pool"]:
@@ -2266,6 +2424,8 @@ def build():
                 for b in blocks:
                     parts.append(fmt(b, ctx))
             parts.append('</div>')
+            if g.get("runtime") and rows:
+                parts.append(runtime_model_table(g["runtime"], rows))
             if rows:
                 parts.append(f'<h2>{esc(g.get("table_heading") or "Prices, ranked by $/Wh")}</h2>')
                 if site["domain"] == "24vlifepo4battery.com" and g["slug"] == "eco-worthy-alternatives":
@@ -2275,7 +2435,7 @@ def build():
                     or g["slug"] == "wholesale-48v-lifepo4-batteries":
                 parts.append(alert_capture_html(site, pool, f'/{g["slug"]}/'))
             rel = [f'<li><a href="/">All {esc(site["phrase"])} prices</a><p>The full live table, every model ranked by $/Wh.</p></li>']
-            for slug in g.get("related", [])[:3]:
+            for slug in g.get("related", [])[:6]:
                 o = by_slug.get(slug)
                 if o:
                     rel.append(f'<li><a href="/{slug}/">{esc(o["h1"])}</a><p>{esc(o["blurb"])}</p></li>')
@@ -2441,6 +2601,19 @@ def build():
                                 "from the maker’s store.")
                 elif show_buy_destination and amz_href:
                     buy_note += " The Amazon link opens search results."
+                # Related guides (3-5): the brand's alternatives guide, the
+                # cheapest-in-voltage ranking, then the site's evergreen guides.
+                prod_guides = []
+                alt_g = next((g for g in guides if g.get("_brand") == p["brand"]), None)
+                if alt_g is None and ALT_MANUAL.get((site["domain"], p["brand"])):
+                    alt_g = by_slug.get(ALT_MANUAL[(site["domain"], p["brand"])])
+                cands = ([alt_g["slug"]] if alt_g else []) + [CHEAPEST_SLUG.get(site["domain"])] \
+                    + PRODUCT_GUIDES.get(site["domain"], [])
+                for gs in cands:
+                    o = by_slug.get(gs)
+                    if o and gs != cap_slug and all(gs != x[0].strip("/") for x in prod_guides):
+                        prod_guides.append((f"/{gs}/", re.sub(r"<[^>]+>", "", o["h1"]), o.get("blurb", "")))
+                prod_guides = prod_guides[:5]
                 v = volts(p)
                 cap_detail = f"{p['wh']:,.0f}Wh" + (f" at {v}V nominal" if v else "")
                 pbody = (f'<h1>{esc(p["title"])}</h1>'
@@ -2457,13 +2630,16 @@ def build():
                          + (f' <a class="buy alt" href="{esc(go_url(p, amazon=True))}" rel="nofollow sponsored noopener" target="_blank">{amazon_label}</a>' if amz_href and not on_amazon else '')
                          + '</p></div>'
                          + trend_html(p, site)
+                         + price_range_html(p)
                          + f'<h2>Where it ranks in its class</h2>{rankline}'
                          + mini_table(rows_c[lo:hi], p)
                          + '<h2>Details from the maker\'s listing</h2><div class="prose">'
                          + f'<p><b>Capacity:</b> {esc(cap_label(p))} ({cap_detail}). {esc(note)}</p>'
                          + f'<p><b>Availability:</b> {avail_txt}</p>'
                          + f'<p><b>Seller:</b> {esc(p["brand"])}\'s own store ({esc(store_host)}). {esc(buy_note)}</p></div>'
+                         + product_runtime_html(p)
                          + f'<h2>Keep comparing</h2><ul class="links">{"".join(rel)}</ul>'
+                         + related_list(prod_guides)
                          + faq_html(product_faqs(p, cc, site, date_str)))
                 pd = root / "product" / slug
                 pd.mkdir(parents=True, exist_ok=True)
@@ -2535,12 +2711,60 @@ def build():
         adir = root / "about"; adir.mkdir(exist_ok=True)
         (adir / "index.html").write_text(page(site, "/about/", f'About & method - {site["name"]}',
                                               "How this tracker gathers prices and computes price per watt-hour.", ABOUT_BODY))
-        # sitemap + robots
+        # site index (indexing fix, 2026-12-18): one crawlable page that
+        # links every sitemap URL in plain <a href>, linked from every
+        # page's header and footer, so no page is more than two clicks deep.
+        titles = PAGE_H1.get(site["domain"], {})
+        cluster_paths = {f'/{c["slug"]}/' for c in site["clusters"]}
+        guide_card = {f'/{g["slug"]}/': g.get("card", True) for g in guides}
+        hub_paths = {f'/{h["slug"]}/' for h in hubs}
+        groups = [("Price tables by need", lambda u: u in cluster_paths),
+                  ("Guides and explainers", lambda u: guide_card.get(u) is True and u not in cluster_paths),
+                  ("Runtime by load and battery size", lambda u: guide_card.get(u) is False),
+                  ("Browse by brand, size and price", lambda u: u in hub_paths),
+                  ("Product pages", lambda u: u.startswith("/product/")),
+                  ("More", lambda u: True)]
+        placed = set()
+        sections = []
+        for gname, test in groups:
+            items = [u for u in urls if u != "/" and u not in placed and test(u)]
+            if gname == "Product pages":
+                items.sort(key=lambda u: titles.get(u, u).lower())
+            placed.update(items)
+            if items:
+                lis = "".join(f'<li><a href="{u}">{esc(titles.get(u, u))}</a></li>' for u in items)
+                sections.append(f'<h2>{esc(gname)} ({len(items)})</h2><ul class="links">{lis}</ul>')
+        ibody = (f'<h1>All guides and pages on {esc(site["name"])}</h1>'
+                 f'<p class="lede">Every page on this site in one list: the live <a href="/">{esc(site["phrase"])} price table</a>, '
+                 f'buying guides, explainers and the {sum(1 for u in urls if u.startswith("/product/"))} product pages, '
+                 f'each priced from the maker\'s own store.</p>' + "".join(sections))
+        urls.append(f"/{SITE_INDEX_SLUG}/")
+        idir = root / SITE_INDEX_SLUG; idir.mkdir(exist_ok=True)
+        (idir / "index.html").write_text(page(
+            site, f"/{SITE_INDEX_SLUG}/", f'All Guides and Pages - {site["name"]}',
+            f'Index of every guide, comparison, brand hub and product page on {site["name"]}.', ibody))
+        # sitemap + robots. lastmod: editorial date for guides/about,
+        # otherwise the last build whose normalized content changed.
+        today = dt.strftime("%Y-%m-%d")
+        lm_state = LASTMOD_ALL.setdefault(site["domain"], {})
+        seed = previous_sitemap_lastmods(root)
+        new_state = {}
         sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
         for u in urls:
-            lm = lastmods.get(u, dt.strftime("%Y-%m-%d"))
+            f = page_file(root, u)
+            h = content_hash(f) if f.exists() else ""
+            prev = lm_state.get(u)
+            if prev and prev.get("hash") == h:
+                lm = prev["lastmod"]
+            elif prev:
+                lm = today
+            else:
+                lm = seed.get(u, today)
+            new_state[u] = {"hash": h, "lastmod": lm}
+            lm = lastmods.get(u, lm)
             sm.append(f'<url><loc>https://{site["domain"]}{u}</loc><lastmod>{lm}</lastmod></url>')
         sm.append('</urlset>')
+        LASTMOD_ALL[site["domain"]] = new_state
         (root / "sitemap.xml").write_text("\n".join(sm))
         # Google Search Console HTML-file verification (account-level token,
         # same file on every site; the meta-tag method in VERIFY_META is the
@@ -2549,13 +2773,15 @@ def build():
             "google-site-verification: google389f2fc75ee6ba5c.html")
         _ge = ("User-agent: Google-Extended\nAllow: /\n"
                if site["domain"] in OG_DOMAINS else "")
+        # /go/ holds noindex click-redirect pages (one or two per product):
+        # keep every crawler off them so crawl goes to real pages. Each
+        # named group repeats the rule because a crawler that matches a
+        # named group ignores the * group.
+        _bots = ["*", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot",
+                 "PerplexityBot", "Bingbot"] + (["Google-Extended"] if _ge else [])
         (root / "robots.txt").write_text(
-            "User-agent: *\nAllow: /\n"
-            "User-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\n"
-            "User-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\n"
-            "User-agent: PerplexityBot\nAllow: /\nUser-agent: Bingbot\nAllow: /\n"
-            + _ge +
-            f"Sitemap: https://{site['domain']}/sitemap.xml\n")
+            "".join(f"User-agent: {b}\nAllow: /\nDisallow: /go/\n" for b in _bots)
+            + f"Sitemap: https://{site['domain']}/sitemap.xml\n")
         # Phase D S1: llms.txt - full sitemap inventory, grouped, with the
         # $/Wh method stated once. Built from the pages rendered this run.
         if site["domain"] in OG_DOMAINS:
@@ -2605,6 +2831,7 @@ def build():
             if post_hashes.get(u) != pre_hashes.get(u)]
         summary[site["domain"]] = {"pages": len(urls), "products": len(pool)}
         print(f'[build] {site["domain"]}: {len(urls)} pages, {len(pool)} products in pool')
+    LASTMOD_PATH.write_text(json.dumps(LASTMOD_ALL, indent=0, sort_keys=True))
     (ROOT / "indexnow-changed.json").write_text(json.dumps(
         {"key": INDEXNOW_KEY, "generated_at": fetched,
          "sites": indexnow_changes}, indent=1))

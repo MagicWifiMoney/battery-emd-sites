@@ -28,7 +28,7 @@ CAPS = [
 ]
 HUB_SLUG = "how-long-will-a-12v-lifepo4-battery-run"
 EXISTING = {("fridge", 100): "how-long-will-12v-100ah-run-a-fridge"}
-UPDATED = "2026-12-13"
+UPDATED = "2026-12-18"  # per-model runtime table added (was 2026-12-13)
 
 
 def delivered(ah, path):
@@ -279,8 +279,22 @@ def make_page(load, ah, cap_slug, filt):
         "table_heading": f"12V {ah}Ah LiFePO4 batteries, ranked by $/Wh",
         "sections": sections,
         "faqs": faqs,
-        "related": [cap_slug, "battery-runtime-calculator", HUB_SLUG],
+        "related": [cap_slug, "battery-runtime-calculator", HUB_SLUG] + _same_cap_others(load, ah),
+        # Read by build_sites.py to render the per-model runtime table: the
+        # first scenario of this load worked on each tracked model's own
+        # rated Wh (same method, real catalog capacities).
+        "runtime": {"label": first[0], "w": first[1], "eff": EFF[first[2]],
+                    "path": PATH_LABEL[first[2]], "per": per, "unit": unit,
+                    "ah": ah, "name": load["name"]},
     }
+
+
+def _same_cap_others(load, ah, n=2):
+    """The next n loads in LOADS order on the same capacity class, so each
+    runtime page links sideways as well as up to its hub."""
+    i = next(k for k, l in enumerate(LOADS) if l["key"] == load["key"])
+    others = LOADS[i + 1:] + LOADS[:i]
+    return [page_slug(l, ah) for l in others[:n]]
 
 
 def make_hub():
