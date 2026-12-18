@@ -6,6 +6,15 @@
 <title>About &amp; method - Server Rack Batteries</title>
 <meta name="description" content="How this tracker gathers prices and computes price per watt-hour.">
 <link rel="canonical" href="https://serverrackbatteries.com/about/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About &amp; method - Server Rack Batteries">
+<meta property="og:description" content="How this tracker gathers prices and computes price per watt-hour.">
+<meta property="og:url" content="https://serverrackbatteries.com/about/">
+<meta property="og:site_name" content="Server Rack Batteries">
+<meta property="og:image" content="https://serverrackbatteries.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28'%3E%3Crect width='44' height='28' rx='7' fill='%237c3aed'/%3E%3Cpath d='M23 5 14 16h6l-2 7 9-11h-6z' fill='white'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/spacegrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,6 +52,11 @@ b,strong{font-weight:650}
 .muted{font-size:13.5px;color:var(--mut);margin:6px 0}
 .phead{position:relative;background:linear-gradient(180deg,var(--accsoft),rgba(255,255,255,0) 92%),var(--surf);border:1px solid var(--line);border-radius:22px;padding:30px 34px 26px;margin:0 0 22px;box-shadow:var(--sh);overflow:hidden}
 .phead::after{content:'';position:absolute;right:-90px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,var(--acc),transparent);opacity:.13;pointer-events:none}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.crumbs a{color:var(--accs);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs a:first-child{display:inline-flex;align-items:center;gap:7px}
+.crumbs a:first-child::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
 .crumb{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--accs);text-decoration:none;margin-bottom:6px}
 .crumb::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
 .crumb:hover{text-decoration:underline}
@@ -231,7 +245,7 @@ footer .fin{padding:32px 16px 28px;gap:22px}
 </style>
 <style>:root{--acc:#7c3aed;--accs:#6d28d9;--accsoft:#efe8fd;--hero2:#2c1065}</style>
 
-
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Server Rack Batteries price tracker", "item": "https://serverrackbatteries.com/"}, {"@type": "ListItem", "position": 2, "name": "About this tracker", "item": "https://serverrackbatteries.com/about/"}]}</script>
 </head>
 <body>
 <header class="site"><div class="in">
@@ -239,7 +253,7 @@ footer .fin{padding:32px 16px 28px;gap:22px}
 <nav><a href="/48v-100ah-server-rack-battery/">100Ah rack</a><a href="/home-energy-storage/">Home storage</a><a href="/10kwh-battery-bank/">10kWh bank</a><a href="/inverter-compatibility/">Inverter pairing</a><a href="/how-many-server-rack-batteries/">Sizing guide</a><a href="/guides/">All guides</a><a href="/about/">About &amp; method</a></nav>
 </div></header>
 <main>
-<div class="phead"><a class="crumb" href="/">Server Rack Batteries price tracker</a><h1>About this tracker</h1></div>
+<div class="phead"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Server Rack Batteries price tracker</a></nav><h1>About this tracker</h1></div>
 <div class="prose">
 <p>This site exists for one reason: batteries are sold by amp-hours and brand stories, but the fair way to compare them is <b>price per watt-hour ($/Wh)</b> - what each unit of stored energy actually costs. A $449 battery with 4,019Wh ($0.112/Wh) is cheaper energy than a $300 battery with 1,280Wh ($0.234/Wh), even though the sticker says otherwise.</p>
 <h2>Method</h2>
@@ -275,7 +289,7 @@ footer .fin{padding:32px 16px 28px;gap:22px}
   var q=document.getElementById('q'), brand=document.getElementById('brandf');
   function filt(){var s=(q?q.value:'').toLowerCase(), b=brand?brand.value:'';
     document.querySelectorAll('tbody tr').forEach(function(r){
-      var ok=(!s||r.textContent.toLowerCase().indexOf(s)>=0)&&(!b||r.dataset.brand===b);
+      var ok=(!s||((r.dataset.s||'')+' '+r.textContent).toLowerCase().indexOf(s)>=0)&&(!b||r.dataset.brand===b);
       r.style.display=ok?'':'none';});}
   if(q)q.addEventListener('input',filt); if(brand)brand.addEventListener('change',filt);
   document.querySelectorAll('th[data-k]').forEach(function(th){
