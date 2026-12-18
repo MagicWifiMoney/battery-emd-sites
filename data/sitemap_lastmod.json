@@ -9,15 +9,15 @@
 "lastmod": "2026-12-08"
 },
 "/12v-100ah-lifepo4-battery/": {
-"hash": "b38d73be3a9aabeab2963a64391a7ff7a8f4f83b",
+"hash": "98e2d21bce7fc57125e735c943bc39e4035e7cb5",
 "lastmod": "2026-12-18"
 },
 "/12v-200ah-lifepo4-battery/": {
-"hash": "f40d9870d5975cadcfbd42c3cc4d77e1823a19a2",
+"hash": "f0a40a6722d548489ab209fe643ee372a3d4cf90",
 "lastmod": "2026-12-18"
 },
 "/12v-314ah-lifepo4-battery/": {
-"hash": "b42eeba15e07f9147cffd6be2709003b2894ac72",
+"hash": "9827c56e5c2257826a828e483bca647024bc653d",
 "lastmod": "2026-12-18"
 },
 "/12v-400ah-lifepo4-battery/": {
@@ -29,24 +29,24 @@
 "lastmod": "2026-12-15"
 },
 "/12v-battery-for-cpap/": {
-"hash": "49a121ac9bb186d3f35f8c50a1563bfe27e82083",
-"lastmod": "2026-12-15"
+"hash": "8c60e624a575229ed5a8ced91b728a0ad92ed1e5",
+"lastmod": "2026-12-18"
 },
 "/12v-lifepo4-battery-for-solar/": {
-"hash": "638820ac136870eaa1eba47360206db90ad74bdd",
-"lastmod": "2026-12-08"
+"hash": "8bb74137957f226cb7b2a806a70fdd025787d0ce",
+"lastmod": "2026-12-18"
 },
 "/12v-lifepo4-charging-guide/": {
-"hash": "973ab11276ebb20d5f69a0f836311e0f540f5928",
-"lastmod": "2026-12-08"
+"hash": "294ade744497d4fc87eb58201c11e72d971bc955",
+"lastmod": "2026-12-18"
 },
 "/12v-lifepo4-series-parallel-guide/": {
-"hash": "586bd4f32d0b066a3a15b8e33c42ce085e60ba76",
-"lastmod": "2026-12-08"
+"hash": "e60899532f4d833a6131c316e2ad3347dc235c27",
+"lastmod": "2026-12-18"
 },
 "/12v-lifepo4-voltage-chart/": {
-"hash": "69b4e44f8c1caaaa615a892541251927bea20ae3",
-"lastmod": "2026-12-08"
+"hash": "0e984bfb81c6b205e7b9b59b501ce0a14de6ed12",
+"lastmod": "2026-12-18"
 },
 "/500-to-1000/": {
 "hash": "45a54d7119116361cd32cc8d22b7f61a1d652425",
@@ -65,8 +65,8 @@
 "lastmod": "2026-12-16"
 },
 "/battery-runtime-calculator/": {
-"hash": "202913c743e097b545f9249b0dfe9cfb79e46ed3",
-"lastmod": "2026-12-12"
+"hash": "3cdc22cd860846d327868c02bdd92de90bbf7090",
+"lastmod": "2026-12-18"
 },
 "/battle-born-alternatives/": {
 "hash": "e64dcb555d22fde2bdd86ead20877e0381df91dd",
@@ -105,8 +105,8 @@
 "lastmod": "2026-12-18"
 },
 "/cheapest-12v-lifepo4-battery/": {
-"hash": "23e1b07722a7aebafb766d695df3c2eaf1ca92e6",
-"lastmod": "2026-12-08"
+"hash": "cfa9132e26fb0ff2f594167f342c55e9b7b99d96",
+"lastmod": "2026-12-18"
 },
 "/compact-batteries/": {
 "hash": "29757bf6c85b7a9f9b4d4f48df9e0cf8fd522930",
@@ -249,28 +249,28 @@
 "lastmod": "2026-12-16"
 },
 "/ice-fishing-battery-guide/": {
-"hash": "ef548e77893f58e34458d1548585b7f0c3748d3e",
-"lastmod": "2026-12-08"
+"hash": "cb7e15486edadac88491575a4a33ec54cc9b765c",
+"lastmod": "2026-12-18"
 },
 "/inverter-low-voltage-cutoff-lifepo4/": {
 "hash": "913722b1620a30cbd42b2005b64e5b5900f389cd",
 "lastmod": "2026-12-18"
 },
 "/lifepo4-battery-charger/": {
-"hash": "5bc111f9442b20c79f7cb67f0d766af9220900ea",
-"lastmod": "2026-12-15"
+"hash": "0f66574216e32b1c5c52f6f79559b33e2b682753",
+"lastmod": "2026-12-18"
 },
 "/lifepo4-battery-wont-charge-bms/": {
-"hash": "36290cbafe87b1dece6ef69deb08c1aabfc0a019",
-"lastmod": "2026-12-17"
+"hash": "2cb8581580850a9a27933bd9a2b1b7f55eed498a",
+"lastmod": "2026-12-18"
 },
 "/lifepo4-cell-imbalance/": {
 "hash": "29b5c00df9614293e9c1c5121e00a9f06dd546d7",
 "lastmod": "2026-12-17"
 },
 "/lifepo4-cold-weather-charging/": {
-"hash": "2a5d0d09285c3fc45f2ea198fff520ede59da283",
-"lastmod": "2026-12-16"
+"hash": "3ac47017e5f2a722b3f5a58c13ebd532954dd103",
+"lastmod": "2026-12-18"
 },
 "/lifepo4-state-of-charge-wrong/": {
 "hash": "6bcd1d290228e7cf05c156a3ddbd015c907f8bdb",
@@ -297,7 +297,7 @@
 "lastmod": "2026-12-08"
 },
 "/marine-trolling-motor-batteries/": {
-"hash": "90daed2c5e85abbeed28009a0d7dbb3384139dcd",
+"hash": "174a1300e44c3eb24fcdc274eb8ce0921d0c10c1",
 "lastmod": "2026-12-18"
 },
 "/over-1000/": {
@@ -717,7 +717,7 @@
 "lastmod": "2026-12-09"
 },
 "/rv-batteries/": {
-"hash": "d268222f74a65d9266200060b292da4fc8938218",
+"hash": "1bf51269cb6dbcd6a73dfc1cec801464cb378632",
 "lastmod": "2026-12-18"
 },
 "/starlink-mini-12v-battery/": {
@@ -733,16 +733,16 @@
 "lastmod": "2026-12-18"
 },
 "/van-life-battery-sizing/": {
-"hash": "3f13e564b18e906c510a386d035102f6487f50ae",
-"lastmod": "2026-12-08"
+"hash": "357ab40991deeda194c75214118de7fb14d1288f",
+"lastmod": "2026-12-18"
 },
 "/what-size-dc-dc-charger/": {
 "hash": "ab6214e4665845c1903e8f5e43eac09fbf1da972",
 "lastmod": "2026-12-17"
 },
 "/what-size-inverter-for-12v-lifepo4-battery/": {
-"hash": "55f9f8727cd901c9d9e18adf509067e7ae568bcb",
-"lastmod": "2026-12-08"
+"hash": "74409cd73f2e3cdfb2ee14623441e56335b0bd7f",
+"lastmod": "2026-12-18"
 }
 },
 "24vlifepo4battery.com": {
@@ -751,11 +751,11 @@
 "lastmod": "2026-12-18"
 },
 "/12v-vs-24v-vs-48v-solar-system/": {
-"hash": "859db4b0b7260f81a0dbff5a65d8ed231e0767ff",
-"lastmod": "2026-12-17"
+"hash": "4e1707d5ca0a0595ba25c124680a9a8c5b011a31",
+"lastmod": "2026-12-18"
 },
 "/24v-100ah-lifepo4-battery/": {
-"hash": "4715977869354fe1eae1069f6cc1842cc71e6a05",
+"hash": "0b0b84c3757142472bcef47633f5ed7fc0fcd922",
 "lastmod": "2026-12-18"
 },
 "/24v-200ah-lifepo4-battery/": {
@@ -767,12 +767,12 @@
 "lastmod": "2026-12-18"
 },
 "/24v-battery-for-cpap/": {
-"hash": "1529007388273c284b8af0b0c0ede81962920f56",
-"lastmod": "2026-12-15"
+"hash": "e5fb1d22a4573c1be1dbb165f052c901a23329ad",
+"lastmod": "2026-12-18"
 },
 "/24v-lifepo4-voltage-chart/": {
-"hash": "81be291c88abf72e17669964314810d0d8d32ad2",
-"lastmod": "2026-12-08"
+"hash": "75bdac4e54174efdcf5845b91924455e77251963",
+"lastmod": "2026-12-18"
 },
 "/24v-trolling-motor-battery-runtime-calculator/": {
 "hash": "ce4eaa4b7126d0eaec15cb88bc01059a5379d04f",
@@ -803,12 +803,12 @@
 "lastmod": "2026-12-18"
 },
 "/charging-24v-lifepo4-battery/": {
-"hash": "a078649b321cfed2633941b2de49742dfe40a917",
+"hash": "c1013ba7cf34f5ee9ce950d0fdcbc5108baf9157",
 "lastmod": "2026-12-18"
 },
 "/cheapest-24v-lifepo4-battery/": {
-"hash": "710721fd347d1e5a653823cc9fcb60e7abd56b31",
-"lastmod": "2026-12-08"
+"hash": "98ae17f2fc2537b5bbb921f0ce4f79a9ca1d140a",
+"lastmod": "2026-12-18"
 },
 "/compact-batteries/": {
 "hash": "a3df760e621e3474ec56e600aa44b0cee2b972f8",
@@ -831,8 +831,8 @@
 "lastmod": "2026-12-18"
 },
 "/how-to-choose-24v-lifepo4-battery/": {
-"hash": "560c66ec617f9186c4b325a6db399ea794817d2f",
-"lastmod": "2026-12-08"
+"hash": "6cf05960d08eca295c3cda2845a0e2e80de2944a",
+"lastmod": "2026-12-18"
 },
 "/litime-24v-alternatives/": {
 "hash": "e5bdb2ddc70b871f9f4a5b84d7052d1c247fb5d6",
@@ -847,8 +847,8 @@
 "lastmod": "2026-12-18"
 },
 "/price-per-watt-hour/": {
-"hash": "b2864a91ce072c007eb65b581cff56da4c3b55e3",
-"lastmod": "2026-12-08"
+"hash": "953fded1be32f4d380854099e7eed3a27eede1b4",
+"lastmod": "2026-12-18"
 },
 "/product/eco-worthy-24v-100ah-bluetooth/": {
 "hash": "bad16793acb9c08cc1b8d1dad80ae418c77e9eb0",
@@ -947,11 +947,11 @@
 "lastmod": "2026-12-18"
 },
 "/series-vs-native-24v/": {
-"hash": "da3b3b3368ced4811dd0597203184fdcf5697ce8",
-"lastmod": "2026-12-08"
+"hash": "5665f01f4a70215321dfdf02514ddec2ed02f57a",
+"lastmod": "2026-12-18"
 },
 "/solar-batteries/": {
-"hash": "f2f326c8aa0231af0b329854991d93c28d6939eb",
+"hash": "bffafae150f8d1d043a950eef9380b048a2da317",
 "lastmod": "2026-12-18"
 },
 "/sungoldpower-alternatives/": {
@@ -967,8 +967,8 @@
 "lastmod": "2026-12-18"
 },
 "/what-size-inverter-for-24v-lifepo4-battery/": {
-"hash": "38c56b8f3ef5de2adcee397fe2f5e936bee0886a",
-"lastmod": "2026-12-08"
+"hash": "5038122f0c5b6b3a2d5ff5eca1f46d777e81b59d",
+"lastmod": "2026-12-18"
 }
 },
 "48vlifepo4battery.com": {
@@ -997,20 +997,20 @@
 "lastmod": "2026-12-08"
 },
 "/48v-battery-bank-calculator/": {
-"hash": "f986d4bc45493fcb52368ac80a141c709832356b",
-"lastmod": "2026-12-14"
+"hash": "7b3deeed468ff585c90735546f7df05fd653aea2",
+"lastmod": "2026-12-18"
 },
 "/48v-lifepo4-series-parallel-guide/": {
-"hash": "01318aa79be6f389166c666d0de1efc9909ff1e9",
-"lastmod": "2026-12-08"
+"hash": "89406d71c1c4026c588a2478b116dfb143e15a0f",
+"lastmod": "2026-12-18"
 },
 "/48v-lifepo4-voltage-chart/": {
-"hash": "71f91383d578e620a352c8bb60ebfa19832174cc",
-"lastmod": "2026-12-08"
+"hash": "135060c8cff9e556bdd29fff9e14e262f1243746",
+"lastmod": "2026-12-18"
 },
 "/48v-vs-12v-for-solar/": {
-"hash": "6412e58e877cbe0f5d382eb10ca7b4ba5b075833",
-"lastmod": "2026-12-08"
+"hash": "e7ad296143406492c5cd01469568659e6edd5b87",
+"lastmod": "2026-12-18"
 },
 "/5kwh-battery/": {
 "hash": "5fb471f68850de43bbd7aeab74972f33b5c379b8",
@@ -1049,8 +1049,8 @@
 "lastmod": "2026-12-18"
 },
 "/cheapest-48v-lifepo4-battery/": {
-"hash": "e29976ec9680b7b095e048dd142c200c5f07bfff",
-"lastmod": "2026-12-08"
+"hash": "d9889c38f768649ad2b780c819bca6fd858da215",
+"lastmod": "2026-12-18"
 },
 "/compact-batteries/": {
 "hash": "4a5835bc1573a29acd04a5fb4c7af72ca88714c6",
@@ -1073,7 +1073,7 @@
 "lastmod": "2026-12-08"
 },
 "/golf-cart-batteries/": {
-"hash": "3510f670e37b8b5d9652b0fe836791d317341a46",
+"hash": "5c271e17a435005e288a5f7d942b373658dee001",
 "lastmod": "2026-12-18"
 },
 "/golf-cart-lithium-battery-calculator/": {
@@ -1101,7 +1101,7 @@
 "lastmod": "2026-12-08"
 },
 "/how-to-charge-48v-lifepo4-battery/": {
-"hash": "f3c446ec3d03d4402badeeade0dc723ae7a20a19",
+"hash": "6498318cc38e5361d2eb7dfef8071b74f7b7f71c",
 "lastmod": "2026-12-18"
 },
 "/how-to-choose/": {
@@ -1121,8 +1121,8 @@
 "lastmod": "2026-12-18"
 },
 "/price-per-watt-hour/": {
-"hash": "b4853c46aa95e00d5f3a7c71605ed99cbebda2b3",
-"lastmod": "2026-12-08"
+"hash": "12d215ea1af724232560d9dae5eac3ae63d9282b",
+"lastmod": "2026-12-18"
 },
 "/product/bluetti-48v-100ah/": {
 "hash": "1e501bcd4bb5b0de2d03992875a1ff3e2d321226",
@@ -1257,8 +1257,8 @@
 "lastmod": "2026-12-09"
 },
 "/what-size-inverter-for-48v-battery-bank/": {
-"hash": "ccebfcf0d313d58c28a10d8f654e2bf7c3ce50f4",
-"lastmod": "2026-12-08"
+"hash": "4101d4ae7a3b2ad6016a6b6980f12c301b876835",
+"lastmod": "2026-12-18"
 },
 "/whole-home-battery-backup/": {
 "hash": "2cc6360ead51ebf99758214f7b43755216798a28",
@@ -1311,8 +1311,8 @@
 "lastmod": "2026-12-18"
 },
 "/cheapest-server-rack-battery/": {
-"hash": "ff0b8f4518cfb1aa6d888dccb42e43144ca61b9e",
-"lastmod": "2026-12-08"
+"hash": "85f6f275c4c7c659c1af6ce9210da9ee4c6cf79e",
+"lastmod": "2026-12-18"
 },
 "/deals/": {
 "hash": "bfbb4f5d774d5978da92bd5039b19cb95dd0c831",
@@ -1343,12 +1343,12 @@
 "lastmod": "2026-12-18"
 },
 "/how-many-server-rack-batteries/": {
-"hash": "ede0f00a5cf3addc2484c5bf5f0d28a445be4548",
-"lastmod": "2026-12-16"
+"hash": "d58deb4f7fc2ef264d11413fc0ad27145a49dc81",
+"lastmod": "2026-12-18"
 },
 "/inverter-compatibility/": {
-"hash": "bde31b3bdb3a400349067df121839d0c69b118eb",
-"lastmod": "2026-12-16"
+"hash": "4ff6a8ecaf2d9922f8c43b0ffd1f0041b6dcce6a",
+"lastmod": "2026-12-18"
 },
 "/litime-alternatives/": {
 "hash": "e2ba558f4d013e1676443a51b6fd7977e62aafd3",
@@ -1415,16 +1415,16 @@
 "lastmod": "2026-12-18"
 },
 "/rack-battery-winter-heating-guide/": {
-"hash": "d759bd533ec6281cdacbe2a2737906ac465ac78d",
-"lastmod": "2026-12-08"
+"hash": "38b313b0791403bb31ed0a910e2c8b45eba63d6f",
+"lastmod": "2026-12-18"
 },
 "/server-rack-battery-for-off-grid-solar/": {
 "hash": "d9195ad9e9317f1e77510f9fc2e15f82e409f44e",
 "lastmod": "2026-12-08"
 },
 "/server-rack-battery-price-per-kwh/": {
-"hash": "f48e378594b1e72df9ff64b612fffe7fda31f748",
-"lastmod": "2026-12-08"
+"hash": "fde000835740f669b4a3565024ed4b3aa19b1523",
+"lastmod": "2026-12-18"
 },
 "/server-rack-battery-setup-guide/": {
 "hash": "188c232d1838673a5e8b56abd10787dc7f62ad33",

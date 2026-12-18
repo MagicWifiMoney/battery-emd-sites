@@ -968,7 +968,7 @@ GUIDES = {
     {
         "slug": "ice-fishing-battery-guide",
         "updated": "2026-12-08",
-        "title": "LiFePO4 Battery for Ice Fishing: Cold Rules, Sonar Loads, Shuttle Sizes",
+        "title": "Lithium Ice Fishing Battery: LiFePO4 Sizes, Cold Rules and Sonar Runtime",
         "desc": "Ice fishing runs on small batteries in deep cold: what a flasher, a forward-facing sonar and shanty lights actually draw per day, which pack size covers it, and the below-freezing charging rule.",
         "h1": "Ice Fishing with LiFePO4: Small Packs, Deep Cold, Honest Runtime",
         "blurb": "A flasher day costs ~90Wh; a forward-facing-sonar day costs ~300Wh. The pack sizes that cover each - and why charging, not discharging, is the cold problem.",

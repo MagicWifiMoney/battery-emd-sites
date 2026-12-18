@@ -12,7 +12,7 @@ Entity statement: This site tracks 48V LiFePO4 battery prices from the manufactu
 - [48V 314Ah LiFePO4 Batteries: 16kWh in One Case, Priced by $/Wh](https://48vlifepo4battery.com/48v-314ah-lifepo4-battery/): The 314Ah class stores ~16kWh in a single 48V battery and holds the portfolio's lowest $/Wh. Live prices for every 48V 280–330Ah model, refreshed December 18, 2026.
 
 ## Use-case pages
-- [48V LiFePO4 Golf Cart Batteries - Prices by $/Wh](https://48vlifepo4battery.com/golf-cart-batteries/): Drop-in 48V lithium conversions for golf carts, ranked by $/Wh. Prices from the makers' own stores, refreshed December 18, 2026.
+- [48V Golf Cart Lithium Batteries: LiFePO4 Packs Ranked by $/Wh](https://48vlifepo4battery.com/golf-cart-batteries/): Drop-in 48V lithium conversions for golf carts, ranked by $/Wh. Prices from the makers' own stores, refreshed December 18, 2026.
 - [48V LiFePO4 Batteries for Solar Storage - Prices by $/Wh](https://48vlifepo4battery.com/solar-storage-batteries/): 48V batteries sold for solar and off-grid home storage, compared on $/Wh. Prices from the makers' own stores, refreshed December 18, 2026.
 - [48V Server Rack Batteries - Prices by $/Wh](https://48vlifepo4battery.com/server-rack-batteries/): Rack-mount 48V modules - the format that usually wins on $/Wh. Prices from the makers' own stores, refreshed December 18, 2026.
 - [48V LiFePO4 for Home Battery Backup - Prices by $/Wh](https://48vlifepo4battery.com/home-battery-backup/): Building a home backup bank from 48V batteries - costs by the kWh. Prices from the makers' own stores, refreshed December 18, 2026.
