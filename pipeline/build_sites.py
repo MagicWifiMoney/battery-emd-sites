@@ -1031,6 +1031,181 @@ def guide_ctx(rows, pool, date_str):
         ctx[f"{bk}_cheap_title"] = esc(bcheap["title"])
     return ctx
 
+# ---------- golf cart hub + cost page tables (2026-12-18) ----------
+# Specs below were read on the makers' own product pages on December 18,
+# 2026, and are keyed by catalog URL, so a pack that leaves the feed simply
+# drops out and a new pack shows "not checked" instead of a guessed figure.
+# Prices never come from here: every price on these tables is the live
+# catalog row's price.
+GOLF_SPECS_CHECKED = "December 18, 2026"
+GOLF_SPECS = {
+    "https://www.litime.com/products/48v-100ah-lithium-golf-cart-bluetooth-battery":
+        ("100A", "No; LiTime's Essential Kit adds one", "5 years"),
+    "https://www.litime.com/products/48v-100ah-golf-cart-battery-kit":
+        ("100A", "Yes: 58.4V 18A charger, plus 500A shunt monitor and hold-down bracket", "5 years"),
+    "https://www.litime.com/products/48v-60ah-golf-cart-lithium-rs485-battery":
+        ("120A", "No; the kit versions add an 18A charger", "5 years"),
+    "https://www.litime.com/products/48v-150ah-lithium-golf-cart-utv-battery":
+        ("300A", "No; LiTime recommends its 58.4V 18A charger", "5 years"),
+    "https://www.litime.com/products/48v-100ah-bluetooth-golf-cart-lithium-battery":
+        ("100A (200A for 2 minutes)", "No; LiTime suggests its 58.4V 18A charger", "5 years"),
+    # This listing's page contradicts itself (1C and 200A; 5 and 3 years), so
+    # both figures are shown rather than one picked.
+    "https://www.litime.com/products/48v-lithium-lawn-mower-battery":
+        ("Page states both 1C (about 100A) and 200A", "Not with the base option; a charger option is sold",
+         "Page shows both 5 and 3 years"),
+    "https://www.litime.com/products/48v-30ah-lithium-golf-cart-battery-gc2":
+        ("80A", "No; the Essential Kit adds one", "5 years"),
+    "https://www.litime.com/products/48v-30ah-gc2-golf-cart-battery":
+        ("60A", "No; the kit adds an 18A charger", "5 years"),
+    "https://www.renogy.com/products/48v-105ah-golf-cart-lithium-iron-phosphate-battery":
+        ("210A", "Yes: 20A charger", "5 years, prorated"),
+}
+# Lead-acid sets for the cost comparison. The catalog tracks lithium only,
+# so these are two golf cart retailers' listed prices, read December 18,
+# 2026 (both list free freight shipping in the continental US; neither page
+# mentions a core charge or installation).
+LEAD_ACID_SETS_CHECKED = "December 18, 2026"
+LEAD_ACID_SETS = [
+    ("Trojan T-875, six 8V 170Ah (48V set)", 6, 8, 170, 1988.95, "Golf Cart Tire Supply",
+     "https://www.golfcarttiresupply.com/8-volt-golf-cart-batteries-trojan-battery-8v-170ah-t-875-6-pack-48v/"),
+    ("Powertron P8000, six 8V 160Ah (48V set)", 6, 8, 160, 1649.99, "Golf Cart Garage",
+     "https://golfcartgarage.com/8-volt-golf-cart-batteries-powertron-p8000-8v-160ah-6-pack-48v"),
+]
+LEAD_USABLE, LITHIUM_USABLE = 0.5, 0.8   # same depths as the golf cart calculator
+
+_GOLF_BUCKETS = [(0, 45), (45, 90), (90, 125), (125, 175), (175, 10_000)]
+
+
+def _golf_bucket(a):
+    return next(i for i, (lo, hi) in enumerate(_GOLF_BUCKETS) if lo <= a < hi)
+
+
+def _golf_link(p):
+    plink = PROD_URL.get((segment(p), p["url"]))
+    name = esc(short_name(p["title"], p["brand"]))
+    if plink:
+        return f'<a href="{esc(plink)}">{name}</a>'
+    return f'<a href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">{name}</a>'
+
+
+def _rng(vals, f):
+    lo, hi = min(vals), max(vals)
+    return f(lo) if abs(hi - lo) < 0.005 else f"{f(lo)} to {f(hi)}"
+
+
+def _kwh_money(x):
+    return f"${x:,.0f}"
+
+
+def golf_ctx(rows, date_str, year):
+    """Placeholders for the golf cart hub and cost page, computed from the
+    exact golf rows the page's live table renders. Every key is always
+    present (empty when there is no data) so fmt() never falls back to the
+    raw template."""
+    rows = sorted((p for p in rows if ah_of(p)), key=ppw)
+    ctx = {k: "" for k in ("golf_n", "golf_brands", "golf_lo_price", "golf_hi_price",
+                           "golf_lo_kwh", "golf_hi_kwh", "golf_100_n", "golf_100_lo",
+                           "golf_100_hi", "golf_100_kwh", "golf_pack_table",
+                           "golf_class_table", "golf_vs_lead_table", "golf_vs_lead_line",
+                           "lead_lo", "lead_hi")}
+    ctx["year"] = str(year)
+    ctx["golf_checked"] = GOLF_SPECS_CHECKED
+    lead_prices = [s[4] for s in LEAD_ACID_SETS]
+    ctx["lead_lo"], ctx["lead_hi"] = money(min(lead_prices)), money(max(lead_prices))
+    if not rows:
+        return ctx
+    stock = [p for p in rows if p.get("available", True)] or rows
+    brands = sorted({p["brand"] for p in rows})
+    ctx["golf_n"] = str(len(rows))
+    ctx["golf_brands"] = " and ".join(brands) if len(brands) <= 2 else ", ".join(brands[:-1]) + " and " + brands[-1]
+    ctx["golf_lo_price"] = money(min(p["price"] for p in stock))
+    ctx["golf_hi_price"] = money(max(p["price"] for p in stock))
+    ctx["golf_lo_kwh"] = _kwh_money(min(ppw(p) for p in stock) * 1000)
+    ctx["golf_hi_kwh"] = _kwh_money(max(ppw(p) for p in stock) * 1000)
+    mid = [p for p in stock if _golf_bucket(ah_of(p)) == 2]
+    if mid:
+        ctx["golf_100_n"] = str(len(mid))
+        ctx["golf_100_lo"] = money(min(p["price"] for p in mid))
+        ctx["golf_100_hi"] = money(max(p["price"] for p in mid))
+        ctx["golf_100_kwh"] = _rng([ppw(p) * 1000 for p in mid], _kwh_money)
+
+    # Per-pack table, sorted by $/kWh, with the checked specs beside each row.
+    trs = []
+    for p in rows:
+        spec = GOLF_SPECS.get(p["url"].split("?")[0])
+        cont, chg, war = spec if spec else ("not checked", "not checked", "not checked")
+        oos = "" if p.get("available", True) else ' <span class="oos">check stock</span>'
+        trs.append(f'<tr><td>{_golf_link(p)}{oos}</td><td>{esc(p["brand"])}</td>'
+                   f'<td class="num">{ah_of(p):,.0f}Ah</td><td class="num">{p["wh"] / 1000:.2f}</td>'
+                   f'<td class="num pricedata">{money(p["price"])}</td>'
+                   f'<td class="num pricedata">${ppw(p) * 1000:,.0f}</td>'
+                   f'<td class="num">{esc(cont)}</td><td>{esc(chg)}</td><td>{esc(war)}</td></tr>')
+    ctx["golf_pack_table"] = (
+        '<table><thead><tr><th>Pack</th><th>Brand</th><th>Capacity</th><th>kWh</th><th>Price</th>'
+        '<th>$/kWh</th><th>Continuous discharge</th><th>Charger in the box</th><th>Warranty</th></tr></thead>'
+        f'<tbody>{"".join(trs)}</tbody></table>'
+        f'<p class="note">Prices and $/kWh: the makers\' own stores, refreshed {esc(date_str)}. '
+        f'Discharge, charger and warranty: each maker\'s product page, checked {GOLF_SPECS_CHECKED}.</p>')
+
+    # Price range by capacity class.
+    trs = []
+    for i in range(len(_GOLF_BUCKETS)):
+        b = [p for p in rows if _golf_bucket(ah_of(p)) == i]
+        if not b:
+            continue
+        bs = [p for p in b if p.get("available", True)]
+        priced = bs or b
+        ahs = sorted({round(ah_of(p)) for p in b})
+        label = " or ".join(f"{a}Ah" for a in ahs)
+        kwhs = sorted({round(p["wh"] / 1000, 2) for p in b})
+        listings = f"{len(b)}" + (f" ({len(bs)} in stock)" if len(bs) != len(b) else "")
+        trs.append(f'<tr><td>{label}</td><td class="num">{" or ".join(f"{k:.2f}" for k in kwhs)}</td>'
+                   f'<td class="num">{listings}</td>'
+                   f'<td class="num pricedata">{_rng([p["price"] for p in priced], money)}</td>'
+                   f'<td class="num pricedata">{_rng([ppw(p) * 1000 for p in priced], _kwh_money)}</td></tr>')
+    ctx["golf_class_table"] = (
+        '<table><thead><tr><th>48V pack size</th><th>kWh</th><th>Listings</th><th>Price range</th>'
+        f'<th>$/kWh</th></tr></thead><tbody>{"".join(trs)}</tbody></table>'
+        f'<p class="note">Ranges cover in-stock listings where a size has any. Prices from the makers\' '
+        f'own stores ({esc(ctx["golf_brands"])}), refreshed {esc(date_str)}.</p>')
+
+    # Lithium vs lead-acid per usable kWh.
+    trs = []
+    if mid:
+        lo = min(mid, key=ppw)
+        hi = max(mid, key=ppw)
+        for p in ([lo] if lo is hi else [lo, hi]):
+            trs.append(f'<tr><td>{_golf_link(p)} (lithium, maker\'s store)</td>'
+                       f'<td class="num">{p["wh"]:,.0f}</td><td class="num">{p["wh"] * LITHIUM_USABLE:,.0f}</td>'
+                       f'<td class="num pricedata">{money(p["price"])}</td>'
+                       f'<td class="num pricedata">${p["price"] / (p["wh"] * LITHIUM_USABLE / 1000):,.0f}</td></tr>')
+    for name, n, v, ah, price, shop, url in LEAD_ACID_SETS:
+        wh = n * v * ah
+        trs.append(f'<tr><td><a href="{esc(url)}" rel="nofollow noopener" target="_blank">{esc(name)}</a> '
+                   f'(lead-acid, {esc(shop)})</td><td class="num">{wh:,.0f}</td>'
+                   f'<td class="num">{wh * LEAD_USABLE:,.0f}</td><td class="num">{money(price)}</td>'
+                   f'<td class="num">${price / (wh * LEAD_USABLE / 1000):,.0f}</td></tr>')
+    lead_u = [price / (n * v * ah * LEAD_USABLE / 1000) for _, n, v, ah, price, _, _ in LEAD_ACID_SETS]
+    if mid:
+        li_u = min(p["price"] / (p["wh"] * LITHIUM_USABLE / 1000) for p in mid)
+        verdict = ("yes on this count" if li_u < min(lead_u) else
+                   "not on this count" if li_u > max(lead_u) else "about level on this count")
+        ctx["golf_vs_lead_line"] = (
+            f"Per usable kWh of purchase price, {verdict}: the lowest-cost in-stock 100 to 105Ah lithium "
+            f"pack works out to ${li_u:,.0f} per usable kWh as of {date_str}, against "
+            f"{_rng(lead_u, _kwh_money)} for the two lead-acid sets checked {LEAD_ACID_SETS_CHECKED}. "
+            f"Lithium is counted at {LITHIUM_USABLE:.0%} of its label and lead-acid at {LEAD_USABLE:.0%}.")
+    ctx["golf_vs_lead_table"] = (
+        '<table><thead><tr><th>48V set</th><th>Label Wh</th><th>Usable Wh</th><th>Price</th>'
+        f'<th>$ per usable kWh</th></tr></thead><tbody>{"".join(trs)}</tbody></table>'
+        f'<p class="note">Usable Wh: lithium at {LITHIUM_USABLE:.0%} of label, lead-acid at '
+        f'{LEAD_USABLE:.0%} (normal depth for deep-cycle lead-acid), the same assumptions as the '
+        f'golf cart calculator. Lithium prices refreshed {esc(date_str)}; lead-acid prices are the two '
+        f'retailers\' listed set prices, checked {LEAD_ACID_SETS_CHECKED}, and do not refresh.</p>')
+    return ctx
+
+
 def fmt(s, ctx):
     try:
         return s.format(**ctx)
@@ -2558,6 +2733,8 @@ def build():
         for g in guides:
             rows = resolve_rows(g.get("filter"), pool)[:40]
             ctx = guide_ctx(resolve_rows(g.get("ctx_filter") or g.get("filter"), pool), pool, date_str)
+            if g.get("golf_ctx"):
+                ctx.update(golf_ctx(resolve_rows("golf", pool), date_str, dt.year))
             editorial_only = g.get("editorial_only", False)
             parts = [f'<h1>{esc(g["h1"])}</h1>',
                      f'<p class="lede">{fmt(g["lede"], ctx)}</p>']

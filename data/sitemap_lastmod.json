@@ -973,7 +973,7 @@
 },
 "48vlifepo4battery.com": {
 "/": {
-"hash": "b54215307e4c5012fd3647fd2e38cee8a8b12492",
+"hash": "cf8309dd75181a916d26ae050aa9c120da3e4f5a",
 "lastmod": "2026-12-18"
 },
 "/1000-to-2000/": {
@@ -1065,7 +1065,7 @@
 "lastmod": "2026-12-18"
 },
 "/eco-worthy-vs-litime-48v/": {
-"hash": "2e26cd6a88d770f206894a0a09b7b4c911a9a456",
+"hash": "192d107910b291df30a39aa73f37422b99da4344",
 "lastmod": "2026-12-18"
 },
 "/eg4-lifepower4-alternatives/": {
@@ -1073,19 +1073,23 @@
 "lastmod": "2026-12-18"
 },
 "/golf-cart-batteries/": {
-"hash": "002e12f0d31307cc411376c0ee1ab112468f470c",
+"hash": "064507e1e91176c326c3b3c21c281df6b8e8151a",
+"lastmod": "2026-12-18"
+},
+"/golf-cart-battery-cost/": {
+"hash": "ada792bab731c1f40cddb785bb624d1950b181a5",
 "lastmod": "2026-12-18"
 },
 "/golf-cart-lithium-battery-calculator/": {
-"hash": "7e352f45dbfd7de6a061985e6c14398669ccd591",
+"hash": "6653963a11ef271a12832600169390a073c3b038",
 "lastmod": "2026-12-18"
 },
 "/golf-cart-lithium-conversion-mistakes/": {
-"hash": "8bdf1a84b26743b3b125e4d311e5eeeb5ebca592",
+"hash": "4f90a4250a86a3b3f2ff4d84cc75c0deb1f1abb3",
 "lastmod": "2026-12-18"
 },
 "/guides/": {
-"hash": "71bf6582f1a8b58a7d25cc349e84f31d368b2389",
+"hash": "e0bfbf7c550ac4040c73fef43729471950672ff2",
 "lastmod": "2026-12-18"
 },
 "/heated-batteries/": {
@@ -1101,7 +1105,7 @@
 "lastmod": "2026-12-18"
 },
 "/how-to-charge-48v-lifepo4-battery/": {
-"hash": "ede5294c6f0d560c9dd89704d9952d206071beb6",
+"hash": "ec8de753aa10d44cdc76550c463f4c8f4ea84209",
 "lastmod": "2026-12-18"
 },
 "/how-to-choose/": {
