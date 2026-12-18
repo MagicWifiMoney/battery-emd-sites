@@ -1181,6 +1181,9 @@ FILTERS = {
     "ah180_230": lambda rows: [p for p in rows if ah_of(p) and 180 <= ah_of(p) <= 235],
     "ah220_240": lambda rows: [p for p in rows if ah_of(p) and 220 <= ah_of(p) <= 240],
     "ah280_330": lambda rows: [p for p in rows if ah_of(p) and 280 <= ah_of(p) <= 330],
+    "ah380_470": lambda rows: [p for p in rows if ah_of(p) and 380 <= ah_of(p) <= 470],
+    # listings whose own title names BCI Group 24, 27 or 31 (with or without the space)
+    "group24_31": lambda rows: [p for p in rows if re.search(r"group\s?(24|27|31)\b", p["title"], re.I)],
     "wh4800_5600": lambda rows: [p for p in rows if 4800 <= p["wh"] <= 5600],
     "golf": lambda rows: [p for p in rows if title_has(p, "golf")],
     "rack": lambda rows: [p for p in rows if p["type"] == "rack-battery"],
