@@ -497,7 +497,7 @@ GUIDES = {
                 "<p><b>4. Reusing tired cables and skipping the fuse.</b> Conversion day reveals cables that were 'fine' for years: green corrosion at the lugs, insulation rubbed thin, a main cable one gauge optimistic. Lead-acid's internal resistance forgave some of that; lithium's low resistance delivers fault current far faster, which makes a proper main fuse or breaker and clean, correctly gauged cables more important after the swap, not less. If a cable looks questionable next to the old pack, it does not get promoted to the new one.</p>",
                 "<p><b>5. Being surprised by the missing 250 pounds.</b> A six-battery 48V lead-acid set typically weighs in the region of 350–400 lb; a single 100Ah lithium pack is roughly a quarter of that (typical class figures, not tracked prices). The cart will ride higher, handle lighter and stop differently, and weight that used to sit low and central is simply gone. None of this is a reason to stay with lead - the acceleration and hill-climbing gains are the point of converting - but check the pack is properly secured in the tray (an unsecured 100 lb pack in a cart that now corners lighter is its own mistake), and expect to re-learn the cart's braking feel on the first drives.</p>",
                 "<p><b>6. Mixing chemistries or models 'temporarily'.</b> One old lead-acid left in the string, or a second lithium pack of a different model paralleled in later, unbalances everything: the odd unit charges and discharges on a different curve, ages fast, and drags the bank with it. A conversion is all one chemistry, one brand, one model - and if range anxiety is the worry, the honest fix is the next capacity step in the table, not a hybrid string.</p>",
-                "<p><b>7. No plan for a cold garage.</b> Carts live in unheated sheds, and a LiFePO4 pack must not be <i>charged</i> below freezing (0°C / 32°F) - discharging in the cold is fine, charging plates lithium and permanently costs capacity. If your cart charges outdoors through a northern winter, low-temperature charge protection on the pack's BMS is not a premium feature, it is the feature - verify it on the product page of any row below, or make 'charge it in the warm' a hard household rule.</p>",
+                "<p><b>7. No plan for a cold garage.</b> Carts live in unheated sheds, and a LiFePO4 pack must not be <i>charged</i> below freezing (0°C / 32°F) - discharging in the cold is fine, charging plates lithium and permanently costs capacity. If your cart charges outdoors through a northern winter, low-temperature charge protection on the pack's BMS is not a premium feature, it is the feature - verify it on the product page of any row below, or make 'charge it in the warm' a hard household rule. If the cart sits for the season, the <a href=\"/golf-cart-lithium-winter-storage/\">lithium golf cart winter storage</a> guide covers charge level, the charger question and the parasitic drain that flattens packs while you are away.</p>",
             ]),
             ("The pre-flight checklist (run it before you pay)", [
                 "<table><thead><tr><th>Check</th><th>Pass looks like</th></tr></thead><tbody>"
@@ -2789,7 +2789,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
                 "<p>So the check is: the pack's <b>continuous</b> discharge rating should be at least your controller's current limit, the number printed on the controller or in its manual. A short peak rating (\"300A for 1 second\") is not the same thing. If you love a pack that is rated lower, the thread's fix is to lower the controller's current limit to match. Some listings in the table below state the rating in the title (the LiTime 48V 150Ah says 300A, the 60Ah says 120A BMS); for the rest, check the product page before you buy.</p>",
             ]),
             ("Before you order", [
-                "<p>The Ah and the discharge rating pick the pack; the charger decides whether the conversion works. A lead-acid charger without a LiFePO4 profile will fight the pack's BMS at every charge, which is mistake number one in the <a href='/golf-cart-lithium-conversion-mistakes/'>golf cart lithium conversion mistakes</a> guide, and the settings a 48V lithium pack needs (58.4V cap, no equalization) are in the <a href='/how-to-charge-48v-lifepo4-battery/'>48V LiFePO4 charging guide</a>. For the full list of golf packs and their buying notes, see the <a href='/golf-cart-batteries/'>48V LiFePO4 golf cart batteries</a> page; if the cart will charge in a cold garage, confirm low-temperature charge protection on the product page.</p>",
+                "<p>The Ah and the discharge rating pick the pack; the charger decides whether the conversion works. A lead-acid charger without a LiFePO4 profile will fight the pack's BMS at every charge, which is mistake number one in the <a href='/golf-cart-lithium-conversion-mistakes/'>golf cart lithium conversion mistakes</a> guide, and the settings a 48V lithium pack needs (58.4V cap, no equalization) are in the <a href='/how-to-charge-48v-lifepo4-battery/'>48V LiFePO4 charging guide</a>. For the full list of golf packs and their buying notes, see the <a href='/golf-cart-batteries/'>48V LiFePO4 golf cart batteries</a> page; if the cart will charge in a cold garage, confirm low-temperature charge protection on the product page, and read the <a href='/golf-cart-lithium-winter-storage/'>winter storage guide</a> before the first cold season.</p>",
             ]),
         ],
         "faqs": [
@@ -4677,5 +4677,107 @@ GUIDES["48vlifepo4battery.com"] += [
         ],
         "related": ["golf-cart-batteries", "golf-cart-lithium-battery-fit-guide", "golf-cart-lithium-battery-calculator",
                     "golf-cart-lithium-conversion-mistakes", "how-to-charge-48v-lifepo4-battery"],
+    },
+]
+
+# Golf cart winter storage (2026-12-19). Built from the Test portfolio
+# persona page pain 24 (audience research 2026-12-19). Every maker figure
+# below was read from the maker's own page or manual on December 19, 2026
+# and is labeled as dated context; forum quotes are verbatim with dates.
+# No hands-on testing is claimed.
+_WINTER_SRC = ("<p class='note'>Sources, checked December 19, 2026: "
+               "<a href=\"https://evolutionelectricvehicle.com/wp-content/uploads/2025/10/Classic-Series-OWNERS-MANUAL.pdf\" rel=\"nofollow noopener\">Evolution Classic Series owner's manual (version 202505, PDF)</a>; "
+               "<a href=\"https://alliedlithium.com/blogs/news/best-practices-for-allied-lithium-commercial-battery-for-golf-carts\" rel=\"nofollow noopener\">Allied Lithium, best practices for golf carts</a>, "
+               "<a href=\"https://alliedlithium.com/blogs/news/maintaining-a-maintenance-free-battery\" rel=\"nofollow noopener\">Allied, maintaining a maintenance-free battery</a> and "
+               "<a href=\"https://alliedlithium.com/blogs/news/your-golf-cart-doesnt-have-to-hibernate-all-winter\" rel=\"nofollow noopener\">Allied, winter post (October 16, 2026)</a>; "
+               "<a href=\"https://www.buggiesunlimited.com/golfcart/instructions/universal/GTW/EcoBattery_Gen3_User_Manual.pdf\" rel=\"nofollow noopener\">Eco Battery Gen3 user manual rev 1 (PDF)</a>; "
+               "<a href=\"https://cdn.acenda.com/swift/v1/cartmart/images/bucket/files/ROY_POW_USER_MANUAL.pdf\" rel=\"nofollow noopener\">RoyPow golf cart battery user manual (PDF)</a>; "
+               "<a href=\"https://www.epochbatteries.com/pages/winter-storage-tips\" rel=\"nofollow noopener\">Epoch, how to store lithium batteries for winter (November 18, 2024, updated for 2026 manuals)</a>; "
+               "<a href=\"https://www.litime.com/products/48v-100ah-lithium-golf-cart-bluetooth-battery\" rel=\"nofollow noopener\">LiTime 48V 100Ah golf cart battery page and manual</a>; "
+               "<a href=\"https://www.vatrerpower.com/pages/user-guides\" rel=\"nofollow noopener\">Vatrer LiFePO4 battery user guide</a>. "
+               "Forum threads: <a href=\"https://buggiesgonewild.com/showthread.php?p=2007522\" rel=\"nofollow noopener\">Buggies Gone Wild, Storing lithium batteries (December 2024)</a>; "
+               "<a href=\"https://www.buggiesgonewild.com/showthread.php?p=2015356\" rel=\"nofollow noopener\">Buggies Gone Wild, Lithium battery at 2nd home (March 2025)</a>; "
+               "<a href=\"https://www.buggiesgonewild.com/showthread.php?t=202443\" rel=\"nofollow noopener\">Buggies Gone Wild, Winter charging Evolution D5/D6 (January 2026)</a>; "
+               "<a href=\"https://cartaholics.com/threads/storing-a-lithium-48v-cart-over-winter.26179/\" rel=\"nofollow noopener\">Cartaholics, Storing a lithium 48v cart over winter (August 2025 to March 2026)</a>; "
+               "<a href=\"https://diysolarforum.com/threads/lfp-battery-charger-system-keeps-topping-off-the-battery.105999/\" rel=\"nofollow noopener\">DIY Solar Forum, LFP battery/charger keeps topping off (June 2025)</a>.</p>")
+
+GUIDES["48vlifepo4battery.com"] += [
+    {
+        "slug": "golf-cart-lithium-winter-storage",
+        "updated": "2026-12-19",
+        "title": "Lithium Golf Cart Winter Storage: Plugged In or Disconnected?",
+        "desc": "How to store a lithium golf cart for winter: cold storage is fine, cold charging is not. What Evolution, Allied, Eco Battery, RoyPow, Epoch, LiTime and Vatrer say about charge level, chargers and disconnecting.",
+        "h1": "Storing a Lithium Golf Cart for Winter: Plugged In or Disconnected?",
+        "blurb": "Cold storage is fine, cold charging is not. What seven makers say about charge level, leaving the charger on, and the parasitic drain that kills packs over winter.",
+        "lede": "Short answer: <b>a LiFePO4 golf cart battery can sit through a freezing winter; it just must not be charged below 32&deg;F.</b> For most carts the safe plan is to charge it, switch the battery off or disconnect it so nothing in the cart can drain it, keep it out of deep cold (most makers rate 1-month storage down to about -4&deg;F, long-term storage at 32&deg;F and up), and check it every 1 to 3 months. Leaving it on the charger is the one point where makers split: Evolution's own manual says to keep the cart plugged in all winter, while Allied and Eco Battery say to unplug. The real winter killer is not cold. It is a small drain in the cart that runs the pack flat while you are away. The live table below lists the {n} 48V golf cart packs we track, from <b>${minppw}/Wh</b> today.",
+        "filter": "golf",
+        "table_heading": "48V golf cart lithium packs, ranked by $/Wh",
+        "sections": [
+            ("Cold storage is fine. Cold charging is not.", [
+                "<p>This is the most common mix-up. In a December 2024 Buggies Gone Wild thread, an owner with carts in an unheated shed wrote that a dealer told him <i>\"if a lithium battery goes below 32 degrees, the battery is toast\"</i> and that buyers <i>\"need to store it in a heated building.\"</i> The replies were blunt: <i>\"Don't charge them when they are 32* or below. They handle sub-freezing fine\"</i> (InvalidUsername, 2024-12-09), and <i>\"Storing when cold is ok. Charging below 32 degF is bad\"</i> (Volt_Ampere, same day).</p>",
+                "<p>The makers' own numbers agree. Charging below freezing plates lithium metal in the cells and costs capacity for good, which is why the battery's management system (BMS) blocks it. Storage and discharge go lower:</p>",
+                "<table><thead><tr><th>Maker (document)</th><th>Charging</th><th>Driving (discharge)</th><th>Storage</th></tr></thead><tbody>"
+                "<tr><td>LiTime 48V 100Ah golf cart</td><td>Cuts off below 32&deg;F, resumes at 41&deg;F</td><td>Down to -4&deg;F</td><td>14&deg;F to 122&deg;F</td></tr>"
+                "<tr><td>RoyPow golf cart manual</td><td>32&deg;F to 131&deg;F</td><td>-4&deg;F to 131&deg;F</td><td>32&deg;F to 95&deg;F for a year; -4&deg;F to 113&deg;F for a month</td></tr>"
+                "<tr><td>Eco Battery Gen3 manual</td><td>Not below 32&deg;F (internal 34&deg;F), regen braking included</td><td>Down to -4&deg;F, then it shuts down</td><td>Remove the battery if the cart will sit below -4&deg;F</td></tr>"
+                "<tr><td>Epoch Big Box golf kits</td><td>Not below 32&deg;F; start at 41&deg;F</td><td>Down to 14&deg;F</td><td>32&deg;F to 95&deg;F for 12 months; -4&deg;F to 131&deg;F for a month</td></tr>"
+                "<tr><td>Vatrer user guide</td><td>Pre-warm above 32&deg;F unless self-heated</td><td>No high current below 14&deg;F</td><td>32&deg;F to 77&deg;F; never below 14&deg;F</td></tr>"
+                "</tbody></table>",
+                "<p>Two things follow. First, a pack that spends a few weeks at 10&deg;F in a shed is inside most makers' short-term limits, but a whole winter well below freezing is outside the long-term ranges several of them print. If your shed sees -20&deg;F, the Eco Battery advice (take the pack inside) is the safe one. Second, regenerative braking is charging. Eco Battery's manual says not to drive a regen cart when the overnight low is under 32&deg;F, because the pack may go into protection and some carts then throw brake faults.</p>",
+            ]),
+            ("Plugged in or disconnected: what each maker says", [
+                "<p>Owners get conflicting advice because the makers genuinely disagree. These are their own instructions, read on December 19, 2026. Your battery's manual wins over this table.</p>",
+                "<table><thead><tr><th>Maker</th><th>Charge level for storage</th><th>Charger during storage</th><th>How often to check</th></tr></thead><tbody>"
+                "<tr><td>Evolution (Classic Series cart manual)</td><td>Never store fully discharged</td><td>Keep the cart plugged in for the whole storage period</td><td>If disconnected instead, charge to full every 1 to 3 months</td></tr>"
+                "<tr><td>Allied Lithium</td><td>100%, then power button off; one Allied post says 50% and fully disconnected for 8+ weeks</td><td>Unplug once the charger shows green</td><td>Boost below 60%; never let it fall below 20%</td></tr>"
+                "<tr><td>Eco Battery (Gen3)</td><td>Above 50%</td><td>Unplug if unused for more than 15 days, then power off</td><td>Charge at least every 6 months; full charge after storage</td></tr>"
+                "<tr><td>RoyPow</td><td>Keep above 60%, power off</td><td>Not stated</td><td>Charge again every 3 months</td></tr>"
+                "<tr><td>Epoch Big Box kits</td><td>60% to 90%</td><td>Unplug; switch the case switch and dash remote off</td><td>At least every 3 months</td></tr>"
+                "<tr><td>LiTime</td><td>30% to 50% (manual), about 50% (FAQ)</td><td>Disconnect the charger once fully charged</td><td>Maintenance every 3 months</td></tr>"
+                "<tr><td>Vatrer</td><td>30% to 50%; 80% to 100% if stored over 6 months</td><td>No prolonged float charging</td><td>Monthly for 1 to 3 months; every 2 to 3 months beyond</td></tr>"
+                "</tbody></table>",
+                "<p>Where they agree: never put a pack away empty, switch the battery off if it has a power button, and top it up on a schedule. Where they disagree is the charger. If your cart came with its battery (an Evolution, for example), follow the cart maker, since the charger and BMS were set up to work together. For an aftermarket conversion pack, the battery maker's manual governs, and most of them say unplug. Either way, a charger left on through the winter is only safe if the battery is warm enough to accept a charge when the charger wakes up, or the BMS correctly refuses it.</p>",
+            ]),
+            ("The real winter killer: parasitic drain", [
+                "<p>Packs that die over winter usually die flat, not frozen. In March 2025 an owner with a LiTime 51.2V pack at a lake house wrote: <i>\"I have been leaving it unplugged when we leave (fully charged) but every time we come back it's completely dead.\"</i> A sound bar and the cart's own electronics were enough. Another owner, with an Allied 48V set, left the cart in TOW for about three months, a switch that is <i>\"supposed to disconnect the batteries, but either the BMS or golf cart computer was enough to run them down, and it was dead when I got back\"</i> (DIY Solar Forum, 2025-06-05).</p>",
+                "<p>The usual drains are the 48V-to-12V converter for lights and radios, the controller and onboard computer, a state-of-charge meter, and a Bluetooth module in the battery itself. A LiTime pack with no power button keeps its BMS awake. What actually stops the drain:</p>",
+                "<ul><li><b>The battery's power button or remote switch</b>, if it has one. One owner wrote that when he travels he turns his off, and <i>\"When turned back on it's at least 98%.\"</i> Epoch notes that a power button cuts the battery's own standby draw but is not full isolation.</li>"
+                "<li><b>Disconnecting the main cable</b> (insulate the loose end) or fitting a battery disconnect switch or solenoid. Allied sells solenoids for exactly this, which it calls <i>\"very effective for long-term snowbird storage.\"</i></li>"
+                "<li><b>Unhooking the 12V converter</b> from the pack, since accessories run through it even with the key off.</li></ul>",
+                "<p>With the drain gone, LiFePO4 barely self-discharges. RoyPow rates its packs at up to 3% a month. A Buggies Gone Wild member who stored his cart all summer at half charge with everything disconnected found it <i>\"at the same SOC when I returned.\"</i></p>",
+            ]),
+            ("What owners found after a winter", [
+                "<p>The clearest case is a Cartaholics thread. An owner with an Evolution D5 Maverick under a carport in western North Carolina asked in August 2025 whether he could leave it six months. He followed an Evolution video (<i>\"they recommend disconnecting the battery after a full charge\"</i>), then reported on January 31, 2026, with <i>\"5 degrees overnight,\"</i> that he had <i>\"no confidence that it will be ok.\"</i> On March 24, 2026: <i>\"after connecting the battery leads back up after 6 months the battery is still at 100%.\"</i> A member cautioned that the gauge likely read 100% only because the BMS had seen no current, and advised a full charge to re-sync it. The charger started right away and finished within the hour, so very little had drained.</p>",
+                "<p>The other common surprise is weak performance in a cold garage. In a January 2026 thread about Evolution D5 and D6 carts, one owner wrote that at <i>\"86%\"</i> and 33&deg;F <i>\"the main relay won't pull in. Just chatters.\"</i> Another owner in the Northeast said his cart <i>\"wont drive above like 10 miles per hour in the cold due to the BMS.\"</i> That is the BMS limiting current in the cold, not a dead pack. The first owner warmed the battery with two 100W bulbs beside the case until it would discharge again. The safer habit is to let the cart warm up on its own before driving, and to check the BMS app if it has one.</p>",
+            ]),
+            ("Which plan fits your cart", [
+                "<table><thead><tr><th>Your situation</th><th>Plan</th></tr></thead><tbody>"
+                "<tr><td>Heated or attached garage that stays above about 35&deg;F, cart used now and then</td><td>Leaving it on a lithium charger is reasonable if your manual allows it (one owner in January 2026: <i>\"As long a garage stays above 35 or so, you should be fine.\"</i>). Otherwise charge, unplug, power off, and top up monthly.</td></tr>"
+                "<tr><td>Unheated shed or carport, you are home all winter</td><td>Charge to your maker's storage level, power the battery off or disconnect it, unhook the 12V converter. Top up only on a day the pack is above 32&deg;F (41&deg;F for packs that resume at 41&deg;F).</td></tr>"
+                "<tr><td>Second home with no one around and no power to rely on</td><td>Charge, power off, and break the circuit with a disconnect switch or by lifting the main cable. A charger cannot help a pack that is too cold to accept charge.</td></tr>"
+                "<tr><td>Deep cold, regularly below about -4&deg;F</td><td>Take the battery inside, as Eco Battery's manual says, or plan on a self-heating pack next time (see the <a href=\"/heated-batteries/\">heated 48V batteries</a> list).</td></tr>"
+                "<tr><td>You need to charge in a cold garage all winter</td><td>Only a self-heating pack charges safely below freezing. Low-temperature cutoff protects the cells but simply refuses the charge.</td></tr>"
+                "</tbody></table>",
+                "<p>Some owners use a Wi-Fi outlet to run the charger for a few hours once a month instead of leaving it on. That only works if the battery is above its charge cutoff at that time, so schedule it for midday on a mild day.</p>",
+            ]),
+            ("Spring: waking the pack and the first charge", [
+                "<p>Before the first drive, reconnect with the key off, then give the pack a full charge on its own lithium charger. Eco Battery's manual says to fully charge after long storage <i>\"regardless of SOC displayed,\"</i> because the gauge drifts and a full charge re-calibrates it. If the cart is dead and the charger does not start, the BMS may be asleep rather than the cells being empty. Eco Battery packs exit Power Save Mode with a press of the remote wake-up or power button; LiTime packs that were switched off are turned back on by connecting the charger. Wait until the pack has warmed above freezing before you plug in.</p>",
+                "<p>If it still will not take a charge, the 12V guide on <a href=\"https://12vlifepo4battery.com/lifepo4-battery-wont-charge-bms/\">waking a LiFePO4 battery after a BMS shutdown</a> walks through the safe order of checks, and the <a href=\"https://12vlifepo4battery.com/lifepo4-cold-weather-charging/\">cold-weather charging guide</a> explains what the low-temperature cutoff does. The charger settings a 48V pack needs (58.4V cap, no equalization) are in the <a href=\"/how-to-charge-48v-lifepo4-battery/\">48V charging guide</a>. Still on lead-acid habits? The <a href=\"/golf-cart-lithium-conversion-mistakes/\">conversion mistakes</a> guide covers the charger and cold-garage traps, and the <a href=\"/golf-cart-batteries/\">48V golf cart batteries</a> page lists every pack we track.</p>",
+                _WINTER_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("Can I leave my lithium golf cart plugged in all winter?",
+             "It depends on the maker. Evolution's Classic Series owner's manual says to keep the cart plugged in for the whole storage period. Allied and Eco Battery say to unplug once charged and power the battery off, and LiTime says to disconnect the charger once the pack is full. Follow your battery's manual; if it says unplug, charge, switch off or disconnect, and top up every 1 to 3 months."),
+            ("Will freezing temperatures damage a lithium golf cart battery?",
+             "Not in storage. LiFePO4 packs can sit below freezing; most golf cart makers rate short storage down to about -4F and long-term storage at 32F and up. What damages them is charging below 32F, which the BMS normally blocks, and regenerative braking counts as charging."),
+            ("What charge level should I store a lithium golf cart battery at?",
+             "Makers range from 30 to 50 percent (LiTime, Vatrer) to above 50 or 60 percent (Eco Battery, RoyPow), 60 to 90 percent (Epoch) or a full charge (Allied, Evolution). All of them agree on one point: never store it empty."),
+            ("Why is my lithium golf cart battery dead after winter?",
+             "Usually a parasitic drain, such as the 12V converter, the controller, a gauge or the battery's own Bluetooth module, ran it down while it sat. TOW mode does not always stop it. Switch the battery off or disconnect the main cable before storage, then give it a full charge in spring once it is above freezing."),
+            ("Why won't my lithium golf cart move in the cold?",
+             "The BMS limits current when the cells are cold, so the cart may crawl or the main relay may chatter even at a high state of charge. Let the battery warm up before driving. Packs still discharge down to about -4F on most makers' specs."),
+        ],
+        "related": ["golf-cart-batteries", "golf-cart-lithium-conversion-mistakes", "golf-cart-lithium-battery-calculator", "how-to-charge-48v-lifepo4-battery"],
     },
 ]
