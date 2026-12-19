@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Alert form setup</title></head>
+<body style="font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px">
+<h1 style="font-size:22px">Alert form setup</h1>
+<p>Internal page. Sends one test sign-up so the form service can confirm a new destination inbox. Not linked from the site.</p>
+<form id="f" method="POST">
+<label>Destination inbox<br><input id="to" type="email" required style="width:100%;padding:8px"></label>
+<input type="hidden" name="email" value="test@example.com">
+<input type="hidden" name="message" value="Test sign-up to activate price alert emails for the battery sites.">
+<input type="hidden" name="_subject" value="Test: activate price alert sign-ups">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<p><button type="submit" style="padding:8px 16px">Send test</button></p>
+</form>
+<script>document.getElementById("f").addEventListener("submit",function(){var t=document.getElementById("to");this.action="https://formsubmit.co/"+encodeURIComponent(t.value.trim());t.disabled=true;});</script>
+</body></html>
