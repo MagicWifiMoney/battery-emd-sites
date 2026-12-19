@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-19T01:50:31Z",
+  "fetched_at": "2026-12-19T06:25:24Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -14,7 +14,7 @@
     {
       "store": "BLUETTI",
       "enabled": true,
-      "kept": 169
+      "kept": 167
     },
     {
       "store": "Jackery",
@@ -7986,40 +7986,6 @@
       "source_store": "https://www.jackery.com",
       "image": null,
       "wh_method": "body-mode-wh"
-    },
-    {
-      "brand": "BLUETTI",
-      "title": "Elite 10 +100W \u2014 Gray",
-      "type": "station",
-      "wh": 128,
-      "voltage": null,
-      "ah": null,
-      "price": 368.0,
-      "compare_at": 368.0,
-      "available": false,
-      "price_per_wh": 2.875,
-      "url": "https://www.bluettipower.com/products/elite-10-sp100l-pv",
-      "variant_id": 47917131006171,
-      "source_store": "https://www.bluettipower.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
-    },
-    {
-      "brand": "BLUETTI",
-      "title": "Elite 10 +100W (Green)",
-      "type": "station",
-      "wh": 128,
-      "voltage": null,
-      "ah": null,
-      "price": 368.0,
-      "compare_at": 368.0,
-      "available": false,
-      "price_per_wh": 2.875,
-      "url": "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
-      "variant_id": 47917220233435,
-      "source_store": "https://www.bluettipower.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
     }
   ]
 }
