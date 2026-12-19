@@ -271,6 +271,21 @@ ul.links p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--mut)}
 .alertform button:hover{filter:brightness(1.08)}
 .alertbox .fine{font-size:12.5px;color:var(--mut);margin-top:10px}
 .alertbox .done{font-weight:600;color:var(--accs)}
+.alertbox.slim{padding:18px 22px;margin:28px 0}
+.alertbox.slim h2{font-size:18px}
+.fchips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 16px}
+.fchip{font:inherit;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:var(--ink2);cursor:pointer;line-height:1.2}
+.fchip i{font-style:normal;font-weight:500;color:var(--mut);margin-left:2px}
+.fchip:hover{border-color:var(--acc)}
+.fchip[aria-pressed="true"]{background:var(--accs);border-color:var(--accs);color:#fff}
+.fchip[aria-pressed="true"] i{color:#fff;opacity:.85}
+.fchip:focus-visible{outline:none;box-shadow:0 0 0 4px var(--accsoft)}
+.fcount{font-size:13px;color:var(--mut);margin-left:4px}
+.tw[data-cap] tbody tr:nth-child(n+31){display:none}
+.showall{text-align:center;margin:14px 0 4px}
+.showall button{font:inherit;font-family:var(--disp);font-size:15px;font-weight:650;padding:11px 22px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer;box-shadow:var(--sh)}
+.showall button:hover{border-color:var(--acc)}
+.buybar{display:none}
 footer{background:#0b1420;color:#9fb1c4;margin-top:64px;font-size:13.5px;border-top:3px solid var(--acc)}
 footer .fin{max-width:1160px;margin:0 auto;padding:40px 20px 34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
 footer h4{font-family:var(--disp);color:#fff;font-size:13px;letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px}
@@ -346,6 +361,15 @@ h2{font-size:21px;margin-top:38px}
 .prose table{display:block;overflow-x:auto;font-size:13.5px}
 footer .fin{padding:32px 16px 28px;gap:22px}
 }
+@media(max-width:760px){
+.buybar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--surf);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);transform:translateY(110%);visibility:hidden;transition:transform .2s ease,visibility .2s}
+.buybar.on{transform:none;visibility:visible}
+.buybar .bbt{flex:1;min-width:0}
+.buybar .bbt span{display:block;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buybar .bbt b{font-family:var(--disp);font-size:18px}
+.buybar a.buy{flex:0 0 auto;padding:12px 16px;font-size:15px;border-radius:12px}
+body.bbon footer{padding-bottom:76px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 """
 
@@ -356,13 +380,30 @@ JS = """
   if(f){var age=(Date.now()-new Date(f.dataset.ts).getTime())/36e5;
     if(age>72){document.getElementById('stale').style.display='block';
       document.querySelectorAll('.pricedata').forEach(function(e){e.style.display='none';});
-      document.querySelectorAll('.checkonly').forEach(function(e){e.style.display='';});}}
+      document.querySelectorAll('.checkonly').forEach(function(e){e.style.display='';});
+      document.querySelectorAll('a[data-alt]').forEach(function(e){e.textContent=e.dataset.alt;});}}
   var q=document.getElementById('q'), brand=document.getElementById('brandf');
-  function filt(){var s=(q?q.value:'').toLowerCase(), b=brand?brand.value:'';
-    document.querySelectorAll('tbody tr').forEach(function(r){
+  var chips=[].slice.call(document.querySelectorAll('.fchip')), fc=document.getElementById('fcount');
+  var tw=document.getElementById('tw-t'), sa=document.getElementById('showall-t'), opened=false;
+  function filt(){var s=(q?q.value:'').toLowerCase(), b=brand?brand.value:'', on={}, n=0, tot=0, act=!!(s||b);
+    chips.forEach(function(c){if(c.getAttribute('aria-pressed')==='true'){on[c.dataset.g]=c.dataset.f;act=true;}});
+    document.querySelectorAll('#t tbody tr').forEach(function(r){
       var ok=(!s||((r.dataset.s||'')+' '+r.textContent).toLowerCase().indexOf(s)>=0)&&(!b||r.dataset.brand===b);
-      r.style.display=ok?'':'none';});}
+      for(var g in on){if((r.dataset[g]||'')!==on[g])ok=false;}
+      r.style.display=ok?'':'none'; tot++; if(ok)n++;});
+    if(tw){if(act||opened)tw.removeAttribute('data-cap');else if(sa)tw.setAttribute('data-cap','1');}
+    if(sa)sa.parentNode.style.display=(act||opened)?'none':'';
+    if(fc)fc.textContent=act?('Showing '+n+' of '+tot):'';}
   if(q)q.addEventListener('input',filt); if(brand)brand.addEventListener('change',filt);
+  chips.forEach(function(c){c.addEventListener('click',function(){var was=c.getAttribute('aria-pressed')==='true';
+    chips.forEach(function(o){if(o.dataset.g===c.dataset.g)o.setAttribute('aria-pressed','false');});
+    c.setAttribute('aria-pressed',was?'false':'true');filt();});});
+  if(sa)sa.addEventListener('click',function(){opened=true;filt();});
+  var bb=document.getElementById('buybar'), anchor=document.querySelector('.buybox .ctas');
+  if(bb&&anchor){var tk=0;
+    function bchk(){tk=0;var show=anchor.getBoundingClientRect().bottom<0;
+      bb.classList.toggle('on',show);document.body.classList.toggle('bbon',show);}
+    window.addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(bchk);},{passive:true});bchk();}
   document.querySelectorAll('th[data-k]').forEach(function(th){
     th.addEventListener('click',function(){
       var tb=th.closest('table').querySelector('tbody'),k=th.dataset.k,num=th.dataset.n==='1',dir=th.dataset.d==='a'?-1:1;
@@ -528,13 +569,78 @@ def buy_button_label(p, default, show_destination):
     return "Search Amazon" if amazon and out(p) == amazon else "View at maker"
 
 
+# Quick filter chips (2026-12-19). Capacity bands and feature chips are only
+# shown when they match at least 2 rows and not every row, so a chip never
+# leads to an empty table or a no-op. Features come from the maker's own
+# product title (Bluetooth, self-heating) or the maker's own struck-through
+# price (on sale), never from guesses.
+CAP_BANDS = [("lt100", "Under 100Ah", 0, 99.5), ("100", "100Ah", 99.5, 100.5),
+             ("101_199", "101 to 199Ah", 100.5, 199.5), ("200", "200Ah", 199.5, 200.5),
+             ("200up", "Over 200Ah", 200.5, 1e9)]
+WH_BANDS = [("lt5k", "Under 5kWh", 0, 4999.5), ("5k", "5 to 10kWh", 4999.5, 10000.5),
+            ("10kup", "Over 10kWh", 10000.5, 1e9)]
+
+def _row_feats(p):
+    t = (p.get("title") or "").lower()
+    f = []
+    if "bluetooth" in t or re.search(r"\bbt\b", t):
+        f.append("bt")
+    if re.search(r"self[- ]?heat|\bheat(?:ed|ing)\b|liheat|duoheat", t):
+        f.append("heat")
+    if p.get("compare_at") and p["compare_at"] > p["price"]:
+        f.append("sale")
+    return f
+
+def _band(p, bands, use_wh):
+    v = p.get("wh") if use_wh else ah_of(p)
+    if not v:
+        return ""
+    for key, _lab, lo, hi in bands:
+        if lo <= v < hi:
+            return key
+    return ""
+
+def filter_chips(rows):
+    """(chips html, use_wh). Bands by Ah; by kWh when Ah gives fewer than
+    two useful bands (server racks are nearly all 48V 100Ah)."""
+    n = len(rows)
+    def band_chips(use_wh):
+        bands = WH_BANDS if use_wh else CAP_BANDS
+        out = []
+        for key, lab, _lo, _hi in bands:
+            c = sum(1 for p in rows if _band(p, bands, use_wh) == key)
+            if 2 <= c < n:
+                out.append(f'<button type="button" class="fchip" data-g="cap" data-f="{key}" aria-pressed="false">{lab} <i>{c}</i></button>')
+        return out
+    use_wh = False
+    cap = band_chips(False)
+    if len(cap) < 2:
+        alt = band_chips(True)
+        if len(alt) >= 2:
+            use_wh, cap = True, alt
+    feats = []
+    for key, lab in (("sale", "On sale"), ("bt", "Bluetooth"), ("heat", "Self-heating")):
+        c = sum(1 for p in rows if key in _row_feats(p))
+        if 2 <= c < n:
+            feats.append(f'<button type="button" class="fchip" data-g="{key}" data-f="1" aria-pressed="false">{lab} <i>{c}</i></button>')
+    if not cap and not feats:
+        return "", use_wh
+    return ('<div class="fchips" role="group" aria-label="Quick filters">' + "".join(cap + feats)
+            + f'<span class="fcount" id="fcount" aria-live="polite"></span></div>'), use_wh
+
+TABLE_CAP = 30   # rows shown before "Show all" on long tables (12V home)
+
 def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=False):
     brands = sorted({p["brand"] for p in rows})
     ctrl = ""
+    use_wh = False
     if show_brand_filter:
         opts = "".join(f'<option value="{esc(b)}">{esc(b)}</option>' for b in brands)
+        chips, use_wh = filter_chips(rows)
         ctrl = (f'<div class="controls"><input id="q" type="search" aria-label="Search products" placeholder="Search products, e.g. 100Ah, Bluetooth, golf cart">'
-                f'<select id="brandf" aria-label="Filter by brand"><option value="">All brands</option>{opts}</select></div>')
+                f'<select id="brandf" aria-label="Filter by brand"><option value="">All brands</option>{opts}</select></div>'
+                + chips)
+    bands = WH_BANDS if use_wh else CAP_BANDS
     best_url = min(rows, key=ppw)["url"] if rows else None
     trs = []
     for p in rows:
@@ -549,23 +655,33 @@ def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=Fals
                           f'target="_blank">{esc(short_name(p["title"], p["brand"]))}</a>')
         is_best = p["url"] == best_url
         tag = '<span class="besttag">Best value</span>' if is_best else ""
+        fattr = ""
+        if show_brand_filter:
+            fattr = (f' data-cap="{_band(p, bands, use_wh)}"'
+                     + "".join(f' data-{k}="1"' for k in _row_feats(p)))
         trs.append(
-            f'<tr data-brand="{esc(p["brand"])}" data-s="{esc(p["title"])}"{" class=\"best\"" if is_best else ""}>'
-            f'<td data-l="Product" data-v="{esc(p["title"])}">{title_cell}{avail}</td>'
-            f'<td data-l="Brand" data-v="{esc(p["brand"])}">{esc(p["brand"])}</td>'
+            f'<tr data-brand="{esc(p["brand"])}" data-s="{esc(p["title"])}"{fattr}{" class=\"best\"" if is_best else ""}>'
+            f'<td data-l="Product">{title_cell}{avail}</td>'
+            f'<td data-l="Brand">{esc(p["brand"])}</td>'
             f'<td class="num" data-l="Capacity" data-v="{a or 0}">{cap_label(p)}</td>'
             f'<td class="num pricedata" data-l="Price" data-v="{p["price"]}">{money(p["price"])}{was}</td>'
             f'<td class="num pricedata" data-l="$/Wh" data-v="{ppw(p)}"><span class="ppw">${ppw(p):.3f}</span>{tag}</td>'
             f'<td class="num pricedata" data-l="$/kWh" data-v="{ppw(p)*1000}">${ppw(p)*1000:,.0f}</td>'
-            f'<td class="buy-cell"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">'
-            f'{buy_button_label(p, "View deal", show_buy_destination)}</a>'
-            f'<span class="checkonly" style="display:none"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">'
-            f'{buy_button_label(p, "Check price", show_buy_destination)}</a></span></td></tr>')
-    return (ctrl + f'<div class="tw"><table id="{tid}"><thead><tr>'
+            f'<td class="buy-cell"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank"'
+            + (lambda a, b: f' data-alt="{esc(b)}">{esc(a)}' if a != b else f'>{esc(a)}')(
+                buy_button_label(p, "View deal", show_buy_destination),
+                buy_button_label(p, "Check price", show_buy_destination))
+            + '</a></td></tr>')
+    capped = show_brand_filter and len(rows) > TABLE_CAP + 10
+    more = ""
+    if capped:
+        more = (f'<script>document.getElementById("tw-{tid}").setAttribute("data-cap","1")</script>'
+                f'<p class="showall"><button type="button" id="showall-{tid}">Show all {len(rows)} models</button></p>')
+    return (ctrl + f'<div class="tw" id="tw-{tid}"><table id="{tid}"><thead><tr>'
             '<th data-k="0">Product</th><th data-k="1">Brand</th><th data-k="2" data-n="1" class="num">Capacity</th>'
             '<th data-k="3" data-n="1" class="num">Price</th><th data-k="4" data-n="1" class="num">$/Wh</th>'
             '<th data-k="5" data-n="1" class="num">$/kWh</th><th></th></tr></thead>'
-            f'<tbody>{"".join(trs)}</tbody></table></div>')
+            f'<tbody>{"".join(trs)}</tbody></table></div>' + more)
 
 def stats_html(rows):
     prices = [p["price"] for p in rows]; ppws = [ppw(p) for p in rows]
@@ -2174,40 +2290,71 @@ def alert_floor_threshold(pool):
     return floor, cents / 100
 
 _ALERT_SCRIPT = """<script>(function(){var b=document.getElementById("price-alert");if(!b)return;
-if(location.search.indexOf("alert=thanks")>-1){b.querySelector("form").outerHTML="<p class=\\"done\\">You are on the list - the next floor drop below __THR__ lands in your inbox.</p>";return;}
-var f=b.querySelector("form");f.addEventListener("submit",function(e){e.preventDefault();
-var em=f.querySelector("input[type=email]").value;var btn=f.querySelector("button");btn.disabled=true;btn.textContent="Adding you\\u2026";
-fetch("https://formsubmit.co/ajax/__FID__",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({email:em,_subject:"Price alert signup - __DOM__",_template:"table",alert_site:"__DOM__",floor_now_per_wh:"__FLOOR__",alert_below_per_wh:"__THR__"})})
-.then(function(r){if(!r.ok)throw 0;f.outerHTML="<p class=\\"done\\">You are on the list - the next floor drop below __THR__ lands in your inbox.</p>";})
+var done="<p class=\\"done\\">"+b.dataset.done+"</p>";var f=b.querySelector("form");
+if(location.search.indexOf("alert=thanks")>-1){f.outerHTML=done;return;}
+f.addEventListener("submit",function(e){e.preventDefault();var d={};
+f.querySelectorAll("input").forEach(function(i){if(i.name&&i.name!=="_next"&&i.name!=="_honey"&&i.name!=="_captcha")d[i.name]=i.value;});
+var btn=f.querySelector("button");btn.disabled=true;btn.textContent="Adding you\\u2026";
+fetch("https://formsubmit.co/ajax/__FID__",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(d)})
+.then(function(r){if(!r.ok)throw 0;f.outerHTML=done;})
 .catch(function(){btn.disabled=false;btn.textContent="Try again";});});})();</script>"""
 
-def alert_capture_html(site, pool, path):
-    floor, thr = alert_floor_threshold(pool)
+def _alert_form(dom, path, fields, button):
+    hidden = "".join(f'<input type="hidden" name="{k}" value="{esc(v)}">' for k, v in fields)
+    return (f'<form class="alertform" method="POST" action="https://formsubmit.co/{FORMSUBMIT_ID}">'
+            f'<input type="email" name="email" required placeholder="you@example.com" aria-label="Email address">'
+            f'<input type="hidden" name="_template" value="table">'
+            f'<input type="hidden" name="_captcha" value="false">'
+            f'<input type="hidden" name="_next" value="https://{dom}{path}?alert=thanks">'
+            + hidden +
+            f'<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">'
+            f'<button type="submit">{esc(button)}</button></form>')
+
+def alert_capture_html(site, pool, path, scope=None):
+    """Floor alert. scope=(label, rows) narrows it to a hub or cluster page:
+    the floor is then the cheapest $/Wh among that page's own rows."""
+    rows = scope[1] if scope else pool
+    floor, thr = alert_floor_threshold(rows)
     phrase, dom = site["phrase"], site["domain"]
+    label = scope[0] if scope else phrase
     thr_s = f"${thr:.2f}"
-    script = (_ALERT_SCRIPT.replace("__FID__", FORMSUBMIT_ID)
-              .replace("__DOM__", dom)
-              .replace("__FLOOR__", f"${floor:.3f}")
-              .replace("__THR__", thr_s))
+    done = f"You are on the list - the next floor drop below {thr_s}/Wh lands in your inbox."
+    fields = [("_subject", f"Price alert signup - {dom}"), ("alert_site", dom)]
+    if scope:
+        fields.append(("alert_scope", f"{label} ({path})"))
+    fields += [("floor_now_per_wh", f"${floor:.3f}"), ("alert_below_per_wh", thr_s)]
+    where = "in this tracker" if not scope else "on this page"
     return (
-        f'<div class="alertbox" id="price-alert"><h2>Get emailed when the {esc(phrase)} floor drops</h2>'
-        f'<p>The cheapest {esc(phrase)} in this tracker sits at <b>${floor:.3f}/Wh</b> right now. '
+        f'<div class="alertbox" id="price-alert" data-done="{esc(done)}"><h2>Get emailed when the {esc(label)} floor drops</h2>'
+        f'<p>The cheapest {esc(label)} {where} sits at <b>${floor:.3f}/Wh</b> right now. '
         f'Leave an email and we will send one short alert if the floor falls below <b>{thr_s}/Wh</b> '
         f'- a new cheapest model or a real price cut, never a weekly newsletter.</p>'
-        f'<form class="alertform" method="POST" action="https://formsubmit.co/{FORMSUBMIT_ID}">'
-        f'<input type="email" name="email" required placeholder="you@example.com" aria-label="Email address">'
-        f'<input type="hidden" name="_subject" value="Price alert signup - {esc(dom)}">'
-        f'<input type="hidden" name="_template" value="table">'
-        f'<input type="hidden" name="_captcha" value="false">'
-        f'<input type="hidden" name="_next" value="https://{dom}{path}?alert=thanks">'
-        f'<input type="hidden" name="alert_site" value="{esc(dom)}">'
-        f'<input type="hidden" name="floor_now_per_wh" value="${floor:.3f}">'
-        f'<input type="hidden" name="alert_below_per_wh" value="{thr_s}">'
-        f'<input type="text" name="_honey" style="display:none">'
-        f'<button type="submit">Alert me below {thr_s}/Wh</button></form>'
-        f'<p class="fine">One email per floor drop, sent when this tracker\'s own refresh '
+        + _alert_form(dom, path, fields, f"Alert me below {thr_s}/Wh")
+        + f'<p class="fine">One email per floor drop, sent when this tracker\'s own refresh '
         f'spots it. No list rental, no spam - reply to any alert to be removed.</p></div>'
-        + script)
+        + _ALERT_SCRIPT.replace("__FID__", FORMSUBMIT_ID))
+
+def product_alert_html(site, p, path):
+    """Per-model drop alert. The trigger matches the deals page rule: a cut of
+    at least $25 and at least 5% from today's maker price."""
+    dom = site["domain"]
+    price = p["price"]
+    below = math.floor(min(price - 25, price * 0.95))
+    if below <= 0:
+        return ""
+    name = short_name(p["title"], p["brand"])
+    done = f"You are on the list - we will email you if {name} drops below {money(below)}."
+    fields = [("_subject", f"Price alert signup - {dom} - {name}"), ("alert_site", dom),
+              ("alert_product", p["title"]), ("alert_page", f"https://{dom}{path}"),
+              ("price_now", money(price)), ("alert_below", money(below))]
+    return (
+        f'<div class="alertbox slim pricedata" id="price-alert" data-done="{esc(done)}"><h2>Get emailed if this price drops</h2>'
+        f'<p>{esc(name)} is <b class="pricedata">{money(price)}</b> at the maker\'s store today. '
+        f'We will send one short email if it falls below <b>{money(below)}</b>.</p>'
+        + _alert_form(dom, path, fields, f"Alert me below {money(below)}")
+        + f'<p class="fine">One email per drop, sent when this tracker\'s own refresh '
+        f'spots it. No list rental, no spam - reply to any alert to be removed.</p></div>'
+        + _ALERT_SCRIPT.replace("__FID__", FORMSUBMIT_ID))
 
 # Brands that get a generated alternatives guide per site (wave 2). A brand is
 # skipped automatically when it has no tracked models or fewer than 3 rivals.
@@ -2695,6 +2842,7 @@ def build():
                 + destination_note
                 + (SHOPPING_DISCLOSURE if site["domain"] in {"12vlifepo4battery.com", "24vlifepo4battery.com", "48vlifepo4battery.com", "serverrackbatteries.com"} else "")
                 + table_html(pool, show_brand_filter=True, show_buy_destination=show_buy_destination)
+                + alert_capture_html(site, pool, "/")
                 + snapshot_passage(site, pool, date_str)
                 + cluster_cards(site)
                 + guide_cards(site, alt_guides)
@@ -2734,6 +2882,7 @@ def build():
                      + f'<h2>Prices, ranked by $/Wh</h2>' + table_html(sub, show_buy_destination=show_buy_destination)
                      + capacity_spread_passage(site, c, sub, date_str)
                      + f'<div class="prose">{paras}</div>'
+                     + alert_capture_html(site, pool, f'/{c["slug"]}/', scope=(c["h1"], sub))
                      + f'<h2>Keep comparing</h2><ul class="links"><li><a href="/">All {esc(site["phrase"])} prices</a><p>The full live table, every model ranked by $/Wh.</p></li>{sib_html}</ul>'
                      + faq_html(cluster_faqs(c, sub, site, date_str)))
             d = root / c["slug"]; d.mkdir(exist_ok=True)
@@ -2856,6 +3005,7 @@ def build():
                      + stats_html(rows)
                      + f'<h2>Prices, ranked by $/Wh</h2>' + table_html(rows, show_buy_destination=show_buy_destination)
                      + f'<div class="prose">{hub_prose(site, h)}</div>'
+                     + alert_capture_html(site, pool, f'/{h["slug"]}/', scope=(h["h1"], rows))
                      + f'<h2>Keep comparing</h2><ul class="links"><li><a href="/">All {esc(site["phrase"])} prices</a><p>The full live table, every model ranked by $/Wh.</p></li>{sib_html}</ul>'
                      + faq_html(hub_faqs(h, rows, site, date_str)))
             hd = root
@@ -2914,7 +3064,7 @@ def build():
                 else:
                     cheap = cc["cheap"]
                     rankline = (f"<p>Cheapest in class: <a href=\"{esc(PROD_URL.get((segment(cheap), cheap['url']), go_url(cheap)))}\">"
-                                f"{esc(cheap['title'])}</a> at ${ppw(cheap):.3f}/Wh ({money(cheap['price'])}). "
+                                f"{esc(short_name(cheap['title'], cheap['brand']))}</a> at ${ppw(cheap):.3f}/Wh ({money(cheap['price'])}). "
                                 f"This model sits {abs(pct):.0f}% {'below' if pct < 0 else 'above'} "
                                 f"the class median of ${med:.3f}/Wh.</p>")
                 lo = max(0, rank - 4)
@@ -2978,6 +3128,7 @@ def build():
                          + '</p></div>'
                          + trend_html(p, site)
                          + price_range_html(p)
+                         + product_alert_html(site, p, f"/product/{slug}/")
                          + f'<h2>Where it ranks in its class</h2>{rankline}'
                          + mini_table(rows_c[lo:hi], p)
                          + '<h2>Details from the maker\'s listing</h2><div class="prose">'
@@ -2987,7 +3138,11 @@ def build():
                          + product_runtime_html(p)
                          + f'<h2>Keep comparing</h2><ul class="links">{"".join(rel)}</ul>'
                          + related_list(prod_guides)
-                         + faq_html(product_faqs(p, cc, site, date_str)))
+                         + faq_html(product_faqs(p, cc, site, date_str))
+                         + f'<div class="buybar" id="buybar"><div class="bbt"><span>{esc(short_name(p["title"], p["brand"]))}</span>'
+                         + f'<b class="pricedata">{money(p["price"])}</b></div>'
+                         + f'<a class="buy" href="{esc(out_href)}" rel="nofollow sponsored noopener" target="_blank">'
+                         + f'{esc(("Search Amazon" if show_buy_destination else "View on Amazon") if on_amazon else ("View at maker" if show_buy_destination else "View deal"))}</a></div>')
                 pd = root / "product" / slug
                 pd.mkdir(parents=True, exist_ok=True)
                 if (root / "brand" / brand_slug(p["brand"]) / "index.html").exists():
