@@ -337,7 +337,7 @@ GUIDES = {
                 "<tr><td>Typical homestead (well pump, workshop, laundry)</td><td>~15kWh</td><td>~37kWh nameplate</td><td>8</td></tr>"
                 "<tr><td>Comfort off-grid (mini-splits, EV top-ups)</td><td>25kWh+</td><td>62kWh+ nameplate</td><td>12+</td></tr>"
                 "</tbody></table>",
-                "<p>Nameplate includes the two off-grid realities: you plan to use ~80% of rated capacity day-to-day (LiFePO4 allows it, but headroom extends life), and autonomy is calculated on usable energy. The other half of the design is generation: the array must refill a day's use in a winter day's sun, or the biggest bank only delays the generator. To run the same rule on your own daily kWh, the <a href=\"/48v-battery-bank-calculator/\">48V battery bank calculator</a> returns the count of 100Ah, 200Ah or 314Ah batteries and a live cost.</p>",
+                "<p>Nameplate includes the two off-grid realities: you plan to use ~80% of rated capacity day-to-day (LiFePO4 allows it, but headroom extends life), and autonomy is calculated on usable energy. The other half of the design is generation: the array must refill a day's use in a winter day's sun, or the biggest bank only delays the generator. To run the same rule on your own daily kWh, the <a href=\"/48v-battery-bank-calculator/\">48V battery bank calculator</a> returns the count of 100Ah, 200Ah or 314Ah batteries and a live cost. For a cabin or van-scale system built up from individual appliances, the <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> adds loads one by one and checks the solar needed to refill them.</p>",
             ]),
             ("Why 48V is the off-grid default", [
                 "<ul><li><b>Current stays sane:</b> a 5kW load draws ~100A at 48V vs ~400A at 12V - thinner cables, smaller breakers, less heat.</li><li><b>Inverter selection:</b> the serious off-grid inverter-chargers (and every hybrid worth its warranty) are 48V machines.</li><li><b>Daily cycling economics:</b> at one cycle a day, cycle life is calendar life - a 6,000-cycle bank is a 16-year asset, which is why the $/Wh you pay for it matters more off-grid than anywhere else. The table's sort is the whole argument - the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page shows the calculation behind it.</li></ul>",
@@ -543,7 +543,7 @@ GUIDES = {
             ]),
             ("Where 12V genuinely wins", [
                 "<ul><li><b>Vehicles and boats:</b> the alternator, starter, lights and most accessories already speak 12V. A van or RV house bank at 12V charges from the engine through a DC-DC charger and runs native 12V loads with no conversion - the whole reason our sister site's <a href=\"https://12vlifepo4battery.com/van-life-battery-sizing/\">van-life sizing guide</a> stays at 12V.</li><li><b>Small solar:</b> a cabin or shed system under ~1kW of inverter and a battery or two has no current problem to solve, and 12V gear is the cheapest and most available in the category.</li><li><b>One-battery simplicity:</b> a single drop-in 12V pack plus a small inverter is an afternoon install; a 48V system is an inverter-charger, a bank plan and a wiring standard.</li></ul>",
-                "<p>The 12V catalog is also deeper and its small packs are cheaper in absolute dollars - compare it live on <a href=\"https://12vlifepo4battery.com/\">12vlifepo4battery.com</a>, ranked by the same $/Wh method. What 12V cannot do is repeal the current table above.</p>",
+                "<p>The 12V catalog is also deeper and its small packs are cheaper in absolute dollars - compare it live on <a href=\"https://12vlifepo4battery.com/\">12vlifepo4battery.com</a>, ranked by the same $/Wh method. What 12V cannot do is repeal the current table above. Not sure which side of the line your loads fall on? The <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> sizes the same load list at 12V, 24V and 48V.</p>",
             ]),
             ("Where 48V takes over - and the trap in between", [
                 "<ul><li><b>Whole-home and off-grid solar:</b> hybrid inverter-chargers in the 3–12kW class are 48V machines, rack modules with closed-loop BMS communication are a 48V format, and banks of 10–40kWh wire in parallel without heroic copper. This site's <a href=\"/solar-storage-batteries/\">solar storage table</a> and <a href=\"/off-grid-48v-battery-bank/\">off-grid bank guide</a> are this world.</li><li><b>The in-between trap is 24V thinking applied at 48V scale:</b> builders sometimes series two or four 12V packs to reach a higher voltage instead of buying native 48V units. Series strings of drop-ins carry per-pack BMS limits and balancing headaches detailed in the <a href=\"/48v-lifepo4-series-parallel-guide/\">series-parallel guide</a> - if the system is 48V, buy 48V batteries.</li><li><b>Expansion economics:</b> at 48V the next 5.12kWh is one rack module on a busbar. At 12V, banks past ~5kWh mean paralleling many packs, each with its own BMS and leads, and current-sharing gets fussier with every addition.</li></ul>",
@@ -1172,7 +1172,7 @@ GUIDES = {
                 "<p>*Module counts round nameplate up so the bank cycles around 80% depth on a normal day - LiFePO4 allows deeper, but daily 100% cycling spends the cycle life you bought the bank for. Battery costs are computed per module from the live table's floor and median $/Wh (one module = 5.12kWh); inverter, array and rack are separate lines. For the grid-tied version of this math - sizing against outages instead of seasons - see <a href=\"/home-energy-storage/\">rack batteries for home storage</a>.</p>",
             ]),
             ("The winter rule: the array must refill a day, in the worst month", [
-                "<p>A bank sized perfectly still fails in December if the array cannot replace a day's use in a short winter day. The planning rule: <b>array kW ≈ daily kWh ÷ worst-month peak sun hours</b>. A 10kWh/day home under 2.5 winter sun-hours needs roughly a 4kW array just to break even on an average December day - before storm reserves. That is why off-grid systems are designed array-first and bank-second, and why the autonomy column above stops at two days: beyond that, a small generator run a few hours per storm is almost always cheaper than the extra modules and panels that would replace it. Size the bank for weather, the array for the season, and let the generator cover the tail.</p>",
+                "<p>A bank sized perfectly still fails in December if the array cannot replace a day's use in a short winter day. The planning rule: <b>array kW ≈ daily kWh ÷ worst-month peak sun hours</b>. A 10kWh/day home under 2.5 winter sun-hours needs roughly a 4kW array just to break even on an average December day - before storm reserves. That is why off-grid systems are designed array-first and bank-second, and why the autonomy column above stops at two days: beyond that, a small generator run a few hours per storm is almost always cheaper than the extra modules and panels that would replace it. Size the bank for weather, the array for the season, and let the generator cover the tail. The <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> runs this check for you: set it to 48V, list your loads and enter your panel watts and winter sun hours.</p>",
                 "<ul><li><b>Daily cycling is the economic case for this format:</b> at one cycle a day, a module rated in the thousands of cycles is a decade-plus asset, and its $/Wh - the table's sort - is the price of every one of those days.</li><li><b>Closed-loop communications matter more off-grid:</b> with no grid to fall back on, the inverter must charge exactly as the BMS directs; every module class in the table offers CAN/RS485 pairing - verify your inverter on the maker's list via our <a href=\"/inverter-compatibility/\">compatibility guide</a>.</li><li><b>Cold sheds need heat:</b> a bank in an unheated outbuilding cannot charge below freezing, and two of the tracked module lines are self-heating variants (SunGoldPower's SGH48100T and Vatrer's heated rows in the table). In a heated space, that premium buys nothing - the $/Wh column prices the choice either way.</li></ul>",
             ]),
             ("Reading the table like an off-grid buyer", [
@@ -1278,7 +1278,7 @@ GUIDES = {
                 "<p>24V is a means to an end: it halves the current (and cable size) of a 12V system at the same wattage, which is why it owns three niches - <b>24V trolling motors</b> (70 lb thrust and up), <b>mid-size inverters</b> (roughly 1,500–3,000W, where 12V currents get unwieldy), and <b>24V vehicle systems</b> (trucks, some RVs and military/commercial platforms). If your motor is a 12V or 36V model, or your inverter is a 48V hybrid, no 24V battery belongs in the cart - our sister trackers cover <a href=\"https://12vlifepo4battery.com/\">12V</a> and <a href=\"https://48vlifepo4battery.com/\">48V</a> instead. If you already own 12V packs, the <a href=\"/series-vs-native-24v/\">series vs native 24V guide</a> covers building 24V from pairs.</p>",
             ]),
             ("Step 2 - size in watt-hours, not amp-hours", [
-                "<p>Watt-hours are what your loads consume: watts × hours. A 24V trolling motor at a 45A cruise draw pulls about 1,150W - a 100Ah pack (2,560Wh) is roughly two hours at that draw, a day at mixed speeds (the <a href=\"/24v-trolling-motor-battery-runtime-calculator/\">trolling motor runtime calculator</a> works it for your motor). An RV running lights, fans, a fridge and device charging might use 1,500–2,500Wh a day, which is why the 230Ah class (5,888Wh) exists. For CPAP, verify equipment compatibility and backup power separately using the <a href=\"/24v-battery-for-cpap/\">24V CPAP battery page</a>. LiFePO4 can use 80–100% of its rating (unlike lead-acid's ~50%), so size to your real daily number plus a weather margin, not to double it.</p>",
+                "<p>Watt-hours are what your loads consume: watts × hours. A 24V trolling motor at a 45A cruise draw pulls about 1,150W - a 100Ah pack (2,560Wh) is roughly two hours at that draw, a day at mixed speeds (the <a href=\"/24v-trolling-motor-battery-runtime-calculator/\">trolling motor runtime calculator</a> works it for your motor). An RV running lights, fans, a fridge and device charging might use 1,500–2,500Wh a day, which is why the 230Ah class (5,888Wh) exists. For CPAP, verify equipment compatibility and backup power separately using the <a href=\"/24v-battery-for-cpap/\">24V CPAP battery page</a>. LiFePO4 can use 80–100% of its rating (unlike lead-acid's ~50%), so size to your real daily number plus a weather margin, not to double it. To size a 24V bank from a whole list of loads, with the solar to refill it, use the <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> and set it to 24V.</p>",
                 "<ul><li><b>50–60Ah (1,280–1,536Wh):</b> a morning of trolling, portable power, tight battery boxes.</li><li><b>100Ah (2,560Wh):</b> the default - full-day trolling, weekend RV loads, small solar banks.</li><li><b>230Ah (5,888Wh):</b> multi-day off-grid, trucks and cabins, one-case banks.</li></ul>",
             ]),
             ("Step 3 - the BMS rating is a hard gate, not a feature", [
@@ -2384,96 +2384,210 @@ GUIDES["serverrackbatteries.com"] += [
     },
 ]
 
-# Battery runtime + bank size calculator (2026-12-12, growth experiment):
-# the first interactive tool on any battery EMD. Same single method as the
+# LiFePO4 runtime and sizing calculator (2026-12-12 as the 12V runtime
+# calculator; 2026-12-18 rebuilt in place as the network's one general
+# runtime tool for 12V, 24V and 48V, with a load list, solar refill check,
+# shareable result links and a citation box). Same single method as the
 # fridge and CPAP guides (85% usable; 10% DC-converter loss; 15% inverter
-# loss), so the calculator and the worked tables can never disagree. The JS
-# block contains no {placeholders}; fmt() leaves it untouched.
+# loss), so the calculator and the worked tables can never disagree. The
+# URL is unchanged. The 48V bank calculator keeps the "how many 48V
+# batteries" question (whole-home kWh, 80% usable), and the 24V trolling
+# calculator keeps the motor question, so the sister pages answer different
+# searches. The JS block contains no {placeholders}; fmt() leaves it
+# untouched. Live $/Wh per voltage reaches the script through data-
+# attributes on the form string, which fmt() does fill; the script hides
+# every cost once the price snapshot is more than 72 hours old.
+_RTC_PRESETS = [
+    ("Custom load (type the watts)", "", "dc"),
+    ("12V compressor fridge, cool day", 18, "dc"),
+    ("12V compressor fridge, hot day", 29, "dc"),
+    ("Full-size home fridge, through an inverter", 53, "ac"),
+    ("CPAP, therapy only", 20, "conv"),
+    ("CPAP with heated humidifier and tube", 75, "conv"),
+    ("Starlink Mini, light use, DC", 25, "dc"),
+    ("Starlink Mini, through an inverter", 40, "ac"),
+    ("Laptop, USB-C car charger", 30, "conv"),
+    ("Laptop, AC brick through an inverter", 60, "ac"),
+    ("Diesel heater, low setting", 15, "dc"),
+    ("Diesel heater, high setting", 40, "dc"),
+    ("LED lights, a few fixtures", 10, "dc"),
+    ("LED lights, whole van or cabin", 20, "dc"),
+    ("Roof vent fan", 30, "dc"),
+    ("30lb trolling motor, mid speed", 180, "dc"),
+    ("100W HF radio, 10% transmit", 43, "dc"),
+]
+_RTC_PRESET_JS = "[" + ",".join(
+    "['%s',%s,'%s']" % (n, w if w != "" else 0, p) for n, w, p in _RTC_PRESETS) + "]"
+
+_RTC_FORM = (
+    "<form id='rtc' class='calc' action='#' onsubmit='return false' "
+    "data-p12='{ppw_12v_min},{ppw_12v_med},{ppw_12v_n}' data-p24='{ppw_24v_min},{ppw_24v_med},{ppw_24v_n}' "
+    "data-p48='{ppw_48v_min},{ppw_48v_med},{ppw_48v_n}'>"
+)
+
+_RTC_FIELDS = (
+    "<fieldset class='rtc-v'><legend><b>1. System voltage</b></legend>"
+    "<label><input type='radio' name='rtc-v' value='12' checked> 12V (12.8V nominal)</label> "
+    "<label><input type='radio' name='rtc-v' value='24'> 24V (25.6V)</label> "
+    "<label><input type='radio' name='rtc-v' value='48'> 48V (51.2V)</label></fieldset>"
+    "<fieldset><legend><b>2. Your loads</b> (pick a typical figure or type your own average watts)</legend>"
+    "<div id='rtc-loads'></div>"
+    "<p><button type='button' id='rtc-add' class='btn-ghost'>Add another load</button></p></fieldset>"
+    "<fieldset><legend><b>3. The battery</b></legend>"
+    "<p><label for='rtc-ah'>Amp-hours per battery (for the runtime answer)</label><br><input id='rtc-ah' type='number' min='0' step='any' inputmode='decimal' value='100'></p>"
+    "<p><label for='rtc-n'>Batteries in parallel</label><br><input id='rtc-n' type='number' min='1' step='1' inputmode='numeric' value='1'></p>"
+    "<p><label for='rtc-d'>Days between charges (for the bank size answer)</label><br><input id='rtc-d' type='number' min='0' step='any' inputmode='decimal' value='1'></p></fieldset>"
+    "<fieldset><legend><b>4. Solar refill</b> (optional)</legend>"
+    "<p><label for='rtc-pv'>Solar panel watts you have or plan (0 for none)</label><br><input id='rtc-pv' type='number' min='0' step='any' inputmode='decimal' value='0'></p>"
+    "<p><label for='rtc-psh'>Peak sun hours a day where you use it (about 4 for much of the US in spring and fall, 2 to 3 in a northern winter)</label><br><input id='rtc-psh' type='number' min='0' max='12' step='any' inputmode='decimal' value='4'></p></fieldset>"
+    "</form>"
+    "<div id='rtc-out' class='calc-out' aria-live='polite'><p><b>Result:</b> turn on JavaScript to see live results, or use the formula: hours = nominal volts × Ah × 0.85 × (1 for DC, 0.9 through a DC converter, 0.85 through an inverter) ÷ watts, with 12.8V, 25.6V or 51.2V as the nominal volts. A 50W DC load on a 12V 100Ah battery: 12.8 × 100 × 0.85 ÷ 50 = about 21.8 hours.</p></div>"
+    "<p><button type='button' id='rtc-share' class='btn-ghost'>Copy a link to these results</button> <input id='rtc-link' type='text' readonly aria-label='Link to these results' hidden></p>"
+)
+
+_RTC_STYLE = (
+    "<style>.calc fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0}"
+    ".calc legend{padding:0 6px}.calc select,.calc input[type=number]{width:100%;max-width:440px}.calc p{margin:10px 0}"
+    ".rtc-v label{display:inline-block;margin:4px 14px 4px 0}"
+    ".rtc-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.6fr auto;gap:8px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--line)}"
+    ".rtc-row label{font-size:13px}.rtc-row input,.rtc-row select{width:100%}"
+    "@media(max-width:700px){.rtc-row{grid-template-columns:1fr 1fr}.rtc-row .rp{grid-column:1/-1}}"
+    ".btn-ghost{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font:inherit;cursor:pointer}"
+    "#rtc-link{width:100%;max-width:560px;margin-top:6px}"
+    ".calc-out{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;background:#fff}.calc-out table{margin:8px 0}"
+    ".cite textarea{width:100%;min-height:64px;font:13px/1.4 ui-monospace,monospace}</style>"
+)
+
+_RTC_JS = r"""<script>(function(){var f=document.getElementById('rtc'),out=document.getElementById('rtc-out'),list=document.getElementById('rtc-loads');if(!f||!out||!list)return;
+function q(id){return document.getElementById(id);}
+function nv(el,d){var v=parseFloat(el.value);return isFinite(v)&&v>=0?v:d;}
+function r1(x){return Math.round(x*10)/10;}
+function fmtN(x){return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function dur(h){if(!isFinite(h))return 'no limit';if(h>=48)return (h/24).toFixed(1)+' days';return h.toFixed(1)+' hours';}
+var PRE=__PRESETS__;
+var NOM={'12':12.8,'24':25.6,'48':51.2};
+var EFF={dc:1,conv:0.9,ac:0.85};
+var CLS={'12':[[100,'/12v-100ah-lifepo4-battery/'],[200,'/12v-200ah-lifepo4-battery/'],[314,'/12v-314ah-lifepo4-battery/']],
+'24':[[100,'https://24vlifepo4battery.com/24v-100ah-lifepo4-battery/'],[200,'https://24vlifepo4battery.com/24v-200ah-lifepo4-battery/'],[230,'https://24vlifepo4battery.com/24v-230ah-lifepo4-battery/']],
+'48':[[100,'https://48vlifepo4battery.com/48v-100ah-lifepo4-battery/'],[200,'https://48vlifepo4battery.com/48v-200ah-lifepo4-battery/'],[314,'https://48vlifepo4battery.com/48v-314ah-lifepo4-battery/']]};
+var INV={'12':'/what-size-inverter-for-12v-lifepo4-battery/','24':'https://24vlifepo4battery.com/what-size-inverter-for-24v-lifepo4-battery/','48':'https://48vlifepo4battery.com/what-size-inverter-for-48v-battery-bank/'};
+function prices(v){var a=(f.getAttribute('data-p'+v)||'').split(','),lo=parseFloat(a[0]),md=parseFloat(a[1]),n=parseInt(a[2],10);
+var ts=q('fetched'),age=ts?Date.now()-Date.parse(ts.getAttribute('data-ts')):NaN;
+if(!(age>=0&&age<=72*36e5)||!(lo>0))return null;return {lo:lo,md:md>0?md:lo,n:n>0?n:0};}
+function volt(){var c=f.querySelector('input[name=rtc-v]:checked');return c?c.value:'12';}
+function addRow(w,h,n,p,pre){var d=document.createElement('div');d.className='rtc-row';var o='';
+for(var i=0;i<PRE.length;i++){o+='<option value="'+i+'">'+PRE[i][0]+(PRE[i][1]?' (about '+PRE[i][1]+'W)':'')+'</option>';}
+d.innerHTML='<select class="rp" aria-label="Typical load">'+o+'</select>'
++'<label>Average watts<input class="rw" type="number" min="0" step="any" inputmode="decimal"></label>'
++'<label>Hours a day<input class="rh" type="number" min="0" max="24" step="any" inputmode="decimal"></label>'
++'<label>How many<input class="rq" type="number" min="0" step="1" inputmode="numeric"></label>'
++'<label>Powered<select class="rpa"><option value="dc">DC, straight off the battery</option><option value="conv">DC converter (about 10% loss)</option><option value="ac">Inverter, for AC (about 15% loss)</option></select></label>'
++'<button type="button" class="btn-ghost rx" aria-label="Remove this load">Remove</button>';
+d.querySelector('.rw').value=w;d.querySelector('.rh').value=h;d.querySelector('.rq').value=n;d.querySelector('.rpa').value=p;if(pre)d.querySelector('.rp').value=pre;
+d.querySelector('.rp').addEventListener('change',function(){var x=PRE[parseInt(this.value,10)];if(!x||!x[1])return;d.querySelector('.rw').value=x[1];d.querySelector('.rpa').value=x[2];calc();});
+d.querySelector('.rx').addEventListener('click',function(){d.parentNode.removeChild(d);if(!list.children.length)addRow(0,24,1,'dc');calc();});
+list.appendChild(d);}
+function rows(){var r=[],els=list.querySelectorAll('.rtc-row');for(var i=0;i<els.length;i++){var e=els[i];
+r.push({w:nv(e.querySelector('.rw'),0),h:Math.min(nv(e.querySelector('.rh'),24),24),n:nv(e.querySelector('.rq'),1),p:e.querySelector('.rpa').value});}return r;}
+function calc(){var v=volt(),nom=NOM[v],L=rows(),daily=0,inst=0,acw=0;
+for(var i=0;i<L.length;i++){var x=L[i];if(!(x.w>0)||!(x.n>0))continue;var e=EFF[x.p]||1;daily+=x.w*x.h*x.n/e;inst+=x.w*x.n/e;if(x.p==='ac')acw+=x.w*x.n;}
+if(!(inst>0)){out.innerHTML='<p><b>Result:</b> enter at least one load with its average watts.</p>';return;}
+var ah=nv(q('rtc-ah'),100),nb=Math.max(1,Math.round(nv(q('rtc-n'),1))),d=nv(q('rtc-d'),1),pv=nv(q('rtc-pv'),0),psh=nv(q('rtc-psh'),4);
+var usable=nom*ah*nb*0.85,need=daily*d/(nom*0.85),P=prices(v),C=CLS[v],rowsH='',pick='';
+for(var j=0;j<C.length;j++){var a=C[j][0],cnt=need>0?Math.ceil(need/a):0,wh=cnt*a*nom;
+if(!pick&&need>0&&need<=a)pick='<a href="'+C[j][1]+'">one '+v+'V '+a+'Ah battery</a>';
+rowsH+='<tr><td><a href="'+C[j][1]+'">'+v+'V '+a+'Ah</a> ('+fmtN(a*nom)+' Wh)</td><td class="num">'+cnt+'</td><td class="num">'+(wh/1000).toFixed(1)+' kWh</td>'+(P?'<td class="num">$'+fmtN(wh*P.lo)+' to $'+fmtN(wh*P.md)+'</td>':'')+'</tr>';}
+var big=C[C.length-1],nbig=Math.ceil(need/big[0]);
+if(need>0&&!pick)pick=nbig+' × '+v+'V '+big[0]+'Ah batteries in parallel';
+var h='<p><b>Energy from the battery each day:</b> '+fmtN(daily)+' Wh (all loads at once: '+fmtN(inst)+' W).</p>';
+h+='<p><b>Runtime on '+(nb>1?nb+' × ':'')+v+'V '+r1(ah)+'Ah</b> ('+fmtN(usable)+' Wh usable): '+(daily>0?'<b>'+dur(usable/daily*24)+'</b> of your daily pattern, or ':'')+'<b>'+dur(usable/inst)+'</b> with every load running at once.</p>';
+if(need>0){h+='<p><b>Bank for '+d+' day'+(d===1?'':'s')+' between charges:</b> <b>'+fmtN(Math.ceil(need))+' Ah at '+v+'V</b>. Smallest build: '+pick+'.</p>';
+h+='<table><thead><tr><th>Build it from</th><th>Batteries</th><th>Bank nameplate</th>'+(P?'<th>Batteries only, floor to median $/Wh</th>':'')+'</tr></thead><tbody>'+rowsH+'</tbody></table>';}
+if(pv>0||daily>0){var harvest=pv*psh*0.75,arr=psh>0?daily/(psh*0.75):Infinity;
+h+='<p><b>Solar:</b> to refill one day of use takes about <b>'+(isFinite(arr)?fmtN(arr)+' W of panels':'more sun hours than entered')+'</b> at '+r1(psh)+' peak sun hours.'+(pv>0?' Your '+fmtN(pv)+' W should put back about '+fmtN(harvest)+' Wh a day, '+(daily>0?Math.round(harvest/daily*100)+'% of what you use':'')+'.':'')+'</p>';}
+if(acw>0)h+='<p><b>Inverter:</b> your AC loads add up to '+fmtN(acw)+' W running. Size the inverter for that plus start-up surge; see <a href="'+INV[v]+'">what size inverter for a '+v+'V battery</a>.</p>';
+if(v==='12'&&nbig>=3&&!(need<=big[0]))h+='<p class="note">At this size a 24V or 48V system is usually simpler and cheaper to wire: switch the voltage above, or read <a href="https://48vlifepo4battery.com/48v-vs-12v-for-solar/">48V vs 12V for solar</a>.</p>';
+if(v==='48')h+='<p class="note">Sizing a whole home from a utility bill? The <a href="https://48vlifepo4battery.com/48v-battery-bank-calculator/">48V battery bank calculator</a> works from daily kWh with 80% usable headroom.</p>';
+h+='<p class="note">Planning estimate on the method below (85% usable; 10% DC-converter and 15% inverter loss; solar at 75% of panel rating). '+(P?'Costs use today\'s '+v+'V $/Wh range across '+P.n+' tracked models in the 100Ah to 314Ah range, batteries only. ':'Battery costs are hidden because the price snapshot is missing or more than 72 hours old. ')+'Measure your real draw with a meter for the exact answer.</p>';
+out.innerHTML=h;}
+function state(){var L=rows(),s=[];for(var i=0;i<L.length;i++)s.push([L[i].w,L[i].h,L[i].n,L[i].p].join('_'));
+return 'v='+volt()+'&ah='+nv(q('rtc-ah'),100)+'&n='+nv(q('rtc-n'),1)+'&d='+nv(q('rtc-d'),1)+'&pv='+nv(q('rtc-pv'),0)+'&psh='+nv(q('rtc-psh'),4)+'&l='+s.join('~');}
+function restore(){var hs=location.hash.replace(/^#/,'');if(hs.indexOf('l=')<0)return false;var o={};
+hs.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)o[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));});
+if(NOM[o.v]){var r=f.querySelector('input[name=rtc-v][value="'+o.v+'"]');if(r)r.checked=true;}
+['ah','n','d','pv','psh'].forEach(function(k){var x=parseFloat(o[k]);if(isFinite(x)&&x>=0)q('rtc-'+k).value=x;});
+var parts=(o.l||'').split('~'),added=0;for(var i=0;i<parts.length&&i<20;i++){var a=parts[i].split('_'),w=parseFloat(a[0]),h=parseFloat(a[1]),n=parseFloat(a[2]),p=EFF[a[3]]?a[3]:'dc';
+if(isFinite(w)&&w>=0){addRow(w,isFinite(h)?h:24,isFinite(n)?n:1,p);added++;}}return added>0;}
+q('rtc-add').addEventListener('click',function(){addRow(0,24,1,'dc');calc();});
+q('rtc-share').addEventListener('click',function(){var url=location.href.split('#')[0]+'#'+state(),inp=q('rtc-link'),b=this;inp.value=url;inp.hidden=false;
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){b.textContent='Link copied';},function(){inp.select();});}else{inp.select();}
+if(history.replaceState)history.replaceState(null,'','#'+state());});
+if(!restore()){addRow(18,24,1,'dc',1);addRow(10,5,1,'dc',12);}
+f.addEventListener('input',calc);f.addEventListener('change',calc);
+var ts=q('fetched');if(ts){var ex=Date.parse(ts.getAttribute('data-ts'))+72*36e5+1-Date.now();if(ex>0&&ex<=72*36e5+1)setTimeout(calc,ex);}
+calc();})();</script>""".replace("__PRESETS__", _RTC_PRESET_JS)
+
+_RTC_CITE = (
+    "<div class='cite'><p>This calculator is free to use and to link to. If it helped you or your readers, a link is the best thanks. Copy the line below into a post, forum reply or resource page:</p>"
+    "<textarea readonly aria-label='Link code for this calculator'>&lt;a href=&quot;https://12vlifepo4battery.com/battery-runtime-calculator/&quot;&gt;LiFePO4 battery runtime and sizing calculator (12V, 24V, 48V)&lt;/a&gt;</textarea>"
+    "<p>To share a specific setup, fill in the calculator and press <b>Copy a link to these results</b>: the link reopens the calculator with the same voltage, loads, battery and solar figures, so a reader sees exactly what you saw.</p>"
+    "<p>To cite the method, the page title and URL are enough: <i>LiFePO4 Battery Runtime and Sizing Calculator, 12vlifepo4battery.com, updated December 18, 2026.</i> Every assumption is listed in the method section above, so a reader can check the arithmetic by hand.</p></div>"
+)
+
 GUIDES["12vlifepo4battery.com"] += [
     {
         "slug": "battery-runtime-calculator",
-        "updated": "2026-12-12",
-        "title": "12V LiFePO4 Battery Runtime Calculator: Hours per Charge and the Ah You Need",
-        "desc": "Free 12V LiFePO4 runtime and battery bank size calculator: enter watts, hours per day and days between charges to get runtime and the amp-hours you need, with the formula shown. Prices live, refreshed {date}.",
-        "h1": "12V LiFePO4 Battery Runtime and Bank Size Calculator",
-        "blurb": "Enter your load in watts and get hours per charge on 100Ah, 200Ah and 314Ah, plus the amp-hours your bank needs. The formula is on the page.",
-        "lede": "<b>Runtime (hours) = 12.8V × amp-hours × 0.85 usable ÷ load in watts</b>, then take off about 15% if the load runs through an inverter. So a 12V 100Ah LiFePO4 battery runs a steady 50W DC load for about <b>21.8 hours</b>, and the same battery feeding 50W through an inverter lasts about 18.5 hours. To size a bank, run the formula backwards: <b>amp-hours needed = watt-hours per day × days between charges ÷ (12.8 × 0.85)</b>. The calculator below does both, and the live table under it prices the {n} tracked 12V models from 100Ah to 314Ah (cheapest stored energy today: <b>${minppw}/Wh</b>).",
+        "updated": "2026-12-18",
+        "title": "LiFePO4 Battery Runtime Calculator: 12V, 24V and 48V Hours and Bank Size",
+        "desc": "Free LiFePO4 runtime and battery bank size calculator for 12V, 24V and 48V: add your loads, get hours per charge, the amp-hours you need and the solar to refill it, with the formula shown and a shareable result link. Prices refreshed {date}.",
+        "h1": "LiFePO4 Battery Runtime and Sizing Calculator (12V, 24V, 48V)",
+        "blurb": "Add your loads and get hours per charge, the amp-hours your bank needs at 12V, 24V or 48V, and the solar to refill it. The formula is on the page.",
+        "lede": "<b>Runtime (hours) = nominal volts × amp-hours × 0.85 usable ÷ load in watts</b>, using 12.8V for a 12V battery, 25.6V for 24V and 51.2V for 48V, then take off about 15% if the load runs through an inverter. So a 12V 100Ah LiFePO4 battery runs a steady 50W DC load for about <b>21.8 hours</b>, and a 24V 100Ah runs it for twice that. To size a bank, run the formula backwards: <b>amp-hours needed = watt-hours per day × days between charges ÷ (nominal volts × 0.85)</b>. The calculator below does both for a whole list of loads, checks how much solar refills it, and gives you a link to share the result. The live table under it prices the {n} tracked 12V models from 100Ah to 314Ah (cheapest stored energy today: <b>${minppw}/Wh</b>).",
         "filter": "ah90_330",
         "table_heading": "12V LiFePO4 batteries from 100Ah to 314Ah, ranked by $/Wh",
         "sections": [
-            ("The calculator", [
-                "<form id='rtc' class='calc' action='#' onsubmit='return false'>"
-                "<p><label for='rtc-app'><b>Start from a typical load</b> (optional; typical figures, check your own label)</label><br>"
-                "<select id='rtc-app'><option value=''>Pick an appliance, or type watts below</option>"
-                "<option value='18' data-path='dc'>12V compressor fridge, cool day (about 18W average)</option>"
-                "<option value='29' data-path='dc'>12V compressor fridge, hot day (about 29W average)</option>"
-                "<option value='53' data-path='ac'>Full-size home fridge through an inverter (about 53W average)</option>"
-                "<option value='20' data-path='conv'>CPAP, therapy only (about 20W)</option>"
-                "<option value='75' data-path='conv'>CPAP with heated humidifier and tube (about 75W)</option>"
-                "<option value='30' data-path='dc'>Roof vent fan (about 30W)</option>"
-                "<option value='10' data-path='dc'>LED lights (about 10W)</option>"
-                "<option value='60' data-path='ac'>Laptop charging through an inverter (about 60W)</option>"
-                "<option value='60' data-path='ac'>Satellite internet or router through an inverter (about 60W)</option>"
-                "</select></p>"
-                "<p><label for='rtc-w'><b>Average load</b> (watts)</label><br><input id='rtc-w' type='number' min='0' step='any' inputmode='decimal' value='50'></p>"
-                "<p><label for='rtc-path'><b>How the load is powered</b></label><br>"
-                "<select id='rtc-path'><option value='dc'>Straight off the 12V battery (DC, no loss)</option>"
-                "<option value='conv'>Through a DC converter, as a CPAP uses (about 10% loss)</option>"
-                "<option value='ac'>Through an inverter, for 120V appliances (about 15% loss)</option></select></p>"
-                "<p><label for='rtc-h'><b>Hours per day</b> it runs</label><br><input id='rtc-h' type='number' min='0' max='24' step='any' inputmode='decimal' value='24'></p>"
-                "<p><label for='rtc-d'><b>Days between charges</b></label><br><input id='rtc-d' type='number' min='0' step='any' inputmode='decimal' value='1'></p>"
-                "</form>"
-                "<div id='rtc-out' class='calc-out' aria-live='polite'><p><b>Result:</b> turn on JavaScript to see live results, or use the formula: hours = 12.8 × Ah × 0.85 × (1 for DC, 0.9 through a DC converter, 0.85 through an inverter) ÷ watts. A 50W DC load on a 100Ah battery: 12.8 × 100 × 0.85 ÷ 50 = about 21.8 hours.</p></div>",
-                "<style>.calc select,.calc input{width:100%;max-width:440px}.calc p{margin:10px 0}.calc-out{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;background:#fff}.calc-out table{margin:8px 0}</style>",
-                "<script>(function(){var f=document.getElementById('rtc'),out=document.getElementById('rtc-out');if(!f||!out)return;"
-                "function q(id){return document.getElementById(id);}"
-                "function num(id,d){var v=parseFloat(q(id).value);return isFinite(v)&&v>=0?v:d;}"
-                "function dur(h){if(h>=48)return (h/24).toFixed(1)+' days';return h.toFixed(1)+' hours';}"
-                "var CLS=[[100,'/12v-100ah-lifepo4-battery/','one 12V 100Ah battery'],[200,'/12v-200ah-lifepo4-battery/','one 12V 200Ah battery'],[314,'/12v-314ah-lifepo4-battery/','one 12V 314Ah battery']];"
-                "function calc(){var w=num('rtc-w',0),h=Math.min(num('rtc-h',24),24),d=num('rtc-d',1),p=q('rtc-path').value;"
-                "var eff=p==='ac'?0.85:(p==='conv'?0.9:1);"
-                "if(!(w>0)){out.innerHTML='<p><b>Result:</b> enter an average load in watts.</p>';return;}"
-                "var rows='';for(var i=0;i<CLS.length;i++){var a=CLS[i][0];rows+='<tr><td><a href=\\''+CLS[i][1]+'\\'>12V '+a+'Ah</a></td><td class=\\'num\\'>'+Math.round(12.8*a*0.85*eff)+' Wh</td><td class=\\'num\\'>'+dur(12.8*a*0.85*eff/w)+'</td></tr>';}"
-                "var daily=w*h,need=daily*Math.max(d,0)/eff/(12.8*0.85),pick='';"
-                "for(var j=0;need>0&&j<CLS.length;j++){if(need<=CLS[j][0]){pick='<a href=\\''+CLS[j][1]+'\\'>'+CLS[j][2]+'</a>';break;}}"
-                "if(need>0&&!pick){var n=Math.ceil(need/314);pick=n+' × 314Ah batteries in parallel (wiring and matching rules in the <a href=\\'/12v-lifepo4-series-parallel-guide/\\'>series and parallel guide</a>)';if(n>=3)pick+='. At this size a 24V or 48V system is usually simpler and cheaper to wire; see <a href=\\'https://48vlifepo4battery.com/48v-vs-12v-for-solar/\\'>48V vs 12V for solar</a>';}"
-                "out.innerHTML='<p><b>Energy per day:</b> '+Math.round(daily)+' Wh. <b>Amp-hours needed</b> for '+d+' day'+(d===1?'':'s')+' between charges: <b>'+Math.ceil(need)+' Ah</b> at 12V.'+(pick?' <b>Smallest bank that covers it:</b> '+pick+'.':' No bank capacity is needed for these inputs.')+'</p>'"
-                "+'<table><thead><tr><th>Battery</th><th>Energy delivered to this load</th><th>Runtime at '+w+' W</th></tr></thead><tbody>'+rows+'</tbody></table>'"
-                "+'<p class=\\'note\\'>Planning estimate on the method below (85% usable; '+(eff===1?'no conversion loss':(eff===0.9?'10% DC-converter loss':'15% inverter loss'))+'). Measure your real draw with a meter for the exact answer.</p>';}"
-                "q('rtc-app').addEventListener('change',function(){var o=this.options[this.selectedIndex];if(!o.value)return;q('rtc-w').value=o.value;q('rtc-path').value=o.getAttribute('data-path');calc();});"
-                "f.addEventListener('input',calc);f.addEventListener('change',calc);calc();})();</script>",
-            ]),
+            ("The calculator", [_RTC_FORM, _RTC_FIELDS, _RTC_STYLE, _RTC_JS]),
             ("The method, stated once", [
-                "<p>Every number on this page, and in the calculator, comes from one method, the same one behind this site's <a href='/how-long-will-12v-100ah-run-a-fridge/'>fridge runtime guide</a> and <a href='/12v-battery-for-cpap/'>CPAP battery guide</a>:</p>",
-                "<ol><li><b>Nameplate energy</b> = 12.8V × amp-hours. A 100Ah battery holds 1,280Wh; a 200Ah holds 2,560Wh; a 314Ah holds 4,019Wh.</li><li><b>Usable energy</b> = nameplate × 0.85. LiFePO4 tolerates deep cycling, but planning at 85% leaves a reserve for the BMS low-voltage cutoff, cold mornings and an ageing pack.</li><li><b>Delivered energy</b> = usable × the conversion factor: 1.0 for a DC load wired straight to the battery, 0.9 through a DC converter (a CPAP's power supply), 0.85 through an inverter for 120V appliances.</li><li><b>Runtime</b> = delivered Wh ÷ average watts. <b>Bank size</b> = watt-hours per day × days between charges ÷ conversion factor ÷ (12.8 × 0.85).</li></ol>",
-                "<p>The input that matters most is <b>average</b> watts, not the nameplate. A fridge's compressor cycles on and off, so a 45W 12V fridge averages about 18W in a cool room; the <a href='/how-long-will-12v-100ah-run-a-fridge/'>fridge guide</a> works through that duty-cycle math. A plug-in energy meter or a battery monitor's shunt reading over a day or two replaces every typical figure in the appliance list.</p>",
+                "<p>Every number on this page, and in the calculator, comes from one method, the same one behind this site's <a href='/how-long-will-12v-100ah-run-a-fridge/'>fridge runtime guide</a>, its <a href='/how-long-will-a-12v-lifepo4-battery-run/'>runtime tables</a> and the <a href='/12v-battery-for-cpap/'>CPAP battery guide</a>:</p>",
+                "<ol><li><b>Nameplate energy</b> = nominal volts × amp-hours. LiFePO4 cells are 3.2V each, so a 12V battery (4 cells) is 12.8V, a 24V battery (8 cells) is 25.6V and a 48V battery (16 cells) is 51.2V. A 12V 100Ah holds 1,280Wh; a 24V 100Ah holds 2,560Wh; a 48V 100Ah holds 5,120Wh.</li>"
+                "<li><b>Usable energy</b> = nameplate × 0.85. LiFePO4 tolerates deep cycling, but planning at 85% leaves a reserve for the BMS low-voltage cutoff, cold mornings and an ageing pack.</li>"
+                "<li><b>Daily energy from the battery</b> = for each load, watts × hours a day × how many, divided by its conversion factor: 1.0 for a DC load wired straight to the battery, 0.9 through a DC converter (a CPAP's power supply, a USB-C car charger), 0.85 through an inverter for AC appliances.</li>"
+                "<li><b>Runtime</b> = usable Wh ÷ daily Wh, in days of your normal pattern, or usable Wh ÷ the combined draw with everything on at once, in hours.</li>"
+                "<li><b>Bank size</b> = daily Wh × days between charges ÷ (nominal volts × 0.85), rounded up to a real battery: 100Ah, 200Ah or 314Ah at 12V and 48V, 100Ah, 200Ah or 230Ah at 24V.</li>"
+                "<li><b>Solar refill</b> = panel watts × peak sun hours × 0.75. The 0.75 is a deliberately conservative planning figure for what reaches the battery as stored energy after heat, dirt, wiring, controller and charging losses. The panel watts needed to refill one day of use is daily Wh ÷ (peak sun hours × 0.75).</li></ol>",
+                "<p>The input that matters most is <b>average</b> watts, not the nameplate. A fridge's compressor cycles on and off, so a 45W 12V fridge averages about 18W in a cool room; the <a href='/how-long-will-12v-100ah-run-a-fridge/'>fridge guide</a> works through that duty-cycle math. A plug-in energy meter or a battery monitor's shunt reading over a day or two replaces every typical figure in the load list. Peukert's effect, the capacity loss at high current that matters a lot for lead-acid, is small for LiFePO4 at the currents these loads draw, so the method leaves it out; cold is the bigger real-world factor, and the <a href='/lifepo4-cold-weather-charging/'>cold-weather charging guide</a> covers it.</p>",
             ]),
             ("Worked examples", [
-                "<table><thead><tr><th>Load</th><th>Watt-hours per day</th><th>Days between charges</th><th>Ah needed</th><th>Smallest bank</th></tr></thead><tbody>"
-                "<tr><td>12V compressor fridge, 18W average, DC</td><td class='num'>432</td><td class='num'>2</td><td class='num'>~80</td><td><a href='/12v-100ah-lifepo4-battery/'>12V 100Ah</a></td></tr>"
-                "<tr><td>Home fridge, 53W average, through an inverter</td><td class='num'>1,272</td><td class='num'>1</td><td class='num'>~138</td><td><a href='/12v-200ah-lifepo4-battery/'>12V 200Ah</a></td></tr>"
-                "<tr><td>CPAP with heated humidifier, 75W for 8 hours, DC converter</td><td class='num'>600</td><td class='num'>3 nights</td><td class='num'>~184</td><td><a href='/12v-200ah-lifepo4-battery/'>12V 200Ah</a></td></tr>"
-                "<tr><td>Mixed van loads, 50W average all day, DC</td><td class='num'>1,200</td><td class='num'>2</td><td class='num'>~221</td><td><a href='/12v-314ah-lifepo4-battery/'>12V 314Ah</a></td></tr>"
+                "<table><thead><tr><th>Setup</th><th>Watt-hours a day from the battery</th><th>Days between charges</th><th>Ah needed</th><th>Smallest single battery</th></tr></thead><tbody>"
+                "<tr><td>12V: compressor fridge, 18W average, DC</td><td class='num'>432</td><td class='num'>2</td><td class='num'>~80</td><td><a href='/12v-100ah-lifepo4-battery/'>12V 100Ah</a></td></tr>"
+                "<tr><td>12V: home fridge, 53W average, through an inverter</td><td class='num'>1,496</td><td class='num'>1</td><td class='num'>~138</td><td><a href='/12v-200ah-lifepo4-battery/'>12V 200Ah</a></td></tr>"
+                "<tr><td>12V: CPAP with heated humidifier, 75W for 8 hours, DC converter</td><td class='num'>667</td><td class='num'>3 nights</td><td class='num'>~184</td><td><a href='/12v-200ah-lifepo4-battery/'>12V 200Ah</a></td></tr>"
+                "<tr><td>12V: mixed van loads, 50W average all day, DC</td><td class='num'>1,200</td><td class='num'>2</td><td class='num'>~221</td><td><a href='/12v-314ah-lifepo4-battery/'>12V 314Ah</a></td></tr>"
+                "<tr><td>24V: RV, 1,500Wh a day of AC loads through an inverter</td><td class='num'>1,765</td><td class='num'>2</td><td class='num'>~163</td><td><a href='https://24vlifepo4battery.com/24v-200ah-lifepo4-battery/'>24V 200Ah</a></td></tr>"
+                "<tr><td>48V: cabin, 4,000Wh a day through an inverter</td><td class='num'>4,706</td><td class='num'>2</td><td class='num'>~217</td><td><a href='https://48vlifepo4battery.com/48v-314ah-lifepo4-battery/'>48V 314Ah</a></td></tr>"
                 "</tbody></table>",
-                "<p>Each row is the formula above and nothing else. Two patterns show up quickly. Days between charges multiplies everything, so solar or a DC-DC charger that refills the bank daily can halve the battery you need (the <a href='/12v-lifepo4-battery-for-solar/'>solar sizing guide</a> covers the refill side). And an inverter costs about 15% before the appliance even starts, which is why DC versions of fridges and fans stretch a battery further. For a full van audit with more margin built in (it plans at 80% usable rather than 85%), use the <a href='/van-life-battery-sizing/'>van-life sizing worksheet</a>.</p>",
+                "<p>Each row is the formula above and nothing else. Three patterns show up quickly. Days between charges multiplies everything, so solar or a DC-DC charger that refills the bank daily can halve the battery you need: the 12V van row needs about 400W of panels at 4 peak sun hours to refill each day (1,200 ÷ (4 × 0.75)), and the <a href='/12v-lifepo4-battery-for-solar/'>solar sizing guide</a> covers the refill side. An inverter costs about 15% before the appliance even starts, which is why DC versions of fridges and fans stretch a battery further. And the same energy needs half the amp-hours at 24V and a quarter at 48V, which is why big banks move up in voltage; the <a href='https://24vlifepo4battery.com/12v-vs-24v-vs-48v-solar-system/'>12V vs 24V vs 48V comparison</a> works through when that pays. For a full van audit with more margin built in (it plans at 80% usable rather than 85%), use the <a href='/van-life-battery-sizing/'>van-life sizing worksheet</a>.</p>",
             ]),
             ("From amp-hours to a battery", [
-                "<p>Once you have an amp-hour figure, round up to a real capacity class. The tracked 12V classes are 100Ah, 200Ah and 314Ah, and the live table below ranks every model in them by price per watt-hour. Bigger classes usually cost less per Wh because one case and one BMS carry more energy; the cheapest stored energy in this range today is ${minppw}/Wh ({cheap_title} at {cheap_price}). If the answer is more than one battery, build the bank from identical units bought together; the <a href='/add-different-capacity-lifepo4-battery/'>mixed-capacity page</a> explains why adding a different size later causes trouble. The other checks before you buy (low-temperature charging, BMS current, monitoring) are on the <a href='/how-to-choose/'>buying guide</a>.</p>",
+                "<p>Once you have an amp-hour figure, round up to a real capacity class. On this site the tracked 12V classes are 100Ah, 200Ah and 314Ah, and the live table below ranks every model in them by price per watt-hour. 24V and 48V results link to the matching pages on our sister trackers, <a href='https://24vlifepo4battery.com/'>24vlifepo4battery.com</a> and <a href='https://48vlifepo4battery.com/'>48vlifepo4battery.com</a>, which rank those batteries the same way. Bigger classes usually cost less per Wh because one case and one BMS carry more energy; the cheapest stored energy in this 12V range today is ${minppw}/Wh ({cheap_title} at {cheap_price}). If the answer is more than one battery, build the bank from identical units bought together; the <a href='/add-different-capacity-lifepo4-battery/'>mixed-capacity page</a> explains why adding a different size later causes trouble. The other checks before you buy (low-temperature charging, BMS current, monitoring) are on the <a href='/how-to-choose/'>buying guide</a>.</p>",
             ]),
+            ("Link to or cite this calculator", [_RTC_CITE]),
         ],
         "faqs": [
-            ("How do I calculate how long a 12V LiFePO4 battery will last?",
-             "Multiply 12.8V by the amp-hours and by 0.85 for usable capacity, then divide by the load's average watts. Take off about 15% if the load runs through an inverter, or 10% through a DC converter. A 12V 100Ah battery running a 50W DC load lasts about 12.8 × 100 × 0.85 ÷ 50 = 21.8 hours."),
+            ("How do I calculate how long a LiFePO4 battery will last?",
+             "Multiply the nominal voltage (12.8V for 12V, 25.6V for 24V, 51.2V for 48V) by the amp-hours and by 0.85 for usable capacity, then divide by the load's average watts. Take off about 15% if the load runs through an inverter, or 10% through a DC converter. A 12V 100Ah battery running a 50W DC load lasts about 12.8 × 100 × 0.85 ÷ 50 = 21.8 hours."),
             ("How many amp-hours do I need?",
-             "Add up the watt-hours your loads use in a day (watts × hours each), multiply by the days between charges, divide by the conversion factor (1 for DC, 0.9 through a DC converter, 0.85 through an inverter), then divide by 10.88 (12.8V × 0.85). Round up to the next battery class: 100Ah, 200Ah or 314Ah."),
-            ("How long will a 12V 100Ah LiFePO4 battery run a 100W load?",
-             "About 10.9 hours if the load runs on 12V DC (1,088Wh usable ÷ 100W), or about 9.2 hours through an inverter. A 200Ah battery doubles both figures."),
-            ("Why does the calculator use 85% instead of the full capacity?",
-             "LiFePO4 can be cycled deeply, but planning on 100% leaves no reserve for the BMS low-voltage cutoff, cold weather or capacity lost as the battery ages. 85% is the single figure this site uses for every runtime table, so the calculator and the guides agree."),
+             "Add up the watt-hours your loads use in a day (watts × hours each), dividing each load by its conversion factor (1 for DC, 0.9 through a DC converter, 0.85 through an inverter). Multiply by the days between charges, then divide by the nominal voltage × 0.85: 10.88 at 12V, 21.76 at 24V or 43.52 at 48V. Round up to the next battery class."),
+            ("How long will a 24V or 48V 100Ah LiFePO4 battery last?",
+             "A 24V 100Ah battery holds 2,560Wh, about 2,176Wh usable, so it runs a 100W DC load for about 21.8 hours or about 18.5 hours through an inverter. A 48V 100Ah holds 5,120Wh, about 4,352Wh usable: about 43.5 hours at 100W DC, or about 37 hours through an inverter."),
+            ("How much solar do I need to recharge my battery?",
+             "Divide the watt-hours you use a day by peak sun hours × 0.75. A van using 1,200Wh a day in a place with 4 peak sun hours needs about 1,200 ÷ 3 = 400W of panels to put back one day's use. In a northern winter with 2 peak sun hours, the same use needs about 800W, or a bank big enough to bridge the gap."),
+            ("Can I share or link to my calculator results?",
+             "Yes. Press 'Copy a link to these results' under the calculator. The link stores your voltage, loads, battery and solar figures in the address, so anyone who opens it sees the same setup and numbers. Nothing is sent to us or saved anywhere; the figures live only in the link."),
             ("Does an inverter reduce battery runtime?",
-             "Yes, by roughly 15%: conversion losses plus the inverter's own idle draw. Running a load on 12V DC where a DC version exists, such as a 12V compressor fridge, avoids that loss entirely."),
+             "Yes, by roughly 15%: conversion losses plus the inverter's own idle draw. Running a load on DC where a DC version exists, such as a 12V compressor fridge, avoids that loss entirely."),
         ],
-        "related": ["van-life-battery-sizing", "how-long-will-12v-100ah-run-a-fridge", "12v-200ah-lifepo4-battery"],
+        "related": ["van-life-battery-sizing", "how-long-will-a-12v-lifepo4-battery-run", "how-long-will-12v-100ah-run-a-fridge", "12v-lifepo4-battery-for-solar", "12v-200ah-lifepo4-battery"],
     },
 ]
 
@@ -2497,10 +2611,10 @@ GUIDES["48vlifepo4battery.com"] += [
         "slug": "48v-battery-bank-calculator",
         "updated": "2026-12-14",
         "title": "How Many 48V LiFePO4 Batteries Do I Need? Battery Bank Size Calculator",
-        "desc": "Free 48V battery bank calculator: enter your daily kWh and the days the bank must carry you, and get the nameplate kWh plus how many 48V 100Ah, 200Ah or 314Ah batteries that takes, priced at live $/Wh. Refreshed {date}.",
+        "desc": "Free 48V battery bank calculator: enter your daily kWh and the days the bank must carry you, and get the nameplate kWh plus how many 48V 100Ah, 200Ah or 314Ah batteries that takes, with a dated battery-cost benchmark when available.",
         "h1": "How Many 48V Batteries Do I Need? 48V Battery Bank Size Calculator",
-        "blurb": "Daily kWh and days of autonomy in, number of 48V 100Ah, 200Ah or 314Ah batteries out, with a live batteries-only cost. The formula is on the page.",
-        "lede": "<b>Nameplate kWh needed = daily kWh × days the bank must carry you ÷ 0.8</b>, then divide by one battery's energy: 5.12kWh for a 48V 100Ah, 10.24kWh for a 200Ah, about 16.1kWh for a 314Ah, and round up. So a home using 10kWh a day that wants two sunless days needs 25kWh of nameplate: <b>five 48V 100Ah batteries</b>, three 200Ah or two 314Ah. The calculator below does that math for your numbers and prices the bank at today's live floor of <b>${minppw}/Wh</b> across the {n} tracked 48V models.",
+        "blurb": "Daily kWh and days of autonomy in, number of 48V 100Ah, 200Ah or 314Ah batteries out, with a batteries-only benchmark when recent prices are available. The formula is on the page.",
+        "lede": "<b>Nameplate kWh needed = daily kWh × days the bank must carry you ÷ 0.8</b>, then divide by one battery's energy: 5.12kWh for a 48V 100Ah, 10.24kWh for a 200Ah, about 16.1kWh for a 314Ah, and round up. So a home using 10kWh a day that wants two sunless days needs 25kWh of nameplate: <b>five 48V 100Ah batteries</b>, three 200Ah or two 314Ah. The calculator below does that math for your numbers and shows a dated comparison benchmark when recent prices are available.",
         "filter": "ah90_330",
         "table_heading": "48V LiFePO4 batteries from 100Ah to 314Ah, ranked by $/Wh",
         "sections": [
@@ -2527,17 +2641,17 @@ GUIDES["48vlifepo4battery.com"] += [
                 "var CLS=[[5120,'/48v-100ah-lifepo4-battery/','48V 100Ah (5.12kWh)'],[10240,'/48v-200ah-lifepo4-battery/','48V 200Ah (10.24kWh)'],[16077,'/48v-314ah-lifepo4-battery/','48V 314Ah (about 16.1kWh)']];"
                 "function calc(){var k=num('bbc-kwh',0),d=num('bbc-d',1),inv=q('bbc-inv').checked;"
                 "if(!(k>0)||!(d>0)){out.innerHTML='<p><b>Result:</b> enter the kWh you use per day and the number of days.</p>';return;}"
-                "var need=k*1000*d/0.8/(inv?0.85:1),rows='',big=false;"
+                "var need=k*1000*d/0.8/(inv?0.85:1),rows='',big=false;var ts=q('fetched'),age=ts?Date.now()-Date.parse(ts.getAttribute('data-ts')):NaN;var showCost=age>=0&&age<=72*36e5&&isFinite(low)&&low>0;"
                 "for(var i=0;i<CLS.length;i++){var n=Math.ceil(need/CLS[i][0]),wh=n*CLS[i][0];if(n>16)big=true;"
                 "rows+='<tr><td><a href=\\''+CLS[i][1]+'\\'>'+CLS[i][2]+'</a></td><td class=\\'num\\'>'+n+'</td><td class=\\'num\\'>'+(wh/1000).toFixed(1)+' kWh</td>'"
-                "+(isFinite(low)&&low>0?'<td class=\\'num\\'>'+usd(wh*low)+(isFinite(med)&&med>0?' to '+usd(wh*med):'')+'</td>':'')+'</tr>';}"
-                "var costHead=isFinite(low)&&low>0?'<th>Batteries only, floor to median $/Wh</th>':'';"
+                "+(showCost?'<td class=\\'num\\'>'+usd(wh*low)+(isFinite(med)&&med>0?' to '+usd(wh*med):'')+'</td>':'')+'</tr>';}"
+                "var costHead=showCost?'<th>Battery cost benchmark</th>':'';"
                 "out.innerHTML='<p><b>Nameplate needed:</b> <b>'+(need/1000).toFixed(1)+' kWh</b> ('+k+' kWh a day × '+d+' day'+(d===1?'':'s')+' ÷ 0.8 usable'+(inv?' ÷ 0.85 inverter':'')+').</p>'"
                 "+'<table><thead><tr><th>Build it from</th><th>Batteries</th><th>Bank nameplate</th>'+costHead+'</tr></thead><tbody>'+rows+'</tbody></table>'"
                 "+(big?'<p class=\\'note\\'>More than 16 batteries in one class: most models list a parallel limit between 4 and 16 units, so check the product page, or use the larger class.</p>':'')"
-                "+'<p class=\\'note\\'>Planning estimate on the method below. Costs use today\\'s live 48V $/Wh across every tracked model in the table under this calculator, batteries only (no inverter, cables or install). Measure your real daily kWh for the exact answer.</p>';}"
+                "+'<p class=\\'note\\'>'+(showCost?'Illustrative estimate based on the dated tracked 48V models below, not a quote for this capacity class. Batteries only.':'Price estimate unavailable: the snapshot is missing, invalid or more than 72 hours old. Battery sizing above is unchanged.')+'</p>';}"
                 "q('bbc-use').addEventListener('change',function(){if(!this.value)return;q('bbc-kwh').value=this.value;calc();});"
-                "f.addEventListener('input',calc);f.addEventListener('change',calc);calc();})();</script>",
+                "f.addEventListener('input',calc);f.addEventListener('change',calc);var priceTs=q('fetched');if(priceTs){var priceExpiry=Date.parse(priceTs.getAttribute('data-ts'))+72*36e5+1-Date.now();if(priceExpiry>0&&priceExpiry<=72*36e5+1)setTimeout(calc,priceExpiry);}calc();})();</script>",
             ]),
             ("The method, stated once", [
                 "<p>Every number in the calculator comes from the same sizing rule as this site's <a href='/off-grid-48v-battery-bank/'>off-grid 48V battery bank</a> guide, so the two can never disagree:</p>",
@@ -2555,7 +2669,7 @@ GUIDES["48vlifepo4battery.com"] += [
                 "<p>Each row is the formula above and nothing else. Two patterns stand out. Days multiply everything, so an array big enough to refill the bank on a short winter day does more for an off-grid home than another battery (the batteries sold for that job are on the <a href='/solar-storage-batteries/'>solar storage page</a>). And rounding up favours the bigger classes at some sizes: 25kWh takes five 100Ah modules (25.6kWh) or two 314Ah batteries (32.2kWh), so compare the bank totals, not just the count.</p>",
             ]),
             ("From a count to a bank you can buy", [
-                "<p>Once you have a count, compare the classes on price per watt-hour, not price per box. Bigger 48V batteries usually cost less per Wh because one case and one BMS carry more energy; the cheapest stored energy in the table below today is <b>${minppw}/Wh</b> ({cheap_title} at {cheap_price}). Modules win on redundancy and let you grow 5.12kWh at a time; single large batteries win on wiring and cost. That trade-off is laid out on the <a href='/48v-314ah-lifepo4-battery/'>48V 314Ah page</a>, and the wiring and matching rules for more than one battery are in the <a href='/48v-lifepo4-series-parallel-guide/'>48V series and parallel guide</a>. Build a parallel bank from one brand and model bought together, and check that the battery's comms protocol is on your inverter's list; inverter sizing is on the <a href='/what-size-inverter-for-48v-battery-bank/'>what size inverter</a> page. For outage-only backup with a grid connection, the <a href='/whole-home-battery-backup/'>whole-home backup guide</a> sizes the bank against outage loads instead of daily cycling.</p>",
+                "<p>Once you have a count, compare the classes on price per watt-hour, not price per box. Bigger 48V batteries usually cost less per Wh because one case and one BMS carry more energy; the dated table below compares tracked models when prices are fresh. Modules win on redundancy and let you grow 5.12kWh at a time; single large batteries win on wiring and cost. That trade-off is laid out on the <a href='/48v-314ah-lifepo4-battery/'>48V 314Ah page</a>, and the wiring and matching rules for more than one battery are in the <a href='/48v-lifepo4-series-parallel-guide/'>48V series and parallel guide</a>. Build a parallel bank from one brand and model bought together, and check that the battery's comms protocol is on your inverter's list; inverter sizing is on the <a href='/what-size-inverter-for-48v-battery-bank/'>what size inverter</a> page. For outage-only backup with a grid connection, the <a href='/whole-home-battery-backup/'>whole-home backup guide</a> sizes the bank against outage loads instead of daily cycling.</p>",
             ]),
         ],
         "faqs": [
@@ -4305,7 +4419,7 @@ GUIDES["24vlifepo4battery.com"] += [
                 "<ul><li><b>12V</b> suits vans, small boats and trailers where most loads are 12V DC (fridge, lights, fans) and the inverter is around 1,000-2,000W. Everything plugs in directly, and 12V gear is everywhere.</li>"
                 "<li><b>24V</b> suits larger vans, boats with 24V trolling motors, and cabins with a 2,000-3,000W inverter. You need a 24V-to-12V converter for 12V loads, but cables and fuses get much smaller.</li>"
                 "<li><b>48V</b> suits home backup and off-grid houses with 3,000W-plus inverters. Most hybrid home inverters are 48V-only, so this is usually decided for you; <a href=\"https://48vlifepo4battery.com/48v-vs-12v-for-solar/\">48V vs 12V for solar</a> covers it in depth.</li></ul>",
-                "<p>Battery cost per watt-hour is similar at every voltage, so voltage is an engineering choice, not a price one. If you're building 24V from 12V batteries in series instead of a native 24V pack, the <a href=\"/series-vs-native-24v/\">series vs native 24V page</a> covers that trade-off, and the <a href=\"/what-size-inverter-for-24v-lifepo4-battery/\">24V inverter sizing guide</a> covers the inverter.</p>",
+                "<p>Battery cost per watt-hour is similar at every voltage, so voltage is an engineering choice, not a price one. If you're building 24V from 12V batteries in series instead of a native 24V pack, the <a href=\"/series-vs-native-24v/\">series vs native 24V page</a> covers that trade-off, and the <a href=\"/what-size-inverter-for-24v-lifepo4-battery/\">24V inverter sizing guide</a> covers the inverter. To see what the same loads need at each voltage, the <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> switches between 12V, 24V and 48V and gives the amp-hours for each.</p>",
             ]),
         ],
         "faqs": [
