@@ -1206,6 +1206,8 @@ def golf_ctx(rows, date_str, year):
     return ctx
 
 
+VOLT_PPW_CTX = {}  # filled in build(); see the runtime calculator
+
 def fmt(s, ctx):
     try:
         return s.format(**ctx)
@@ -2622,6 +2624,19 @@ def build():
     for p in prods:
         p["title"] = fix_display_title(p["title"])
 
+    # Live $/Wh per voltage for the general runtime calculator, which sizes
+    # 12V, 24V and 48V banks on one page. Same 100Ah-314Ah range as the
+    # calculators' own tables; the 48V battery-and-inverter package is not a
+    # battery-only price, so it stays out (as on the 48V site's pool).
+    VOLT_PPW_CTX.clear()
+    for seg in ("12v", "24v", "48v"):
+        vrows = [p for p in FILTERS["ah90_330"](home_pools[seg])
+                 if p.get("variant_id") != 50366824382684]
+        vals = [ppw(p) for p in vrows]
+        VOLT_PPW_CTX[f"ppw_{seg}_min"] = f"{min(vals):.3f}" if vals else ""
+        VOLT_PPW_CTX[f"ppw_{seg}_med"] = f"{statistics.median(vals):.3f}" if vals else ""
+        VOLT_PPW_CTX[f"ppw_{seg}_n"] = str(len(vals))
+
     summary = {}
     indexnow_changes = {}
     global LASTMOD_ALL
@@ -2733,6 +2748,7 @@ def build():
         for g in guides:
             rows = resolve_rows(g.get("filter"), pool)[:40]
             ctx = guide_ctx(resolve_rows(g.get("ctx_filter") or g.get("filter"), pool), pool, date_str)
+            ctx.update(VOLT_PPW_CTX)
             if g.get("golf_ctx"):
                 ctx.update(golf_ctx(resolve_rows("golf", pool), date_str, dt.year))
             editorial_only = g.get("editorial_only", False)
