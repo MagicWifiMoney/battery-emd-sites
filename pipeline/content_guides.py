@@ -2034,7 +2034,7 @@ GUIDES["12vlifepo4battery.com"] += [
                 "<li><b>Cold-weather charging</b> needs low-temperature protection or a heater, which the floor models often skip - a frozen charge damages the cells.</li>"
                 "<li><b>Series strings</b> (24V/48V from 12V units) need a model explicitly rated for series connection; not all are.</li>"
                 "<li><b>You need Bluetooth state-of-charge</b> rather than a voltmeter guess - LiFePO4's flat curve makes voltage a poor gauge, as the <a href=\"/12v-lifepo4-voltage-chart/\">voltage chart</a> shows.</li></ul>",
-                "<p>Worried the floor models cut corners on safety? <a href=\"/are-cheap-lifepo4-batteries-safe/\">Are cheap LiFePO4 batteries safe?</a> collects what teardowns and reported fires show, with a 7-point check before you buy.</p>",
+                "<p>Worried the floor models cut corners on safety? <a href=\"/are-cheap-lifepo4-batteries-safe/\">Are cheap LiFePO4 batteries safe?</a> collects what teardowns and reported fires show, with a 7-point check before you buy. If the cheapest battery fails in year three, what you get back depends on the warranty: the <a href=\"/lifepo4-battery-warranty/\">LiFePO4 battery warranty comparison</a> shows how each brand prorates after year one.</p>",
                 "<p>Shoppers cross-checking the premium end should read the <a href=\"/battle-born-alternatives/\">Battle Born alternatives</a> page; shoppers chasing a falling price should watch the <a href=\"/deals/\">deals page</a>, which ranks the same catalog by price drop instead of $/Wh.</p>",
             ]),
         ],
@@ -3740,7 +3740,7 @@ GUIDES["12vlifepo4battery.com"] += [
                 "<p>Few batteries at the bottom of the $/Wh table carry UL 1973. That does not make them dangerous, but it means the safety work falls to you: the checks below and a fuse.</p>",
             ]),
             ("A 7-point check before you buy a cheap 12V LiFePO4 battery", [
-                "<ol><li><b>A maker you can name and reach.</b> Buy from the maker's own store or an authorized seller, so the warranty and any recall reach you. Every row in the table below links to a maker's own store.</li>"
+                "<ol><li><b>A maker you can name and reach.</b> Buy from the maker's own store or an authorized seller, so the warranty and any recall reach you. Every row in the table below links to a maker's own store. What each maker's warranty actually covers, and what voids it, is in the <a href=\"/lifepo4-battery-warranty/\">LiFePO4 battery warranty comparison</a>.</li>"
                 "<li><b>A published BMS spec with overcurrent protection.</b> Look for a continuous rating and a short-circuit or surge cutoff in the manual, not just \"BMS protected\".</li>"
                 "<li><b>Low-temperature charge protection</b> if the battery will ever charge below freezing. Our <a href=\"/lifepo4-cold-weather-charging/\">cold-weather charging guide</a> explains why.</li>"
                 "<li><b>Independent tests of the same model.</b> A capacity test and a teardown of the exact model, recent enough to be the same build, beat any number of star ratings.</li>"
@@ -3766,6 +3766,108 @@ GUIDES["12vlifepo4battery.com"] += [
              "There is no safe price, only safe signs: one $132 battery passed tests that a $125 one failed. The live table on this page shows today's 100Ah-class prices from maker stores, cheapest at ${minppw}/Wh as of {date}. Treat a price far below that floor from an unknown seller as a warning."),
         ],
         "related": ["cheapest-12v-lifepo4-battery", "how-to-fuse-parallel-lifepo4-batteries", "lifepo4-cold-weather-charging"],
+    },
+]
+
+# Warranty guide (content worker lane B, 2026-12-19). Every term below is
+# quoted or paraphrased from the maker's own warranty page, read on the date
+# in _WARRANTY_SRC; owner stories are dated forum posts. Prices come only from
+# the live table.
+_WARRANTY_SRC = ("<p class='note'>Sources, checked December 19, 2026: LiTime, "
+                 "<a href=\"https://www.litime.com/pages/warranty-policy\" rel=\"nofollow noopener\">Warranty Policy</a> and "
+                 "<a href=\"https://www.litime.com/pages/return-refund-policy\" rel=\"nofollow noopener\">Return &amp; Refund Policy</a>; "
+                 "Renogy, <a href=\"https://www.renogy.com/cdn/shop/files/RNG-4-243_Limited_warranty_A9_ALL_1__20260519141306.pdf\" rel=\"nofollow noopener\">Limited Warranty for All</a> "
+                 "(version A9, May 2026, linked from Renogy's <a href=\"https://www.renogy.com/pages/shipping_warranty_return_faq\" rel=\"nofollow noopener\">warranty FAQ</a>); "
+                 "Redodo, <a href=\"https://www.redodopower.com/pages/warranty-policy\" rel=\"nofollow noopener\">Warranty Policy</a>; "
+                 "Eco-Worthy, <a href=\"https://www.eco-worthy.com/pages/warranty\" rel=\"nofollow noopener\">Warranty</a>; "
+                 "SunGoldPower, <a href=\"https://sungoldpower.com/pages/warranty-return\" rel=\"nofollow noopener\">Warranty &amp; Return</a> and its "
+                 "<a href=\"https://www.sungoldpower.com/products/12v-100ah-lifepo4-deep-cycle-lithium-battery-bluetooth-self-heating\" rel=\"nofollow noopener\">12V 100Ah product page</a>; "
+                 "BLUETTI, <a href=\"https://www.bluettipower.com/pages/warranty-policy\" rel=\"nofollow noopener\">Warranty Policy</a> and "
+                 "<a href=\"https://www.bluettipower.com/pages/product-warranty-period\" rel=\"nofollow noopener\">Product Warranty Period</a>. "
+                 "Owner reports: DIY Solar Power Forum, <a href=\"https://diysolarforum.com/threads/litime-wont-respond-to-emails-about-a-bad-battery-they-sold-me.101690/\" rel=\"nofollow noopener\">LiTime won't respond to emails about a bad battery</a> (March 18 to 29, 2025); "
+                 "iRV2, <a href=\"https://www.irv2.com/threads/back-to-square-one.2075161/\" rel=\"nofollow noopener\">Back to square one</a> (December 20, 2024); "
+                 "Winnie Owners, <a href=\"https://www.winnieowners.com/threads/renogy-lithium-battery-died.730140/\" rel=\"nofollow noopener\">Renogy lithium battery died</a> (August 27, 2024); "
+                 "DIY Solar Power Forum, <a href=\"https://diysolarforum.com/threads/will-heres-a-sad-tale-of-three-weize-battery-failures.86687/\" rel=\"nofollow noopener\">Three Weize battery failures</a> (July 4, 2024). "
+                 "Quotes are as posted. Warranty terms change: the maker's current page, and the warranty card in your box, govern. This page is general information, not legal advice.</p>")
+
+GUIDES["12vlifepo4battery.com"] += [
+    {
+        "slug": "lifepo4-battery-warranty",
+        "updated": "2026-12-19",
+        "title": "LiFePO4 Battery Warranty: What the 5 Years Really Cover (2026)",
+        "desc": "LiFePO4 battery warranties compared: LiTime, Renogy, Redodo, Eco-Worthy, SunGoldPower and BLUETTI terms side by side, how prorated refunds work, who pays shipping, what voids a claim, and what to keep from day one.",
+        "h1": "LiFePO4 Battery Warranty: What the 5 Years Actually Cover",
+        "blurb": "Six makers' warranty terms side by side: length, proration after year one, who pays shipping, the proof they ask for, and the exclusions buyers find too late.",
+        "lede": "<b>A \"5-year warranty\" on a 12V LiFePO4 battery is usually full cover for the first 12 months and a shrinking credit after that.</b> LiTime and Renogy both prorate after year one, Redodo calls its 5 years \"pro-rate\", and Eco-Worthy's own warranty page lists 3 years for its LFP batteries, not 5. Every maker below asks for proof of purchase from the first buyer, and most void the claim for charging or storage that breaks the manual. Here are their terms side by side, read from each maker's own warranty page on December 19, 2026, plus what owners ran into when they actually claimed.",
+        "filter": "ah90_115_native",
+        "table_heading": "12V 100Ah-class LiFePO4 batteries from the makers' own stores, ranked by $/Wh",
+        "sections": [
+            ("The six makers' warranty terms, side by side", [
+                "<table><thead><tr><th>Maker</th><th>Length (12V LiFePO4)</th><th>After year one</th><th>Return shipping on a valid claim</th><th>Who can claim</th></tr></thead><tbody>"
+                "<tr><td>LiTime</td><td>5 years (12V, 20Ah and up)</td><td>Replacement is the default; a refund after 12 months loses a monthly depreciation fee</td><td>Not stated for claims after the 30-day return window</td><td>Original buyer, bought from LiTime's site or official Amazon store</td></tr>"
+                "<tr><td>Renogy</td><td>3, 5, 7 or 8 years, by model</td><td>Prorated: you pay part of the replacement after 12 months</td><td>Renogy pays, if the claim is valid</td><td>Original buyer; a gifted or resold battery claims through the first buyer</td></tr>"
+                "<tr><td>Redodo</td><td>5 years, \"pro-rate\"</td><td>Prorated (schedule not published on the page)</td><td>Prepaid label inside the lower 48 states; you pay outside them</td><td>Buyer, from the date of purchase</td></tr>"
+                "<tr><td>Eco-Worthy</td><td>3 years for LFP batteries (10 years for some 48V rack and wall packs)</td><td>Repair, replacement, or in some cases a refund</td><td>Not stated; you pay all costs if the claim is judged invalid</td><td>Original buyer, continental US only</td></tr>"
+                "<tr><td>SunGoldPower</td><td>Warranty page: 12 or 36 months by product. 12V 100Ah product page: 5 years</td><td>Not stated</td><td>Not stated beyond the 30-day return window</td><td>Original buyer only</td></tr>"
+                "<tr><td>BLUETTI</td><td>60 months for the B1210 and B1232 12V batteries</td><td>Repair or a replacement, which may be refurbished</td><td>Not stated</td><td>Original buyer, from an official store, in the country of purchase; no warranty on gift products</td></tr>"
+                "</tbody></table>",
+                "<p>Two rows deserve a second look before you buy. <b>Eco-Worthy</b> sells several 12V batteries, but the warranty page itself says 3 years for LFP batteries, so if a listing or reseller promises longer, get the longer term in writing. <b>SunGoldPower's</b> 12V 100Ah product page says \"5 years warranty\" while its general warranty page says 12 or 36 months by product; ask which applies to your model and keep the answer. <b>Renogy's</b> term depends on the exact model number: its warranty document lists some 12V LFP models at 3 years, most at 5, and a few at 7 or 8, so check the model, not the brand.</p>",
+            ]),
+            ("How the proration math works", [
+                "<p>Prorated means the maker credits you less the longer you have owned the battery. Two of the makers publish the formula.</p>",
+                "<ul><li><b>Renogy</b> charges nothing for a replacement in months 0 to 12. After that, you pay <i>original price × (1 - remaining warranty months ÷ total warranty months)</i>. A $300 battery with a 60-month warranty that fails in month 36 has 24 months left, so the replacement costs you $300 × (1 - 24/60) = <b>$180</b>.</li>"
+                "<li><b>LiTime</b> says its priority is a replacement, and that it will repair or replace a defective battery at its expense during the warranty. Only if you insist on a refund does proration apply: a full refund within 12 months of delivery, and after that a monthly deduction of <i>purchase price ÷ total warranty months</i>. On a $300 battery with a 60-month warranty that is <b>$5 for each month counted</b>. The policy doesn't say whether the first 12 months count toward the deduction, so ask before you choose a refund over a replacement.</li></ul>",
+                "<p>The takeaway: in years two to five, a replacement is usually worth more to you than a refund, and a battery that fails in year four can cost you most of a new one. That is a fair reason to pay a little more per watt-hour for a longer term, and a reason to keep the receipt you will need to start the clock.</p>",
+            ]),
+            ("What voids the claim: the exclusions in the fine print", [
+                "<p>Every maker excludes misuse, modification and opening the case. The ones that catch ordinary owners are more specific:</p>",
+                "<ul><li><b>Not charging it soon enough, or often enough (LiTime).</b> LiTime's warranty doesn't cover the cells unless the battery is fully charged within seven days of purchase and at least once every 3 months. A battery left in a garage all winter with no charge falls outside it.</li>"
+                "<li><b>Starting and jack loads (LiTime).</b> LiTime lists \"using non-starting batteries for starting purposes\" as a voiding condition, and told one RV owner its batteries \"really aren't suitable for jacks\" (below).</li>"
+                "<li><b>Mixed banks, loose terminals and no fuse (Eco-Worthy).</b> Eco-Worthy's page voids the warranty for a bank of mixed makes or models, terminals not torqued to spec, charger settings outside the manual, no breaker or fuse against inrush current, a battery \"left unattended for extended periods of time after depletion\", and refusing a firmware update or data log it asks for.</li>"
+                "<li><b>Anything outside the manual (Renogy).</b> Renogy's document excludes any failure resulting from installation, operation, maintenance or storage that doesn't follow its manuals, plus \"exposure to extreme hot or cold temperatures\". It doesn't pay for removal, installation or your time.</li>"
+                "<li><b>Where and from whom you bought it (LiTime, BLUETTI, Eco-Worthy).</b> LiTime's warranty applies only to purchases from its own site or official Amazon store, BLUETTI excludes unauthorized resellers and gifts, and Eco-Worthy may refuse service for batteries outside the continental US.</li></ul>",
+                "<p>Several of these overlap with good practice anyway: fuse every battery (the <a href=\"/how-to-fuse-parallel-lifepo4-batteries/\">fusing guide</a> covers sizing), don't mix models in a bank (see <a href=\"/add-different-capacity-lifepo4-battery/\">adding a different battery to a bank</a>), and don't store a pack empty (the <a href=\"/lifepo4-storage-voltage/\">storage voltage guide</a> has each maker's routine).</p>",
+            ]),
+            ("What owners ran into when they claimed", [
+                "<p><b>A prorated offer for a 4-month-old battery (iRV2, December 2024).</b> An RV owner bought a LiTime 280Ah battery in August, stored it in his basement from October and found it reading 2.46V in December. During the claim, LiTime asked for a power audit that included his tongue jack, then replied: <i>\"ours really aren't suitable for jacks, the craking current that is generated when the jacks are working is something that our batteries can't handle, and it will damage the battery.\"</i> He wrote that LiTime offered a prorated credit, that he pushed for full credit and returned the battery, and that the restriction is hard to find: <i>\"In order to find that you have to realy dig into warranty etc.\"</i></p>",
+                "<p><b>No reply, then a chargeback (DIY Solar Power Forum, March 2025).</b> A buyer whose new LiTime 200Ah arrived at 5 to 6V and swelled on the charger wrote: <i>\"I sent several emails to LiTime and they are refusing to respond to my messages. I've been forced to resort to a credit card chargeback.\"</i> In the same thread, another owner described the opposite result: <i>\"LiTime did a swap of a battery for me, all on their dime ... they agreed a BMS was bad (from the pics of wild multimeter voltages), and sent me the UPS label.\"</i> The difference in the second case was photos of meter readings that showed the fault.</p>",
+                "<p><b>A stalled ticket, then a full refund (Winnie Owners, August 2024).</b> A Renogy 200Ah owner whose battery failed after about two years opened a support ticket that stalled: <i>\"After a number of attempts to get a response from Renogy I filed a negative review at the BBB. Within a week I started getting support from Renogy.\"</i> Renogy sent a FedEx pickup label, confirmed the battery was dead, and refunded it in full because the model was discontinued, at the end of what he called a 45-day process.</p>",
+                "<p><b>Persistence works with smaller brands too.</b> A Weize owner on the DIY Solar Power Forum (July 2024) had two batteries replaced and then a third, each after \"a series of emails back and forth\" with technical support. The pattern across all four threads: claims that moved had readings, photos and dates; claims that stalled had only a description.</p>",
+            ]),
+            ("What to keep from day one", [
+                "<ul><li><b>The receipt or order confirmation</b>, from the maker's store or an authorized seller. Every maker above asks for it, and LiTime, BLUETTI and Eco-Worthy limit cover to the first buyer.</li>"
+                "<li><b>The serial number</b>, photographed on the case before it goes into a tight battery box. LiTime asks for it with every claim.</li>"
+                "<li><b>A first-charge record.</b> A phone photo of the charger or Bluetooth app showing a full charge in the first week covers LiTime's seven-day rule.</li>"
+                "<li><b>Your charger settings and fuse size</b>, written down. Eco-Worthy and Renogy both void claims for charging outside the manual or missing protection.</li>"
+                "<li><b>The box, for the first 30 days.</b> LiTime and SunGoldPower both recommend keeping the original packaging for returns in that window.</li>"
+                "<li><b>Registration</b>, where the maker offers it (Renogy and BLUETTI do). It doesn't replace the receipt, but it puts the purchase on record.</li></ul>",
+            ]),
+            ("Before you file: rule out a sleeping BMS", [
+                "<p>Many \"dead\" batteries are in low-voltage protection, not broken. A pack that reads 0V or near it after sitting may only need waking, and the <a href=\"/lifepo4-battery-wont-charge-bms/\">BMS wake-up guide</a> has the steps in the order makers recommend. A battery that stops charging around 14V may have drifted cells, which the <a href=\"/lifepo4-cell-imbalance/\">cell imbalance guide</a> covers. If those don't fix it, file the claim with what both guides tell you to record: the rested voltage, what you tried, for how long, and photos of the meter or app.</p>",
+            ]),
+            ("If the maker stops answering", [
+                "<ol><li><b>Put it in writing.</b> Email or the maker's ticket form, with order number, serial number, readings and photos, keeps a dated record that a phone call doesn't.</li>"
+                "<li><b>Escalate where you bought it.</b> If you bought through Amazon, the seller's store there is another route; one forum owner wrote that buying through Amazon \"would have been\" the better choice.</li>"
+                "<li><b>A public complaint.</b> The Renogy owner above got a response within a week of a Better Business Bureau review.</li>"
+                "<li><b>A chargeback, last.</b> If you paid by credit card, a dispute with your card issuer is the final step. Card issuers set their own deadlines, so check yours early rather than after weeks of waiting on support.</li></ol>",
+                "<p>The cheapest protection is choosing well at the start: the <a href=\"/are-cheap-lifepo4-batteries-safe/\">cheap LiFePO4 safety check</a> puts \"a maker you can name and reach\" first, and buying from the maker's own store, as every row in the table below does, keeps the warranty valid. Brand-by-brand comparisons are on the <a href=\"/litime-alternatives/\">LiTime alternatives</a> and <a href=\"/renogy-alternatives/\">Renogy alternatives</a> pages.</p>",
+                _WARRANTY_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("Is a LiFePO4 battery warranty really 5 years?",
+             "Often only in part. LiTime and Renogy cover the first 12 months in full and prorate after that, Redodo describes its 5 years as pro-rate, and Eco-Worthy's warranty page lists 3 years for LFP batteries. A replacement in year four can cost you most of the price of a new battery under a prorated term."),
+            ("How does a prorated battery warranty work?",
+             "You pay part of the replacement, or get part of a refund, based on how much of the warranty is left. Renogy's formula is original price × (1 - remaining months ÷ total months) after the first 12 months: a $300 battery failing in month 36 of 60 costs $180 to replace. LiTime deducts purchase price ÷ warranty months per month from a refund after 12 months."),
+            ("Who pays shipping on a LiFePO4 battery warranty claim?",
+             "It depends on the maker. Renogy pays shipping on a valid claim, and Redodo provides a prepaid label inside the lower 48 states. If a claim is judged invalid, Renogy and Eco-Worthy say you pay all costs, including transport."),
+            ("What voids a LiFePO4 battery warranty?",
+             "Common exclusions: opening or modifying the case, charging or storing outside the manual, mixing makes or models in one bank, no fuse or breaker, starting or jack loads on a deep-cycle battery, extreme temperatures, and buying from an unauthorized seller. LiTime also requires a full charge within seven days of purchase and at least every 3 months."),
+            ("What do I need to make a battery warranty claim?",
+             "Proof of purchase from the first buyer, the order number and serial number, photos or video of the fault, and a description of what you tried. Readings such as the rested voltage and charger settings help a claim move faster."),
+        ],
+        "related": ["lifepo4-battery-wont-charge-bms", "are-cheap-lifepo4-batteries-safe", "cheapest-12v-lifepo4-battery",
+                    "litime-alternatives", "renogy-alternatives", "lifepo4-storage-voltage"],
     },
 ]
 
@@ -3835,7 +3937,7 @@ GUIDES["12vlifepo4battery.com"] += [
                 "<li>It wakes, then falls back into protection within minutes under a small load.</li>"
                 "<li>The case is swollen, smells, or gets warm at rest. Disconnect it and stop.</li>"
                 "<li>Inside a DIY pack, one cell sits far below the others even after <a href=\"/lifepo4-cell-imbalance/\">balancing</a>.</li></ul>",
-                "<p>Before you call, write down the rested voltage, what you tried and for how long. Battle Born's procedure ends with a call to tech support if the pack is still under 11.5V after the car-jump step, and makers move faster with numbers in hand. If the same battery keeps going into protection, the bank is too small for the load: the <a href=\"/battery-runtime-calculator/\">runtime calculator</a> sizes it, and the <a href=\"/how-to-fuse-parallel-lifepo4-batteries/\">fusing guide</a> covers adding a second battery safely.</p>",
+                "<p>Before you call, write down the rested voltage, what you tried and for how long. Battle Born's procedure ends with a call to tech support if the pack is still under 11.5V after the car-jump step, and makers move faster with numbers in hand. What each brand's warranty covers, and the proof it asks for, is in the <a href=\"/lifepo4-battery-warranty/\">LiFePO4 battery warranty guide</a>. If the same battery keeps going into protection, the bank is too small for the load: the <a href=\"/battery-runtime-calculator/\">runtime calculator</a> sizes it, and the <a href=\"/how-to-fuse-parallel-lifepo4-batteries/\">fusing guide</a> covers adding a second battery safely.</p>",
                 _WAKE_SRC,
             ]),
         ],
