@@ -519,7 +519,7 @@ GUIDES = {
             ("Can I mix one lithium battery with my remaining lead-acid batteries?",
              "No. The two chemistries charge and discharge on different curves and at different voltages per unit, so a mixed string unbalances immediately: the lithium unit is overworked, the lead-acid units are undercharged, and both age fast. Convert the whole string at once."),
         ],
-        "related": ["golf-cart-batteries", "how-to-charge-48v-lifepo4-battery", "eco-worthy-vs-litime-48v"],
+        "related": ["golf-cart-batteries", "golf-cart-battery-cost", "how-to-charge-48v-lifepo4-battery", "eco-worthy-vs-litime-48v"],
     },
     {
         "slug": "48v-vs-12v-for-solar",
@@ -2690,7 +2690,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
             ("Can I use the calculator for a 36V cart?",
              "The Ah methods work at any voltage, but the packs in the table are 48V. For a 36V cart, use the Ah figures as a guide and buy a pack built for 36V."),
         ],
-        "related": ["golf-cart-batteries", "golf-cart-lithium-conversion-mistakes", "how-to-charge-48v-lifepo4-battery"],
+        "related": ["golf-cart-batteries", "golf-cart-battery-cost", "golf-cart-lithium-conversion-mistakes", "how-to-charge-48v-lifepo4-battery"],
     },
 ]
 
@@ -4319,5 +4319,147 @@ GUIDES["24vlifepo4battery.com"] += [
              "About 117A at 25.6V before losses, and around 130A once inverter efficiency is counted. At 12V the same inverter draws over 230A."),
         ],
         "related": ["series-vs-native-24v", "what-size-inverter-for-24v-lifepo4-battery", "how-to-choose-24v-lifepo4-battery"],
+    },
+]
+
+
+# ---------- golf cart hub rebuild + golf cart battery cost (2026-12-18) ----------
+# Targets (content map, Dec 18): "lithium golf cart batteries" 18,100/mo
+# (KD 13), "48v golf cart battery" 6,600, "how much are golf cart batteries"
+# 1,900, "golf cart battery cost" 880. The hub entry replaces the short
+# /golf-cart-batteries/ cluster page (same slug; the cluster entry stays for
+# the homepage card, so "card": False). Its title is the one PR #50 set.
+# Live numbers come from golf_ctx() in build_sites.py ("golf_ctx": True):
+# prices only from the catalog rows on the page; specs and lead-acid prices
+# are dated constants there. Cart-model fit (Club Car / EZGO / Yamaha) is
+# left to the fit guide in PR #49; both pages list it under "related", which
+# the build skips until that page exists.
+_GOLF_HUB_SRC = ("<p class='note'>Sources, checked December 18, 2026: LiTime, "
+                 "<a href=\"https://www.litime.com/blogs/tips-and-tricks/how-many-batteries-in-a-golf-cart\" rel=\"nofollow noopener\" target=\"_blank\">How Many Batteries in a Golf Cart</a> "
+                 "(dated December 4, 2026; battery configurations, lead-acid range for new batteries, range factors); "
+                 "Vatrer, <a href=\"https://www.vatrerpower.com/blogs/news/how-many-ah-batteries-do-i-need-for-a-golf-cart\" rel=\"nofollow noopener\" target=\"_blank\">How Many Ah Batteries Do I Need for a Golf Cart?</a> "
+                 "(updated September 16, 2026; capacity-to-range planning numbers, 120 to 160Wh a mile); "
+                 "the product pages of each pack in the table (continuous discharge, charger in the box, warranty). "
+                 "Both guides are published by companies that sell golf cart batteries.</p>")
+
+_GOLF_COST_SRC = ("<p class='note'>Sources: lithium prices from the makers' own stores, refreshed {date}. "
+                  "Lead-acid set prices checked December 18, 2026: Golf Cart Tire Supply, "
+                  "<a href=\"https://www.golfcarttiresupply.com/8-volt-golf-cart-batteries-trojan-battery-8v-170ah-t-875-6-pack-48v/\" rel=\"nofollow noopener\" target=\"_blank\">Trojan T-875 8V 170Ah, 6 pack</a> "
+                  "($1,988.95, free LTL freight shipping in the continental US); Golf Cart Garage, "
+                  "<a href=\"https://golfcartgarage.com/8-volt-golf-cart-batteries-powertron-p8000-8v-160ah-6-pack-48v\" rel=\"nofollow noopener\" target=\"_blank\">Powertron P8000 8V 160Ah, 6 pack</a> "
+                  "($1,649.99, listed in stock, ships by freight in 2 to 3 weeks). Neither page mentions a core charge or installation. "
+                  "Kit contents: LiTime's <a href=\"https://www.litime.com/products/48v-100ah-golf-cart-battery-kit\" rel=\"nofollow noopener\" target=\"_blank\">48V 100Ah golf cart kit</a> page "
+                  "and Renogy's <a href=\"https://www.renogy.com/products/48v-105ah-golf-cart-lithium-iron-phosphate-battery\" rel=\"nofollow noopener\" target=\"_blank\">48V 105Ah golf cart battery</a> page, checked December 18, 2026.</p>")
+
+GUIDES["48vlifepo4battery.com"] += [
+    {
+        "slug": "golf-cart-batteries",
+        "card": False,
+        "golf_ctx": True,
+        "updated": "2026-12-18",
+        "title": "48V Golf Cart Lithium Batteries: LiFePO4 Packs Ranked by $/Wh",
+        "desc": "Lithium golf cart batteries compared: {golf_n} LiFePO4 golf cart packs at 48V from {golf_brands}, {golf_lo_price} to {golf_hi_price} at the makers' stores, with price per kWh, discharge ratings, chargers and a cart sizing table. Refreshed {date}.",
+        "h1": "Lithium Golf Cart Batteries: 48V Packs Compared by Price per kWh",
+        "blurb": "Every 48V lithium golf cart pack in the makers' price feeds, by price per kWh, with discharge ratings, chargers and a sizing table.",
+        "lede": "A 48V lithium golf cart battery replaces the six 8V or four 12V lead-acid batteries in a 48V cart with one pack (or a few matched modules). The makers' own stores list <b>{golf_n} golf cart packs at 48V</b> from {golf_brands} today, from <b>{golf_lo_price} to {golf_hi_price}</b> in stock, or {golf_lo_kwh} to {golf_hi_kwh} per kWh. The 100 to 105Ah size, the one Vatrer's sizing guide calls standard daily use, runs <b>{golf_100_lo} to {golf_100_hi}</b>. Below: every pack by price per kWh with its discharge rating and whether a charger is in the box, a cart sizing table, and what changes range. Prices refreshed {date}.",
+        "filter": "golf",
+        "table_heading": "48V golf cart lithium batteries, ranked by $/Wh",
+        "sections": [
+            ("48V golf cart packs compared by price per kWh", [
+                "<p>Price per kWh is the fair way to compare packs of different sizes: it is the price of one kilowatt-hour of storage, whatever the case. The table adds the two things the price doesn't show, the continuous discharge rating and whether a charger comes in the box.</p>",
+                "{golf_pack_table}",
+                "<p>Two things to read before the cheapest row wins. First, <b>a pack with a charger in the box is not like-for-like with a bare battery</b>: LiTime's 100Ah kit ships with a 58.4V 18A charger, shunt monitor and hold-down bracket, and Renogy's 105Ah with a 20A charger, while LiTime's single packs don't include one. Second, <b>the continuous discharge rating has to cover your controller's current</b>, hills included: the ratings run from 60A and 80A on LiTime's 30Ah GC2 modules and 100A on its 100Ah golf cart packs to 210A on Renogy's 105Ah and 300A on LiTime's 150Ah. One LiTime 100Ah listing states both 1C and 200A on the same page, so confirm with the maker before relying on the higher figure. The <a href=\"/golf-cart-lithium-battery-calculator/\">golf cart lithium battery calculator</a> turns your old lead-acid set and controller amps into the Ah and discharge rating to look for. Renogy's own page showed the 105Ah as backordered on December 18, 2026, so check stock before planning around it.</p>",
+            ]),
+            ("Price range by pack size", [
+                "{golf_class_table}",
+                "<p>The small 30Ah GC2-format packs are modules, not a whole cart battery on their own: LiTime's page for its 30Ah GC2 says it connects in parallel only, up to 8 batteries. For what a full conversion costs against a new lead-acid set, per usable kWh, see <a href=\"/golf-cart-battery-cost/\">golf cart battery cost: 48V lithium vs lead-acid</a>.</p>",
+            ]),
+            ("Which size fits your cart: voltage first, then amp-hours", [
+                "<p>Start with the cart's voltage: count the batteries in the tray and multiply by the volts printed on one. LiTime's golf cart battery guide lists these common sets:</p>",
+                "<table><thead><tr><th>Cart system</th><th>Lead-acid set it usually came with</th><th>Lithium to look for</th></tr></thead><tbody>"
+                "<tr><td>36V</td><td>Six 6V (also three 12V)</td><td>A 36V pack. This site tracks 48V packs only</td></tr>"
+                "<tr><td>48V</td><td>Six 8V, four 12V or eight 6V</td><td>One 48V (51.2V) pack, or matched modules of one model in parallel</td></tr>"
+                "<tr><td>72V</td><td>Twelve 6V, nine 8V or six 12V</td><td>A 72V pack, not tracked here</td></tr>"
+                "</tbody></table>",
+                "<p>Then pick amp-hours for the miles you drive. Vatrer, which sells golf cart packs, publishes these as planning numbers for 48V lithium:</p>",
+                "<table><thead><tr><th>48V capacity</th><th>Stored energy</th><th>Planning range</th><th>Vatrer's use case</th></tr></thead><tbody>"
+                "<tr><td>60 to 65Ah</td><td class='num'>3.07 to 3.33kWh</td><td class='num'>15 to 25 miles</td><td>Light use, flat routes, 2-seat carts</td></tr>"
+                "<tr><td>100Ah</td><td class='num'>5.12kWh</td><td class='num'>25 to 40 miles</td><td>Standard daily use</td></tr>"
+                "<tr><td>105Ah</td><td class='num'>5.38kWh</td><td class='num'>30 to 45 miles</td><td>Standard use with extra reserve</td></tr>"
+                "<tr><td>150 to 160Ah</td><td class='num'>7.68 to 8.19kWh</td><td class='num'>45 to 65 miles</td><td>Longer range, hills, heavier use</td></tr>"
+                "<tr><td>200Ah and up</td><td class='num'>10.24kWh and up</td><td class='num'>65 miles and up</td><td>Heavy-duty, commercial, 6-passenger carts</td></tr>"
+                "</tbody></table>",
+                "<p>For comparison, LiTime puts a new 48V lead-acid set at 25 to 35 miles and a 36V set at 20 to 25 miles. Treat every range here as a starting point, not a promise: the next section is why.</p>",
+            ]),
+            ("What changes range", [
+                "<p>LiTime and Vatrer list the same handful of factors:</p>",
+                "<ul><li><b>Terrain:</b> hills and soft or rough ground cost more energy per mile than flat paths.</li>"
+                "<li><b>Load:</b> passengers, cargo and a heavier cart.</li>"
+                "<li><b>Driving:</b> speed and stop-and-go use.</li>"
+                "<li><b>Tires:</b> larger tires, lift kits and low tire pressure.</li>"
+                "<li><b>Accessories:</b> lights, sound systems and anything else on the pack.</li>"
+                "<li><b>Battery age and temperature:</b> an older pack and cold weather both give less.</li></ul>",
+                "<p>The math behind any range figure is usable watt-hours divided by watt-hours per mile. Vatrer says many 48V lithium carts use 120 to 160Wh a mile. Using 80% of a 100Ah pack (4,096Wh), the depth this site uses for every 48V sizing page, that is about 26 to 34 miles. If you know what your old lead-acid set gave on a full charge, the calculator uses that instead, which is the most accurate input for your own cart.</p>",
+            ]),
+            ("Brands this table doesn't rank", [
+                "<p>This page only shows prices it can refresh from a maker's own store several times a day, which today means {golf_brands} for golf cart packs. Other makers sell 48V golf cart lithium too, Vatrer among them, but their golf cart packs aren't in a price feed this site reads, so they aren't ranked here rather than shown with a price that could go stale.</p>",
+                _GOLF_HUB_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("How much is a 48V lithium golf cart battery?",
+             "{golf_lo_price} to {golf_hi_price} for the in-stock 48V golf cart packs at the makers' own stores as of {date}, and {golf_100_lo} to {golf_100_hi} for the 100 to 105Ah size. Some prices include a charger and some don't; the table on this page shows which. The cost page compares them with lead-acid sets."),
+            ("What size lithium battery do I need for a 48V golf cart?",
+             "Vatrer's planning numbers put a 100Ah pack at about 25 to 40 miles and a 150 to 160Ah pack at 45 to 65 miles, with 60 to 65Ah for light use on flat routes. Your terrain, load and tires move those numbers, and the pack's continuous discharge rating must also cover your controller's current. The golf cart calculator on this site works out both from your old lead-acid set."),
+            ("Do lithium golf cart batteries come with a charger?",
+             "Some do. When checked on December 18, 2026, LiTime's 48V 100Ah kit included a 58.4V 18A charger and Renogy's 48V 105Ah included a 20A charger, while LiTime's single packs did not. A lead-acid charger is not a substitute: a 48V LiFePO4 pack needs a lithium charge profile that tops out at 58.4V."),
+            ("Can I put a 48V lithium battery in a 36V golf cart?",
+             "Not as a drop-in. A 36V cart's controller, motor and charger are built for 36V, so a 36V cart needs a 36V pack unless the whole drive system is being upgraded. Count the batteries in your tray and multiply by the volts on one to confirm which you have."),
+        ],
+        "related": ["golf-cart-battery-cost", "golf-cart-lithium-battery-fit-guide", "golf-cart-lithium-battery-calculator",
+                    "golf-cart-lithium-conversion-mistakes", "how-to-charge-48v-lifepo4-battery"],
+    },
+    {
+        "slug": "golf-cart-battery-cost",
+        "golf_ctx": True,
+        "updated": "2026-12-18",
+        "title": "How Much Are Golf Cart Batteries? 48V Lithium vs Lead-Acid Cost ({year})",
+        "desc": "Golf cart battery cost today: 48V lithium packs {golf_lo_price} to {golf_hi_price} at the makers' stores, 100 to 105Ah packs {golf_100_lo} to {golf_100_hi}, and six 8V lead-acid sets {lead_lo} to {lead_hi} at two retailers, compared per usable kWh. Refreshed {date}.",
+        "h1": "Golf Cart Battery Cost: 48V Lithium vs Lead-Acid, Priced Today",
+        "blurb": "What 48V lithium golf cart batteries cost at the makers' stores today, by size, against two retailers' lead-acid set prices per usable kWh.",
+        "lede": "A 48V lithium golf cart battery costs <b>{golf_lo_price} to {golf_hi_price}</b> at the makers' own stores as of {date}, and the 100 to 105Ah packs, the size that matches the usable energy of six 8V 170Ah lead-acid batteries, run <b>{golf_100_lo} to {golf_100_hi}</b>. A new set of six 8V lead-acid batteries was listed at <b>{lead_lo} to {lead_hi}</b> at two golf cart retailers when we checked on December 18, 2026. Lithium prices on this page refresh several times a day; the lead-acid prices are dated and don't.",
+        "filter": "golf",
+        "table_heading": "Every 48V lithium golf cart pack in the makers' stores, ranked by $/Wh",
+        "sections": [
+            ("Lithium golf cart battery prices by size", [
+                "{golf_class_table}",
+                "<p>The sizes that replace a whole lead-acid set are 60Ah and up; the 30Ah GC2-format packs are modules meant to be paralleled into a set of one model. Each pack's discharge rating, warranty and whether a charger is in the box are on the <a href=\"/golf-cart-batteries/\">48V lithium golf cart batteries</a> page.</p>",
+            ]),
+            ("Lithium vs lead-acid: cost per usable kWh", [
+                "<p>The sticker prices aren't comparable on their own, because the two chemistries give up different shares of their label capacity. Deep-cycle lead-acid is normally run to about half depth to protect its life, while a LiFePO4 pack is counted here at 80%, the same assumptions the <a href=\"/golf-cart-lithium-battery-calculator/\">golf cart lithium battery calculator</a> uses. Dividing price by usable energy:</p>",
+                "{golf_vs_lead_table}",
+                "<p>{golf_vs_lead_line} This compares purchase price only. It doesn't count how many years each set lasts, watering and maintenance, or shipping on the lithium side, because we don't have a dated, neutral source for those to put a number on.</p>",
+            ]),
+            ("What the battery price leaves out", [
+                "<ul><li><b>A lithium charger.</b> A lead-acid charger isn't a substitute: a 48V LiFePO4 pack needs a lithium profile that tops out at 58.4V. When checked on December 18, 2026, LiTime's 48V 100Ah kit and Renogy's 48V 105Ah included one; LiTime's single packs didn't.</li>"
+                "<li><b>A hold-down.</b> One lithium pack is much lighter than the set it replaces and needs its own bracket or strap. LiTime's kit includes a hold-down bracket.</li>"
+                "<li><b>A 48V to 12V converter</b> if lights, horn or USB outlets ran off part of the old set. LiTime's kit page doesn't list one.</li>"
+                "<li><b>Cables and a main fuse or breaker</b>, and on some Club Car models a way around the onboard charging computer. The <a href=\"/golf-cart-lithium-conversion-mistakes/\">conversion mistakes</a> guide covers both.</li>"
+                "<li><b>Installation labor.</b> We have no dated, neutral source for shop rates, so it isn't priced here; ask a local cart shop for a quote that names the parts above.</li></ul>",
+                _GOLF_COST_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("How much are golf cart batteries?",
+             "For a 48V cart, a lithium pack costs {golf_lo_price} to {golf_hi_price} at the makers' own stores as of {date} ({golf_100_lo} to {golf_100_hi} for the 100 to 105Ah size), and a set of six 8V lead-acid batteries was listed at {lead_lo} to {lead_hi} at two golf cart retailers on December 18, 2026."),
+            ("How much are lithium golf cart batteries?",
+             "{golf_lo_price} to {golf_hi_price} for the in-stock 48V golf cart packs from {golf_brands} at the makers' stores as of {date}, which is {golf_lo_kwh} to {golf_hi_kwh} per kWh of storage. The 100 to 105Ah packs, the size that matches six 8V 170Ah lead-acid batteries by usable energy, run {golf_100_lo} to {golf_100_hi}."),
+            ("Is lithium cheaper than lead-acid for a golf cart?",
+             "{golf_vs_lead_line} It is a purchase-price comparison only; it leaves out lifespan, maintenance and installation."),
+            ("Does a lithium golf cart battery price include the charger?",
+             "Sometimes. When checked on December 18, 2026, LiTime's 48V 100Ah kit included a 58.4V 18A charger, a shunt monitor and a hold-down bracket, and Renogy's 48V 105Ah included a 20A charger. LiTime's single packs did not, so add a LiFePO4 charger to those prices."),
+        ],
+        "related": ["golf-cart-batteries", "golf-cart-lithium-battery-fit-guide", "golf-cart-lithium-battery-calculator",
+                    "golf-cart-lithium-conversion-mistakes", "how-to-charge-48v-lifepo4-battery"],
     },
 ]
