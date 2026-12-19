@@ -1,7 +1,7 @@
 {
 "12vlifepo4battery.com": {
 "/": {
-"hash": "e5ee3351079ba8b0d7d2bc3f030c4e8866fc65bc",
+"hash": "e59c997362faa8847e47bda8fe50376ced67be4d",
 "lastmod": "2026-12-19"
 },
 "/100ah-lifepo4-battery/": {
@@ -61,7 +61,7 @@
 "lastmod": "2026-12-19"
 },
 "/are-cheap-lifepo4-batteries-safe/": {
-"hash": "20664b0b0bb92d2c4ef389c78f65961484fdab9a",
+"hash": "ab700d9c81fcc154a43dffb47eb2fb32ce84f965",
 "lastmod": "2026-12-19"
 },
 "/battery-runtime-calculator/": {
@@ -77,7 +77,7 @@
 "lastmod": "2026-12-19"
 },
 "/bluetti-alternatives/": {
-"hash": "6a348b9da32333948f622421900bcf4667947e4e",
+"hash": "3331646741814b38faaea774a33f59be89dbf95a",
 "lastmod": "2026-12-19"
 },
 "/brand/bluetti/": {
@@ -105,7 +105,7 @@
 "lastmod": "2026-12-19"
 },
 "/cheapest-12v-lifepo4-battery/": {
-"hash": "bee861c09f5b275693ce45b930d9504607fef02f",
+"hash": "d37900d3c6e3a39b1c66d819154a9592ec58a91d",
 "lastmod": "2026-12-19"
 },
 "/compact-batteries/": {
@@ -117,7 +117,7 @@
 "lastmod": "2026-12-19"
 },
 "/eco-worthy-alternatives/": {
-"hash": "5187f14a4e9afcb8301f601f77cf4c37b912a56b",
+"hash": "3f1c9c2ce80a99b2639e1db544bbffb455e4143d",
 "lastmod": "2026-12-19"
 },
 "/eco-worthy-vs-litime-12v/": {
@@ -133,7 +133,7 @@
 "lastmod": "2026-12-19"
 },
 "/guides/": {
-"hash": "882309a556bee4845888f875182465098d87149d",
+"hash": "fffe06ea008a9bbf346256505b7ee7bba61e1946",
 "lastmod": "2026-12-19"
 },
 "/heated-batteries/": {
@@ -260,8 +260,12 @@
 "hash": "fa1c511712a6185edf11d5b8e8f9963a162f8095",
 "lastmod": "2026-12-19"
 },
+"/lifepo4-battery-warranty/": {
+"hash": "7d7b7bc46fb711740bd7e35f944c2aec64dd2620",
+"lastmod": "2026-12-19"
+},
 "/lifepo4-battery-wont-charge-bms/": {
-"hash": "d16a17e6c4797d8d231463209d1a512ea30197b3",
+"hash": "6078646b00ea7c8564264aacaeeea36bcda5bc67",
 "lastmod": "2026-12-19"
 },
 "/lifepo4-cell-imbalance/": {
@@ -269,7 +273,7 @@
 "lastmod": "2026-12-19"
 },
 "/lifepo4-cold-weather-charging/": {
-"hash": "c09a1be793660986f77efc6fa402da04188f7ada",
+"hash": "d3375fda3b7e3d3c83b601dbf40a818171d7995e",
 "lastmod": "2026-12-19"
 },
 "/lifepo4-state-of-charge-wrong/": {
@@ -289,7 +293,7 @@
 "lastmod": "2026-12-19"
 },
 "/litime-alternatives/": {
-"hash": "77b85a01dcb9d32ec3255a2ef9514f94e9b36d14",
+"hash": "75df3c7e91286ddca74a3166fb282bb83c7944ba",
 "lastmod": "2026-12-19"
 },
 "/litime-vs-renogy-12v-100ah/": {
@@ -305,235 +309,235 @@
 "lastmod": "2026-12-19"
 },
 "/product/bluetti-12v-100ah/": {
-"hash": "e7da3d8ec39331d3b4dfab272ad48af2431ca105",
+"hash": "7d36b900289c2beac07fd6efc05a42f3c396d0df",
 "lastmod": "2026-12-19"
 },
 "/product/bluetti-12v-314ah/": {
-"hash": "8cb393e1e3c2755ae1608c15acbcdd0e1786ae2b",
+"hash": "942727a250393b02bfec85a2dec0f1956e0d9294",
 "lastmod": "2026-12-19"
 },
 "/product/eco-worthy-12v-100ah-bluetooth-low-temp/": {
-"hash": "9b4cfd761a551db1a9754d4edf22bfc64888998d",
+"hash": "d01612d61dc921064836d58013476b31a544bc08",
 "lastmod": "2026-12-19"
 },
 "/product/eco-worthy-12v-100ah/": {
-"hash": "468c54ef815cdc2216a755526b252a7496fc3d85",
+"hash": "5462cd5923553d9c4e2aaac4e9265924f1c1071f",
 "lastmod": "2026-12-19"
 },
 "/product/eco-worthy-12v-314ah-bluetooth-low-temp/": {
-"hash": "d1cdd9179ae73593cfd7d659f5a1c9d5b2d5ac05",
+"hash": "38c298459e78a7fd56a16030ad69df01d42ac835",
 "lastmod": "2026-12-19"
 },
 "/product/eco-worthy-12v-314ah-low-temp/": {
-"hash": "206cc1c9a28b7ff44ad58442c09ac1021647c7d1",
+"hash": "e12ebf205ee3a881e32b1d5590afdad03d9763e9",
 "lastmod": "2026-12-19"
 },
 "/product/eco-worthy-12v-392ah-bluetooth-low-temp/": {
-"hash": "91354c1d87507f14b6d23fb2e8928d0be8d0c29c",
+"hash": "ffa0e15b89a78e647bdfbd3da0420e46d440b227",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-7c0791/": {
-"hash": "b9ea7c15efe2b3f3f4d62e48181f61b0e035525f",
+"hash": "f011262cde7867707a04040ba883aa2497f6854a",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-a0960c/": {
-"hash": "de8a961cc2db1818cd7c25f5acda3e22b25af624",
+"hash": "6cbdc626b664430a9152bca65ebb7fae1d2d44c2",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-bluetooth-1c0183/": {
-"hash": "12f465038458a1bd90daf4ddc33e5a46673aee1c",
+"hash": "21fe9485b459dd4d2893c2ae5463b6f97113950d",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-bluetooth-479aa2/": {
-"hash": "7bb331b85fa505d0fb17e8d5bc819b589e925661",
+"hash": "b6ccd5a3219dfa7755675988b06752647fd6b71b",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-bluetooth-f7056d/": {
-"hash": "eac1a1626ec10315a7389204d6221648d7e7ba69",
+"hash": "faaf60fd032b83106e8c69a9bfb8c69c13339196",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-bluetooth-fadb1d/": {
-"hash": "e011de19919fe00a18171ce6b51b3055cd8d0c13",
+"hash": "b6727e381e85326686c0f3f91d0f7a2884b661ca",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-bluetooth-marine/": {
-"hash": "10456ba4c03bd726b5db814d08c65ca77d530739",
+"hash": "f647d7d5271bc2a760e89f5c9af5da6626edb7b8",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-bluetooth-rv-marine/": {
-"hash": "ff297df360c39ee030cb6987bbe8caee0f513e68",
+"hash": "c57bd78b05a67984da9f496501caf5624d4b6b2c",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-bluetooth-smart/": {
-"hash": "95f7e2a75546fcc29a35503cc00f0e477b0670b4",
+"hash": "ad2e70c73a9aaef9743921ee85d8524d695167f5",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-bluetooth-trolling-marine-8458ed/": {
-"hash": "524e8bad3db0014683b452e593c5f1f86bde3cf1",
+"hash": "937c36bb094a4f1ebf212ae380364adfe42a0a37",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-bluetooth-trolling-marine-d77406/": {
-"hash": "27d88225a169d2eeb6c04f80ed5de18c6f56fb37",
+"hash": "21e897ff22586763c5eb1f1167dddc8bd1de40ae",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-heated-e9feab/": {
-"hash": "e551d701df1c97d60a14127459e1ddfddd418613",
+"hash": "0d55cdc691eedd6829610ceb3a462d2471aefe39",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-heated-fa61b5/": {
-"hash": "16b244d6a0847a11447281a0c209615de974ca0c",
+"hash": "f97f51730a22900a220212fd88888823863ee6ba",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-heated-smart/": {
-"hash": "fe2a18f497ecd5478022b6ba02b70409afcbab07",
+"hash": "61a53a10cf4d17410b577f2c2106fa98b18e191a",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-heated/": {
-"hash": "13d16d40eb3cdbb989f88c64dc6682b273b416c1",
+"hash": "e66a6c898a7e5b3aa317db57135ef4e01f705c36",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-marine/": {
-"hash": "5f02edf49ab94725168299bb32ddf4cb31bd90c3",
+"hash": "469c346ad924280f2212e774864f2759ca51437e",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-trolling-rv-marine/": {
-"hash": "e8372756091fba2588b5a1eb12d6e9be3508f703",
+"hash": "e70996c6c1a81f523009aadb8c240ab5f18c35d9",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-100ah-trolling/": {
-"hash": "631fe28606ecbc956a2ef4722156c2aba766c7dc",
+"hash": "87b7f5a8d9621eeb644961b0cb996740e1a90180",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-12ah/": {
-"hash": "4d36735b37110ec1f409fe72c26bb97e27a8656a",
+"hash": "60673b16ddcc84adbf063a84d6e01cb95dc24b38",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-165ah-bluetooth-marine/": {
-"hash": "55e46f18ee19918836b06222a5a3dcb79a83c80d",
+"hash": "272d51677cf46e69b60c9631b0997974648d03ee",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-165ah-bluetooth-rv-marine/": {
-"hash": "09823132ffbd43f83f2f3707cb784e022bf43b8b",
+"hash": "49c3468695b493b54a917cc46b7f0ad4f787b7bd",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-165ah-heated-b911a7/": {
-"hash": "a3a26be2361260fc1cb55e387cd8c07def382cf3",
+"hash": "fd006a33181859316460f21dba5f6a4800840ec8",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-165ah-heated/": {
-"hash": "da884a2be58358c46434ac677adad57335d11cc7",
+"hash": "1ae9eea9524ace119679a0a39ec86c317ca1f87e",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-165ah-marine/": {
-"hash": "10e9ebea4a6acf499625913334dfdd9599d4c8c8",
+"hash": "fc90cbbabeb1d4bf6485087b9a36480130193a83",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-200ah-bluetooth-marine/": {
-"hash": "bc27094138d1d782a1efa7720a8fd949f6befcf3",
+"hash": "45cc6bb0caa8068f33e3e95d080e386bb7599f08",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-200ah-bluetooth-rv/": {
-"hash": "baa49b953d8bf26b918fd1f235e1ac6cf9c60592",
+"hash": "b56a10c8517eeacb602914d05922942c2d2fbb30",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-200ah-bluetooth/": {
-"hash": "021c3fd51e62e8d6f290daf02b61d92c2a5f47f0",
+"hash": "a2aa5dcf093c563b7d65e628f07838471ff40129",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-200ah-marine/": {
-"hash": "17b81617243e27027be2bc0ed15dcdd00fa8f835",
+"hash": "4460b7f293ab2ab96e181927b6be76306e62d689",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-200ah-trolling-marine/": {
-"hash": "6fd7ce12b787bdd6c7a8f76295ec3a7ed36d871e",
+"hash": "0f449f53aaf4b0847d2e86c886d7a2de233e1b2c",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-200ah-trolling-rv-marine/": {
-"hash": "150691b125131891a97d76c6f3ec85592abb1a2a",
+"hash": "22e03e6a4a8085dfc983e0f2413c0962b291984a",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-200ah-trolling/": {
-"hash": "1d15fb814f6a8f9cbf3b147affc54d7e39302377",
+"hash": "f55a197bbc1a32830dc9eb610f1593e10f130fdb",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-245ah-bluetooth-rv/": {
-"hash": "a2f37df051b94cb5f29872875c62c719376808ea",
+"hash": "dbdd66be1582350d0110daf1babab03199f89aae",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-245ah-rv/": {
-"hash": "d1047545ba60b73e999ee4e51d441ca11a6df1a3",
+"hash": "5b5e9fd7d86cfa82bd207a02d60d1fdf85dae3c3",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-245ah/": {
-"hash": "a224daa793c74db5a6d24e2ad4eb40e2dbf5b8bc",
+"hash": "4c172a2b911b92e33344dce12089dfb469f7d3f9",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-280ah-bluetooth-low-temp/": {
-"hash": "05f22655e8ac18867b0804820a75c0a15aa40632",
+"hash": "b8b4b6a8c90c09033193fccdbce6b98211ecc634",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-300ah-rv/": {
-"hash": "02661be1e04098dff70074936abf705491d41da8",
+"hash": "f94b671e510ec9b84d0b96fc840c2b8d681505c0",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-30ah-heated-bluetooth/": {
-"hash": "81de4f7714f29e96184abb590d9e9abb458e6194",
+"hash": "5946ee165b1e7402699af5f00d0402b5dc9a7909",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-30ah-heated/": {
-"hash": "5af005a9209f32b42b1698cdf07bb8b8c525fe94",
+"hash": "eef261d5c8ae5900f4758a7a9b8cefce6c558115",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-320ah-bluetooth-rv-marine-842b99/": {
-"hash": "00235a89709f27e856b8fb2f04e279e9d34dcfc3",
+"hash": "263b8e3cefd4497a54a1e7dfd2fa45ad7a2745a8",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-320ah-bluetooth-rv-marine/": {
-"hash": "ef142d9e25ecc5587c306806127cb268ae733eb1",
+"hash": "451db896e36052ea3911e204c5140ce641dcb6ed",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-320ah-bluetooth/": {
-"hash": "5e2db4073fc3c9ee66c4e27fc612e0aebd74f8bc",
+"hash": "30f4eb619fffcc8c0de1b0f5147d7dfa2d7fabd0",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-320ah-heated-rv/": {
-"hash": "a0428c5b1b0ec35b3c52ff6c213c4162d281bde5",
+"hash": "97c48dad0ca779c45ebd25d3a8205967d152d894",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-320ah-heated-smart/": {
-"hash": "09d4dd0b4e33610764a05e4a8efa0c23a05f381f",
+"hash": "a5baa3e450a440d69a0f0813fa8d8e063063c9ee",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-320ah-heated/": {
-"hash": "6883784b247afd42bf9953e0d18795120ba9d526",
+"hash": "a9ac5a34823328cfe7843a3154d8b0e95ee1bebb",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-320ah-rv-smart/": {
-"hash": "7d1b54ca29dd625c46e97c14a81ce06fcefbcad9",
+"hash": "945a52868bad69c179fb117be4bdb8484f4d6be5",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-45ah-trolling/": {
-"hash": "3ba2fd72cca01028f5b6e8ea89742b89fbe09192",
+"hash": "37da1977c13929c35427376b8a5944d62adbde73",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-460ah-8d/": {
-"hash": "2a53248ca9aa30f2bc28a596a1666a467e46e572",
+"hash": "13a1d304917e470ee2ea9569b6e13804f1abd788",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-460ah-heated-rv/": {
-"hash": "ea0be4e087c67b09a824304ec35b208ee65c13c8",
+"hash": "5ec82cd7e3d751fa9aaf06fff899241cced169f6",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-460ah-rv-8d/": {
-"hash": "b94e88a61193dc0d6e34ea811ac3c89c11a06deb",
+"hash": "840fb42cf06797e4d549bb90d33307c89efebbd6",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-50ah-bluetooth-trolling/": {
-"hash": "9e62fca722336c7e34ce8a38b509a683a01b5578",
+"hash": "b3d5be622b2bd04f53492f3888d22a26cc47df4f",
 "lastmod": "2026-12-19"
 },
 "/product/litime-12v-50ah-rv-marine/": {
-"hash": "af58ec19113305fd0af38975eedd9d69d85ed06e",
+"hash": "00434bac68ce01ac6c5dca50457df9aaae77fc6d",
 "lastmod": "2026-12-19"
 },
 "/product/redodo-12v-100ah-bluetooth-6601b9/": {
@@ -569,151 +573,151 @@
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-100ah-11a8b2/": {
-"hash": "be9fe6f853a87551085f64ca744d544577a02030",
+"hash": "34aec744ebc8bb586cee0728d829e739a146912b",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-100ah-153125/": {
-"hash": "d8c588e6d3ec3899b7602c396220db15f895f799",
+"hash": "9966b1ce07794321cacceb0ec3f82f326dbaa1c7",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-100ah-bluetooth-trolling/": {
-"hash": "8e9f54dafda9dfcf020d0f682398a7d41638e4e4",
+"hash": "64743e542a5b6016595829d7478054305b6a2a29",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-100ah-heated-bluetooth-rack/": {
-"hash": "b0fad9db34936feeae5034a54409ff2cb57f2d9f",
+"hash": "3814417e0dbb40db6fd40c3969865b136b4bd0ab",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-100ah-heated-bluetooth-smart-798dce/": {
-"hash": "b6acc4135f930d9b9011414408d3c89de31fe768",
+"hash": "79cb0b1f8ab67789889b51281dbad3098256f638",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-100ah-heated-bluetooth-smart-848eb8/": {
-"hash": "bcb2444051fd7947a040709830285e21170e32ad",
+"hash": "f5ecaec0731423f79ca32a71398ca24968f2c2e3",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-100ah/": {
-"hash": "7dfb69bc1f6fd0aa02ff06dd0389cad4d57a8004",
+"hash": "cb02e2745f556a80721e426ae890bee590b94c69",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-120ah/": {
-"hash": "2da5e7e35ed5a75978254fb3e0c4450fc60a42dd",
+"hash": "7720ebbccb6dd096ef8097f585806be709bff550",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-200ah-124982/": {
-"hash": "c53c0c97b73304af0f5d17cbdf7b3d4e4bc40bc7",
+"hash": "35922bb91f77b50a98d7dd773021250b167b2fb3",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-200ah-bluetooth/": {
-"hash": "45907c1e53bb109cc66faafde7f17d19be36b070",
+"hash": "8700a0c4ad9560396eae644df8622a93153f4f5f",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-200ah-f35391/": {
-"hash": "0ea7563449d26e84c291245eedd6528a8be789b4",
+"hash": "3d98dd467b5d456aa04a783cc68df7c600e9693d",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-200ah-heated-bluetooth-smart-00e586/": {
-"hash": "f19d3b3f4cb3d70d5e0c50e8959190b9d54738ca",
+"hash": "b3639d8c2e631b151fa723192a2e892d16c570ca",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-200ah-heated-bluetooth-smart-193012/": {
-"hash": "5ccfff7dc2d6559017f82f18094f572e295121af",
+"hash": "fd8c2bcb0531345c7e9441af8e2b0760e6b7c58a",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-200ah-heated-bluetooth-smart/": {
-"hash": "f922ddaef75c04beab60952d8458f7ffe98870e7",
+"hash": "ec1d55255df75c462cbe3e58cf9f25882e96cd58",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-200ah-low-temp-1116f9/": {
-"hash": "6ee64a8b9878ae7e4f003dfae9d97cf019ba70a7",
+"hash": "e165770cc4ca9d1f46a09fab63771769f5656876",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-200ah-low-temp-b5b9ae/": {
-"hash": "98688e24d53551c934f493c4a1a1d6eec56eace7",
+"hash": "1eb12fc1981a810955ff2ef2be0aba6f40968096",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-20ah-trolling/": {
-"hash": "2a5c7d5111e2abd8c12d6bc3142ea8fc617f7a5e",
+"hash": "af86641c310d5a34e163ad7cd74e25d1663fa0f6",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-240ah/": {
-"hash": "c01c4248a3c48b4ae9f474a502413e8ca30afa11",
+"hash": "b446c402f0f9497fcc943d8495a9a41f61832b6a",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-300ah-heated/": {
-"hash": "e4fb1aac57bde653db9195d57e4963008c675fa1",
+"hash": "8e503716aee27a74de2a83c32f0b3d553e5ede04",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-300ah-low-temp-577a63/": {
-"hash": "828d2ea6c2f35389fdaa4e5ecefac1e6d01ac5c7",
+"hash": "93b4fffd953464aa7f0a5b9c07c4fcfd43f21d8c",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-300ah-low-temp-dbc178/": {
-"hash": "baf149222bc019c5d4e9170654c0562ce9d6ef35",
+"hash": "0bccaa84aa6722d1669b8f876a682f7bed57c83b",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-300ah/": {
-"hash": "a21ea9cb17e960b703feef0094693a29920ec2db",
+"hash": "c7e86dbb92fcf773303d8dae9851ffaf3ca826ca",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-314ah-heated-bluetooth-smart/": {
-"hash": "a5f7255869225b1d73c58cf2f70b242aada67456",
+"hash": "0e08e1317a2e67fe8910c2f5c0b7ffb0e55a3d94",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-400ah-heated/": {
-"hash": "f2e97ea89e830b3d185e10726b1c32b6b8d85001",
+"hash": "30e3b323f064ee748a282b1b95f705e6a42649ef",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-400ah/": {
-"hash": "0e21022690408feedc553e3772e331cd9bb86712",
+"hash": "8534d6777b5438124ab922bf899007c5e19f531a",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-50ah-d5795c/": {
-"hash": "dab0fd082be31293cb047428615fba8c2e603599",
+"hash": "a7e570e03cec66f43572a8118f5c381908f9d4bc",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-50ah-fe7e7c/": {
-"hash": "457fe7a9018e4f83ae4e6fb02171c13643cc121d",
+"hash": "38bfaf9b9a46c2446d08f2411b27f259224b350a",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-12v-94ah/": {
-"hash": "f31e4b4800b46ddb6d6a90983d642ac4c3cc8f68",
+"hash": "98280f4be28efb3870d82ff06bf6590b19619e25",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-12v-100ah-heated-bluetooth-5a5547/": {
-"hash": "21b33153e449356d46ccca203880b2399138f5fd",
+"hash": "327cca99c538fd4253c3ba23a4f45743ec65ec35",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-12v-100ah-heated-bluetooth-91d5e2/": {
-"hash": "593168d304286d75db21e53fcf561d438a81dee1",
+"hash": "77ea7af704ab2fd4b4f62578f77042f150bea85f",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-12v-100ah-heated-bluetooth-ac8190/": {
-"hash": "d428ccab4343cd322432d194a2866298bf58e027",
+"hash": "883c67d6d4be32ea27ef29d7d1042701dbc59428",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-12v-100ah-heated-bluetooth-d2a750/": {
-"hash": "c89bab96e72525a487e5434c954d30943abc744f",
+"hash": "faf7dddace1c6ce98f80949e3a45f4058ceca5aa",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-12v-200ah-heated-bluetooth-c6bfb5/": {
-"hash": "99420810dd685bf4fc9052a51b4b62bf19a42c54",
+"hash": "143087bb9676e43a69b0a3893ae8e1cf562557e2",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-12v-200ah-heated-bluetooth-c6d23a/": {
-"hash": "d51fee5500d28cd22bb55b8174fcf79bed2f87c0",
+"hash": "069405f967a03384127e9ef0996c114c7dfa96bb",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-12v-200ah-heated-bluetooth/": {
-"hash": "1d4754c00ec098d8712341c77d1942f50dc3f04f",
+"hash": "62c7c9cb4291fbe36096e4987ff7004f9be7a18a",
 "lastmod": "2026-12-19"
 },
 "/redodo-alternatives/": {
-"hash": "ee4f7913fce8d862783e7968f893ba072119dfdf",
+"hash": "3858dea07249fb0aee00c16c2f4bcfdf9c1a62f1",
 "lastmod": "2026-12-19"
 },
 "/renogy-alternatives/": {
-"hash": "b135d53e21d0fdab8aa4d3716d840a1be988cc83",
+"hash": "b84a6130c8997e4efbca52cdcdb97c658b8a921a",
 "lastmod": "2026-12-19"
 },
 "/rv-batteries/": {
@@ -725,7 +729,7 @@
 "lastmod": "2026-12-19"
 },
 "/sungoldpower-alternatives/": {
-"hash": "42aedccb87226b27f33f8053820cc056b334010e",
+"hash": "223dc3c2bcf570ab66089f979dd369713884a4e5",
 "lastmod": "2026-12-19"
 },
 "/under-500/": {
@@ -851,63 +855,63 @@
 "lastmod": "2026-12-19"
 },
 "/product/eco-worthy-24v-100ah-bluetooth/": {
-"hash": "b215f9e78fc1ebe406ab0ebdb3efb55d064fdb81",
+"hash": "2ca5b0e26fca0f7e1454ad554640ea1e4a5dc00f",
 "lastmod": "2026-12-19"
 },
 "/product/litime-24v-100ah-bluetooth-rv/": {
-"hash": "642f8f64285d09b42d9bb2d06be32ce2ff3af74c",
+"hash": "fc747866fcdffb0a2a9bd10f7aa57c52698e6ab2",
 "lastmod": "2026-12-19"
 },
 "/product/litime-24v-100ah-bluetooth-smart/": {
-"hash": "0b29d32d6f035921c77a5738d5d43b3383a21838",
+"hash": "0d3b7c373d8c20135c2239caa1c8db30b1c61538",
 "lastmod": "2026-12-19"
 },
 "/product/litime-24v-100ah-bluetooth-trolling-marine/": {
-"hash": "618215856f90b3cf5a4dd8814ba7658a224a03ab",
+"hash": "81332067ff86522fd111bb463a88ac37d37c5339",
 "lastmod": "2026-12-19"
 },
 "/product/litime-24v-100ah-bluetooth-trolling/": {
-"hash": "a395e331cdc8f69e837a950080559e5b579e959d",
+"hash": "f1e994a204994a459dba89315f189e6d21939fd6",
 "lastmod": "2026-12-19"
 },
 "/product/litime-24v-100ah-rv/": {
-"hash": "77169b22a8669dcda2170b95d112f76635cc72bb",
+"hash": "48df2ccd65ab61fceed4d7681eab3ac72b211fb4",
 "lastmod": "2026-12-19"
 },
 "/product/litime-24v-100ah-trolling/": {
-"hash": "ac2027744e7dd76829e577b6e2df95fe6538d961",
+"hash": "a21dbcacd73aa70274911fd78c2aa6a612542561",
 "lastmod": "2026-12-19"
 },
 "/product/litime-24v-230ah-8d/": {
-"hash": "b0d3ba5eb889442c22aedef23077d5af90ed9150",
+"hash": "267e41c6cabd4b67275c4d5d4e12c1930ba6e5d6",
 "lastmod": "2026-12-19"
 },
 "/product/litime-24v-230ah-heated-3721a8/": {
-"hash": "950a1a68921a5e7c1eff0d294ecd24dca0c9da51",
+"hash": "6d8320ba7069f2891931ccc33f67f10199d05530",
 "lastmod": "2026-12-19"
 },
 "/product/litime-24v-230ah-heated-975db2/": {
-"hash": "412dcf4b4a29cdc2260ba28fe48fc45947b80dc4",
+"hash": "be9f57cfb62e6ce0f2d5c4641f0b6ec3451dcb3f",
 "lastmod": "2026-12-19"
 },
 "/product/litime-24v-230ah-heated-rv/": {
-"hash": "e659829f2b4efc76e0132add80ba6711ebb18d67",
+"hash": "2149691d0a7802bd2a4d8caeb664f51a0e79ec65",
 "lastmod": "2026-12-19"
 },
 "/product/litime-24v-230ah-rv-8d/": {
-"hash": "393c5dabe6e2230886e711658d6e5d769da63369",
+"hash": "09f5c9084051e34ee172b52f6df30149301ddf30",
 "lastmod": "2026-12-19"
 },
 "/product/litime-24v-50ah-bluetooth-rv-marine/": {
-"hash": "1f36e60ac77f5edb0bf1dc77a7a033a84fea995e",
+"hash": "9c66ec9b42ba76d4828db1816ef7d8ef37edae7e",
 "lastmod": "2026-12-19"
 },
 "/product/litime-24v-50ah-bluetooth-trolling/": {
-"hash": "d222b9357a446b72148b5bfa83a13e4190233587",
+"hash": "b004d34e2475bf2b155c985abc4ae2a5d1697d16",
 "lastmod": "2026-12-19"
 },
 "/product/litime-24v-60ah-bluetooth-trolling/": {
-"hash": "30f40544aa9e6b4b9bffcf9114accfe61450cee7",
+"hash": "9edffebc506be53095915ad3349b02e8be351e3b",
 "lastmod": "2026-12-19"
 },
 "/product/redodo-24v-100ah-bluetooth/": {
@@ -927,15 +931,15 @@
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-24v-100ah-heated-bluetooth-2f8b08/": {
-"hash": "fea17c923cac130ed3f8adeae0e4283b951ed8c5",
+"hash": "7ea51d0aacd1539f30fee8f90fb60474e05e48d1",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-24v-100ah-heated-bluetooth-683b37/": {
-"hash": "6b84d2dfe6ff033d771ad6fea05acd33f7998065",
+"hash": "cc2354faad0d27ca789338bdb6c61ba1ad762b02",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-24v-100ah-heated-bluetooth-8edcb3/": {
-"hash": "df9ac2626bb5e9c52b75d967b1377e2e8c4aabc8",
+"hash": "412297bbde98321b7dda08a2e0e08d8d03d7ffad",
 "lastmod": "2026-12-19"
 },
 "/redodo-alternatives/": {
@@ -973,7 +977,7 @@
 },
 "48vlifepo4battery.com": {
 "/": {
-"hash": "4882c522e7bd8f0eb79d4eb7900534486a795c23",
+"hash": "0b26df116df3c0c3489d176dcad083080ac43844",
 "lastmod": "2026-12-19"
 },
 "/1000-to-2000/": {
@@ -1081,19 +1085,23 @@
 "lastmod": "2026-12-19"
 },
 "/golf-cart-lithium-battery-calculator/": {
-"hash": "e2629a0ae0f8a193d93c7d855ea7e0e9cdb07adb",
+"hash": "5987df92d8cca4b05fe77cda4b2290bd99cfa744",
 "lastmod": "2026-12-19"
 },
 "/golf-cart-lithium-conversion-mistakes/": {
-"hash": "60175c3b34c255f2c76374aab0bda82dfeeacb60",
+"hash": "14970464b7bbefd21537c20a6c4bf0753eca00fe",
+"lastmod": "2026-12-19"
+},
+"/golf-cart-lithium-winter-storage/": {
+"hash": "3369a76e2517d9784092c8419ebf133d055887c9",
 "lastmod": "2026-12-19"
 },
 "/guides/": {
-"hash": "46541294b81f5f7a6b02cb8fe0d4abd3b984adba",
+"hash": "a66fd027466e359fddbba0b79dc1a238cd2e80b3",
 "lastmod": "2026-12-19"
 },
 "/heated-batteries/": {
-"hash": "b314aec013be8bf77d535499d4dfec2c7f993a5d",
+"hash": "199ad8ec409e585a46b4965c77940f64dd2620ea",
 "lastmod": "2026-12-19"
 },
 "/home-battery-backup/": {
@@ -1129,47 +1137,47 @@
 "lastmod": "2026-12-19"
 },
 "/product/bluetti-48v-100ah/": {
-"hash": "9c263a29f8fd5515e47b445af94b66734af434fe",
+"hash": "63397c16885a057945015711573de7cd6b67fb39",
 "lastmod": "2026-12-19"
 },
 "/product/eco-worthy-48v-107ah/": {
-"hash": "006eee91cc9cd7796f2a518b7f159957a6488837",
+"hash": "631761357fb8b1ea0443797c4290a35c21a54c86",
 "lastmod": "2026-12-19"
 },
 "/product/eco-worthy-48v-312ah/": {
-"hash": "2198c6cb07f3b43dd8b105ff04049bb85e01dbf0",
+"hash": "39258d20c3d0ffbc17427c0ab9423eac8a271e5f",
 "lastmod": "2026-12-19"
 },
 "/product/ecoflow-48v-42ah/": {
-"hash": "f784d87d2e77e4ca93b825e565c641c6fa8ac609",
+"hash": "a8bc592d70f2c19670130db6454ca50e67412123",
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-100ah-8d/": {
-"hash": "00dfcae7933fb03ef3f9e81670a20d375eb46f23",
+"hash": "47ec6cf07f93f28e38ad63c75da68320c513fbe0",
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-100ah-bluetooth-golf-44efad/": {
-"hash": "77f63c7864740291e332a817bb701c519457e964",
+"hash": "f6913cda4bdddbf85d2ecb3773bfffe9adf58425",
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-100ah-bluetooth-golf-76de24/": {
-"hash": "5a6bcb6f412d02da61fb237be52f597746042077",
+"hash": "f1709413e8d03059e27036cd9d3747322841be4d",
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-100ah-bluetooth-golf-smart/": {
-"hash": "8a5e0bf9a21e5acd21bc5e060725f70c3f770ff1",
+"hash": "c645f1e68056b454176278a829c57e03c0c1b43d",
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-100ah-bluetooth-marine/": {
-"hash": "45da778d1e33fb8fc7f7e8435fce619c07f58bc8",
+"hash": "d9ca66f8db800a03c0595afbe15a8d80805c0763",
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-100ah-bluetooth-smart/": {
-"hash": "ec00fb7698c060a6ff20aefea5253db3e2657096",
+"hash": "b49cade3f5b805d061e1894110ac2bdd12687feb",
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-100ah-golf/": {
-"hash": "8ee2755e9e518aa916d4cbd385aba162f79b807a",
+"hash": "aab8a821df3bbf21618835ae40e987b107ee44d0",
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-100ah-marine/": {
@@ -1177,27 +1185,27 @@
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-150ah-golf/": {
-"hash": "4d9e9c238ce0a455673fa60bc7c0e80010bef93c",
+"hash": "4e6b76c95be12f47d707401ea6866199cc5802c0",
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-30ah-bluetooth-golf/": {
-"hash": "673c4f57dc15c795d64259232e8af15b728b4258",
+"hash": "a81805020138541396c515ac5b6792ecd71951fe",
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-30ah-golf/": {
-"hash": "998b39c5175ceb94a99ca2f5e0ba45c553dc6265",
+"hash": "83b518e9059081fc011dc717b24ed491ef7cfb70",
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-30ah-marine/": {
-"hash": "6e0d1c9a802b47d062ccb986152c8e1aab871b25",
+"hash": "d2e1550c74178d4037420219b55a5226f2d895a5",
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-60ah-marine/": {
-"hash": "15c9ea2cfe89dddda198389b3112d79829bdc623",
+"hash": "7db4ed4c6bf9db12e90f5d04aa1f6f996b988c0b",
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-60ah-trolling-golf/": {
-"hash": "38ef3bc12307deb0cfbfe73381a42e521d62c5fc",
+"hash": "1926ce5b07b2292a870dd1634bab3ac57063ef1a",
 "lastmod": "2026-12-19"
 },
 "/product/redodo-48v-100ah/": {
@@ -1205,27 +1213,27 @@
 "lastmod": "2026-12-19"
 },
 "/product/renogy-48v-105ah-golf/": {
-"hash": "37ccec3bcc440cff517f43531357d64575eaf34a",
+"hash": "1dd4d07e4971331fb5d05acec22f43087b119b57",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-48v-50ah-heated-smart/": {
-"hash": "4f029e3961476a8f1c01c4f2fa2ee48666369429",
+"hash": "e8194e1ae0a4f371f9f995082c61a79940546ba1",
 "lastmod": "2026-12-19"
 },
 "/product/renogy-48v-98ah/": {
-"hash": "b474705611a06af83da64f25f65ab07381dc0bc4",
+"hash": "ee8a1a511f46d35eece71cbd0345fedd785874ca",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-48v-100ah-bluetooth-wall/": {
-"hash": "0f218a9ccda1e4c2da90f67ef11de77cdad08179",
+"hash": "24a2d10655161de44eb64c6585c77ce29d0b460c",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-48v-200ah-wall/": {
-"hash": "0ac52605545d7cfd2b9a72adbe75eb053ed3a97b",
+"hash": "c5f5db73c5751472398c75b500058f4976ccdc3f",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-48v-314ah/": {
-"hash": "7d9d2545ebeb5a443feb541a865a45b4432f1e80",
+"hash": "3ef74f07ddd2cb2c6747a93723d63eba067af287",
 "lastmod": "2026-12-19"
 },
 "/redodo-alternatives/": {
@@ -1363,43 +1371,43 @@
 "lastmod": "2026-12-19"
 },
 "/product/eco-worthy-48v-100ah-bluetooth-wifi-rack/": {
-"hash": "8b33e925d6d07915f6993a4c7abd3201561b49b4",
+"hash": "a9ba357e801ebeeb56395523081c2e78441e05d6",
 "lastmod": "2026-12-19"
 },
 "/product/eco-worthy-48v-100ah-heated-rack-low-temp/": {
-"hash": "15438bc55aaaec631daead0923c68bfcc0c9ff42",
+"hash": "f58d42f10a8b426b7d8fdb599d4b7ac6f6f2db72",
 "lastmod": "2026-12-19"
 },
 "/product/litime-48v-100ah-rack/": {
-"hash": "1f189a167ff497b5380f0962699d03b7df9c9587",
+"hash": "3b8c22cf67726c0eba28935fe2afb3dd45a3330d",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-48v-100ah-bluetooth-rack/": {
-"hash": "520b7252e7a6f6ea6f10cc892a1c51f1ab0d6728",
+"hash": "797dbe94aa935db4049d73ef50ade740059274a7",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-48v-100ah-heated-rack-0b15a6/": {
-"hash": "ad3c542308bda0c3989d130bffa8a4e09dde4e6d",
+"hash": "6d600909d6b80889ce26b8a7ae9a30302a3c9ab0",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-48v-100ah-heated-rack-6ebf7f/": {
-"hash": "24783b08d84741ed163a377cd423d0ffd19bed24",
+"hash": "bd9319669437fcc111c5bce94cbea49961bdf924",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-48v-100ah-heated-rack-eedcb4/": {
-"hash": "f511b121b16b7b7c0956b0e292a0ab4b05b80197",
+"hash": "a5602ccd8f797102da30b18d5fce7be994c3630f",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-48v-100ah-rack-a60824/": {
-"hash": "e631b8603d3ae86ca3c582f441e6b533c8167a6f",
+"hash": "19cffaa5efb7c70a8a648ffb7a6512058d6d6eeb",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-48v-100ah-rack-b97c91/": {
-"hash": "f6f8ad7121d523d5169bf914a30254c3faac7e1d",
+"hash": "63cad1dd99c49a0bbdae16094cfb67b9c080fad3",
 "lastmod": "2026-12-19"
 },
 "/product/sungoldpower-48v-100ah-rack-e94d83/": {
-"hash": "af3962344a4bd6c849773baa0276c8e8ad74297f",
+"hash": "89ec8ff22c33f4c7eef0f40976831498cebbaccb",
 "lastmod": "2026-12-19"
 },
 "/product/vatrer-48v-100ah-bluetooth-rack/": {
@@ -1419,7 +1427,7 @@
 "lastmod": "2026-12-19"
 },
 "/rack-battery-winter-heating-guide/": {
-"hash": "d41f7780025132d23d0e45d6ce502963ea233905",
+"hash": "1997dede216aaa7ffbc65122d75fce392e35e0f6",
 "lastmod": "2026-12-19"
 },
 "/server-rack-battery-for-off-grid-solar/": {
