@@ -956,7 +956,7 @@ LLMS_CONFIG = {
         "groups": [
             ("Core and capacity pages", {"/", "/48v-100ah-lifepo4-battery/", "/48v-200ah-lifepo4-battery/", "/48v-314ah-lifepo4-battery/", "/5kwh-battery/", "/10kwh-battery/", "/price-per-watt-hour/"}),
             ("Use-case pages", {"/golf-cart-batteries/", "/solar-storage-batteries/", "/server-rack-batteries/", "/home-battery-backup/", "/home-battery-system/", "/whole-home-battery-backup/", "/off-grid-48v-battery-bank/"}),
-            ("Guides and comparisons", {"/how-to-choose/", "/how-to-charge-48v-lifepo4-battery/", "/48v-lifepo4-series-parallel-guide/", "/golf-cart-lithium-conversion-mistakes/", "/48v-vs-12v-for-solar/", "/eco-worthy-vs-litime-48v/", "/48v-lifepo4-voltage-chart/", "/what-size-inverter-for-48v-battery-bank/", "/repairable-48v-lifepo4-battery/"}),
+            ("Guides and comparisons", {"/how-to-choose/", "/how-to-charge-48v-lifepo4-battery/", "/48v-lifepo4-series-parallel-guide/", "/golf-cart-lithium-conversion-mistakes/", "/golf-cart-lithium-winter-storage/", "/48v-vs-12v-for-solar/", "/eco-worthy-vs-litime-48v/", "/48v-lifepo4-voltage-chart/", "/what-size-inverter-for-48v-battery-bank/", "/repairable-48v-lifepo4-battery/"}),
             ("Brand hubs", None),  # /brand/*
             ("Price and feature facets", {"/under-1000/", "/1000-to-2000/", "/over-2000/", "/compact-batteries/", "/heated-batteries/", "/bluetooth-batteries/"}),
             ("Products", None),  # /product/*
@@ -1625,7 +1625,7 @@ SITES = [
               "Drop-in 48V lithium conversions for golf carts, ranked by $/Wh.",
               "golf",
               ["A 48V golf cart lithium conversion replaces six or eight lead-acid batteries with one pack that weighs a third as much and charges in a few hours. The models below are the 48V LiFePO4 packs marketed for golf carts, ranked by price per watt-hour.",
-               "Check your cart's controller and charger before ordering: most conversions need a LiFePO4-profile 58.4V charger, and the pack's continuous discharge rating must cover your controller's draw on hills. Most failed conversions repeat the same handful of avoidable errors - the <a href=\"/golf-cart-lithium-conversion-mistakes/\">golf cart lithium conversion mistakes</a> guide covers them before you order. Not sure how many amp-hours replace your old set? The <a href=\"/golf-cart-lithium-battery-calculator/\">golf cart lithium battery calculator</a> turns your lead-acid batteries, controller amps and daily miles into the Ah, range and discharge rating to look for."]),
+               "Check your cart's controller and charger before ordering: most conversions need a LiFePO4-profile 58.4V charger, and the pack's continuous discharge rating must cover your controller's draw on hills. Most failed conversions repeat the same handful of avoidable errors - the <a href=\"/golf-cart-lithium-conversion-mistakes/\">golf cart lithium conversion mistakes</a> guide covers them before you order. Not sure how many amp-hours replace your old set? The <a href=\"/golf-cart-lithium-battery-calculator/\">golf cart lithium battery calculator</a> turns your lead-acid batteries, controller amps and daily miles into the Ah, range and discharge rating to look for. Parking the cart for the season? The <a href=\"/golf-cart-lithium-winter-storage/\">lithium golf cart winter storage</a> guide sets out what each maker says about charge level, leaving the charger on and disconnecting."]),
             C("solar-storage-batteries", "Solar storage", "48V LiFePO4 Batteries for Solar Storage",
               "48V batteries sold for solar and off-grid home storage, compared on $/Wh.",
               "solar_kw",
@@ -1819,7 +1819,8 @@ CROSS_SITE_GROUPS = [
     {"48vlifepo4battery.com": "price-per-watt-hour", "24vlifepo4battery.com": "price-per-watt-hour",
      "serverrackbatteries.com": "server-rack-battery-price-per-kwh"},
     {"48vlifepo4battery.com": "48v-battery-bank-calculator", "serverrackbatteries.com": "how-many-server-rack-batteries"},
-    {"12vlifepo4battery.com": "lifepo4-cold-weather-charging", "serverrackbatteries.com": "rack-battery-winter-heating-guide"},
+    {"12vlifepo4battery.com": "lifepo4-cold-weather-charging", "serverrackbatteries.com": "rack-battery-winter-heating-guide",
+     "48vlifepo4battery.com": "golf-cart-lithium-winter-storage"},
 ]
 _SITE_LABEL = {"12vlifepo4battery.com": "12V", "24vlifepo4battery.com": "24V",
                "48vlifepo4battery.com": "48V", "serverrackbatteries.com": "Server rack"}
@@ -2139,7 +2140,7 @@ def hub_prose(site, hub):
                 f"listing names self-heating (\"heated\", \"self-heating\" or \"LiHeat\" in the title). "
                 f"Low-temperature charge protection - a cutoff that blocks charging below freezing, "
                 f"not a heater - does not count here. We have not tested any heating function; the "
-                f"maker's own page (linked from each row) describes how each model implements it." + (f" The cold-season job these models are bought for is worked load by load in the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide</a>." if site["domain"] == "12vlifepo4battery.com" else "") + "</p>")
+                f"maker's own page (linked from each row) describes how each model implements it." + (f" The cold-season job these models are bought for is worked load by load in the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide</a>." if site["domain"] == "12vlifepo4battery.com" else "") + (f" For a golf cart that sits in a cold shed, the <a href=\"/golf-cart-lithium-winter-storage/\">winter storage guide</a> covers when a heater is worth it and how to store a pack without one." if site["domain"] == "48vlifepo4battery.com" else "") + "</p>")
     if hub["kind"] == "bluetooth":
         return (f"<p>This hub is built from listing titles: it collects the {n} models whose maker "
                 f"listing names Bluetooth monitoring. State-of-charge guessing is the top complaint "
