@@ -356,7 +356,7 @@ GUIDES = {
     },
     {
         "slug": "how-to-charge-48v-lifepo4-battery",
-        "updated": "2026-12-08",
+        "updated": "2026-12-20",
         "title": "48V Lithium Battery Charger Settings: How to Charge a 48V LiFePO4 at 58.4V",
         "desc": "The correct charge profile for a 51.2V LiFePO4 pack: 58.4V absorption, no equalization, when closed-loop comms matter, and the charger mistakes that shorten battery life.",
         "h1": "Charging a 48V LiFePO4 Battery: The 58.4V Rule",
@@ -381,6 +381,8 @@ GUIDES = {
             ]),
         ],
         "faqs": [
+            ("What is the full charge voltage of a 48V LiFePO4 battery?",
+             "58.4V while it is on the charger: 16 cells at 3.65V each, which is the same number as the absorption voltage setting. Once it rests off the charger, a full pack reads about 54.4V (3.40V per cell, from Renogy's published chart). The <a href=\"/48v-lifepo4-voltage-chart/\">48V voltage chart</a> lists every step down to empty."),
             ("What voltage should I charge a 48V LiFePO4 battery to?",
              "58.4V for a 51.2V (16-cell) pack - some manufacturers specify a 56.8–58.4V window, and their manual wins. Never use a charger whose profile exceeds 58.4V or runs an equalization stage."),
             ("Can I use my 48V lead-acid golf cart charger on LiFePO4?",
