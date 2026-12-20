@@ -41,3 +41,6 @@ same change that proves it.
 - Keyword/content research files: `~/workspace/battery-per-wh/research/`
 - Indexing experiment playbook: `~/workspace/parasite-loop/INDEXING-EXPERIMENT.md`
 - GSC ownership matrix: `~/workspace/gsc-api/SHARING.md`
+
+- [playbook-2027.md](playbook-2027.md): Dec 20, 2026 scorecard against Jay's 17-rule affiliate playbook, stop lines, publishing gate.
+- [audit-latest.md](audit-latest.md): automated site audit, rewritten after every refresh.

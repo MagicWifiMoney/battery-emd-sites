@@ -1,0 +1,44 @@
+name: Battery EMD weekly outbound audit
+
+# Playbook rule 16 (Dec 20, 2026): once a week, request every Awin deep
+# link behind the /go/ redirects (no redirect follow) and flag any that
+# point at Awin's closed-merchant page. The per-refresh audit covers
+# internal links, stock and price moves; this adds the outbound side.
+on:
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-refresh
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Audit with outbound link check
+        run: python3 pipeline/site_audit.py --outbound
+
+      - name: Commit the report if it changed
+        run: |
+          git config user.name "Jaycub Giebel"
+          git config user.email "magicwifimoney@gmail.com"
+          git add data/audit_report.json docs/audit-latest.md
+          if git diff --cached --quiet; then
+            echo "Audit unchanged."
+          else
+            git commit -m "Weekly site audit $(date -u +%Y-%m-%d)"
+            git push origin main
+          fi
