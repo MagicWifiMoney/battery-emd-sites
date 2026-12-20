@@ -10,7 +10,7 @@
    "https://www.jackery.com/products/solar-generator-homepower-3600-plus"
   ],
   "fetched_at": "2026-12-20T19:50:47Z",
-  "hours_since_fetch": 2.6,
+  "hours_since_fetch": 3.2,
   "moves_24h": [
    {
     "new": 499.0,
@@ -1058,7 +1058,7 @@
    }
   ]
  },
- "internal_links_checked": 20792,
+ "internal_links_checked": 20793,
  "outbound_routing": {
   "12vlifepo4battery.com": {
    "amazon": 101,

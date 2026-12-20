@@ -17,10 +17,10 @@ Status key: Pass, Partial, Missing. "Now" is after the Dec 20 build.
 | 6 | Information gain | Partial | Partial+ | Product pages already had our own price trend. New: "Our price record" on 55 money pages (home, clusters, hubs) from 181 snapshots since Nov 21: median $/Wh then vs now and the lowest $/Wh we ever recorded. Still missing: measurements, teardown photos, experiments (needs physical batteries). |
 | 7 | Study the consensus | Missing | Partial | Research in consensus.md. Main finding: Google results for these terms are AI listicle farms and seller pages; the brands they and boating press name (Dakota, RELiON, Battle Born, Epoch, EG4, SOK, Ruixu) are mostly absent from our tables. |
 | 8 | Social + parasite | Partial | Partial | A battery-only parasite test has run since Dec 5 outside this repo (review was due Dec 19). No owned social profiles. Plan and ready drafts in social-and-parasite-plan.md. |
-| 9 | Publish at indexation speed | Missing | Partial | No index coverage is visible from here (Search Console lives with a service account outside the repo). Added a publishing gate to the repo docs: no new pages until coverage is checked. |
+| 9 | Publish at indexation speed | Missing | Partial | Search Console (checked Dec 20 in Jay's Chrome): 47 of about 350 pages indexed; 12V 2%, 24V 9%, 48V 21%, rack 47%. Publishing gate added: no new pages on any site until coverage passes about 70%. |
 | 10 | Buyer-journey links | Partial | Pass | "Your next step" box on 192 pages (guides to the matching money table plus the calculator); product pages point to their class table. |
 | 11 | Impatient buyers | Missing | Pass | "Quick verdict" (Buy A if / Buy B if / Avoid both if / Third option) on 173 pages; "Buy it or skip it" on 161 product pages. Built from the table's numbers and features named in maker listings. Top picks and the "Best value" tag now only name in-stock products. |
-| 12 | GSC leads expansion | Partial | Partial | Recent pages came from keyword volume tools, not our own impressions. Needs GSC access or an export. |
+| 12 | GSC leads expansion | Partial | Partial | Read GSC Dec 20: 1,333 impressions in 3 months, 1,160 of them on 48V. Refreshed the 48V charging guide for the voltage searches it already gets. |
 | 13 | Refresh before publishing | Partial | Pass (this pass) | Zero new pages. Removed sale banners and emoji from product titles (138 pages had "Flash Sale"), fixed a broken internal link, stock-aware picks, verdict and record blocks on existing pages. |
 | 14 | Diversify traffic | Partial | Partial | Google and Bing (IndexNow) set up, AI crawlers allowed, llms.txt on all four. Nothing on YouTube, Reddit, Pinterest yet. |
 | 15 | Revenue per 1,000 visitors | Missing | Partial | Vercel Web Analytics switched on for all four projects (free, cookieless) and the script ships on every page, including /go/ redirects, so visitors and outbound clicks are now counted. Commissions live in Awin, Impact and Amazon dashboards. Template in rpm-plan.md. |
@@ -34,8 +34,8 @@ Status key: Pass, Partial, Missing. "Now" is after the Dec 20 build.
 - 12vlifepo4battery.com (187 URLs): freeze. No new pages until Search Console shows most of the sitemap indexed. If coverage is low, merge or noindex the weakest runtime pages (needs Jay's yes).
 
 ## Decisions for Jay
-1. Search Console coverage: share the page indexing report for the four properties, or connect Search Console here, so rule 9 and 12 can be run properly.
-2. The 12V freeze, and whether to merge the 25 runtime pages if coverage is low.
+1. Search Console is read (see the section below). Coverage is low on all four.
+2. The 12V freeze is now backed by data (4 of 172 pages indexed). Whether to merge the 25 runtime pages into fewer, stronger pages is your call.
 3. Affiliate programs for the brands buyers keep naming (Epoch, RELiON, SOK; Dakota is pending in Awin).
 4. Social accounts (Reddit, YouTube, Pinterest) are yours to open; drafts are ready.
 5. Monthly commission totals from Awin, Impact and Amazon for the revenue per 1,000 visitors sheet.
@@ -51,3 +51,19 @@ Pruning, noindexing or redirecting pages waits for Jay (and redirects stay banne
 - `pipeline/site_audit.py` after every refresh build: report in `data/audit_report.json` and `docs/audit-latest.md`.
 - `.github/workflows/audit-weekly.yml` (Mondays): same audit plus an Awin deep-link check.
 - Vercel Web Analytics is on for all four projects (Dec 20); /go/ page views count outbound clicks. See the revenue per 1,000 visitors plan in the channel's project files.
+
+## Search Console check (Dec 20, 2026, read in Jay's Chrome)
+Page indexing (Google's report, last updated about Dec 18) and search performance for the last 3 months:
+
+| Site | Indexed | Not indexed | Share indexed | Clicks | Impressions | Avg position |
+|---|---|---|---|---|---|---|
+| 48vlifepo4battery.com | 16 | 59 (38 crawled, 20 discovered, 1 noindex) | 21% | 12 | 1,160 | 15.8 |
+| serverrackbatteries.com | 22 | 25 (15 crawled, 9 discovered, 1 noindex) | 47% | 0 | 130 | 41 |
+| 24vlifepo4battery.com | 5 | 50 (25 crawled, 25 discovered) | 9% | 0 | 27 | 32.5 |
+| 12vlifepo4battery.com | 4 | 168 (31 crawled, 137 discovered) | 2% | 0 | 16 | 40.4 |
+
+What it means:
+- Google has indexed 47 of roughly 350 pages. "Discovered, not indexed" means Google knows the page and chose not to crawl it yet; it is the classic sign of publishing faster than a new domain earns crawl budget. 12V is the extreme case: 137 pages waiting.
+- All 12 clicks so far came from the 48V homepage (905 impressions). Its next pages by impressions are the charging guide (137, for "absorption voltage" and "full charge voltage" searches), the server rack hub (54) and the golf cart hub (24).
+- Publishing gate result: every site is under 70% indexed, so no site gets new pages. Work goes into links, refreshes of the pages above, and waiting for Google.
+- Refresh shipped from this: a "full charge voltage" answer on the 48V charging guide, which already ranks for "absorption voltage lifepo4 48v".
