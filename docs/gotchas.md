@@ -89,3 +89,17 @@ Every entry cost real time once. Dated, with the evidence.
   external links to `/go/` are unaffected.
 - **`/guides/` is the site index** (every sitemap URL in plain links),
   linked from the header nav and footer of every page.
+
+## Playbook (2026-12-20)
+- **Publishing gate:** no new pages while Search Console coverage is
+  unchecked or under ~70% of the sitemap; stop lines per site are in
+  `playbook-2027.md`. 12V went 136 to 187 URLs in 12 days with only 12
+  tracked rankings (positions 46-78) - more pages was not the fix.
+- **Analytics:** Vercel Web Analytics enabled on all four projects
+  2026-12-20; `page()` and `go_page()` load `/_vercel/insights/script.js`.
+  /go/ pages redirect after the script loads (max 0.6s, meta refresh at 1s
+  as a fallback) so outbound clicks count as /go/ page views. Don't strip
+  the script to "speed up" the redirect.
+- **Verdict blocks name in-stock products only,** and multi-pack listings
+  ("4 X 12V") are never called "one case". Feature claims come only from
+  words in the maker's own title (`_row_feats`).

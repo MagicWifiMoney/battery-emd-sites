@@ -40,6 +40,10 @@ jobs:
       - name: Rebuild sites
         run: python3 pipeline/build_sites.py
 
+      - name: Site audit (broken links, stock, price moves; never blocks)
+        continue-on-error: true
+        run: python3 pipeline/site_audit.py
+
       - name: Commit and push if anything changed
         run: |
           git config user.name "Jaycub Giebel"

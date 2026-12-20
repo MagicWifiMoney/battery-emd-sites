@@ -1407,7 +1407,7 @@ GUIDES = {
             ]),
             ("Which one, by situation", [
                 "<ul><li><b>Tightest budget, standard install:</b> Eco-Worthy's metal case - the pool's lowest $/Wh at this capacity, with Bluetooth and low-temp protection already included.</li><li><b>A battery box shaped long and low, or a brand-matched existing bank:</b> LiTime's base model - check the 20.95 in length first.</li><li><b>Trolling motor in a standard tray:</b> LiTime's Group 31 rows are the drop-in fit; confirm the tray dimensions against the maker page.</li><li><b>Inverter system wanting closed-loop comms:</b> LiTime's ComFlex row is the only one of the seven priced here with Victron communications.</li><li><b>Expanding later:</b> makers advise one brand and model per bank - pick the brand whose 100Ah line you would happily buy twice, and check its stated parallel limit on the product page.</li></ul>",
-                "<p>Shortlisting beyond this pair? The <a href=\"/24v-100ah-lifepo4-battery/\">24V 100Ah class page</a> prices these seven rows against every other brand in the class, and the brand hubs carry each maker's full 24V line: <a href=\"/brand/litime/\">LiTime</a> and <a href=\"/brand/eco-worthy/\">Eco-Worthy</a>.</p>",
+                "<p>Shortlisting beyond this pair? The <a href=\"/24v-100ah-lifepo4-battery/\">24V 100Ah class page</a> prices these seven rows against every other brand in the class, and the <a href=\"/brand/litime/\">LiTime brand hub</a> carries its full 24V line, and the <a href=\"/eco-worthy-alternatives/\">Eco-Worthy alternatives page</a> prices Eco-Worthy against everyone else.</p>",
             ]),
         ],
         "faqs": [
