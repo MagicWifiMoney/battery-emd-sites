@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-21T06:36:19Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-21T07:50:33Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -13,7 +13,7 @@ Snapshot: 2026-12-21T06:36:19Z. Written by `pipeline/site_audit.py` after each r
 ## Catalog
 
 - Products in feed: 412
-- Listed as unavailable at the maker: 180
+- Listed as unavailable at the maker: 179
 - Dropped out of the feed in the last 7 days: 5
 
 ## Biggest price moves, last 7 days (5% or more)
@@ -27,7 +27,7 @@ Snapshot: 2026-12-21T06:36:19Z. Written by `pipeline/site_audit.py` after each r
 - -10.0%: LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing  ($220 to $198)
 - +5.3%: BLUETTI B4810 LiFePO₄ Battery | 51.2 V, 100 Ah ($1,899 to $1,999)
 - +5.3%: 10kWh RV Kit — RV5+2*B4810+Epanel+Epad ($5,699 to $5,999)
-- +6.0%: EcoFlow DELTA 3 Classic Portable Power Station (1024Wh) — DELTA 3 Classic (1024W ($499 to $529)
+- +6.3%: BLUETTI Elite 200 mini Portable Power Station | 2,009.6Wh 1,500W ($799 to $849)
 
 ## Biggest price moves, last 24 hours (5% or more)
 

@@ -8,7 +8,7 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.eco-worthy.com/products/lifepo4-24v-100ah-lithium-iron-phosphate-battery"
   ],
-  "fetched_at": "2026-12-21T06:36:19Z",
+  "fetched_at": "2026-12-21T07:50:33Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -127,13 +127,6 @@
     "url": "https://www.bluettipower.com/products/rv5-2-b4810-epanel-epad"
    },
    {
-    "new": 529.0,
-    "old": 499.0,
-    "pct": 6.0,
-    "title": "EcoFlow DELTA 3 Classic Portable Power Station (1024Wh) \u2014 DELTA 3 Classic (1024Wh)",
-    "url": "https://ecoflow.com/products/delta-3-classic-portable-power-station"
-   },
-   {
     "new": 849.0,
     "old": 799.0,
     "pct": 6.3,
@@ -167,9 +160,16 @@
     "pct": 24.0,
     "title": "LiTime LiHeat\u00ae 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Truck and Off-Grid \u2014 1 Pack + 80A Charger",
     "url": "https://www.litime.com/products/12v-460ah-smart-self-heating-lithium-battery"
+   },
+   {
+    "new": 919.0,
+    "old": 719.0,
+    "pct": 27.8,
+    "title": "EcoFlow DELTA 3 Plus Portable Power Station \u2014 (Members-only) DELTA 3 Plus + 800W Alternator Charger",
+    "url": "https://ecoflow.com/products/delta-3-plus-portable-power-station"
    }
   ],
-  "moves_7d_since": "2026-12-14T01:54:19Z",
+  "moves_7d_since": "2026-12-14T06:47:25Z",
   "products": 412,
   "unavailable": [
    {
@@ -776,11 +776,6 @@
     "brand": "EcoFlow",
     "title": "EcoFlow DELTA 2 Max Portable Power Station",
     "url": "https://ecoflow.com/products/delta-2-max-portable-power-station"
-   },
-   {
-    "brand": "EcoFlow",
-    "title": "EcoFlow DELTA 2 Max Smart Extra Battery",
-    "url": "https://ecoflow.com/products/delta-2-max-smart-extra-battery"
    },
    {
     "brand": "EcoFlow",
