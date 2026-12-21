@@ -8,8 +8,8 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-21T13:51:14Z",
-  "hours_since_fetch": 0.6,
+  "fetched_at": "2026-12-21T18:22:14Z",
+  "hours_since_fetch": 0.0,
   "moves_24h": [
    {
     "new": 389.0,
@@ -61,7 +61,7 @@
     "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-green"
    }
   ],
-  "moves_24h_since": "2026-12-20T13:50:37Z",
+  "moves_24h_since": "2026-12-20T18:22:05Z",
   "moves_7d": [
    {
     "new": 499.0,
@@ -169,7 +169,7 @@
     "url": "https://www.bluettipower.com/products/bluetti-b300k-expansion-battery"
    }
   ],
-  "moves_7d_since": "2026-12-14T12:32:45Z",
+  "moves_7d_since": "2026-12-14T13:51:20Z",
   "products": 412,
   "unavailable": [
    {
