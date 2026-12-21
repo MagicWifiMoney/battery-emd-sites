@@ -45,3 +45,7 @@ Snapshot: 2026-12-21T13:51:14Z. Written by `pipeline/site_audit.py` after each r
 - 12vlifepo4battery.com: Awin 61, Impact 0, Amazon 101, plain maker 0
 - 24vlifepo4battery.com: Awin 18, Impact 0, Amazon 22, plain maker 0
 - serverrackbatteries.com: Awin 5, Impact 0, Amazon 14, plain maker 0
+
+## Awin link check (weekly)
+
+100 checked, 100 fine, 0 flagged.

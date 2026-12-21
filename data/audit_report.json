@@ -9,7 +9,7 @@
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
   "fetched_at": "2026-12-21T13:51:14Z",
-  "hours_since_fetch": 0.0,
+  "hours_since_fetch": 0.6,
   "moves_24h": [
    {
     "new": 389.0,
@@ -1060,6 +1060,11 @@
   ]
  },
  "internal_links_checked": 20794,
+ "outbound_check": {
+  "awin_links_checked": 100,
+  "flagged": [],
+  "ok": 100
+ },
  "outbound_routing": {
   "12vlifepo4battery.com": {
    "amazon": 101,
