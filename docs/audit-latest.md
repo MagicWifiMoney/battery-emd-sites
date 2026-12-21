@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-21T01:54:14Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-21T06:36:19Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -12,9 +12,9 @@ Snapshot: 2026-12-21T01:54:14Z. Written by `pipeline/site_audit.py` after each r
 
 ## Catalog
 
-- Products in feed: 413
+- Products in feed: 412
 - Listed as unavailable at the maker: 180
-- Dropped out of the feed in the last 7 days: 6
+- Dropped out of the feed in the last 7 days: 5
 
 ## Biggest price moves, last 7 days (5% or more)
 
@@ -31,13 +31,13 @@ Snapshot: 2026-12-21T01:54:14Z. Written by `pipeline/site_audit.py` after each r
 
 ## Biggest price moves, last 24 hours (5% or more)
 
+- -62.2%: EcoFlow DELTA 3 Series Smart Extra Battery ($1,029 to $389)
 - -37.5%: BLUETTI B1232 LiFePO₄ Battery | 12.8 V, 314 Ah ($799 to $499)
 - -12.5%: BLUETTI Pioneer Na(Sodium) Portable Power Station | 1,500W 900Wh ($799 to $699)
 - -10.8%: BLUETTI B1210 LiFePO₄ Battery | 12.8 V, 100 Ah ($279 to $249)
 - -5.6%: BLUETTI Elite 200 mini Portable Power Station | 2,009.6Wh 1,500W ($899 to $849)
 - +5.3%: BLUETTI B4810 LiFePO₄ Battery | 51.2 V, 100 Ah ($1,899 to $1,999)
 - +5.3%: 10kWh RV Kit — RV5+2*B4810+Epanel+Epad ($5,699 to $5,999)
-- +18.0%: EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) — DELTA 3 Ultra (3072Wh) + ($1,499 to $1,769)
 
 ## Outbound routing (/go/ redirects)
 

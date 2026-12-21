@@ -6,12 +6,18 @@
    "https://www.bluettipower.com/products/b500k-expansion-battery",
    "https://www.bluettipower.com/products/elite-10-sp100l-pv",
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
-   "https://www.eco-worthy.com/products/lifepo4-24v-100ah-lithium-iron-phosphate-battery",
-   "https://www.jackery.com/products/solar-generator-homepower-3600-plus"
+   "https://www.eco-worthy.com/products/lifepo4-24v-100ah-lithium-iron-phosphate-battery"
   ],
-  "fetched_at": "2026-12-21T01:54:14Z",
+  "fetched_at": "2026-12-21T06:36:19Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
+   {
+    "new": 389.0,
+    "old": 1029.0,
+    "pct": -62.2,
+    "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
+    "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
+   },
    {
     "new": 499.0,
     "old": 799.0,
@@ -53,16 +59,9 @@
     "pct": 5.3,
     "title": "10kWh RV Kit \u2014 RV5+2*B4810+Epanel+Epad",
     "url": "https://www.bluettipower.com/products/rv5-2-b4810-epanel-epad"
-   },
-   {
-    "new": 1769.0,
-    "old": 1499.0,
-    "pct": 18.0,
-    "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra (3072Wh) + 2 \u00d7 100W Rigid Solar Panel",
-    "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh"
    }
   ],
-  "moves_24h_since": "2026-12-20T01:50:26Z",
+  "moves_24h_since": "2026-12-20T06:26:39Z",
   "moves_7d": [
    {
     "new": 499.0,
@@ -163,15 +162,15 @@
     "url": "https://www.bluettipower.com/products/elite-10-mini-portable-power-station"
    },
    {
-    "new": 1769.0,
-    "old": 1499.0,
-    "pct": 18.0,
-    "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra (3072Wh) + 2 \u00d7 100W Rigid Solar Panel",
-    "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh"
+    "new": 1425.48,
+    "old": 1149.99,
+    "pct": 24.0,
+    "title": "LiTime LiHeat\u00ae 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Truck and Off-Grid \u2014 1 Pack + 80A Charger",
+    "url": "https://www.litime.com/products/12v-460ah-smart-self-heating-lithium-battery"
    }
   ],
-  "moves_7d_since": "2026-12-14T00:50:46Z",
-  "products": 413,
+  "moves_7d_since": "2026-12-14T01:54:19Z",
+  "products": 412,
   "unavailable": [
    {
     "brand": "BLUETTI",

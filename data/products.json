@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-21T01:54:14Z",
+  "fetched_at": "2026-12-21T06:36:19Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3024,6 +3024,23 @@
       "wh_method": "variant-ah-x-title-v"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
+      "type": "expansion",
+      "wh": 1024,
+      "voltage": null,
+      "ah": null,
+      "price": 389.0,
+      "compare_at": 499.0,
+      "available": true,
+      "price_per_wh": 0.38,
+      "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery",
+      "variant_id": 41631849971785,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "body-mode-wh"
+    },
+    {
       "brand": "LiTime",
       "title": "LiTime 12V 45Ah U1 Lithium Battery for Trolling Motor, Wheelchair & Mobility Scooter \u2014 1 Pack 12V 45Ah",
       "type": "bare-battery",
@@ -3908,6 +3925,23 @@
       "wh_method": "explicit-wh"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh)",
+      "type": "station",
+      "wh": 3072,
+      "voltage": null,
+      "ah": null,
+      "price": 1499.0,
+      "compare_at": 1599.0,
+      "available": true,
+      "price_per_wh": 0.488,
+      "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh",
+      "variant_id": 55609357140041,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "explicit-wh"
+    },
+    {
       "brand": "Jackery",
       "title": "Jackery Solar Generator  HomePower 3000 \u2014 Jackery HomePower 3000",
       "type": "station",
@@ -4688,23 +4722,6 @@
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "body-mode-wh"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra (3072Wh) + 2 \u00d7 100W Rigid Solar Panel",
-      "type": "station",
-      "wh": 3072,
-      "voltage": null,
-      "ah": null,
-      "price": 1769.0,
-      "compare_at": 2199.0,
-      "available": true,
-      "price_per_wh": 0.576,
-      "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh",
-      "variant_id": 67921016356937,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "explicit-wh-variant-bundle-sum"
     },
     {
       "brand": "EcoFlow",
@@ -6101,23 +6118,6 @@
       "wh_method": "explicit-wh-variant-bundle-sum"
     },
     {
-      "brand": "Jackery",
-      "title": "Jackery Solar Generator HomePower 3600 Plus \u2014 HomePower 3600 Plus + SolarSaga 500 X",
-      "type": "station",
-      "wh": 3584,
-      "voltage": null,
-      "ah": null,
-      "price": 2729.0,
-      "compare_at": 2729.0,
-      "available": true,
-      "price_per_wh": 0.761,
-      "url": "https://www.jackery.com/products/jackery-solar-generator-homepower-3600-plus",
-      "variant_id": 41939887751255,
-      "source_store": "https://www.jackery.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
-    },
-    {
       "brand": "BLUETTI",
       "title": "BLUETTI Pioneer Na(Sodium) Portable Power Station | 1,500W 900Wh",
       "type": "station",
@@ -7236,23 +7236,6 @@
       "url": "https://www.jackery.com/products/jackery-solar-generator-300d",
       "variant_id": 43936514703447,
       "source_store": "https://www.jackery.com",
-      "image": null,
-      "wh_method": "body-mode-wh"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Series Smart Extra Battery \u2014 DELTA 3+DELTA 3 Series Smart Extra Battery",
-      "type": "expansion",
-      "wh": 1024,
-      "voltage": null,
-      "ah": null,
-      "price": 1029.0,
-      "compare_at": null,
-      "available": true,
-      "price_per_wh": 1.005,
-      "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery",
-      "variant_id": 41631881297993,
-      "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "body-mode-wh"
     },
