@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-20T19:50:47Z",
+  "fetched_at": "2026-12-21T00:43:10Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3908,23 +3908,6 @@
       "wh_method": "explicit-wh"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh)",
-      "type": "station",
-      "wh": 3072,
-      "voltage": null,
-      "ah": null,
-      "price": 1499.0,
-      "compare_at": 1599.0,
-      "available": true,
-      "price_per_wh": 0.488,
-      "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh",
-      "variant_id": 55609357140041,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
       "brand": "Jackery",
       "title": "Jackery Solar Generator  HomePower 3000 \u2014 Jackery HomePower 3000",
       "type": "station",
@@ -4705,6 +4688,23 @@
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "body-mode-wh"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra (3072Wh) + 2 \u00d7 100W Rigid Solar Panel",
+      "type": "station",
+      "wh": 3072,
+      "voltage": null,
+      "ah": null,
+      "price": 1769.0,
+      "compare_at": 2199.0,
+      "available": true,
+      "price_per_wh": 0.576,
+      "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh",
+      "variant_id": 67921016356937,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "explicit-wh-variant-bundle-sum"
     },
     {
       "brand": "EcoFlow",
@@ -6908,7 +6908,7 @@
       "ah": null,
       "price": 469.0,
       "compare_at": null,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.916,
       "url": "https://ecoflow.com/products/river-2-max-500-portable-power-station",
       "variant_id": 40956039004233,
@@ -7180,7 +7180,7 @@
       "ah": null,
       "price": 289.0,
       "compare_at": 289.0,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.99,
       "url": "https://www.jackery.com/products/explorer-300-portable-power-station",
       "variant_id": 44638374494295,

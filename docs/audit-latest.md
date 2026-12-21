@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-20T19:50:47Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-21T00:43:10Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -13,7 +13,7 @@ Snapshot: 2026-12-20T19:50:47Z. Written by `pipeline/site_audit.py` after each r
 ## Catalog
 
 - Products in feed: 413
-- Listed as unavailable at the maker: 178
+- Listed as unavailable at the maker: 180
 - Dropped out of the feed in the last 7 days: 6
 
 ## Biggest price moves, last 7 days (5% or more)
@@ -37,6 +37,7 @@ Snapshot: 2026-12-20T19:50:47Z. Written by `pipeline/site_audit.py` after each r
 - -5.6%: BLUETTI Elite 200 mini Portable Power Station | 2,009.6Wh 1,500W ($899 to $849)
 - +5.3%: BLUETTI B4810 LiFePO₄ Battery | 51.2 V, 100 Ah ($1,899 to $1,999)
 - +5.3%: 10kWh RV Kit — RV5+2*B4810+Epanel+Epad ($5,699 to $5,999)
+- +18.0%: EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) — DELTA 3 Ultra (3072Wh) + ($1,499 to $1,769)
 
 ## Outbound routing (/go/ redirects)
 
