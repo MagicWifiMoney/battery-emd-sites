@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-21T07:50:33Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-21T12:25:51Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -8,17 +8,18 @@ Snapshot: 2026-12-21T07:50:33Z. Written by `pipeline/site_audit.py` after each r
 
 ## Internal links
 
-20793 links checked, 0 broken targets.
+20794 links checked, 0 broken targets.
 
 ## Catalog
 
 - Products in feed: 412
-- Listed as unavailable at the maker: 179
-- Dropped out of the feed in the last 7 days: 5
+- Listed as unavailable at the maker: 177
+- Dropped out of the feed in the last 7 days: 6
 
 ## Biggest price moves, last 7 days (5% or more)
 
 - -37.5%: BLUETTI B1232 LiFePO₄ Battery | 12.8 V, 314 Ah ($799 to $499)
+- -36.5%: HomePower 2000 Plus v2 ($1,889 to $1,199)
 - -24.0%: EcoFlow DELTA 3800 Gen4 Solar Generator ($2,499 to $1,899)
 - -12.5%: BLUETTI Pioneer Na(Sodium) Portable Power Station | 1,500W 900Wh ($799 to $699)
 - -10.8%: BLUETTI B1210 LiFePO₄ Battery | 12.8 V, 100 Ah ($279 to $249)
@@ -27,17 +28,16 @@ Snapshot: 2026-12-21T07:50:33Z. Written by `pipeline/site_audit.py` after each r
 - -10.0%: LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing  ($220 to $198)
 - +5.3%: BLUETTI B4810 LiFePO₄ Battery | 51.2 V, 100 Ah ($1,899 to $1,999)
 - +5.3%: 10kWh RV Kit — RV5+2*B4810+Epanel+Epad ($5,699 to $5,999)
-- +6.3%: BLUETTI Elite 200 mini Portable Power Station | 2,009.6Wh 1,500W ($799 to $849)
 
 ## Biggest price moves, last 24 hours (5% or more)
 
 - -62.2%: EcoFlow DELTA 3 Series Smart Extra Battery ($1,029 to $389)
-- -37.5%: BLUETTI B1232 LiFePO₄ Battery | 12.8 V, 314 Ah ($799 to $499)
-- -12.5%: BLUETTI Pioneer Na(Sodium) Portable Power Station | 1,500W 900Wh ($799 to $699)
-- -10.8%: BLUETTI B1210 LiFePO₄ Battery | 12.8 V, 100 Ah ($279 to $249)
-- -5.6%: BLUETTI Elite 200 mini Portable Power Station | 2,009.6Wh 1,500W ($899 to $849)
-- +5.3%: BLUETTI B4810 LiFePO₄ Battery | 51.2 V, 100 Ah ($1,899 to $1,999)
-- +5.3%: 10kWh RV Kit — RV5+2*B4810+Epanel+Epad ($5,699 to $5,999)
+- -36.5%: HomePower 2000 Plus v2 ($1,889 to $1,199)
+- +6.7%: BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W ($1,499 to $1,599)
+- +8.8%: Elite 10 +60W（Green） ($239 to $260)
+- +8.8%: Elite 10 +60W — Gray ($239 to $260)
+- +10.0%: BLUETTI AC180 Solar Portable Power Station | 1,800W 1,152Wh — AC180 | 1800W, 115 ($499 to $549)
+- +15.4%: BLUETTI Elite 10 Mini Power Station | 200W 128Wh (Green) ($130 to $150)
 
 ## Outbound routing (/go/ redirects)
 

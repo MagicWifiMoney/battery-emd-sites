@@ -6,9 +6,10 @@
    "https://www.bluettipower.com/products/b500k-expansion-battery",
    "https://www.bluettipower.com/products/elite-10-sp100l-pv",
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
-   "https://www.eco-worthy.com/products/lifepo4-24v-100ah-lithium-iron-phosphate-battery"
+   "https://www.eco-worthy.com/products/lifepo4-24v-100ah-lithium-iron-phosphate-battery",
+   "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-21T07:50:33Z",
+  "fetched_at": "2026-12-21T12:25:51Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -19,49 +20,49 @@
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
    },
    {
-    "new": 499.0,
-    "old": 799.0,
-    "pct": -37.5,
-    "title": "BLUETTI B1232 LiFePO\u2084 Battery | 12.8 V, 314 Ah",
-    "url": "https://www.bluettipower.com/products/bluetti-b1232-lifepo-battery-12-8-v-314-ah"
+    "new": 1199.0,
+    "old": 1889.0,
+    "pct": -36.5,
+    "title": "HomePower 2000 Plus v2",
+    "url": "https://www.jackery.com/products/homepower-2000-plus-v2"
    },
    {
-    "new": 699.0,
-    "old": 799.0,
-    "pct": -12.5,
-    "title": "BLUETTI Pioneer Na(Sodium) Portable Power Station | 1,500W 900Wh",
-    "url": "https://www.bluettipower.com/products/sodium-ion-battery-pioneer-na"
+    "new": 1599.0,
+    "old": 1499.0,
+    "pct": 6.7,
+    "title": "BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W",
+    "url": "https://www.bluettipower.com/products/elite-400-portable-power-station"
    },
    {
-    "new": 249.0,
-    "old": 279.0,
-    "pct": -10.8,
-    "title": "BLUETTI B1210 LiFePO\u2084 Battery | 12.8 V, 100 Ah",
-    "url": "https://www.bluettipower.com/products/lifepo4-lithium-batteries"
+    "new": 259.99,
+    "old": 239.0,
+    "pct": 8.8,
+    "title": "Elite 10 +60W\uff08Green\uff09",
+    "url": "https://www.bluettipower.com/products/elite-10-sora-60-green"
    },
    {
-    "new": 849.0,
-    "old": 899.0,
-    "pct": -5.6,
-    "title": "BLUETTI Elite 200 mini Portable Power Station | 2,009.6Wh 1,500W",
-    "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station"
+    "new": 259.99,
+    "old": 239.0,
+    "pct": 8.8,
+    "title": "Elite 10 +60W \u2014 Gray",
+    "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-grey"
    },
    {
-    "new": 1999.0,
-    "old": 1899.0,
-    "pct": 5.3,
-    "title": "BLUETTI B4810 LiFePO\u2084 Battery | 51.2 V, 100 Ah",
-    "url": "https://www.bluettipower.com/products/bluetti-b4810-lifepo-battery-51-2-v-100-ah"
+    "new": 549.0,
+    "old": 499.0,
+    "pct": 10.0,
+    "title": "BLUETTI AC180 Solar Portable Power Station | 1,800W 1,152Wh \u2014 AC180 | 1800W, 1152Wh, Portable Power Station",
+    "url": "https://www.bluettipower.com/products/ac180"
    },
    {
-    "new": 5999.0,
-    "old": 5699.0,
-    "pct": 5.3,
-    "title": "10kWh RV Kit \u2014 RV5+2*B4810+Epanel+Epad",
-    "url": "https://www.bluettipower.com/products/rv5-2-b4810-epanel-epad"
+    "new": 149.99,
+    "old": 129.99,
+    "pct": 15.4,
+    "title": "BLUETTI Elite 10 Mini Power Station | 200W 128Wh (Green)",
+    "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-green"
    }
   ],
-  "moves_24h_since": "2026-12-20T06:26:39Z",
+  "moves_24h_since": "2026-12-20T12:22:39Z",
   "moves_7d": [
    {
     "new": 499.0,
@@ -69,6 +70,13 @@
     "pct": -37.5,
     "title": "BLUETTI B1232 LiFePO\u2084 Battery | 12.8 V, 314 Ah",
     "url": "https://www.bluettipower.com/products/bluetti-b1232-lifepo-battery-12-8-v-314-ah"
+   },
+   {
+    "new": 1199.0,
+    "old": 1889.0,
+    "pct": -36.5,
+    "title": "HomePower 2000 Plus v2",
+    "url": "https://www.jackery.com/products/homepower-2000-plus-v2"
    },
    {
     "new": 1899.0,
@@ -134,42 +142,35 @@
     "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station"
    },
    {
+    "new": 1599.0,
+    "old": 1499.0,
+    "pct": 6.7,
+    "title": "BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W",
+    "url": "https://www.bluettipower.com/products/elite-400-portable-power-station"
+   },
+   {
+    "new": 259.99,
+    "old": 239.0,
+    "pct": 8.8,
+    "title": "Elite 10 +60W\uff08Green\uff09",
+    "url": "https://www.bluettipower.com/products/elite-10-sora-60-green"
+   },
+   {
+    "new": 259.99,
+    "old": 239.0,
+    "pct": 8.8,
+    "title": "Elite 10 +60W \u2014 Gray",
+    "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-grey"
+   },
+   {
     "new": 1199.0,
     "old": 1099.0,
     "pct": 9.1,
     "title": "BLUETTI B300K Expansion Battery | 2,764.8Wh",
     "url": "https://www.bluettipower.com/products/bluetti-b300k-expansion-battery"
-   },
-   {
-    "new": 389.99,
-    "old": 350.99,
-    "pct": 11.1,
-    "title": "LiTime 24V 60Ah Group 24 LiFePO4 Trolling Motor Battery with Bluetooth \u2014 1 Pack",
-    "url": "https://www.litime.com/products/24v-60ah-trolling-motor-battery-with-bluetooth"
-   },
-   {
-    "new": 149.0,
-    "old": 129.99,
-    "pct": 14.6,
-    "title": "BLUETTI Elite 10 Mini Power Station | 200W 128Wh \u2014 Gray",
-    "url": "https://www.bluettipower.com/products/elite-10-mini-portable-power-station"
-   },
-   {
-    "new": 1425.48,
-    "old": 1149.99,
-    "pct": 24.0,
-    "title": "LiTime LiHeat\u00ae 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Truck and Off-Grid \u2014 1 Pack + 80A Charger",
-    "url": "https://www.litime.com/products/12v-460ah-smart-self-heating-lithium-battery"
-   },
-   {
-    "new": 919.0,
-    "old": 719.0,
-    "pct": 27.8,
-    "title": "EcoFlow DELTA 3 Plus Portable Power Station \u2014 (Members-only) DELTA 3 Plus + 800W Alternator Charger",
-    "url": "https://ecoflow.com/products/delta-3-plus-portable-power-station"
    }
   ],
-  "moves_7d_since": "2026-12-14T06:47:25Z",
+  "moves_7d_since": "2026-12-14T07:56:08Z",
   "products": 412,
   "unavailable": [
    {
@@ -231,11 +232,6 @@
     "brand": "BLUETTI",
     "title": "2*Apex 300+4*B300K+Hub A1",
     "url": "https://www.bluettipower.com/products/2-apex-300-4-b300k-hub-a1"
-   },
-   {
-    "brand": "Renogy",
-    "title": "51.2V 100Ah/200Ah Off-Grid Home LiFePO4 Battery \u2014 20kWh",
-    "url": "https://www.renogy.com/products/off-grid-48v-100ah-200ah-home-battery"
    },
    {
     "brand": "BLUETTI",
@@ -989,11 +985,6 @@
    },
    {
     "brand": "LiTime",
-    "title": "LiTime 12V 300Ah LiFePO4 Lithium Battery for RV and Truck \u2014 1 Pack",
-    "url": "https://www.litime.com/products/litime-12v-300ah-lifepo4-lithium-battery"
-   },
-   {
-    "brand": "LiTime",
     "title": "LiTime 12V 45Ah U1 Lithium Battery for Trolling Motor, Wheelchair & Mobility Scooter \u2014 1 Pack 12V 45Ah",
     "url": "https://www.litime.com/products/litime-12v-45ah-u1-lithium-wheelchair-battery"
    },
@@ -1069,7 +1060,7 @@
    }
   ]
  },
- "internal_links_checked": 20793,
+ "internal_links_checked": 20794,
  "outbound_routing": {
   "12vlifepo4battery.com": {
    "amazon": 101,
