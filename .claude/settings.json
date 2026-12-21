@@ -1,5 +1,26 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "mcp__*ercel*__create_deployment",
+      "mcp__*ercel*__request_promote",
+      "mcp__*ercel*__request_rollback",
+      "mcp__*ercel*__assign_alias",
+      "mcp__*ercel*__start_rolling_release",
+      "mcp__*ercel*__approve_rolling_release_stage",
+      "mcp__*ercel*__complete_rolling_release",
+      "mcp__*ercel*__buy_domain",
+      "mcp__*ercel*__create_or_transfer_domain",
+      "mcp__*ercel*__accept_project_transfer_request",
+      "mcp__*ercel*__delete_*",
+      "mcp__*ercel*__pause_project",
+      "mcp__*ercel*__get_project_deletion_link",
+      "mcp__*ercel*__create_ai_gateway_api_key",
+      "mcp__*ercel*__upsert_ai_gateway_budget*",
+      "mcp__*ercel*__revoke_kms_signing_key",
+      "mcp__*ercel*__replace_domain_dns_records"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {

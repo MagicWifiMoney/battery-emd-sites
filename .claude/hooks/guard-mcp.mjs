@@ -19,6 +19,10 @@
 // If this script is missing, crashes, times out or can't read its input, the
 // tool call is blocked instead of let through. That is why bad input exits 1.
 //
+// The Vercel deploy and hold names below are also deny rules in
+// .claude/settings.json (Dec 21, 2026), so Claude Code itself refuses them
+// and auto mode sees them. Change both lists together.
+//
 // The settings matcher already skips read-only tool names, so reads never
 // start this script. The same check runs here as a second line in case the
 // matcher is widened later.
