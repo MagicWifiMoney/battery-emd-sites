@@ -67,3 +67,6 @@ What it means:
 - All 12 clicks so far came from the 48V homepage (905 impressions). Its next pages by impressions are the charging guide (137, for "absorption voltage" and "full charge voltage" searches), the server rack hub (54) and the golf cart hub (24).
 - Publishing gate result: every site is under 70% indexed, so no site gets new pages. Work goes into links, refreshes of the pages above, and waiting for Google.
 - Refresh shipped from this: a "full charge voltage" answer on the 48V charging guide, which already ranks for "absorption voltage lifepo4 48v".
+
+## Dec 22, 2026: 12V runtime pages folded (Jay: "Fold them in")
+The 25 "how long will a 12V battery run X" pages (hub, 23 generated pages, the hand-written 100Ah fridge guide) had no clicks or impressions in Search Console through Dec 20 and sat among the 168 unindexed 12V pages. They were removed (no redirects, per the house rule). Their runtime tables, method, worked example and per-load notes now render on the 12V 100Ah, 200Ah and 314Ah capacity pages (`#runtime`), the fridge guide's sections on the 100Ah page (`#fridge-runtime`), and the all-loads table on the runtime calculator (`#runtime-table`). `content_runtime_matrix.runtime_pages()` is no longer called, so the price refresh cannot recreate them. 12V sitemap: 187 to 162 URLs.

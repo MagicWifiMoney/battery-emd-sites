@@ -982,7 +982,7 @@ LLMS_CONFIG = {
                    "Sister trackers cover 48V LiFePO4, 24V LiFePO4 and server-rack batteries."),
         "groups": [
             ("Core and capacity pages", {"/", "/12v-100ah-lifepo4-battery/", "/12v-200ah-lifepo4-battery/", "/12v-314ah-lifepo4-battery/", "/100ah-lifepo4-battery/", "/12v-50ah-lifepo4-battery/"}),
-            ("Use-case pages", {"/rv-batteries/", "/marine-trolling-motor-batteries/", "/12v-lifepo4-battery-for-solar/", "/12v-battery-for-cpap/", "/ice-fishing-battery-guide/", "/van-life-battery-sizing/", "/how-long-will-12v-100ah-run-a-fridge/"}),
+            ("Use-case pages", {"/rv-batteries/", "/marine-trolling-motor-batteries/", "/12v-lifepo4-battery-for-solar/", "/12v-battery-for-cpap/", "/ice-fishing-battery-guide/", "/van-life-battery-sizing/"}),
             ("Guides and comparisons", {"/how-to-choose/", "/12v-lifepo4-charging-guide/", "/lifepo4-battery-charger/", "/lifepo4-vs-lithium-ion/", "/12v-lifepo4-series-parallel-guide/", "/lifepo4-vs-lead-acid-cost/", "/litime-vs-renogy-12v-100ah/", "/eco-worthy-vs-litime-12v/", "/12v-lifepo4-voltage-chart/", "/what-size-inverter-for-12v-lifepo4-battery/"}),
             ("Brand hubs", None),  # /brand/*
             ("Price and feature facets", {"/under-500/", "/500-to-1000/", "/over-1000/", "/compact-batteries/", "/heated-batteries/", "/bluetooth-batteries/", "/group-size-batteries/"}),
@@ -1418,7 +1418,7 @@ def snapshot_passage(site, pool, date_str):
                 f'<a href="/12v-200ah-lifepo4-battery/">200Ah</a> and '
                 f'<a href="/12v-314ah-lifepo4-battery/">314Ah</a> pages, and see what a 100Ah '
                 f'battery actually runs in the '
-                f'<a href="/how-long-will-12v-100ah-run-a-fridge/">fridge runtime</a> and '
+                f'<a href="/12v-100ah-lifepo4-battery/#fridge-runtime">fridge runtime</a> and '
                 f'<a href="/12v-battery-for-cpap/">CPAP runtime</a> guides.{tail}</p></div>')
     return (f'<h2>The numbers in this snapshot, checked {esc(date_str)}</h2>'
             f'<div class="prose"><p>Price snapshot checked {esc(date_str)}: this tracker follows '
@@ -1859,12 +1859,12 @@ SITES = [
             C("12v-100ah-lifepo4-battery", "100Ah", "12V 100Ah LiFePO4 Batteries",
               "Compare tracked 12V batteries around 100Ah by price per watt-hour.",
               "ah90_115",
-              ["A 100Ah battery rated at 12.8V has 1,280Wh of nominal energy. This table also includes nearby capacities, so compare the Wh column for energy and the $/Wh column for cost per unit of nominal energy. For examples of how long a 100Ah battery can run common loads, see <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge runtime</a>, <a href=\"/12v-battery-for-cpap/\">CPAP nights per charge</a>, and the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide's</a> cold-weather day math. And what the pair of lead-acids it replaces costs over a decade is the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>.",
+              ["A 100Ah battery rated at 12.8V has 1,280Wh of nominal energy. This table also includes nearby capacities, so compare the Wh column for energy and the $/Wh column for cost per unit of nominal energy. For examples of how long a 100Ah battery can run common loads, see <a href=\"/12v-100ah-lifepo4-battery/#fridge-runtime\">fridge runtime</a>, <a href=\"/12v-battery-for-cpap/\">CPAP nights per charge</a>, and the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide's</a> cold-weather day math. And what the pair of lead-acids it replaces costs over a decade is the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>.",
                "Differences that matter beyond price: low-temperature charge protection (essential for winter camping), Bluetooth monitoring, and whether the BMS allows series wiring for 24V/48V systems. Wiring two or more together follows the <a href=\"/12v-lifepo4-series-parallel-guide/\">series-parallel guide</a>; panel pairings are sized on the <a href=\"/12v-lifepo4-battery-for-solar/\">solar page</a>, charge profiles are in the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a>, the full pre-buy checklist is the <a href=\"/how-to-choose/\">buying guide</a>, and the class's two value brands meet head to head in <a href=\"/eco-worthy-vs-litime-12v/\">Eco-Worthy vs LiTime</a>."]),
             C("12v-200ah-lifepo4-battery", "200Ah", "12V 200Ah LiFePO4 Batteries",
               "Double-capacity 200Ah-class packs - usually cheaper per Wh than 100Ah.",
               "ah180_230",
-              ["A 200Ah-class 12V battery stores about 2.56–2.94kWh in one case - fewer cables and BMS units than two 100Ah packs, and usually a lower $/Wh. This class (200Ah, 230Ah) is the sweet spot for vans, larger RVs and cabin solar. Runtime at this size: the <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge guide's</a> hours roughly double, the <a href=\"/12v-battery-for-cpap/\">CPAP guide's</a> 200Ah column runs 10-16 therapy-only nights, panel pairings are sized on the <a href=\"/12v-lifepo4-battery-for-solar/\">solar page</a>, and van builds start from the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a>.",
+              ["A 200Ah-class 12V battery stores about 2.56–2.94kWh in one case - fewer cables and BMS units than two 100Ah packs, and usually a lower $/Wh. This class (200Ah, 230Ah) is the sweet spot for vans, larger RVs and cabin solar. Runtime at this size: the <a href=\"/12v-100ah-lifepo4-battery/#fridge-runtime\">fridge guide's</a> hours roughly double, the <a href=\"/12v-battery-for-cpap/\">CPAP guide's</a> 200Ah column runs 10-16 therapy-only nights, panel pairings are sized on the <a href=\"/12v-lifepo4-battery-for-solar/\">solar page</a>, and van builds start from the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a>.",
                "Mind the weight and the BMS discharge rating: a single 200Ah pack's continuous output may be lower than two paralleled 100Ah packs, which matters for big inverters. Two 100Ah packs in parallel are the alternative shape - the <a href=\"/12v-lifepo4-series-parallel-guide/\">series-parallel guide</a> covers when that wins. The cycle-life math behind the class is priced in the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>, and cold-season fish-house banks follow the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide's</a> charge-warm rule."]),
             C("12v-314ah-lifepo4-battery", "314Ah", "12V 314Ah LiFePO4 Batteries",
               "The $/Wh leaders: 314Ah packs storing 4kWh in a single case.",
@@ -1875,7 +1875,7 @@ SITES = [
               "Batteries marketed for RV and camper use, ranked by $/Wh.",
               "rv",
               ["For RV house power, LiFePO4 wins on usable capacity (nearly 100% vs ~50% for lead-acid), weight, and charge speed from solar or a converter. The packs below are the ones makers sell specifically for RV use, ranked by $/Wh.",
-               "Before you buy: confirm your converter/charger has a lithium profile (or budget for one), and get low-temperature protection if you camp below freezing - charging a frozen LiFePO4 battery damages it. What the BMS cutoff does in a parked rig, and how to store the batteries over winter, is in the <a href=\"/lifepo4-cold-weather-charging/\">cold-weather charging guide</a>. The three RV runtime questions are worked separately: <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge hours</a>, <a href=\"/12v-battery-for-cpap/\">CPAP nights</a>, and the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a> for van conversions. Converter settings live in the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a>, and the swap economics are priced in the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>."]),
+               "Before you buy: confirm your converter/charger has a lithium profile (or budget for one), and get low-temperature protection if you camp below freezing - charging a frozen LiFePO4 battery damages it. What the BMS cutoff does in a parked rig, and how to store the batteries over winter, is in the <a href=\"/lifepo4-cold-weather-charging/\">cold-weather charging guide</a>. The three RV runtime questions are worked separately: <a href=\"/12v-100ah-lifepo4-battery/#fridge-runtime\">fridge hours</a>, <a href=\"/12v-battery-for-cpap/\">CPAP nights</a>, and the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a> for van conversions. Converter settings live in the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a>, and the swap economics are priced in the <a href=\"/lifepo4-vs-lead-acid-cost/\">lead-acid cost comparison</a>."]),
             C("marine-trolling-motor-batteries", "Marine", "12V LiFePO4 Trolling Motor & Marine Batteries",
               "Lightweight 12V packs for trolling motors and boats, by $/Wh.",
               "marine",
@@ -2637,6 +2637,40 @@ def runtime_model_table(rt, rows):
             f'<th class="num">Runtime</th><th class="num">Price</th></tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
 
 
+def _rt_cap(site, c):
+    if RTM is None or site["domain"] != "12vlifepo4battery.com":
+        return None
+    return next((ah for ah, cs, _f in RTM.CAPS if cs == c["slug"]), None)
+
+def capacity_runtime_html(site, c):
+    """Dec 22, 2026: the folded runtime pages' tables (and, on 100Ah, the
+    hand-written fridge guide) render on the 12V capacity pages."""
+    ah = _rt_cap(site, c)
+    if ah is None:
+        return ""
+    out_html = RTM.capacity_section(ah)
+    if ah == 100:
+        import content_guides as _CG
+        fr = getattr(_CG, "FRIDGE_FOLDED", None)
+        if fr:
+            out_html += '<h2 id="fridge-runtime">How long a 12V 100Ah battery runs a fridge, by fridge type</h2><div class="prose">'
+            for head, blocks in fr["sections"]:
+                out_html += f'<h3>{esc(head)}</h3>' + "".join(blocks)
+            out_html += '</div>'
+    return out_html
+
+def capacity_runtime_faqs(site, c):
+    ah = _rt_cap(site, c)
+    if ah is None:
+        return []
+    faqs = RTM.capacity_faqs(ah)
+    if ah == 100:
+        import content_guides as _CG
+        fr = getattr(_CG, "FRIDGE_FOLDED", None)
+        if fr:
+            faqs += fr["faqs"][:2]
+    return faqs
+
 def product_runtime_html(p):
     """12V product pages: this model's rated Wh on the eight common loads of
     the runtime matrix (first, typical scenario of each)."""
@@ -2652,13 +2686,13 @@ def product_runtime_html(p):
     for load in RTM.LOADS:
         label, w, path = load["scen"][0]
         hrs = p["wh"] * RT_USABLE * RTM.EFF[path] / w
-        href = f'/{RTM.page_slug(load, cap)}/' if cap else f'/{RTM.HUB_SLUG}/'
+        href = RTM.cap_anchor(cap)
         trs.append(f'<tr><td><a href="{href}">{esc(label)}</a></td><td class="num">{w}W</td>'
                    f'<td class="num">{_rt_short(hrs, load["per"], load["unit"])}</td></tr>')
     return ('<h2>How long it runs common loads</h2>'
             f'<p>Worked from this model\'s rated {p["wh"]:,.0f}Wh on the site\'s one method: 85% usable, '
             'less about 10% through a DC converter or 15% through an inverter, divided by a typical '
-            'average draw. Check your own equipment\'s label; each row links to the worked page.</p>'
+            'average draw. Check your own equipment\'s label; each row links to the runtime table for its class.</p>'
             '<div class="tw"><table><thead><tr><th>Load (typical)</th><th class="num">Average draw</th>'
             f'<th class="num">Runtime</th></tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
 
@@ -3098,10 +3132,11 @@ def build():
                      + capacity_spread_passage(site, c, sub, date_str)
                      + price_record_html(sub, date_str)
                      + f'<div class="prose">{paras}</div>'
+                     + capacity_runtime_html(site, c)
                      + alert_capture_html(site, pool, f'/{c["slug"]}/', scope=(c["h1"], sub))
                      + next_step_html(site, "", "", f'/{c["slug"]}/')
                      + f'<h2>Keep comparing</h2><ul class="links"><li><a href="/">All {esc(site["phrase"])} prices</a><p>The full live table, every model ranked by $/Wh.</p></li>{sib_html}</ul>'
-                     + faq_html(cluster_faqs(c, sub, site, date_str)))
+                     + faq_html(cluster_faqs(c, sub, site, date_str) + capacity_runtime_faqs(site, c)))
             d = root / c["slug"]; d.mkdir(exist_ok=True)
             (d / "index.html").write_text(page(
                 site, f'/{c["slug"]}/', c.get("seo_title") or f'{c["h1"]} - Prices by $/Wh',
