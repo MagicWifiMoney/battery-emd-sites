@@ -134,312 +134,26 @@ def cap_label(p):
     if a: return f"{a:,.0f}Ah · {p['wh']:,.0f}Wh"
     return f"{p['wh']:,.0f}Wh"
 
-CSS = """.verdict{border:1px solid var(--accsoft);border-left:4px solid var(--acc);background:#fff;border-radius:12px;padding:14px 18px;margin:22px 0}.verdict h2{margin-top:0}.verdict ul{margin:0;padding-left:18px}.verdict li{margin:6px 0}.nextstep{background:var(--accsoft);border-radius:12px;padding:14px 18px;margin:22px 0}.nextstep h2{margin-top:0}
+# Shared look and behaviour live in pipeline/assets/site.css and site.js and
+# are inlined into every page (no extra request before first paint).
+ASSETS = ROOT / "pipeline" / "assets"
 
-@font-face{font-family:'Inter';src:url('/fonts/inter-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url('/fonts/spacegrotesk-var.woff2') format('woff2');font-weight:300 700;font-display:swap}
-@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.89%;ascent-override:89.79%;descent-override:22.36%;line-gap-override:0%}
-@font-face{font-family:'Grotesk Fallback';src:local('Arial');size-adjust:110.84%;ascent-override:88.78%;descent-override:26.34%;line-gap-override:0%}
-:root{--ink:#111a24;--ink2:#334155;--mut:#5f6c7b;--line:#e3e8ee;--line2:#eef1f5;--acc:#0b6e4f;--accs:#0b6e4f;--accsoft:#e6f4ee;--hero2:#0b2e23;--bg:#f6f7f9;--surf:#fff;--warn:#8a5a00;--warnbg:#fff4d6;--good:#0b6e4f;--bad:#b03a2e;--r:16px;--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);--sh2:0 2px 4px rgba(16,24,40,.05),0 12px 28px -8px rgba(16,24,40,.14);--disp:'Space Grotesk','Grotesk Fallback',system-ui,sans-serif}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
-body{margin:0;font:16px/1.65 'Inter','Inter Fallback',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-::selection{background:var(--accsoft);color:var(--ink)}
-:focus-visible{outline:2px solid var(--accs);outline-offset:2px;border-radius:6px}
-header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line)}
-header.site .in{max-width:1160px;margin:0 auto;padding:0 20px;min-height:62px;display:flex;justify-content:space-between;align-items:center;gap:18px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:-.015em;white-space:nowrap}
-.brand svg{flex:none;display:block}
-.brand b{color:var(--accs)}
-header.site nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
-header.site nav::-webkit-scrollbar{display:none}
-header.site nav a{color:var(--ink2);text-decoration:none;font-size:14px;font-weight:550;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
-header.site nav a:hover{background:var(--accsoft);color:var(--accs)}
-header.site nav a:last-child{color:var(--mut)}
-main{max-width:1160px;margin:0 auto;padding:28px 20px 16px}
-h1{font-family:var(--disp);font-size:36px;line-height:1.12;letter-spacing:-.025em;margin:4px 0 12px;font-weight:700;text-wrap:balance}
-h2{color:var(--ink);font-family:var(--disp);font-size:24px;line-height:1.25;letter-spacing:-.018em;margin:48px 0 14px;font-weight:700;text-wrap:balance}
-h3{font-size:16.5px;line-height:1.35;margin:18px 0 6px}
-a{color:var(--accs);text-underline-offset:2px;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-b,strong{font-weight:650}
-.lede{font-size:18px;line-height:1.6;color:var(--ink2);max-width:70ch;margin:0 0 6px}
-.lede b{color:var(--ink)}
-.updated{font-size:13.5px;color:var(--mut);margin:14px 0 10px}
-.muted{font-size:13.5px;color:var(--mut);margin:6px 0}
-.phead{position:relative;background:linear-gradient(180deg,var(--accsoft),rgba(255,255,255,0) 92%),var(--surf);border:1px solid var(--line);border-radius:22px;padding:30px 34px 26px;margin:0 0 22px;box-shadow:var(--sh);overflow:hidden}
-.phead::after{content:'';position:absolute;right:-90px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,var(--acc),transparent);opacity:.13;pointer-events:none}
-.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}\n.crumbs a{color:var(--accs);text-decoration:none}\n.crumbs a:hover{text-decoration:underline}\n.crumbs a:first-child{display:inline-flex;align-items:center;gap:7px}\n.crumbs a:first-child::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}\n.crumb{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--accs);text-decoration:none;margin-bottom:6px}
-.crumb::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
-.crumb:hover{text-decoration:underline}
-.phead h1{margin-top:2px;max-width:28ch}
-.hero{position:relative;overflow:hidden;border-radius:24px;padding:44px 44px 40px;margin:0 0 22px;color:#fff;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:36px;align-items:center;background:radial-gradient(620px 360px at 100% 0%,var(--acc) 0%,rgba(0,0,0,0) 62%),radial-gradient(420px 260px at 0% 110%,var(--hero2) 0%,rgba(0,0,0,0) 70%),linear-gradient(135deg,#0b1420 0%,#111d2b 55%,var(--hero2) 140%);box-shadow:var(--sh2)}
-.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse at 75% 30%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 75% 30%,#000 0%,transparent 70%);pointer-events:none}
-.hero>*{position:relative}
-.hero h1{color:#fff;font-size:42px;margin:16px 0 14px;max-width:21ch}
-.hero .lede{color:rgba(226,235,244,.86);font-size:17px}
-.hero .lede b{color:#fff}
-.kick{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#e8f0f7;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px}
-.kick i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.25);flex:none;animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(61,220,132,.06)}}
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:16px 18px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-.chip b{display:block;font-family:var(--disp);font-size:25px;line-height:1.15;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
-.chip span{font-size:12.5px;color:rgba(226,235,244,.66)}
-.chip:nth-child(2){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24)}
-.disclosure{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:11px 14px 11px 42px;font-size:13px;line-height:1.55;margin:14px 0;color:var(--mut)}
-.disclosure::before{content:'i';position:absolute;left:14px;top:12px;width:18px;height:18px;border-radius:50%;background:var(--accsoft);color:var(--accs);font:700 12px/18px Georgia,serif;text-align:center}
-#stale{display:none;background:var(--warnbg);color:var(--warn);border:1px solid #ecd28f;border-radius:12px;padding:11px 14px;font-size:14px;margin:10px 0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
-.stat{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surf);box-shadow:var(--sh);position:relative;overflow:hidden}
-.stat::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc)}
-.stat b{display:block;font-family:var(--disp);font-size:22px;line-height:1.2;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
-.stat span{font-size:12.5px;color:var(--mut)}
-.buybox{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--sh2);margin:18px 0 8px}
-.buybox .stats{margin:0 0 12px}
-.buybox .stat{box-shadow:none;background:var(--bg)}
-.buybox .stat:first-child{background:var(--accsoft);border-color:transparent}
-.buybox .stat:first-child b{font-size:28px;color:var(--accs)}
-.buybox p{margin:8px 0}
-.buybox .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 2px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
-.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--surf);box-shadow:var(--sh);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
-.card:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:transparent}
-.card h3{align-self:flex-start;margin:0 0 12px;font-family:var(--disp);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accs);background:var(--accsoft);padding:5px 10px;border-radius:999px}
-.card p{margin:4px 0;font-size:14px;color:var(--ink2)}
-.card .pt{font-weight:650;color:var(--ink);font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.2em}
-.card .big{font-family:var(--disp);font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.025em;color:var(--ink);margin:14px 0 2px;font-variant-numeric:tabular-nums}
-.card .big small{font-size:15px;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:6px}
-.card .why{color:var(--mut);font-size:13.5px;flex:1}
-.card .go{margin-top:16px}
-.card .go a.buy{display:flex;width:100%;padding:12px 16px;font-size:14.5px}
-.card:first-child{border:1.5px solid var(--acc);box-shadow:0 0 0 4px var(--accsoft),var(--sh2)}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);margin:14px 0;background:var(--surf)}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-th,td{padding:13px 14px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:middle}
-thead th{background:var(--surf);color:var(--mut);font-size:11.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;cursor:pointer;user-select:none;border-bottom:1px solid var(--line)}
-thead th:hover{color:var(--ink)}
-#t th[aria-sort]{color:var(--accs)}
-#t th[aria-sort=ascending] .sort-button::after{content:' \\2191'}
-#t th[aria-sort=descending] .sort-button::after{content:' \\2193'}
-tbody tr{transition:background .12s ease}
-tbody tr:hover{background:#f8fafc}
-tbody tr:last-child td{border-bottom:none}
-tbody tr.best td{background:var(--accsoft)}
-tbody tr.best td:first-child{box-shadow:inset 4px 0 0 var(--acc)}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-td a{color:var(--ink);text-decoration:none;font-weight:600}
-td:first-child a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:46ch;line-height:1.4}
-td a:hover{color:var(--accs);text-decoration:underline}
-td a.buy{background:var(--accsoft);color:var(--accs);box-shadow:none;padding:8px 14px;font-size:13.5px}
-td a.buy:hover{background:var(--accs);color:#fff}
-tr.best td a.buy{background:var(--accs);color:#fff}
-.ppw{display:inline-block;background:var(--accsoft);color:var(--accs);font-weight:700;padding:3px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
-.best .ppw{background:var(--surf);box-shadow:inset 0 0 0 1px var(--acc)}
-.besttag{display:inline-block;background:var(--accs);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap}
-.was{color:var(--mut);text-decoration:line-through;font-size:12.5px;font-weight:400}
-.oos{display:inline-block;color:var(--bad);background:#fdecea;font-size:11px;font-weight:650;padding:1px 7px;border-radius:999px;margin-top:3px}
-a.buy{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--accs);color:#fff;text-decoration:none;padding:9px 16px;border-radius:12px;font-family:var(--disp);font-size:14px;font-weight:650;white-space:nowrap;box-shadow:0 1px 2px rgba(16,24,40,.12),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .12s ease,filter .12s ease,box-shadow .12s}
-a.buy::after{content:'\\2197';font-size:.9em;opacity:.85}
-a.buy:hover{filter:brightness(1.08);color:#fff;text-decoration:none;transform:translateY(-1px);box-shadow:0 6px 16px -6px var(--acc)}
-a.buy.alt{background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-a.buy.alt:hover{color:var(--accs);box-shadow:inset 0 0 0 1.5px var(--acc)}
-.buybox a.buy{padding:13px 22px;font-size:15.5px;border-radius:14px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px}
-.controls input,.controls select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--surf);color:var(--ink);box-shadow:var(--sh)}
-.controls input{flex:1;min-width:220px;padding-left:40px;background:var(--surf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235f6c7b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5.5'/%3E%3Cpath d='m11.5 11.5 3 3'/%3E%3C/svg%3E") 14px 50% no-repeat}
-.controls input:focus,.controls select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accsoft)}
-.faq{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:4px 22px 10px;box-shadow:var(--sh)}
-.faq h3{font-family:var(--disp);font-weight:650;font-size:17px;margin:0;padding:18px 0 4px;border-top:1px solid var(--line2)}
-.faq h2{margin:22px 0 4px}
-.faq h2+h3,.faq h3:first-child{border-top:none}
-.faq p{margin:2px 0 14px;max-width:76ch;color:var(--ink2)}
-ul.links{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-ul.links li{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px 44px 16px 18px;background:var(--surf);box-shadow:var(--sh);transition:transform .16s ease,box-shadow .16s ease,border-color .16s}
-ul.links li:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:transparent}
-ul.links a{font-family:var(--disp);font-weight:650;font-size:16px;line-height:1.3;color:var(--ink);text-decoration:none}
-ul.links a::before{content:'';position:absolute;inset:0;border-radius:16px}
-ul.links a::after{content:'\\2192';position:absolute;right:18px;top:16px;color:var(--accs);transition:transform .16s}
-ul.links li:hover a::after{transform:translateX(3px)}
-ul.links li:hover a{color:var(--accs)}
-ul.links p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--mut)}
-.trendcard{border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh);background:var(--surf);max-width:600px}
-.trendcard svg{max-width:100%;height:auto}
-.trendcard p{margin:8px 0 0;font-size:14px;color:var(--ink2)}
-.tdown{color:var(--good);font-weight:700}
-.tup{color:var(--bad);font-weight:700}
-.alertbox{border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:36px 0;background:linear-gradient(135deg,var(--accsoft),var(--surf) 70%);box-shadow:var(--sh);max-width:760px}
-.alertbox h2{margin:0 0 6px;font-size:21px}
-.alertbox p{margin:4px 0;color:var(--ink2)}
-.alertform{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.alertform input[type=email]{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--surf);color:var(--ink)}
-.alertform input[type=email]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accsoft)}
-.alertform button{background:var(--accs);color:#fff;border:0;padding:12px 22px;border-radius:12px;font-family:var(--disp);font-size:15px;font-weight:650;cursor:pointer;box-shadow:var(--sh)}
-.alertform button:hover{filter:brightness(1.08)}
-.alertbox .fine{font-size:12.5px;color:var(--mut);margin-top:10px}
-.alertbox .done{font-weight:600;color:var(--accs)}
-.alertbox.slim{padding:18px 22px;margin:28px 0}
-.alertbox.slim h2{font-size:18px}
-.fchips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 16px}
-.fchip{font:inherit;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:var(--ink2);cursor:pointer;line-height:1.2}
-.fchip i{font-style:normal;font-weight:500;color:var(--mut);margin-left:2px}
-.fchip:hover{border-color:var(--acc)}
-.fchip[aria-pressed="true"]{background:var(--accs);border-color:var(--accs);color:#fff}
-.fchip[aria-pressed="true"] i{color:#fff;opacity:.85}
-.fchip:focus-visible{outline:none;box-shadow:0 0 0 4px var(--accsoft)}
-.fcount{font-size:13px;color:var(--mut);margin-left:4px}
-.tw[data-cap] tbody tr:nth-child(n+31){display:none}
-.showall{text-align:center;margin:14px 0 4px}
-.showall button{font:inherit;font-family:var(--disp);font-size:15px;font-weight:650;padding:11px 22px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer;box-shadow:var(--sh)}
-.showall button:hover{border-color:var(--acc)}
-.buybar{display:none}
-footer{background:#0b1420;color:#9fb1c4;margin-top:64px;font-size:13.5px;border-top:3px solid var(--acc)}
-footer .fin{max-width:1160px;margin:0 auto;padding:40px 20px 34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
-footer h4{font-family:var(--disp);color:#fff;font-size:13px;letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px}
-footer p{margin:0 0 8px;line-height:1.65}
-footer a{color:#d7e5f2}
-footer b{color:#e3ecf5}
-.sisters{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.sisters a{display:inline-flex;align-items:center;gap:8px;border:1px solid #23344a;background:rgba(255,255,255,.03);padding:7px 13px;border-radius:999px;color:#d7e5f2;text-decoration:none;font-weight:600}
-.sisters a:hover{border-color:#3d5a76;color:#fff;background:rgba(255,255,255,.07)}
-.sisters i{width:8px;height:8px;border-radius:50%;flex:none}
-.prose{max-width:72ch;font-size:16.5px;line-height:1.75;color:var(--ink2)}
-.prose h2{margin-top:44px}
-.prose h3{font-family:var(--disp);font-size:18.5px;margin:26px 0 6px;color:var(--ink)}
-.prose p{margin:0 0 16px}
-.prose ul,.prose ol{padding-left:1.3em;margin:0 0 16px}
-.prose li{margin:6px 0}
-.prose li::marker{color:var(--acc)}
-.prose b,.prose strong{color:var(--ink)}
-.prose table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;font-size:14.5px;line-height:1.5;margin:18px 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--surf);box-shadow:var(--sh)}
-.prose table th{position:static;cursor:default;background:var(--bg);color:var(--ink2)}
-.prose table td{border-bottom:1px solid var(--line2)}
-.prose table tbody tr:nth-child(even){background:#fafbfc}
-.prose .note,.note{font-size:13.5px;color:var(--mut);line-height:1.6}
-.prose blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--acc);background:var(--surf);border-radius:0 12px 12px 0}
-@media(max-width:900px){
-.hero{grid-template-columns:1fr;gap:24px;padding:34px 28px 28px}
-.hero h1{font-size:36px;max-width:none}
-}
-@media(max-width:760px){
-html{scroll-padding-top:110px}
-body{font-size:15.5px}
-header.site .in{flex-wrap:wrap;gap:0;padding:0 14px;min-height:0}
-.brand{padding:11px 0 6px;font-size:17px}
-header.site nav{flex-basis:100%;margin:0 -14px;padding:0 10px 9px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
-header.site nav a{font-size:13.5px;padding:6px 11px;background:var(--bg);margin-right:6px}
-main{padding:18px 14px 10px}
-h1{font-size:28px}
-h2{font-size:21px;margin-top:38px}
-.lede{font-size:16.5px}
-.phead{padding:22px 18px 18px;border-radius:18px}
-.hero{padding:26px 20px 20px;border-radius:20px;gap:20px}
-.hero h1{font-size:29px;margin:14px 0 10px}
-.kick{font-size:11px;padding:5px 11px}
-.hero .lede{font-size:15.5px}
-.chips{gap:8px}
-.chip{padding:12px 14px;border-radius:14px}
-.chip b{font-size:20px}
-.stats{grid-template-columns:1fr 1fr;gap:8px}
-.stat{padding:12px 13px}
-.stat b{font-size:18px}
-.buybox{padding:14px;border-radius:18px}
-.buybox .ctas a.buy{flex:1 1 100%}
-.cards{grid-template-columns:1fr;gap:12px}
-.card .pt{min-height:0}
-.faq{padding:2px 16px 6px}
-.tw{overflow:visible;border:none;box-shadow:none;background:transparent;border-radius:0}
-.tw table,.tw tbody{display:block;width:100%}
-.tw thead{display:none}
-.tw tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;border:1px solid var(--line);border-radius:16px;margin:0 0 12px;padding:14px 16px;background:var(--surf);box-shadow:var(--sh)}
-.tw tr.best{border:1.5px solid var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
-.tw tr.best td,.tw tbody tr.best td:first-child{background:transparent;box-shadow:none}
-.tw td{display:block;border:none;padding:0;text-align:left;white-space:normal;min-width:0}
-.tw td::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin-bottom:1px}
-.tw td:first-child{grid-column:1/-1}
-.tw td:first-child::before{display:none}
-.tw td:first-child a{font-family:var(--disp);font-size:16px;max-width:none}
-.tw td[data-l="$/kWh"]{display:none}
-.tw td.num{font-weight:600}
-.tw td.buy-cell{grid-column:1/-1}
-.tw td.buy-cell::before{display:none}
-.tw td.buy-cell a.buy{display:flex;width:100%;padding:12px}
-.prose{font-size:16px}
-.prose table{display:block;overflow-x:auto;font-size:13.5px}
-footer .fin{padding:32px 16px 28px;gap:22px}
-}
-@media(max-width:760px){
-.buybar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--surf);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);transform:translateY(110%);visibility:hidden;transition:transform .2s ease,visibility .2s}
-.buybar.on{transform:none;visibility:visible}
-.buybar .bbt{flex:1;min-width:0}
-.buybar .bbt span{display:block;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.buybar .bbt b{font-family:var(--disp);font-size:18px}
-.buybar a.buy{flex:0 0 auto;padding:12px 16px;font-size:15px;border-radius:12px}
-body.bbon footer{padding-bottom:76px}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-"""
+def _min_css(t):
+    t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+    return re.sub(r"\s*\n\s*", "", t)
 
-JS = """
-<script>
-(function(){
-  var f=document.getElementById('fetched');
-  if(f){var age=(Date.now()-new Date(f.dataset.ts).getTime())/36e5;
-    if(age>72){document.getElementById('stale').style.display='block';
-      document.querySelectorAll('.pricedata').forEach(function(e){e.style.display='none';});
-      document.querySelectorAll('.checkonly').forEach(function(e){e.style.display='';});
-      document.querySelectorAll('a[data-alt]').forEach(function(e){e.textContent=e.dataset.alt;});}}
-  var q=document.getElementById('q'), brand=document.getElementById('brandf');
-  var chips=[].slice.call(document.querySelectorAll('.fchip')), fc=document.getElementById('fcount');
-  var tw=document.getElementById('tw-t'), sa=document.getElementById('showall-t'), opened=false;
-  function filt(){var s=(q?q.value:'').toLowerCase(), b=brand?brand.value:'', on={}, n=0, tot=0, act=!!(s||b);
-    chips.forEach(function(c){if(c.getAttribute('aria-pressed')==='true'){on[c.dataset.g]=c.dataset.f;act=true;}});
-    document.querySelectorAll('#t tbody tr').forEach(function(r){
-      var ok=(!s||((r.dataset.s||'')+' '+r.textContent).toLowerCase().indexOf(s)>=0)&&(!b||r.dataset.brand===b);
-      for(var g in on){if((r.dataset[g]||'')!==on[g])ok=false;}
-      r.style.display=ok?'':'none'; tot++; if(ok)n++;});
-    if(tw){if(act||opened)tw.removeAttribute('data-cap');else if(sa)tw.setAttribute('data-cap','1');}
-    if(sa)sa.parentNode.style.display=(act||opened)?'none':'';
-    if(fc)fc.textContent=act?('Showing '+n+' of '+tot):'';}
-  if(q)q.addEventListener('input',filt); if(brand)brand.addEventListener('change',filt);
-  chips.forEach(function(c){c.addEventListener('click',function(){var was=c.getAttribute('aria-pressed')==='true';
-    chips.forEach(function(o){if(o.dataset.g===c.dataset.g)o.setAttribute('aria-pressed','false');});
-    c.setAttribute('aria-pressed',was?'false':'true');filt();});});
-  if(sa)sa.addEventListener('click',function(){opened=true;filt();});
-  var bb=document.getElementById('buybar'), anchor=document.querySelector('.buybox .ctas');
-  if(bb&&anchor){var tk=0;
-    function bchk(){tk=0;var show=anchor.getBoundingClientRect().bottom<0;
-      bb.classList.toggle('on',show);document.body.classList.toggle('bbon',show);}
-    window.addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(bchk);},{passive:true});bchk();}
-  document.querySelectorAll('th[data-k]').forEach(function(th){
-    th.addEventListener('click',function(){
-      var tb=th.closest('table').querySelector('tbody'),k=th.dataset.k,num=th.dataset.n==='1',dir=th.dataset.d==='a'?-1:1;
-      th.dataset.d=dir===1?'a':'d';
-      var rows=[].slice.call(tb.querySelectorAll('tr'));
-      rows.sort(function(a,b){var x=a.children[k].dataset.v||a.children[k].textContent,y=b.children[k].dataset.v||b.children[k].textContent;
-        return (num?parseFloat(x)-parseFloat(y):x.localeCompare(y))*dir;});
-      rows.forEach(function(r){tb.appendChild(r);});});});
-})();
-</script>
-"""
+def _min_js(t):
+    t = re.sub(r"^\s*/\*.*?\*/\s*$", "", t, flags=re.S | re.M)
+    return "\n".join(l.strip() for l in t.splitlines() if l.strip())
 
-KEYBOARD_SORT = """
-<script>
-document.querySelectorAll('#t th[data-k]').forEach(function(header) {
-  var button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'sort-button';
-  button.textContent = header.textContent;
-  header.replaceChildren(button);
-  header.addEventListener('click', function() {
-    header.parentElement.querySelectorAll('[aria-sort]').forEach(function(column) {
-      column.removeAttribute('aria-sort');
-    });
-    header.setAttribute('aria-sort', header.dataset.d === 'a' ? 'ascending' : 'descending');
-  });
-});
-</script>
-"""
+CSS = _min_css((ASSETS / "site.css").read_text())
+JS = "<script>\n" + _min_js((ASSETS / "site.js").read_text()) + "\n</script>"
+# Same-site links are prefetched on hover, so the next page opens at once.
+# /go/ must stay excluded: those pages count clicks and lead to merchants.
+SPECULATION = ('<script type="speculationrules">' + json.dumps({"prefetch": [{
+    "where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/go/*"}},
+                      {"not": {"selector_matches": "[rel~=nofollow]"}}]},
+    "eagerness": "moderate"}]}) + "</script>")
 
 def esc(s): return html.escape(str(s), quote=True)
 
@@ -628,16 +342,29 @@ def filter_chips(rows):
         if len(alt) >= 2:
             use_wh, cap = True, alt
     feats = []
+    live = sum(1 for p in rows if p.get("available", True))
+    if 2 <= live < n:
+        feats.append(f'<button type="button" class="fchip" data-g="stock" data-f="1" aria-pressed="false">In stock <i>{live}</i></button>')
     for key, lab in (("sale", "On sale"), ("bt", "Bluetooth"), ("heat", "Self-heating")):
         c = sum(1 for p in rows if key in _row_feats(p))
         if 2 <= c < n:
             feats.append(f'<button type="button" class="fchip" data-g="{key}" data-f="1" aria-pressed="false">{lab} <i>{c}</i></button>')
     if not cap and not feats:
         return "", use_wh
-    return ('<div class="fchips" role="group" aria-label="Quick filters">' + "".join(cap + feats)
+    return ('<div class="fchips" role="group" aria-label="Quick filters">' + "".join(feats + cap)
             + f'<span class="fcount" id="fcount" aria-live="polite"></span></div>'), use_wh
 
-TABLE_CAP = 30   # rows shown before "Show all" on long tables (12V home)
+def name_html(p):
+    """Short product name with the brand in bold, as plain text otherwise."""
+    n = short_name(p["title"], p["brand"])
+    m = re.match(r"[\s-]*".join(re.escape(c) for c in re.sub(r"[^A-Za-z0-9]", "", p["brand"])) + r"\b", n, re.I)
+    if not m or m.end() >= len(n):
+        return esc(n)
+    return f'<b>{esc(p["brand"])}</b> {esc(n[m.end():].strip(" ,-"))}'
+
+def ppw_bar(p, top):
+    return (f'<div class="pwc"><span class="bar" aria-hidden="true"><i style="--w:{min(100, ppw(p) / top * 100):.0f}"></i></span>'
+            f'<span class="ppw">${ppw(p):.3f}</span></div>')
 
 def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=False):
     brands = sorted({p["brand"] for p in rows})
@@ -646,64 +373,140 @@ def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=Fals
     if show_brand_filter:
         opts = "".join(f'<option value="{esc(b)}">{esc(b)}</option>' for b in brands)
         chips, use_wh = filter_chips(rows)
-        ctrl = (f'<div class="controls"><input id="q" type="search" aria-label="Search products" placeholder="Search products, e.g. 100Ah, Bluetooth, golf cart">'
+        ctrl = (f'<div class="controls"><input id="q" type="search" aria-label="Search products" placeholder="Search: 100Ah, Bluetooth, golf cart">'
                 f'<select id="brandf" aria-label="Filter by brand"><option value="">All brands</option>{opts}</select></div>'
                 + chips)
     bands = WH_BANDS if use_wh else CAP_BANDS
     _instock = [p for p in rows if p.get("available", True)] or rows
     best_url = min(_instock, key=ppw)["url"] if rows else None
+    # bar scale stops at twice the median, so one outlier cannot flatten the rest
+    top = min(max(map(ppw, rows)), 2 * statistics.median(map(ppw, rows))) if rows else 1
     trs = []
-    for p in rows:
+    for i, p in enumerate(rows):
         was = f' <span class="was">{money(p["compare_at"])}</span>' if p.get("compare_at") and p["compare_at"] > p["price"] else ""
-        avail = "" if p.get("available", True) else ' <span class="oos">check stock</span>'
         a = ah_of(p)
         plink = PROD_URL.get((segment(p), p["url"]))
         if plink:
-            title_cell = f'<a href="{esc(plink)}">{esc(short_name(p["title"], p["brand"]))}</a>'
+            title_cell = f'<a href="{esc(plink)}">{name_html(p)}</a>'
         else:
             title_cell = (f'<a href="{esc(go_url(p))}" rel="nofollow sponsored noopener" '
-                          f'target="_blank">{esc(short_name(p["title"], p["brand"]))}</a>')
+                          f'target="_blank">{name_html(p)}</a>')
         is_best = p["url"] == best_url
-        tag = '<span class="besttag">Best value</span>' if is_best else ""
+        tags = ('<span class="besttag">Best value in stock</span>' if is_best else "") \
+            + ("" if p.get("available", True) else '<span class="oos">Check stock</span>')
+        if tags:
+            tags = f'<span class="tags">{tags}</span>'
         fattr = ""
         if show_brand_filter:
             fattr = (f' data-cap="{_band(p, bands, use_wh)}"'
+                     + (' data-stock="1"' if p.get("available", True) else "")
                      + "".join(f' data-{k}="1"' for k in _row_feats(p)))
+        label = buy_button_label(p, "View deal", show_buy_destination)
+        alt = buy_button_label(p, "Check price", show_buy_destination)
+        best_cls = ' class="best"' if is_best else ""
         trs.append(
-            f'<tr data-brand="{esc(p["brand"])}" data-s="{esc(p["title"])}"{fattr}{" class=\"best\"" if is_best else ""}>'
-            f'<td data-l="Product">{title_cell}{avail}</td>'
-            f'<td data-l="Brand">{esc(p["brand"])}</td>'
-            f'<td class="num" data-l="Capacity" data-v="{a or 0}">{cap_label(p)}</td>'
-            f'<td class="num pricedata" data-l="Price" data-v="{p["price"]}">{money(p["price"])}{was}</td>'
-            f'<td class="num pricedata" data-l="$/Wh" data-v="{ppw(p)}"><span class="ppw">${ppw(p):.3f}</span>{tag}</td>'
-            f'<td class="num pricedata" data-l="$/kWh" data-v="{ppw(p)*1000}">${ppw(p)*1000:,.0f}</td>'
-            f'<td class="buy-cell"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank"'
-            + (lambda a, b: f' data-alt="{esc(b)}">{esc(a)}' if a != b else f'>{esc(a)}')(
-                buy_button_label(p, "View deal", show_buy_destination),
-                buy_button_label(p, "Check price", show_buy_destination))
-            + '</a></td></tr>')
-    capped = show_brand_filter and len(rows) > TABLE_CAP + 10
+            f'<tr data-i="{i}" data-p="{money(p["price"])}" data-brand="{esc(p["brand"])}" data-s="{esc(p["title"])}"{fattr}{best_cls}>'
+            f'<td class="rk">{i + 1}</td>'
+            f'<td class="t">{title_cell}{tags}</td>'
+            f'<td class="num cp" data-v="{a or 0}">{cap_label(p)}</td>'
+            f'<td class="num pc pricedata" data-v="{p["price"]}">{money(p["price"])}{was}</td>'
+            f'<td class="num pw pricedata" data-v="{ppw(p)}">{ppw_bar(p, top)}</td>'
+            f'<td class="num kw pricedata" data-v="{ppw(p)*1000}">${ppw(p)*1000:,.0f}</td>'
+            f'<td class="num by"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank"'
+            + (f' data-alt="{esc(alt)}"' if alt != label else "") + f'>{esc(label)}</a></td></tr>')
+    # Long tables show 25 rows (12 on phones) until "Show all" is pressed.
+    # Every row is in the HTML; without JavaScript nothing is hidden.
     more = ""
-    if capped:
+    if len(rows) > 14:
         more = (f'<script>document.getElementById("tw-{tid}").setAttribute("data-cap","1")</script>'
-                f'<p class="showall"><button type="button" id="showall-{tid}">Show all {len(rows)} models</button></p>')
-    return (ctrl + f'<div class="tw" id="tw-{tid}"><table id="{tid}"><thead><tr>'
-            '<th data-k="0">Product</th><th data-k="1">Brand</th><th data-k="2" data-n="1" class="num">Capacity</th>'
-            '<th data-k="3" data-n="1" class="num">Price</th><th data-k="4" data-n="1" class="num">$/Wh</th>'
-            '<th data-k="5" data-n="1" class="num">$/kWh</th><th></th></tr></thead>'
+                f'<p class="showall{"" if len(rows) > 25 else " m"}"><button type="button" id="showall-{tid}">Show all {len(rows)} models</button></p>')
+    def th(label, cls, sorted_=""):
+        return f'<th scope="col" class="{cls}"{sorted_}><button type="button" class="sort">{label}</button></th>'
+    return (ctrl + f'<div class="tw rank" id="tw-{tid}"><table id="{tid}">'
+            '<caption class="sr">Batteries ranked by price per watt-hour, cheapest first</caption><thead><tr>'
+            '<th scope="col" class="rk">#</th>' + th("Battery", "t") + th("Capacity", "num cp") + th("Price", "num pc")
+            + th("$/Wh", "num pw", ' aria-sort="ascending"') + th("$/kWh", "num kw")
+            + '<th scope="col" class="by"><span class="sr">Store link</span></th></tr></thead>'
             f'<tbody>{"".join(trs)}</tbody></table></div>' + more)
+
+def spread_html(rows, me=None, note=""):
+    """One dot per tracked model on a $/Wh scale, stacked where prices match.
+    Plain positioned HTML, so it scales to any width; the ranked table on the
+    same page holds the same numbers. Values past the end of the scale are
+    parked on a last tick marked '+', never dropped."""
+    if len(rows) < 6:
+        return ""
+    vals = [ppw(p) for p in rows]
+    med, lo, hi = statistics.median(vals), min(vals), max(vals)
+    capped = hi > 2.4 * med
+    end = 2 * med if capped else hi
+    step = next(st for st in (.01, .02, .05, .1, .2, .5, 1, 2) if math.ceil(end / st - 1e-9) - math.floor(lo / st + 1e-9) <= 6)
+    d0 = math.floor(lo / step + 1e-9) * step
+    d1 = math.ceil(end / step - 1e-9) * step
+    x = lambda v: 1.5 + 97 * (min(v, d1) - d0) / (d1 - d0)
+    live = [p for p in rows if p.get("available", True)] or rows
+    best = min(live, key=ppw)
+    bins, dots = {}, []
+    for i, p in enumerate(rows):
+        b = round(x(ppw(p)) / 97 * 40)
+        n = bins.get(b, 0)
+        bins[b] = n + 1
+        cls = " ".join(c for c, on in (("o", not p.get("available", True)), ("b", p["url"] == best["url"]),
+                                       ("me", me is not None and p["url"] == me["url"])) if on)
+        dots.append(f'<i data-i="{i}" style="--x:{min(98.5, b / 40 * 97):.1f};--n:{n}"' + (f' class="{cls}"' if cls else "") + '></i>')
+    ticks, t = [], d0
+    while t <= d1 + 1e-9:
+        lab = f'${t:.2f}' + ("+" if capped and t > d1 - step / 2 else "")
+        ticks.append(f'<span style="--x:{x(t):.1f}">{lab}</span>')
+        t += step
+    has_o = any(not p.get("available", True) for p in rows)
+    key = note or f'<b>Each dot is one battery.</b> Further left is cheaper energy{"; hollow means check stock" if has_o else ""}.'
+    alt = (f'Price per watt-hour of {len(rows)} batteries: lowest ${lo:.3f}, median ${med:.3f}, highest ${hi:.3f}.')
+    return (f'<figure class="spread pricedata" style="--rows:{max(bins.values())}"><figcaption><span>{key}</span>'
+            f'<span>Price per watt-hour</span></figcaption>'
+            f'<div class="dots" role="img" aria-label="{alt}"><span class="med" style="--x:{x(med):.1f}"><span>median ${med:.3f}</span></span>'
+            f'{"".join(dots)}</div><div class="ax" aria-hidden="true">{"".join(ticks)}</div></figure>')
+
+def linechart_html(pts, fmt, label):
+    """Step line of recorded values [(iso timestamp, value)], one point a day.
+    Nothing is interpolated. Returns '' for a flat or very short series."""
+    daily = {}
+    for ts, v in pts:
+        daily[ts[:10]] = (ts, v)
+    pts = [daily[k] for k in sorted(daily)]
+    vals = [v for _, v in pts]
+    if len(pts) < 3 or max(vals) == min(vals):
+        return ""
+    lo, hi = min(vals), max(vals)
+    pad = (hi - lo) * .12
+    t0, t1 = _parse_ts(pts[0][0]).timestamp(), _parse_ts(pts[-1][0]).timestamp()
+    fx = lambda ts: (_parse_ts(ts).timestamp() - t0) / (t1 - t0) * 100
+    fy = lambda v: (hi + pad - v) / (hi - lo + 2 * pad) * 100
+    P = [(round(fx(ts), 1), round(fy(v), 1), fmt(v), _parse_ts(ts).strftime("%b %d").replace(" 0", " ")) for ts, v in pts]
+    d = f"M{P[0][0]},{P[0][1]}" + "".join(f"H{a[0]}V{a[1]}" for a in P[1:])
+    now = P[-1]
+    grid = "".join(f'<span class="g" style="top:{fy(v):.1f}%"></span>'
+                   + (f'<span class="y" style="top:{fy(v):.1f}%">{fmt(v)}</span>' if abs(fy(v) - now[1]) > 11 else "")
+                   for v in (hi, lo))
+    return (f'<figure class="lc pricedata" data-p="{esc(json.dumps(P, separators=(",", ":")))}"><div class="plot" role="img" aria-label="{esc(label)}">'
+            f'{grid}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="{d}" fill="none" stroke="var(--accs)" '
+            f'stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'
+            f'<span class="xh"></span><span class="end" style="left:100%;top:{now[1]}%"></span><span class="cur"></span>'
+            f'<span class="y now" style="top:{now[1]}%">{now[2]}</span></div>'
+            f'<div class="x" aria-hidden="true"><span>{P[0][3]}</span><span>{now[3]}</span></div></figure>')
 
 def stats_html(rows):
     prices = [p["price"] for p in rows]; ppws = [ppw(p) for p in rows]
     cheap = min(rows, key=ppw)
-    return ('<div class="stats">'
-            f'<div class="stat"><b>{len(rows)}</b><span>batteries tracked</span></div>'
-            f'<div class="stat"><b>${min(ppws):.3f}/Wh</b><span>lowest price per Wh ({esc(cheap["brand"])})</span></div>'
-            f'<div class="stat"><b>${statistics.median(ppws):.3f}/Wh</b><span>median price per Wh</span></div>'
-            f'<div class="stat"><b>{money(min(prices))}–{money(max(prices))}</b><span>price range</span></div></div>')
+    return ('<div class="stats pricedata">'
+            f'<div class="stat"><b>${min(ppws):.3f}/Wh</b><span>lowest, {esc(cheap["brand"])}</span></div>'
+            f'<div class="stat"><b>${statistics.median(ppws):.3f}/Wh</b><span>median</span></div>'
+            f'<div class="stat"><b>{money(min(prices))} to {money(max(prices))}</b><span>price range</span></div>'
+            f'<div class="stat"><b>{len(rows)}</b><span>models tracked</span></div></div>')
 
 def faq_html(faqs):
-    items = "".join(f'<h3>{esc(q)}</h3><p>{a}</p>' for q, a in faqs)
+    items = "".join(f'<details{" open" if i == 0 else ""}><summary><h3>{esc(q)}</h3></summary><p>{a}</p></details>'
+                    for i, (q, a) in enumerate(faqs))
     ld = {"@context": "https://schema.org", "@type": "FAQPage",
           "mainEntity": [{"@type": "Question", "name": q,
                           "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in faqs]}
@@ -826,8 +629,7 @@ def _hash_tree(root):
         rel = f.relative_to(root)
         parts = rel.parts[:-1]
         url = "/" + "/".join(parts) + ("/" if parts else "")
-        raw = re.sub(rb'data-ts="[^"]*"', b"", f.read_bytes())
-        out[url] = hashlib.sha1(raw).hexdigest()
+        out[url] = content_hash(f)
     return out
 
 
@@ -846,11 +648,23 @@ _VOLATILE = [
     re.compile(rb'data-ts="[^"]*"'),
     re.compile(rb"(?:" + _MONTHS + rb") \d{1,2}, \d{4}"),
     re.compile(rb"\d{4}-\d{2}-\d{2}(?:T[0-9:.]+Z?)?"),
+    # snapshot counters tick up on every refresh; that is not new content
+    re.compile(rb"\d+ (?=(?:recorded |price )?snapshots)"),
 ]
 
 
+HASH_V = 2  # bump when content_hash changes; old entries then keep their date
+
+
 def content_hash(f):
+    """Hash of the words and numbers inside <main>. Markup, styles, scripts
+    and chart figures are left out, so a design change or a new day on a
+    chart never moves a page's lastmod."""
     raw = f.read_bytes()
+    m = re.search(rb"<main.*?</main>", raw, re.S)
+    raw = m.group(0) if m else raw
+    raw = re.sub(rb"<(script|style|figure)\b.*?</\1>", b"", raw, flags=re.S)
+    raw = re.sub(rb"\s+", b" ", re.sub(rb"<[^>]+>", b" ", raw))
     for rx in _VOLATILE:
         raw = rx.sub(b"", raw)
     return hashlib.sha1(raw).hexdigest()
@@ -923,20 +737,22 @@ VERIFY_META = {
 # everyman class), 24V = teal (the in-between workhorse), rack = violet
 # (datacenter hardware).
 THEMES = {
-    "48vlifepo4battery.com": {"acc": "#d97706", "accs": "#a84f07",
-        "accsoft": "#fdf0dc", "hero2": "#3d1e02",
+    "48vlifepo4battery.com": {"acc": "#e0670a", "accs": "#a8430a",
+        "accsoft": "#fdeedd", "hero2": "#3d1e02",
         "wm": "<b>48V</b>&nbsp;LiFePO4 Battery"},
-    "12vlifepo4battery.com": {"acc": "#2563eb", "accs": "#1d4ed8",
-        "accsoft": "#e3ecfd", "hero2": "#12275e",
+    "12vlifepo4battery.com": {"acc": "#0b62d6", "accs": "#0a52b5",
+        "accsoft": "#e2eefb", "hero2": "#12275e",
         "wm": "<b>12V</b>&nbsp;LiFePO4 Battery"},
-    "24vlifepo4battery.com": {"acc": "#0d9488", "accs": "#0f766e",
-        "accsoft": "#dcf5f0", "hero2": "#043f39",
+    "24vlifepo4battery.com": {"acc": "#0a8a72", "accs": "#086b59",
+        "accsoft": "#dcf3ec", "hero2": "#043f39",
         "wm": "<b>24V</b>&nbsp;LiFePO4 Battery"},
-    "serverrackbatteries.com": {"acc": "#7c3aed", "accs": "#6d28d9",
-        "accsoft": "#efe8fd", "hero2": "#2c1065",
+    "serverrackbatteries.com": {"acc": "#6a3fd0", "accs": "#5a30bd",
+        "accsoft": "#ece7fa", "hero2": "#2c1065",
         "wm": "Server Rack&nbsp;<b>Batteries</b>"},
 }
-SISTER_ACCENTS = {d: t["acc"] for d, t in THEMES.items()}
+# Header switcher between the four trackers.
+VOLT_SWITCH = [("12vlifepo4battery.com", "12V"), ("24vlifepo4battery.com", "24V"),
+               ("48vlifepo4battery.com", "48V"), ("serverrackbatteries.com", "Server rack")]
 
 def logo_svg(acc):
     return (f'<svg width="40" height="26" viewBox="0 0 44 28" aria-hidden="true">'
@@ -944,11 +760,14 @@ def logo_svg(acc):
             f'<rect x="39.6" y="10" width="3.4" height="8" rx="1.7" fill="{acc}"/>'
             f'<path d="M20.6 6.6 13.2 15.4h4.8l-1.8 5.8 7.6-8.8h-4.9z" fill="{acc}"/></svg>')
 
-def favicon_link(acc):
-    enc = acc.replace("#", "%23")
-    return (f'<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' '
-            f'viewBox=\'0 0 44 28\'%3E%3Crect width=\'44\' height=\'28\' rx=\'7\' fill=\'{enc}\'/%3E'
-            f'%3Cpath d=\'M23 5 14 16h6l-2 7 9-11h-6z\' fill=\'white\'/%3E%3C/svg%3E">')
+def favicon_svg(acc):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="{acc}"/>'
+            '<path d="M27 6 12 27h10l-3 15 17-22H25z" fill="#fff"/></svg>')
+
+# Real files, not a data: URI: Google only shows a favicon it can crawl.
+FAVICON_LINKS = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+                 '<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">\n'
+                 '<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
 
 # ---------- page shell ----------
 # Phase D S1+O1 (2026-11-24): OG template pass + llms.txt, gated per
@@ -993,18 +812,27 @@ LLMS_CONFIG = {
 }
 LLMS_REGISTRY = {}
 
-def page(site, path, title, desc, body, extra_head=""):
-    keyboard_sort = (site["domain"], path) in {
-        ("48vlifepo4battery.com", "/price-per-watt-hour/"),
-        ("48vlifepo4battery.com", "/"),
-        ("12vlifepo4battery.com", "/"),
-        ("24vlifepo4battery.com", "/"),
-        ("serverrackbatteries.com", "/"),
-    }
-    if keyboard_sort:
-        extra_head += ('<style>#t .sort-button{font:inherit;color:inherit;text-align:inherit;'
-                       'background:none;border:0;padding:0;cursor:pointer}'
-                       '#t .sort-button:focus-visible{outline:2px solid currentColor;outline-offset:3px}</style>')
+TOC_SKIP = {"Your next step", "Keep comparing", "The same guide for other systems"}
+
+def anchor_headings(body):
+    """Give every <h2> an id (deep links, 'jump to' results) and return the
+    body plus [(id, text)]. Script blocks are left alone."""
+    seen, toc = set(re.findall(r'\bid=["\']([^"\']+)', body)), []
+    def sub(m):
+        text = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+        base = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60].strip("-") or "section"
+        hid, n = base, 2
+        while hid in seen:
+            hid, n = f"{base}-{n}", n + 1
+        seen.add(hid)
+        toc.append((hid, text))
+        return f'<h2 id="{hid}">{m.group(1)}</h2>'
+    parts = re.split(r"(<script\b.*?</script>)", body, flags=re.S)
+    return "".join(x if x.startswith("<script") else re.sub(r"<h2>(.*?)</h2>", sub, x, flags=re.S)
+                   for x in parts), toc
+
+def page(site, path, title, desc, body, extra_head="", toc=False):
+    body, heads = anchor_headings(body)
     if site["domain"] in OG_DOMAINS:
         LLMS_REGISTRY.setdefault(site["domain"], []).append((path, title, desc))
     _h1 = re.search(r"<h1>(.*?)</h1>", body, re.S)
@@ -1024,12 +852,16 @@ def page(site, path, title, desc, body, extra_head=""):
           f'<meta property="og:image:height" content="630">\n'
           f'<meta name="twitter:card" content="summary_large_image">\n')
     verify = VERIFY_META.get(site["domain"], "") if path == "/" else ""
-    nav = "".join(f'<a href="/{c["slug"]}/">{esc(c["nav"])}</a>' for c in site["clusters"][:5])
+    def nav_a(u, label):
+        return f'<a href="{u}"{" aria-current=page" if u == path else ""}>{label}</a>'
+    nav = "".join(nav_a(f'/{c["slug"]}/', esc(c["nav"])) for c in site["clusters"][:5])
+    volts_nav = "".join(
+        f'<a href="https://{d}/"{" aria-current=true" if d == site["domain"] else ""}>{n}</a>' for d, n in VOLT_SWITCH)
     th = THEMES[site["domain"]]
     theme_css = (f":root{{--acc:{th['acc']};--accs:{th['accs']};"
                  f"--accsoft:{th['accsoft']};--hero2:{th['hero2']}}}")
     sisters = "".join(
-        f'<a href="https://{d}/"><i style="background:{SISTER_ACCENTS[d]}"></i>{esc(n)}</a>'
+        f'<a href="https://{d}/">{esc(n)}</a>'
         for d, n in SISTER_LINKS if d != site["domain"])
     # Inner pages: the leading H1 (+ lede) sits in a tinted page header
     # with a small link back to the tracker. Markup only; text unchanged.
@@ -1053,10 +885,20 @@ def page(site, path, title, desc, body, extra_head=""):
         extra_head += ('<script type="application/ld+json">'
                        + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList",
                                      "itemListElement": items}) + '</script>')
-        m = re.match(r'\s*(<h1>.*?</h1>)((?:<p class="lede">.*?</p>)?)', body, re.S)
+        # An optional <!--side--> block (the product buy card) sits beside it.
+        m = re.match(r'\s*(<h1>.*?</h1>)((?:<p class="lede">.*?</p>)?)(?:<!--side-->(.*?)<!--/side-->)?', body, re.S)
         if m:
-            body = (f'<div class="phead">{crumbs}'
-                    f'{m.group(1)}{m.group(2)}</div>' + body[m.end():])
+            rest = body[m.end():]
+            if toc and len(heads) > 3:
+                lis = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in heads if t not in TOC_SKIP)
+                rest = (f'<div class="read"><details class="toc" id="toc"><summary>On this page</summary><ol>{lis}</ol></details>'
+                        '<script>if(innerWidth>1080)document.getElementById("toc").open=true</script>'
+                        f'<div class="body">{rest}</div></div>')
+            head = f'{crumbs}{m.group(1)}{m.group(2)}'
+            if m.group(3):
+                body = f'<div class="phead split"><div>{head}</div><div>{m.group(3)}</div></div>' + rest
+            else:
+                body = f'<div class="phead">{head}</div>' + rest
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1065,21 +907,23 @@ def page(site, path, title, desc, body, extra_head=""):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="https://{site['domain']}{path}">
+{"" if "noindex" in extra_head else '<meta name="robots" content="max-image-preview:large, max-snippet:-1">'}
+<meta name="theme-color" content="#101418">
+{og}{FAVICON_LINKS}
+<link rel="preload" href="/fonts/archivo-v1.woff2" as="font" type="font/woff2" crossorigin>
+<style>{CSS}{theme_css}</style>
 <script defer src="/_vercel/insights/script.js"></script>
-{og}{favicon_link(th['acc'])}
-<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/spacegrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<style>{CSS}</style>
-<style>{theme_css}</style>
 {verify}
 {extra_head}
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="volts"><nav class="in" aria-label="Battery type"><span>Battery type</span>{volts_nav}<span class="note">Makers' own prices, refreshed several times a day</span></nav></div>
 <header class="site"><div class="in">
 <a class="brand" href="/">{logo_svg(th['acc'])}<span>{th['wm']}</span></a>
-<nav>{nav}<a href="/{SITE_INDEX_SLUG}/">All guides</a><a href="/about/">About &amp; method</a></nav>
+<nav aria-label="Main">{nav}{nav_a(f"/{SITE_INDEX_SLUG}/", "All guides")}{nav_a("/about/", "Method")}</nav>
 </div></header>
-<main>
+<main id="main">
 {body}
 </main>
 <footer><div class="fin">
@@ -1089,7 +933,7 @@ def page(site, path, title, desc, body, extra_head=""):
 <p>Some outbound links on this site are affiliate links. If you buy through them we may earn a commission at no extra cost to you. Prices shown come from the makers' stores, not from affiliate feeds. As an Amazon Associate I earn from qualifying purchases.</p></div>
 <div><h4>Sister trackers</h4><div class="sisters">{sisters}</div></div>
 </div></footer>
-{JS}{KEYBOARD_SORT if keyboard_sort else ""}
+{JS}{SPECULATION}
 </body>
 </html>"""
 
@@ -1100,10 +944,10 @@ SISTER_LINKS = [
     ("serverrackbatteries.com", "Server Rack Batteries prices"),
 ]
 
-DISCLOSURE = ('<div class="disclosure">Prices below come from the manufacturers\' own stores and were last refreshed '
-              '<span id="fetched" data-ts="{ts}">{date}</span>. We rank by price per watt-hour ($/Wh) - the fairest way '
-              'to compare batteries of different sizes. Listings are data, not reviews: we have not hands-on tested these batteries.</div>'
-              '<div id="stale">These prices are more than 72 hours old, so we have hidden the numbers - click through to the maker\'s store for the current price.</div>')
+DISCLOSURE = ('<p class="src">Prices from the makers\' own stores, refreshed <time id="fetched" data-ts="{ts}" datetime="{ts}">{date}</time>. '
+              'Ranked by price per watt-hour. Listings are data, not reviews: we have not hands-on tested these batteries. '
+              'We may earn a commission if you buy through links here. <a href="/about/">How it works</a></p>'
+              '<p id="stale">These prices are more than 72 hours old, so we have hidden the numbers. Click through to the store for the current price.</p>')
 
 def itemlist_ld(rows, site):
     items = []
@@ -1341,14 +1185,26 @@ def fmt(s, ctx):
     except (KeyError, IndexError, ValueError):
         return s
 
+GUIDE_GROUPS = [
+    ("Calculators", r"calculator"),
+    ("Compare brands and prices", r"-vs-|alternatives|^cheapest|price-per|^wholesale"),
+    ("Charging, wiring and care", r"charg|voltage|series|parallel|fuse|bms|imbalance|state-of-charge|winter|install|mistakes|cutoff|different-capacity"),
+    ("Sizing and runtime", r"how-long|how-many|what-size|sizing|battery-for|runtime|kwh|off-grid|whole-home|bank"),
+    ("Choosing and buying", r""),
+]
+
 def guide_cards(site, extra=()):
     # "card": False keeps templated pages (the runtime matrix) off the
     # homepage list; they are reached through their hub page instead.
     gs = [g for g in list(GUIDES.get(site["domain"], [])) + list(extra) if g.get("card", True)]
     if not gs:
         return ""
-    lis = "".join(f'<li><a href="/{g["slug"]}/">{esc(g["h1"])}</a><p>{esc(g["blurb"])}</p></li>' for g in gs)
-    return f'<h2>Guides &amp; explainers</h2><ul class="links">{lis}</ul>'
+    groups = {n: [] for n, _ in GUIDE_GROUPS}
+    for g in gs:
+        name = next(n for n, rx in GUIDE_GROUPS if re.search(rx, g["slug"]))
+        groups[name].append(f'<li><a href="/{g["slug"]}/">{esc(g["h1"])}</a></li>')
+    cols = "".join(f'<div><h3>{esc(n)}</h3><ul>{"".join(l)}</ul></div>' for n, l in groups.items() if l)
+    return f'<h2>Guides and calculators</h2><div class="groups">{cols}</div>'
 
 # GSC gap wave (2026-12-08): exact-match anchors from each homepage down to
 # the dedicated pages GSC shows the homepage (or /about/) ranking for instead.
@@ -1522,55 +1378,57 @@ def _pname(p, link=True):
     n = esc(short_name(p["title"], p["brand"]))
     return f'<a href="{esc(_pref(p))}">{n}</a>' if link else n
 
-def verdict_html(site, rows, heading="Quick verdict for impatient buyers"):
-    """Buy A if / Buy B if / Avoid both if / third alternative (rule 11)."""
-    live = [p for p in rows if p.get("available", True) and p.get("wh")]
+def pick_row(why, p, detail=""):
+    label = buy_button_label(p, "View deal", True)
+    return (f'<li><span class="why">{why}</span>'
+            f'<span class="nm"><a href="{esc(_pref(p))}">{name_html(p)}</a></span>'
+            f'<span class="fig pricedata"><b>${ppw(p):.3f}/Wh</b><span>{money(p["price"])} for {p["wh"]:,.0f}Wh</span></span>'
+            f'<span class="go"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">{esc(label)}</a></span></li>')
+
+def home_best(rows):
+    """The homepage hero pick: cheapest $/Wh among in-stock rows."""
+    return min([p for p in rows if p.get("available", True)] or rows, key=ppw)
+
+def verdict_html(site, rows, home=False):
+    """Decision rows (playbook rule 11): one line per kind of buyer, each a
+    distinct in-stock product chosen by the numbers or by a feature its
+    maker names. On the homepage the overall cheapest is in the hero, so
+    the list starts with the next question."""
+    live = sorted((p for p in rows if p.get("available", True) and p.get("wh")), key=ppw)
     if len(live) < 3:
         return ""
-    live = sorted(live, key=ppw)
     a = live[0]
-    fa = set(_row_feats(a))
-    b, why_b = None, ""
-    for f in ("heat", "bt"):
-        if f in fa:
-            continue
-        cand = [p for p in live[1:] if f in _row_feats(p)]
-        if cand:
-            b = cand[0]
-            why_b = (f'{FEAT_WHY[f]}; the cheapest pick above does not name {FEAT_NOUN[f]}. '
-                     f'It costs ${ppw(b):.3f}/Wh ({money(b["price"])}).')
+    used, out_ = {a["url"]}, []
+    def add(why, p):
+        used.add(p["url"])
+        out_.append(pick_row(why, p))
+    if not home:
+        add("You want the cheapest stored energy in stock", a)
+    for f, why in (("heat", "You charge below freezing (its listing names a built-in heater)"),
+                   ("bt", "You want charge and health on your phone (its listing names Bluetooth)")):
+        cand = [p for p in live if f in _row_feats(p) and p["url"] not in used]
+        if cand and f not in _row_feats(a):
+            add(why, cand[0])
             break
-    if b is None:
-        cheaper = sorted((p for p in live[1:] if p["price"] < a["price"]), key=lambda p: p["price"])
-        if cheaper:
-            b = cheaper[0]
-            why_b = (f'the total bill matters more than cost per watt-hour: {money(b["price"])} for '
-                     f'{b["wh"]:,.0f}Wh (${ppw(b):.3f}/Wh).')
-    used = {a["url"]} | ({b["url"]} if b else set())
+    if home:
+        under = [p for p in live if p["price"] <= 1000 and p["url"] not in used]
+        if under:
+            add("Your budget stops at $1,000", under[0])
     rest = [p for p in live if p["url"] not in used]
-    third = ""
-    small = sorted((p for p in rest if p["price"] < min(a["price"], b["price"] if b else a["price"])), key=lambda p: p["price"])
-    if small:
-        c = small[0]
-        third = (f'{_pname(c)} is the smallest bill in this table at {money(c["price"])} '
-                 f'({c["wh"]:,.0f}Wh, ${ppw(c):.3f}/Wh) if you need less energy than either.')
-    else:
-        big = sorted((p for p in rest if not _multipack(p)), key=lambda p: (-p["wh"], ppw(p)))
-        if big and big[0]["wh"] > max(a["wh"], b["wh"] if b else 0):
-            c = big[0]
-            third = (f'{_pname(c)} holds the most energy in one case here, {c["wh"]:,.0f}Wh '
-                     f'at ${ppw(c):.3f}/Wh ({money(c["price"])}), if one battery has to do the work of two.')
+    small = min(rest, key=lambda p: p["price"], default=None)
+    if small and small["price"] < a["price"]:
+        add("You want the smallest bill", small)
+    big = sorted((p for p in rest if not _multipack(p) and p["url"] not in used), key=lambda p: (-p["wh"], ppw(p)))
+    if big and (home or len(out_) < 3) and big[0]["wh"] > 1.05 * a["wh"] and big[0]["wh"] >= max(p["wh"] for p in live if not _multipack(p)):
+        add("You need the most energy in one battery", big[0])
+    if not out_:
+        return ""
     avoid, a_url, a_lab = AVOID_BOTH[site["domain"]]
-    lis = [f'<li><b>Buy {_pname(a)} if</b> you want the cheapest stored energy in stock in this table: '
-           f'${ppw(a):.3f}/Wh, {money(a["price"])} for {a["wh"]:,.0f}Wh.</li>']
-    if b:
-        lis.append(f'<li><b>Buy {_pname(b)} if</b> {why_b}</li>')
-    lis.append(f'<li><b>Avoid both if</b> {avoid}. Start with <a href="{esc(a_url)}">{esc(a_lab)}</a>.</li>')
-    if third:
-        lis.append(f'<li><b>Third option:</b> {third}</li>')
-    return (f'<div class="verdict"><h2>{esc(heading)}</h2><ul>{"".join(lis)}</ul>'
-            f'<p class="muted">Picked by the numbers in the table below and the features named in each maker\'s '
-            f'own listing. Prices move several times a day, so the names here can change with them.</p></div>')
+    return (f'<section class="verdict"><h2>{"Other picks, by what you need" if home else "Which one to buy"}</h2>'
+            f'<ul class="picks">{"".join(out_)}</ul>'
+            f'<p class="skipif"><b>Skip all of these if</b> {avoid}. Start with <a href="{esc(a_url)}">{esc(a_lab)}</a>.</p>'
+            '<p class="muted">Picked from the numbers in the table below and the features each maker names in its own listing. '
+            'Prices move several times a day, so the names here can change.</p></section>')
 
 def product_verdict_html(site, p, cc, cap_slug, by_slug_all):
     """Buy it if / Skip it if / look at instead, for a product page."""
@@ -1606,7 +1464,7 @@ def product_verdict_html(site, p, cc, cap_slug, by_slug_all):
         o = by_slug_all[cap_slug]
         lis.append(f'<li><b>Not sure?</b> Compare the whole class in the <a href="/{cap_slug}/">'
                    f'{esc(re.sub(r"<[^>]+>", "", o["h1"]))}</a> table.</li>')
-    return f'<div class="verdict"><h2>Buy it or skip it</h2><ul>{"".join(lis)}</ul></div>'
+    return f'<section class="verdict"><h2>Buy it or skip it</h2><ul class="plain">{"".join(lis)}</ul></section>'
 
 def next_step_html(site, money_path, money_label, self_path=""):
     """Rule 10: every page ends with one logical next step."""
@@ -1652,7 +1510,12 @@ def price_record_html(rows, date_str):
                 if best is None or v < best[0]:
                     best = (v, s["ts"], live[u], pr)
     first = snaps[0]
-    common = [u for u in live if first["prices"].get(u)]
+    days = {}
+    for x in snaps:
+        days[x["ts"][:10]] = x
+    daily = [days[k] for k in sorted(days)]
+    # only models priced on every recorded day, so the median compares like with like
+    common = [u for u in live if first["prices"].get(u) and all(x["prices"].get(u) for x in daily)]
     if not best or len(common) < 3:
         return ""
     med0 = statistics.median(first["prices"][u] / live[u]["wh"] for u in common)
@@ -1662,49 +1525,56 @@ def price_record_html(rows, date_str):
     now_low = min(ppw(p) for p in live.values())
     chg = (med1 - med0) / med0 * 100 if med0 else 0
     move = ("unchanged" if abs(chg) < 0.5 else f'{"down" if chg < 0 else "up"} {abs(chg):.1f}%')
-    return (f'<h2>Our price record for these models</h2><div class="prose"><p>This tracker has recorded '
+    chart = linechart_html([(x["ts"], statistics.median(x["prices"][u] / live[u]["wh"] for u in common)) for x in daily],
+                           lambda v: f"${v:.3f}", f"Median price per watt-hour of {len(common)} models since {d0}")
+    if chart:
+        chart = f'<p class="muted">Median $/Wh of the {len(common)} models priced on every day since {d0}</p>{chart}'
+    return (f'<h2>Our price record for these models</h2>{chart}<div class="prose"><p>This tracker has recorded '
             f'{len(snaps)} price snapshots since {d0}. For the {len(common)} models in this table that were tracked '
-            f'from the start, the median price per watt-hour was ${med0:.3f}/Wh on {d0} and is ${med1:.3f}/Wh '
+            f'the whole time, the median price per watt-hour was ${med0:.3f}/Wh on {d0} and is ${med1:.3f}/Wh '
             f'today ({move}). The lowest price per watt-hour we have recorded for any model here is '
             f'<b>${best[0]:.3f}/Wh</b> ({_pname(best[2], link=False)} at {money(best[3])}, {db}); today\'s lowest is '
-            f'${now_low:.3f}/Wh. If today is well above that record, a price alert below is the patient option.</p></div>')
+            f'${now_low:.3f}/Wh. If today is well above that record, a price alert is the patient option.</p></div>')
 
 
-def top_picks(rows, show_buy_destination=False):
-    """Homepage picks, all computed from the exact pool the homepage
-    renders. The three cards must name DISTINCT products: the under-$1,000
-    card falls to the next distinct product when the overall winner is
-    itself under $1,000, and the biggest-capacity card is the pool's true
-    max Wh (on a tie, a product other than the $/Wh winner).
-    Playbook (Dec 20, 2026): picks come from in-stock rows when any exist,
-    so a card never sends a buyer to a sold-out listing."""
-    rows = [p for p in rows if p.get("available", True)] or rows
-    cheap = min(rows, key=ppw)
-    maxwh = max(p["wh"] for p in rows)
-    tied = sorted((p for p in rows if p["wh"] == maxwh), key=ppw)
-    premium = next((p for p in tied if p["url"] != cheap["url"]), tied[0])
-    under = sorted((p for p in rows
-                    if p["price"] <= 1000 and p["url"] != cheap["url"]), key=ppw)
-    under_distinct = [p for p in under if p["url"] != premium["url"]]
-    def card(label, p, why):
-        return (f'<div class="card"><h3>{esc(label)}</h3><p class="pt">{esc(short_name(p["title"], p["brand"]))}</p>'
-                f'<p class="big pricedata">${ppw(p):.3f}/Wh <small>· {money(p["price"])}</small></p>'
-                f'<p class="why">{esc(why)}</p><p class="go"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">'
-                f'{buy_button_label(p, "View deal", show_buy_destination)}</a></p></div>')
-    if under:
-        small = (under_distinct or under)[0]
-        card2 = card("Lowest $/Wh under $1,000", small, f'{cap_label(small)} from {small["brand"]}. Best cost per watt-hour without crossing four figures.')
-    else:
-        # No second product at or under $1,000: swap the slot to a
-        # lowest-total-price pick rather than repeat the overall winner.
-        others = [p for p in rows if p["url"] != cheap["url"]]
-        lowp = min(others, key=lambda p: p["price"]) if others else cheap
-        card2 = card("Lowest total price", lowp, f'{cap_label(lowp)} from {lowp["brand"]}. The smallest bill in this category right now.')
-    return ('<h2>Top picks by the numbers</h2><div class="cards">'
-            + card("Lowest $/Wh overall", cheap, f'{cap_label(cheap)} from {cheap["brand"]}. The cheapest stored energy in this category right now.')
-            + card2
-            + card("Biggest capacity tracked", premium, f'{cap_label(premium)} from {premium["brand"]}. For large banks and whole-home builds.')
-            + '</div>')
+def hero_card(p, site):
+    return (f'<div class="buybox"><p class="k">Cheapest in stock right now</p>'
+            f'<p class="big pricedata">${ppw(p):.3f}<small>/Wh</small></p>'
+            f'<p class="nm"><a href="{esc(_pref(p))}">{name_html(p)}</a></p>'
+            f'<p class="sub"><span class="pricedata">{money(p["price"])} for </span>{esc(cap_label(p))}</p>'
+            f'<p class="ctas"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">'
+            f'{esc(buy_button_label(p, "View deal", True))}</a></p></div>')
+
+
+def prices_csv(pool):
+    """The homepage table as a plain file for analysts and AI tools."""
+    import csv, io
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["rank", "brand", "model", "capacity_ah", "energy_wh", "price_usd", "usd_per_wh", "usd_per_kwh", "in_stock", "page"])
+    for i, p in enumerate(pool, 1):
+        a = p.get("display_ah") or ah_of(p)
+        w.writerow([i, p["brand"], short_name(p["title"], p["brand"]), f"{a:g}" if a else "", f'{p["wh"]:g}', p["price"],
+                    f"{ppw(p):.3f}", f"{ppw(p) * 1000:.0f}", "yes" if p.get("available", True) else "check",
+                    PROD_URL.get((segment(p), p["url"]), "")])
+    return buf.getvalue()
+
+
+def home_ld(site, pool, fetched):
+    dom = f'https://{site["domain"]}'
+    org = {"@type": "Organization", "name": "Quiet Coyote"}
+    snaps = load_snapshots()
+    data = {"@context": "https://schema.org", "@type": "Dataset", "name": f'{site["display"]} prices per watt-hour',
+            "description": (f'Current maker-store prices, rated capacity and price per watt-hour for {len(pool)} '
+                            f'{site["phrase"]} models, refreshed several times a day.'),
+            "url": f"{dom}/", "creator": org, "dateModified": fetched, "isAccessibleForFree": True,
+            "measurementTechnique": f"{dom}/about/",
+            "variableMeasured": ["Price (USD)", "Rated energy (Wh)", "Price per watt-hour (USD/Wh)"],
+            "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{dom}/prices.csv"}]}
+    if snaps:
+        data["temporalCoverage"] = f'{snaps[0]["ts"][:10]}/{fetched[:10]}'
+    web = {"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": f"{dom}/", "publisher": org}
+    return "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in (web, data))
 
 
 # ---------- content: FAQs (factual, no invented claims) ----------
@@ -2212,19 +2082,33 @@ def product_ld(p, site, slug):
                                 "name": f"{p['brand']} (maker's store)"}}}
     return f'<script type="application/ld+json">{json.dumps(ld)}</script>'
 
-def mini_table(rows, self_p):
+def mini_table(rows, self_p, start=0):
+    top = max(map(ppw, rows))
     trs = []
-    for q in rows:
-        mark = ' <b style="color:var(--acc)">(this battery)</b>' if q["url"] == self_p["url"] else ""
+    for i, q in enumerate(rows, start):
+        me = q["url"] == self_p["url"]
         link = PROD_URL.get((segment(q), q["url"]))
-        name = (f'<a href="{esc(link)}">{esc(short_name(q["title"], q["brand"]))}</a>' if link
-                else esc(short_name(q["title"], q["brand"])))
-        trs.append(f'<tr><td data-l="Product">{name}{mark}</td>'
-                   f'<td class="num pricedata" data-l="Price" data-v="{q["price"]}">{money(q["price"])}</td>'
-                   f'<td class="num pricedata" data-l="$/Wh" data-v="{ppw(q)}"><span class="ppw">${ppw(q):.3f}</span></td></tr>')
-    return ('<div class="tw"><table><thead><tr><th>Product</th>'
-            '<th class="num">Price</th><th class="num">$/Wh</th></tr></thead>'
+        name = f'<a href="{esc(link)}">{name_html(q)}</a>' if link else name_html(q)
+        trs.append(f'<tr data-i="{i}" data-p="{money(q["price"])}"{" class=me" if me else ""}><td>{name}{" (this battery)" if me else ""}</td>'
+                   f'<td class="num pricedata">{money(q["price"])}</td>'
+                   f'<td class="num pw pricedata">{ppw_bar(q, top)}</td></tr>')
+    return ('<div class="tw"><table><thead><tr><th scope="col">Battery</th>'
+            '<th scope="col" class="num">Price</th><th scope="col" class="num">$/Wh</th></tr></thead>'
             f'<tbody>{"".join(trs)}</tbody></table></div>')
+
+def spec_table(p, rank, cc, avail_txt, note, store_host):
+    v, a = volts(p), p.get("display_ah") or ah_of(p)
+    feats = [n for k, n in (("heat", "Self-heating"), ("bt", "Bluetooth")) if k in _row_feats(p)]
+    rows = [("Brand", esc(p["brand"])),
+            ("Rated energy", f'{p["wh"]:,.0f}Wh ({p["wh"] / 1000:.2f}kWh). {esc(note)}'),
+            ("Capacity", f"{a:g}Ah" if a else ""), ("Nominal voltage", f"{v}V" if v else ""),
+            ("Price", f'<span class="pricedata">{money(p["price"])}</span>'),
+            ("Price per watt-hour", f'<span class="pricedata">${ppw(p):.3f}/Wh (${ppw(p) * 1000:,.0f}/kWh)</span>'),
+            ("Rank in class", f'#{rank} of {cc["n"]}, {esc(cc["label"])}'),
+            ("Named in the listing", ", ".join(feats)),
+            ("Availability", avail_txt), ("Price source", f'{esc(p["brand"])}\'s own store ({esc(store_host)})')]
+    return ('<div class="tw specs"><table><tbody>'
+            + "".join(f'<tr><th scope="row">{k}</th><td>{d}</td></tr>' for k, d in rows if d) + '</tbody></table></div>')
 
 def capacity_link(site, pool, p, by_slug):
     """Most specific existing cluster/guide page (slug contains 'ah') whose
@@ -2366,9 +2250,8 @@ def hub_prose(site, hub):
 def facet_cards(hubs):
     if not hubs:
         return ""
-    lis = "".join(f'<li><a href="/{h["slug"]}/">{esc(h["h1"])}</a><p>{esc(h["blurb"])}</p></li>'
-                  for h in hubs)
-    return f'<h2>Browse by brand, size &amp; price</h2><ul class="links">{lis}</ul>'
+    lis = "".join(f'<li><a href="/{h["slug"]}/">{esc(h["h1"])}</a></li>' for h in hubs)
+    return f'<h2>Browse by brand, size and price</h2><ul class="pills">{lis}</ul>'
 
 # Deals (spec section 4): launch gate >=DEALS_MIN_SNAPSHOTS snapshots spanning >=7 days.
 def _parse_ts(ts):
@@ -2396,41 +2279,6 @@ def price_series(url):
     return [(s["ts"], s["prices"][url]) for s in _SNAP_CACHE
             if url in s.get("prices", {})]
 
-def sparkline_svg(pts, acc):
-    vals = [v for _, v in pts]
-    lo, hi = min(vals), max(vals)
-    n = len(pts)
-    w, pad = 264, 5
-    if hi == lo:
-        # Flat series: a shorter chart with the line dead-center reads as
-        # a deliberate "held steady" graphic. (The old full-height scaling
-        # pinned the line to the top edge over a big empty fill, which
-        # read as a broken/empty chart.)
-        h = 30
-        coords = [(pad + i * (w - 2 * pad) / (n - 1), h / 2) for i in range(n)]
-        area = ""
-    else:
-        # Scale to the data range with 15% headroom on both ends, so the
-        # line and its end dot never clip against the chart edges.
-        h = 54
-        rng = hi - lo
-        lo_p, hi_p = lo - 0.15 * rng, hi + 0.15 * rng
-        coords = []
-        for i, (_, v) in enumerate(pts):
-            x = pad + i * (w - 2 * pad) / (n - 1)
-            y = pad + (hi_p - v) / (hi_p - lo_p) * (h - 2 * pad)
-            coords.append((x, y))
-        area = (f'<path d="M{coords[0][0]:.1f},{h - 1} L'
-                + " L".join(f"{x:.1f},{y:.1f}" for x, y in coords)
-                + f' L{coords[-1][0]:.1f},{h - 1} Z" fill="{acc}" opacity="0.14"/>')
-    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in coords)
-    lx, ly = coords[-1]
-    return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Recorded price trend">'
-            f'{area}'
-            f'<polyline points="{line}" fill="none" stroke="{acc}" stroke-width="2.2" '
-            f'stroke-linejoin="round" stroke-linecap="round"/>'
-            f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="3.2" fill="{acc}"/></svg>')
-
 def trend_html(p, site):
     pts = price_series(p["url"])
     if len(pts) < 2:
@@ -2438,7 +2286,7 @@ def trend_html(p, site):
     (t0, v0), (t1, v1) = pts[0], pts[-1]
     d0 = _parse_ts(t0).strftime("%B %d, %Y")
     d1 = _parse_ts(t1).strftime("%B %d, %Y")
-    svg = sparkline_svg(pts, THEMES[site["domain"]]["acc"])
+    svg = linechart_html(pts, money, f"Recorded maker price since {d0}")
     if v1 == v0:
         txt = (f'Held steady at {money(v1)} across all {len(pts)} recorded snapshots '
                f'since tracking began {d0}.')
@@ -2448,7 +2296,7 @@ def trend_html(p, site):
         word = "Down" if pct < 0 else "Up"
         txt = (f'<span class="{cls}">{word} {abs(pct):.1f}%</span> since tracking began {d0}: '
                f'{money(v0)} then, {money(v1)} as of {d1} - {len(pts)} recorded snapshots.')
-    return f'<h2>Price trend</h2><div class="trendcard">{svg}<p>{txt}</p></div>'
+    return f'<h2>Price history</h2>{svg}<p>{txt}</p>'
 
 # Deals gate. The 7-day span is the real requirement (a 6-day-old
 # baseline must exist). The snapshot minimum is only a density check: it
@@ -3027,19 +2875,17 @@ def build():
         urls = ["/"]
         lastmods = {}
         ppws = [ppw(p) for p in pool]
-        lede = site["lede"].format(phrase=site["phrase"], n=len(pool),
+        lede = site["lede"].format(phrase=site["phrase"].replace("batteries", "battery"), n=len(pool),
                                    minppw=f"{min(ppws):.3f}", medppw=f"{statistics.median(ppws):.3f}",
                                    date=date_str)
-        cheap_home = min(pool, key=ppw)
-        hero = (f'<div class="hero"><div class="hero-main"><span class="kick"><i></i>Live price tracker · refreshed {date_str}</span>'
-                f'<h1>{esc(site["display"])} - Prices per Watt-Hour, Compared Live</h1>'
-                f'<p class="lede">{lede}</p></div>'
-                f'<div class="chips">'
-                f'<div class="chip"><b>{len(pool)}</b><span>models tracked</span></div>'
-                f'<div class="chip"><b>${min(ppws):.3f}/Wh</b><span>lowest $/Wh - {esc(cheap_home["brand"])}</span></div>'
-                f'<div class="chip"><b>${statistics.median(ppws):.3f}/Wh</b><span>median $/Wh</span></div>'
-                f'<div class="chip"><b>{money(min(p["price"] for p in pool))}–{money(max(p["price"] for p in pool))}</b><span>price range</span></div>'
-                f'</div></div>')
+        best_home = home_best(pool)
+        calc_url, calc_lab = CALC_LINK[site["domain"]]
+        hero = (f'<div class="hero"><div class="hgrid"><div>'
+                f'<h1>{esc(site["display"].replace("Batteries", "Battery"))} Prices per <span class="nb">Watt-Hour</span>, Compared Live</h1>'
+                f'<p class="lede">{lede}</p>'
+                f'<p class="hacts"><a class="jump" href="#all">See all {len(pool)} ranked</a>'
+                f'<a href="{esc(calc_url)}">{esc(calc_lab[0].upper() + calc_lab[1:])}</a></p></div>'
+                f'{hero_card(best_home, site)}</div>{spread_html(pool)}</div>')
         show_buy_destination = site["domain"] in {
             "12vlifepo4battery.com", "24vlifepo4battery.com", "48vlifepo4battery.com",
             "serverrackbatteries.com",
@@ -3048,12 +2894,12 @@ def build():
                             if show_buy_destination else "")
         body = (hero
                 + DISCLOSURE.format(ts=fetched, date=date_str)
-                + top_picks(pool, show_buy_destination)
-                + verdict_html(site, pool)
-                + f'<h2>All {esc(site["phrase"])} prices, ranked by $/Wh</h2>'
+                + verdict_html(site, pool, home=True)
+                + f'<h2 id="all">All {len(pool)} {esc(site["phrase"].replace("batteries", "battery"))} prices, ranked by $/Wh</h2>'
                 + destination_note
-                + (SHOPPING_DISCLOSURE if site["domain"] in {"12vlifepo4battery.com", "24vlifepo4battery.com", "48vlifepo4battery.com", "serverrackbatteries.com"} else "")
                 + table_html(pool, show_brand_filter=True, show_buy_destination=show_buy_destination)
+                + f'<p class="cite">Quoting these numbers? Credit {esc(site["name"])} with a link to https://{site["domain"]}/ '
+                  f'and the date, {date_str}. <a href="/prices.csv">Download the table (CSV)</a></p>'
                 + alert_capture_html(site, pool, "/")
                 + snapshot_passage(site, pool, date_str)
                 + price_record_html(pool, date_str)
@@ -3061,14 +2907,14 @@ def build():
                 + cluster_cards(site)
                 + guide_cards(site, alt_guides)
                 + facet_cards(hubs)
-                + ('<h2>Price drops</h2><ul class="links"><li><a href="/deals/">Biggest price drops this week</a>'
-                   '<p>Models down at least 5% and $25 against the baseline snapshot, ranked by drop.</p></li></ul>'
+                + ('<p><a href="/deals/">Biggest price drops this week</a>: models down at least 5% and $25 on the baseline snapshot.</p>'
                    if dgate else "")
                 + faq_html(site["faqs"]))
         (root / "index.html").write_text(page(
             site, "/", f'{site["display"].replace("Batteries", "Battery")} Prices - Live from ${min(ppws):.3f}/Wh ({dt.year})',
             f'Compare {len(pool)} {site["phrase"]} models by price per watt-hour. Prices from the makers\' own stores, refreshed {date_str}.',
-            body, extra_head=itemlist_ld(pool, site)))
+            body, extra_head=itemlist_ld(pool, site) + home_ld(site, pool, fetched)))
+        (root / "prices.csv").write_text(prices_csv(pool))
         # cluster pages
         guide_owned = {g["slug"] for g in GUIDES.get(site["domain"], [])}
         for c in site["clusters"]:
@@ -3093,6 +2939,7 @@ def build():
                      f'<p class="lede">{esc(c["blurb"])}</p>'
                      + DISCLOSURE.format(ts=fetched, date=date_str)
                      + stats_html(sub)
+                     + spread_html(sub)
                      + verdict_html(site, sub)
                      + f'<h2>Prices, ranked by $/Wh</h2>' + table_html(sub, show_buy_destination=show_buy_destination)
                      + capacity_spread_passage(site, c, sub, date_str)
@@ -3176,6 +3023,8 @@ def build():
             art_ld = {"@context": "https://schema.org", "@type": "Article",
                       "headline": re.sub("<[^>]+>", "", fmt(g["h1"], ctx)),
                       "dateModified": updated_iso,
+                      "mainEntityOfPage": f'https://{site["domain"]}/{g["slug"]}/',
+                      "image": f'https://{site["domain"]}/og.jpg',
                       "author": {"@type": "Organization", "name": "Quiet Coyote"},
                       "publisher": {"@type": "Organization", "name": "Quiet Coyote"}}
             extra = (itemlist_ld(rows, site) if rows else "") + \
@@ -3183,7 +3032,7 @@ def build():
             gd = root / g["slug"]; gd.mkdir(exist_ok=True)
             (gd / "index.html").write_text(page(
                 site, f'/{g["slug"]}/', fmt(g["title"], ctx), fmt(g["desc"], ctx),
-                "".join(parts), extra_head=extra))
+                "".join(parts), extra_head=extra, toc=True))
         # phase 2: clear the dynamic page trees so products/hubs that left
         # the catalog lose their pages on this build (spec section 2).
         if p2:
@@ -3224,6 +3073,7 @@ def build():
                      f'<p class="lede">{lede_h}</p>'
                      + DISCLOSURE.format(ts=fetched, date=date_str)
                      + stats_html(rows)
+                     + spread_html(rows)
                      + verdict_html(site, rows)
                      + f'<h2>Prices, ranked by $/Wh</h2>' + table_html(rows, show_buy_destination=show_buy_destination)
                      + price_record_html(rows, date_str)
@@ -3335,31 +3185,27 @@ def build():
                     if o and gs != cap_slug and all(gs != x[0].strip("/") for x in prod_guides):
                         prod_guides.append((f"/{gs}/", re.sub(r"<[^>]+>", "", o["h1"]), o.get("blurb", "")))
                 prod_guides = prod_guides[:5]
-                v = volts(p)
-                cap_detail = f"{p['wh']:,.0f}Wh" + (f" at {v}V nominal" if v else "")
-                pbody = (f'<h1>{esc(p["title"])}</h1>'
+                _sale = p.get("compare_at") and p["compare_at"] > p["price"]
+                pbody = (f'<h1>{esc(short_name(p["title"], p["brand"]))}</h1>'
                          f'<p class="lede">{lede_p}</p>'
-                         + DISCLOSURE.format(ts=fetched, date=date_str)
-                         + '<div class="buybox"><div class="stats">'
-                         + f'<div class="stat"><b class="pricedata">{money(p["price"])}</b><span>price at the maker\'s store</span></div>'
-                         + f'<div class="stat"><b class="pricedata">${myppw:.3f}/Wh</b><span>price per watt-hour</span></div>'
-                         + f'<div class="stat"><b class="pricedata">${myppw*1000:,.0f}/kWh</b><span>price per kilowatt-hour</span></div>'
-                         + f'<div class="stat"><b>{esc(cap_label(p))}</b><span>rated capacity</span></div></div>'
-                         + (f'<p class="pricedata">Maker\'s list price: <span class="was">{money(p["compare_at"])}</span> - a struck-through price appears only when the maker\'s own store lists one.</p>'
-                            if p.get("compare_at") and p["compare_at"] > p["price"] else "")
+                         + '<!--side--><div class="buybox">'
+                         + f'<p class="k">Price at {esc(p["brand"])}\'s own store</p>'
+                         + f'<p class="big pricedata">{money(p["price"])}</p>'
+                         + f'<p class="sub"><span class="pricedata"><b>${myppw:.3f}/Wh</b>, </span>{esc(cap_label(p))}</p>'
+                         + (f'<p class="sub pricedata">Maker\'s list price <span class="was">{money(p["compare_at"])}</span></p>' if _sale else "")
+                         + ('' if p.get("available", True) else '<p class="sub"><span class="oos">Not listed in stock at last check</span></p>')
                          + f'<p class="ctas"><a class="buy" href="{esc(out_href)}" rel="nofollow sponsored noopener" target="_blank">{esc(buy_label)}</a>'
                          + (f' <a class="buy alt" href="{esc(go_url(p, amazon=True))}" rel="nofollow sponsored noopener" target="_blank">{amazon_label}</a>' if amz_href and not on_amazon else '')
-                         + '</p></div>'
+                         + f'</p><p class="fine">{esc(buy_note)} We may earn a commission.</p></div><!--/side-->'
+                         + DISCLOSURE.format(ts=fetched, date=date_str)
                          + product_verdict_html(site, p, cc, cap_slug, by_slug_all)
+                         + '<h2>Specs and price</h2>' + spec_table(p, rank, cc, avail_txt, note, store_host)
                          + trend_html(p, site)
                          + price_range_html(p)
-                         + product_alert_html(site, p, f"/product/{slug}/")
                          + f'<h2>Where it ranks in its class</h2>{rankline}'
-                         + mini_table(rows_c[lo:hi], p)
-                         + '<h2>Details from the maker\'s listing</h2><div class="prose">'
-                         + f'<p><b>Capacity:</b> {esc(cap_label(p))} ({cap_detail}). {esc(note)}</p>'
-                         + f'<p><b>Availability:</b> {avail_txt}</p>'
-                         + f'<p><b>Seller:</b> {esc(p["brand"])}\'s own store ({esc(store_host)}). {esc(buy_note)}</p></div>'
+                         + spread_html(rows_c, me=p, note=f'<b>The dark dot is this battery</b>, among all {cc["n"]} in the {esc(cc["label"])} class.')
+                         + mini_table(rows_c[lo:hi], p, lo)
+                         + product_alert_html(site, p, f"/product/{slug}/")
                          + product_runtime_html(p)
                          + f'<h2>Keep comparing</h2><ul class="links">{"".join(rel)}</ul>'
                          + related_list(prod_guides)
@@ -3485,11 +3331,13 @@ def build():
             prev = lm_state.get(u)
             if prev and prev.get("hash") == h:
                 lm = prev["lastmod"]
+            elif prev and prev.get("v") != HASH_V:
+                lm = prev["lastmod"]
             elif prev:
                 lm = today
             else:
                 lm = seed.get(u, today)
-            new_state[u] = {"hash": h, "lastmod": lm}
+            new_state[u] = {"hash": h, "lastmod": lm, "v": HASH_V}
             lm = lastmods.get(u, lm)
             sm.append(f'<url><loc>https://{site["domain"]}{u}</loc><lastmod>{lm}</lastmod></url>')
         sm.append('</urlset>')
@@ -3552,9 +3400,22 @@ def build():
         og_src = ROOT / "pipeline" / "assets" / "og" / f'{site["domain"]}.jpg'
         if og_src.exists():
             shutil.copyfile(og_src, root / "og.jpg")
+        _acc = THEMES[site["domain"]]["accs"]
+        (root / "favicon.svg").write_text(favicon_svg(_acc))
+        for _png in ("favicon-96.png", "apple-touch-icon.png"):
+            shutil.copyfile(ASSETS / "icons" / site["domain"] / _png, root / _png)
+        # Font files are versioned by name, so browsers can keep them for good.
+        (root / "vercel.json").write_text(json.dumps({"headers": [
+            {"source": "/fonts/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]}]}, indent=1) + "\n")
+        _llms = root / "llms.txt"
+        _line = f"- [Current prices as CSV](https://{site['domain']}/prices.csv): every tracked model with price, rated Wh, $/Wh and stock status, refreshed several times a day."
+        if _llms.exists() and "/prices.csv" not in _llms.read_text():
+            _llms.write_text(_llms.read_text().rstrip() + "\n\n## Data\n" + _line + "\n")
         fonts_src = ROOT / "pipeline" / "assets" / "fonts"
         if fonts_src.exists():
             fdir = root / "fonts"; fdir.mkdir(exist_ok=True)
+            for old in fdir.glob("*.woff2"):
+                old.unlink()
             for ff in fonts_src.glob("*.woff2"):
                 shutil.copyfile(ff, fdir / ff.name)
         post_hashes = _hash_tree(root)

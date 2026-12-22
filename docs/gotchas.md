@@ -103,3 +103,18 @@ Every entry cost real time once. Dated, with the evidence.
 - **Verdict blocks name in-stock products only,** and multi-pack listings
   ("4 X 12V") are never called "one case". Feature claims come only from
   words in the maker's own title (`_row_feats`).
+
+## Design system (2026-12-22)
+- **Styles and scripts live in `pipeline/assets/site.css` and `site.js`,**
+  minified and inlined into every page by `build_sites.py`. Site colours are
+  in `THEMES`. Guides and calculators use the CSS variable names; keep them.
+- **`font-display: optional` is deliberate.** With `swap`, late fonts moved
+  the hero by up to 0.18 CLS on phones; optional measures 0.000. Font files
+  are cached for a year (`vercel.json`), so rename the file when it changes.
+- **Hover prefetch must keep excluding `/go/`,** or hovering would count as
+  outbound clicks and could touch affiliate links.
+- **Page hashes read only the words inside `<main>`** (`content_hash`,
+  `HASH_V`). Design changes and chart updates do not move sitemap lastmod or
+  trigger IndexNow. Bump `HASH_V` if the function changes; dates carry over.
+- **Redesign PRs commit pipeline source only, not `sites/`.** The refresh
+  job rebuilds `sites/` on main, so built files in a branch conflict within hours.
