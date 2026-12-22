@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-12-22T06:28:55Z",
+  "fetched_at": "2026-12-22T07:50:36Z",
   "stores": [
     {
       "store": "EcoFlow",
       "enabled": true,
-      "kept": 65
+      "kept": 64
     },
     {
       "store": "EcoFlow US (duplicate)",
@@ -4093,23 +4093,6 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "body-mode-wh"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 2 Max Portable Power Station",
-      "type": "station",
-      "wh": 2048,
-      "voltage": null,
-      "ah": null,
-      "price": 1049.0,
-      "compare_at": 1299.0,
-      "available": false,
-      "price_per_wh": 0.512,
-      "url": "https://ecoflow.com/products/delta-2-max-portable-power-station",
-      "variant_id": 54615943512137,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
     },
     {
       "brand": "BLUETTI",
