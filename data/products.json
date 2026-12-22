@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-12-22T07:50:36Z",
+  "fetched_at": "2026-12-22T12:00:34Z",
   "stores": [
     {
       "store": "EcoFlow",
       "enabled": true,
-      "kept": 64
+      "kept": 65
     },
     {
       "store": "EcoFlow US (duplicate)",
@@ -7204,6 +7204,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow RIVER 3 Portable Power Station",
+      "type": "station",
+      "wh": 245,
+      "voltage": null,
+      "ah": null,
+      "price": 249.0,
+      "compare_at": null,
+      "available": true,
+      "price_per_wh": 1.016,
+      "url": "https://ecoflow.com/products/river-3-portable-power-station",
+      "variant_id": 41636504305737,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "body-wh-before-capacity-label"
     },
     {
       "brand": "Jackery",

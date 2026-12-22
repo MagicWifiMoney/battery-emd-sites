@@ -16,3 +16,6 @@
 - [Server rack battery setup guide](https://serverrackbatteries.com/server-rack-battery-setup-guide/): Review addresses, communication cables, busbars and first power-up.
 - [Heated server rack batteries](https://serverrackbatteries.com/rack-battery-winter-heating-guide/): Compare self-heating and cold-charge protection.
 - [UL listings for server rack batteries](https://serverrackbatteries.com/server-rack-battery-ul-listing/): Distinguish unit certification, system listing and test methods. Confirm exact models with the authority having jurisdiction.
+
+## Data
+- [Current prices as CSV](https://serverrackbatteries.com/prices.csv): every tracked model with price, rated Wh, $/Wh and stock status, refreshed several times a day.

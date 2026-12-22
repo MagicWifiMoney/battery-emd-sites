@@ -179,3 +179,6 @@ Entity statement: This site tracks 12V LiFePO4 battery prices from the manufactu
 - [BLUETTI Alternatives: 12V LiFePO4 From $0.117/Wh (2026)](https://12vlifepo4battery.com/bluetti-alternatives/): BLUETTI alternatives ranked live by $/Wh: 99 other 12V LiFePO4 battery models from $0.117/Wh, with the price and feature gaps that push shoppers to switch - and who should stay. Refreshed December 22, 2026.
 - [12V LiFePO4 Battery Price Drops - Biggest $/Wh Falls](https://12vlifepo4battery.com/deals/): The biggest recorded price drops on 12V LiFePO4 battery models in the makers' own stores, ranked by percentage and $/Wh.
 - [All Guides and Pages - 12V LiFePO4 Battery](https://12vlifepo4battery.com/guides/): Index of every guide, comparison, brand hub and product page on 12V LiFePO4 Battery.
+
+## Data
+- [Current prices as CSV](https://12vlifepo4battery.com/prices.csv): every tracked model with price, rated Wh, $/Wh and stock status, refreshed several times a day.

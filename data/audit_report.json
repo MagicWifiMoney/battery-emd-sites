@@ -9,8 +9,8 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-22T07:50:36Z",
-  "hours_since_fetch": 1.0,
+  "fetched_at": "2026-12-22T12:00:34Z",
+  "hours_since_fetch": 0.0,
   "moves_24h": [
    {
     "new": 1199.0,
@@ -93,20 +93,6 @@
     "url": "https://www.bluettipower.com/products/lifepo4-lithium-batteries"
    },
    {
-    "new": 301.48,
-    "old": 334.99,
-    "pct": -10.0,
-    "title": "LiTime 16V 70Ah Deep Cycle Bluetooth LiFePO4 Lithium Battery For Fish Finder, Fishing Electronics \u2014 1 Pack 16V 70A Bluetooth",
-    "url": "https://www.litime.com/products/16v-70ah-lithium-fish-finder-battery"
-   },
-   {
-    "new": 197.98,
-    "old": 219.99,
-    "pct": -10.0,
-    "title": "LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing Electronics \u2014 1 Pack 16V 30Ah Bluetooth",
-    "url": "https://www.litime.com/products/16v-30ah-lifepo4-lithium-fish-finder-battery"
-   },
-   {
     "new": 1999.0,
     "old": 1899.0,
     "pct": 5.3,
@@ -161,10 +147,24 @@
     "pct": 10.0,
     "title": "BLUETTI AC180 Solar Portable Power Station | 1,800W 1,152Wh \u2014 AC180 | 1800W, 1152Wh, Portable Power Station",
     "url": "https://www.bluettipower.com/products/ac180"
+   },
+   {
+    "new": 149.99,
+    "old": 129.99,
+    "pct": 15.4,
+    "title": "BLUETTI Elite 10 Mini Power Station | 200W 128Wh \u2014 Gray",
+    "url": "https://www.bluettipower.com/products/elite-10-mini-portable-power-station"
+   },
+   {
+    "new": 149.99,
+    "old": 129.99,
+    "pct": 15.4,
+    "title": "BLUETTI Elite 10 Mini Power Station | 200W 128Wh (Green)",
+    "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-green"
    }
   ],
-  "moves_7d_since": "2026-12-15T06:37:10Z",
-  "products": 411,
+  "moves_7d_since": "2026-12-15T07:52:08Z",
+  "products": 412,
   "unavailable": [
    {
     "brand": "BLUETTI",
@@ -1053,7 +1053,7 @@
    }
   ]
  },
- "internal_links_checked": 18278,
+ "internal_links_checked": 21432,
  "outbound_check": {
   "awin_links_checked": 100,
   "flagged": [],

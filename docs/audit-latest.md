@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-22T07:50:36Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-22T12:00:34Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -8,11 +8,11 @@ Snapshot: 2026-12-22T07:50:36Z. Written by `pipeline/site_audit.py` after each r
 
 ## Internal links
 
-18278 links checked, 0 broken targets.
+21432 links checked, 0 broken targets.
 
 ## Catalog
 
-- Products in feed: 411
+- Products in feed: 412
 - Listed as unavailable at the maker: 177
 - Dropped out of the feed in the last 7 days: 6
 
@@ -23,11 +23,11 @@ Snapshot: 2026-12-22T07:50:36Z. Written by `pipeline/site_audit.py` after each r
 - -24.0%: EcoFlow DELTA 3800 Gen4 Solar Generator ($2,499 to $1,899)
 - -12.5%: BLUETTI Pioneer Na(Sodium) Portable Power Station | 1,500W 900Wh ($799 to $699)
 - -10.8%: BLUETTI B1210 LiFePO₄ Battery | 12.8 V, 100 Ah ($279 to $249)
-- -10.0%: LiTime 16V 70Ah Deep Cycle Bluetooth LiFePO4 Lithium Battery For Fish Finder, Fi ($335 to $301)
-- -10.0%: LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing  ($220 to $198)
 - +5.3%: BLUETTI B4810 LiFePO₄ Battery | 51.2 V, 100 Ah ($1,899 to $1,999)
 - +5.3%: 10kWh RV Kit — RV5+2*B4810+Epanel+Epad ($5,699 to $5,999)
 - +6.3%: BLUETTI Elite 200 mini Portable Power Station | 2,009.6Wh 1,500W ($799 to $849)
+- +6.7%: BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W ($1,499 to $1,599)
+- +8.8%: Elite 10 +60W（Green） ($239 to $260)
 
 ## Biggest price moves, last 24 hours (5% or more)
 

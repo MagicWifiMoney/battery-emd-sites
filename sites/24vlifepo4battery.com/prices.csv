@@ -1,0 +1,23 @@
+rank,brand,model,capacity_ah,energy_wh,price_usd,usd_per_wh,usd_per_kwh,in_stock,page
+1,Eco-Worthy,ECO-WORTHY 24V 100Ah Bluetooth Lithium Battery with BMS,100,2560,440.0,0.172,172,yes,https://24vlifepo4battery.com/product/eco-worthy-24v-100ah-bluetooth/
+2,Redodo,Redodo 24V 200Ah LiFePO4 Battery (Group 8D),200,5120,889.99,0.174,174,yes,https://24vlifepo4battery.com/product/redodo-24v-200ah-8d/
+3,LiTime,LiTime 24V 230Ah Deep Cycle LiFePO4 Group 8D Battery for Truck,230,5888,1079.99,0.183,183,yes,https://24vlifepo4battery.com/product/litime-24v-230ah-8d/
+4,LiTime,LiTime 24V 230Ah Deep Cycle LiFePO4 Group 8D Battery for RV and Off-Grid,230,5888,1079.99,0.183,183,yes,https://24vlifepo4battery.com/product/litime-24v-230ah-rv-8d/
+5,Redodo,Redodo 24V 100Ah LiFePO4 Battery,100,2560,469.99,0.184,184,yes,https://24vlifepo4battery.com/product/redodo-24v-100ah/
+6,LiTime,LiTime LiHeat 24V 230Ah Dual-Mode Self Heating Lithium Battery for Truck,230,5888,1119.99,0.190,190,yes,https://24vlifepo4battery.com/product/litime-24v-230ah-heated-3721a8/
+7,LiTime,LiTime LiHeat 24V 230Ah Dual-Mode Self Heating Lithium Battery for RV and Off-Grid,230,5888,1119.99,0.190,190,yes,https://24vlifepo4battery.com/product/litime-24v-230ah-heated-rv/
+8,LiTime,LiTime LiHeat Dual-Mode Self Heating Best Lithium Battery for Winter - 24V 230Ah Self Heating,230,5888,1119.99,0.190,190,check,https://24vlifepo4battery.com/product/litime-24v-230ah-heated-975db2/
+9,LiTime,"LiTime 24V 100Ah Bluetooth Lithium Battery with Low-Temp Cut-Off Protection, for Trolling Motors, RVs, Marine and Off-Grid",100,2560,485.99,0.190,190,yes,https://24vlifepo4battery.com/product/litime-24v-100ah-bluetooth-trolling-marine/
+10,Redodo,Redodo 24V 50Ah Bluetooth Trolling Motor LiFePO4 Battery (Group 24),50,1280,254.99,0.199,199,yes,https://24vlifepo4battery.com/product/redodo-24v-50ah-bluetooth-trolling/
+11,LiTime,LiTime 24V 100Ah Lithium Battery for RV and Truck,100,2560,519.99,0.203,203,yes,https://24vlifepo4battery.com/product/litime-24v-100ah-rv/
+12,LiTime,"LiTime 24V 100Ah Smart ComFlex Battery, Bluetooth & Victron Comms",100,2560,559.99,0.219,219,yes,https://24vlifepo4battery.com/product/litime-24v-100ah-bluetooth-smart/
+13,Redodo,Redodo 24V 100Ah Bluetooth LiFePO4 Battery (Group 31),100,2560,569.99,0.223,223,yes,https://24vlifepo4battery.com/product/redodo-24v-100ah-bluetooth/
+14,SunGoldPower,SunGoldPower 4 X 24V 100Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65,100,10240,2320.0,0.227,227,yes,https://24vlifepo4battery.com/product/sungoldpower-24v-100ah-heated-bluetooth-2f8b08/
+15,SunGoldPower,SunGoldPower 2 X 24V 100Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65,100,5120,1170.0,0.229,229,yes,https://24vlifepo4battery.com/product/sungoldpower-24v-100ah-heated-bluetooth-683b37/
+16,SunGoldPower,SunGoldPower 24V 100Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65,100,2560,589.0,0.230,230,yes,https://24vlifepo4battery.com/product/sungoldpower-24v-100ah-heated-bluetooth-8edcb3/
+17,LiTime,LiTime 24V 60Ah Group 24 LiFePO4 Trolling Motor Battery with Bluetooth,60,1536,389.99,0.254,254,yes,https://24vlifepo4battery.com/product/litime-24v-60ah-bluetooth-trolling/
+18,LiTime,LiTime 24V 100Ah Group 31 Bluetooth Lithium Battery for Trolling Motors,100,2560,689.99,0.270,270,yes,https://24vlifepo4battery.com/product/litime-24v-100ah-bluetooth-trolling/
+19,LiTime,"LiTime 24V 100Ah Group 31 Bluetooth LiFePO4 Battery for RV, Off-Grid and Truck",100,2560,689.99,0.270,270,yes,https://24vlifepo4battery.com/product/litime-24v-100ah-bluetooth-rv/
+20,LiTime,"LiTime Deep Cycle Lithium Batteries for Marine, Solar & RV - 24V 50Ah TM Bluetooth",50,1280,349.99,0.273,273,yes,https://24vlifepo4battery.com/product/litime-24v-50ah-bluetooth-rv-marine/
+21,LiTime,LiTime 24V 50Ah Group 24 TM LiFePO4 Trolling Motor Battery with Bluetooth,50,1280,349.99,0.273,273,yes,https://24vlifepo4battery.com/product/litime-24v-50ah-bluetooth-trolling/
+22,LiTime,LiTime 24V & 36V LiFePO4 Trolling Motor Battery Upgrade Kits - 2×12V100Ah Kit + 2-Bank Charger,100,2560,829.97,0.324,324,yes,https://24vlifepo4battery.com/product/litime-24v-100ah-trolling/

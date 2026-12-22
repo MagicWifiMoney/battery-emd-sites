@@ -16,3 +16,6 @@
 - [24V trolling motor batteries](https://24vlifepo4battery.com/trolling-motor-batteries/): Find the tracked models sold for trolling motors.
 - [24V LiFePO4 batteries for RVs](https://24vlifepo4battery.com/rv-batteries/): Find the tracked models sold for vehicle systems.
 - [24V LiFePO4 batteries for solar](https://24vlifepo4battery.com/solar-batteries/): Find the tracked models sold for off-grid systems.
+
+## Data
+- [Current prices as CSV](https://24vlifepo4battery.com/prices.csv): every tracked model with price, rated Wh, $/Wh and stock status, refreshed several times a day.
