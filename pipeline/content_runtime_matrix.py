@@ -339,6 +339,75 @@ def make_hub():
     }
 
 
+# ---------- folded into the capacity pages (Dec 22, 2026) ----------
+# Jay's call on Dec 22 ("Fold them in"): Search Console showed 4 of the 12V
+# site's 172 pages indexed and none of these 25 runtime pages with a click
+# or an impression, so the hub, the 23 matrix pages and the hand-written
+# 100Ah fridge guide were removed. Their numbers now live on the three
+# capacity pages (capacity_section) and the calculator page (hub_section).
+# runtime_pages() is kept for history but no longer called by the guides.
+CAP_PAGE = {ah: slug for ah, slug, _ in CAPS}
+
+
+def cap_anchor(ah):
+    return f"/{CAP_PAGE[ah]}/#runtime" if ah in CAP_PAGE else "/battery-runtime-calculator/#runtime-table"
+
+
+def capacity_section(ah):
+    """Runtime for every common load on one capacity class, plus the method,
+    a worked example and the per-load notes that the matrix pages carried."""
+    rows = ""
+    for load in LOADS:
+        for label, w, path in load["scen"]:
+            rows += (f"<tr><td>{label}</td><td class='num'>{w}W</td><td>{PATH_LABEL[path]}</td>"
+                     f"<td class='num'>{short(hours(ah, w, path), load['per'], load['unit'])}</td></tr>")
+    first = LOADS[0]["scen"][0]
+    d = delivered(ah, first[2])
+    tips = "".join(
+        f"<li><b>{load['short'][0].upper() + load['short'][1:]}:</b> "
+        f"{load['cap'].get(ah, '')} {load['notes'].split('. ')[0].rstrip('.')}.</li>"
+        for load in LOADS)
+    return (f"<h2 id='runtime'>How long a 12V {ah}Ah LiFePO4 battery runs common loads</h2>"
+            f"<div class='prose'><p>On this site's one method a 12V {ah}Ah LiFePO4 delivers about "
+            f"{wh(delivered(ah, 'dc'))} to a 12V DC load, {wh(delivered(ah, 'conv'))} through a DC converter and "
+            f"{wh(delivered(ah, 'ac'))} through an inverter. Divide by your load's average watts for hours. "
+            "Draws below are typical planning figures; check your own equipment's label.</p></div>"
+            "<div class='tw'><table><thead><tr><th>Load (typical)</th><th class='num'>Average draw</th>"
+            f"<th>Powered by</th><th class='num'>Runtime on 12V {ah}Ah</th></tr></thead><tbody>{rows}</tbody></table></div>"
+            "<p class='note'>CPAP nights and laptop workdays assume 8 hours each, diesel heater nights 10 hours "
+            "and LED evenings 5 hours; everything else is continuous running.</p>"
+            f"<div class='prose'><p><b>Worked example, {first[0].lower()}:</b> 12.8V × {ah}Ah = {wh(nameplate(ah))} nameplate; "
+            f"× 0.85 usable = {wh(VOLTS * ah * USABLE)}; × {EFF[first[2]]:g} on 12V DC = {wh(d)} delivered; "
+            f"÷ {first[1]}W = {hours(ah, first[1], first[2]):.1f} hours. For your own mix of loads, the "
+            "<a href='/battery-runtime-calculator/'>battery runtime calculator</a> does the same arithmetic.</p>"
+            f"<h3>What changes the answer, load by load</h3><ul>{tips}</ul></div>")
+
+
+def capacity_faqs(ah):
+    return [
+        (f"How long will a 12V {ah}Ah LiFePO4 battery last?",
+         f"It depends on the load: about {wh(delivered(ah, 'dc'))} reaches a 12V DC load on this site's method, "
+         f"so a 20W load runs about {hours(ah, 20, 'dc'):.0f} hours and a 360W trolling motor about "
+         f"{hours(ah, 360, 'dc'):.1f} hours. The runtime table on this page works eight common loads, with a lighter and a heavier case for most of them."),
+    ]
+
+
+def hub_section():
+    """The all-loads by all-capacities table, for the calculator page."""
+    head = "".join(f"<th class='num'><a href='{cap_anchor(ah)}'>12V {ah}Ah</a></th>" for ah, _, _ in CAPS)
+    rows = ""
+    for load in LOADS:
+        label, w, path = load["scen"][0]
+        cells = "".join(f"<td class='num'>{short(hours(ah, w, path), load['per'], load['unit'])}</td>"
+                        for ah, _, _ in CAPS)
+        rows += f"<tr><td>{label}</td><td class='num'>{w}W</td>{cells}</tr>"
+    return ("<table id='runtime-table'><thead><tr><th>Load (typical, check your label)</th><th class='num'>Average draw</th>"
+            f"{head}</tr></thead><tbody>{rows}</tbody></table>"
+            "<p class='note'>CPAP figures are nights of 8 hours, diesel heater nights of 10 hours, LED lighting evenings "
+            "of 5 hours and laptop workdays of 8 hours; every other figure is continuous running. Each capacity page "
+            "shows heavier and lighter cases for every load.</p>")
+
+
 def runtime_pages():
     pages = [make_hub()]
     for load in LOADS:

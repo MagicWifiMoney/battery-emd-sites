@@ -8,7 +8,7 @@ Snapshot: 2026-12-22T07:50:36Z. Written by `pipeline/site_audit.py` after each r
 
 ## Internal links
 
-20794 links checked, 0 broken targets.
+18278 links checked, 0 broken targets.
 
 ## Catalog
 
