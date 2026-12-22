@@ -359,8 +359,9 @@ def capacity_section(ah):
     rows = ""
     for load in LOADS:
         for label, w, path in load["scen"]:
-            rows += (f"<tr><td>{label}</td><td class='num'>{w}W</td><td>{PATH_LABEL[path]}</td>"
-                     f"<td class='num'>{short(hours(ah, w, path), load['per'], load['unit'])}</td></tr>")
+            rows += (f"<tr><td>{label}</td><td class='num'>{w}W</td>"
+                     f"<td class='num'>{short(hours(ah, w, path), load['per'], load['unit'])}</td>"
+                     f"<td>{PATH_LABEL[path]}</td></tr>")
     first = LOADS[0]["scen"][0]
     d = delivered(ah, first[2])
     tips = "".join(
@@ -372,8 +373,8 @@ def capacity_section(ah):
             f"{wh(delivered(ah, 'dc'))} to a 12V DC load, {wh(delivered(ah, 'conv'))} through a DC converter and "
             f"{wh(delivered(ah, 'ac'))} through an inverter. Divide by your load's average watts for hours. "
             "Draws below are typical planning figures; check your own equipment's label.</p></div>"
-            "<div class='tw'><table><thead><tr><th>Load (typical)</th><th class='num'>Average draw</th>"
-            f"<th>Powered by</th><th class='num'>Runtime on 12V {ah}Ah</th></tr></thead><tbody>{rows}</tbody></table></div>"
+            "<div class='tw'><table><thead><tr><th>Load (typical)</th><th class='num'>Draw</th>"
+            f"<th class='num'>Runtime</th><th>Powered by</th></tr></thead><tbody>{rows}</tbody></table></div>"
             "<p class='note'>CPAP nights and laptop workdays assume 8 hours each, diesel heater nights 10 hours "
             "and LED evenings 5 hours; everything else is continuous running.</p>"
             f"<div class='prose'><p><b>Worked example, {first[0].lower()}:</b> 12.8V × {ah}Ah = {wh(nameplate(ah))} nameplate; "
