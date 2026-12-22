@@ -98,3 +98,5 @@
 
 2026-12-22 05:50 CST [Claude Code] charts and motion — Dark brand-colour homepage hero with a price chart that can rearrange by battery size; "What $100 buys" battery meters; price history charts with the recorded low marked; small charts of the biggest price moves; a state-of-charge slider on the voltage charts; icons and bars in runtime tables; rows glide on sort and filter. Fixed two history errors: a "held steady" sentence on prices that had moved, and 24V pages showing a 12V battery's price history where both share one store URL.
 2026-12-22 15:10 CST [Claude Code] guides — Folded four sourced buyer answers into existing guides instead of new pages (indexing gate): cart fit on the 48V golf cart hub, Battle Born vs LiTime/SOK/Redodo on the 12V alternatives page, 80 lb motor amp limits on the 24V runtime calculator, EG4 vs SOK/RUiXU on the rack alternatives page. Source only; built by the next refresh.
+
+2026-12-22 15:10 CST [Claude Code] 48V charging guide — Added the charge, float, cold-charging and cell-count figures five makers publish, and a 15-cell vs 16-cell check (Renogy's 48V 50Ah charges at 54V, not 58.4V). Existing page only; no new URL.
