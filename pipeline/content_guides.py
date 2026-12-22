@@ -6,7 +6,8 @@
 # ~/workspace/battery-per-wh/research/topical-maps-2026-11-21/
 #
 # Entry fields:
-#   slug, title, desc, h1, blurb - page identity (title/desc may use {placeholders})
+#   slug, title, desc, h1, blurb - page identity (title/desc may use {placeholders};
+#     write ({year}) in an evergreen title, never a literal year - filled below at import)
 #   lede    - answer-first intro, raw HTML, placeholders allowed
 #   filter  - None (no table) | a FILTERS key | "brand:A+B" | "brand:A+B@filterkey"
 #   table_heading - heading above the live product table
@@ -24,6 +25,16 @@
 # House rules: no invented ratings or prices (numbers come from the catalog via
 # placeholders, or are dated external context labeled as such); no "best/#1"
 # editorial crowning - verdicts are the $/Wh sort, a stated method.
+
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+
+def title_year(now=None):
+    """Year shown in evergreen titles: the current year in Chicago at build time."""
+    return str((now or datetime.now(ZoneInfo("America/Chicago")))
+               .astimezone(ZoneInfo("America/Chicago")).year)
+
 
 GUIDES = {
 "48vlifepo4battery.com": [
@@ -1090,7 +1101,7 @@ GUIDES = {
     {
         "slug": "server-rack-battery-price-per-kwh",
         "updated": "2026-12-08",
-        "title": "Server Rack Battery Price per kWh - From ${minppw}/Wh (2026)",
+        "title": "Server Rack Battery Price per kWh - From ${minppw}/Wh ({year})",
         "desc": "What a kWh of server rack storage costs right now, brand by brand - the $/kWh ranking the editorial listicles don't publish, refreshed {date}.",
         "h1": "Server Rack Battery Price per kWh, Ranked Live",
         "blurb": "The league table for rack storage: every module's true $/kWh, refreshed several times a day.",
@@ -1734,7 +1745,7 @@ GUIDES["48vlifepo4battery.com"] += [
     {
         "slug": "48v-lifepo4-voltage-chart",
         "updated": "2026-12-08",
-        "title": "48V LiFePO4 Voltage Chart: 58.4V Full Charge (2026)",
+        "title": "48V LiFePO4 Voltage Chart: 58.4V Full Charge ({year})",
         "desc": "A 48V (51.2V) LiFePO4 voltage chart: full charge 58.4V on the charger, absorption 56.8–58.4V, float 54.0–54.4V, and rested voltage at every 10% of charge for a 16-cell pack - plus why 48V on the meter means nearly empty. Prices refreshed {date}.",
         "h1": "48V LiFePO4 Voltage Chart: Full Charge, Absorption and Float",
         "blurb": "Rested voltage at every 10% of charge for a 16-cell, 51.2V pack, and why a reading of 48V means the battery is nearly empty.",
@@ -1944,7 +1955,7 @@ GUIDES["48vlifepo4battery.com"] += [
     {
         "slug": "cheapest-48v-lifepo4-battery",
         "updated": "2026-12-08",
-        "title": "Cheapest 48V LiFePO4 Battery from ${minppw}/Wh (2026)",
+        "title": "Cheapest 48V LiFePO4 Battery from ${minppw}/Wh ({year})",
         "desc": "The cheapest 48V LiFePO4 battery is the one with the lowest price per watt-hour, not the lowest sticker. Live ranking of {n} models, refreshed {date}: cheapest is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh).",
         "h1": "The Cheapest 48V LiFePO4 Battery, Ranked by Cost per Watt-Hour",
         "blurb": "Cheapest means lowest $/Wh, not lowest sticker: the live winner, the median, and when the cheapest battery is the wrong buy.",
@@ -2017,7 +2028,7 @@ GUIDES["12vlifepo4battery.com"] += [
     {
         "slug": "cheapest-12v-lifepo4-battery",
         "updated": "2026-12-08",
-        "title": "Cheapest 12V LiFePO4 Battery from ${minppw}/Wh (2026)",
+        "title": "Cheapest 12V LiFePO4 Battery from ${minppw}/Wh ({year})",
         "desc": "The cheapest 12V LiFePO4 battery is the lowest price per watt-hour, not the lowest sticker. Live ranking of {n} models, refreshed {date}: cheapest is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh).",
         "h1": "The Cheapest 12V LiFePO4 Battery, Ranked by Cost per Watt-Hour",
         "blurb": "The live $/Wh floor across every 12V model we track, the brand-by-brand floors, and when the cheapest 12V battery is the wrong buy.",
@@ -2090,7 +2101,7 @@ GUIDES["24vlifepo4battery.com"] += [
     {
         "slug": "cheapest-24v-lifepo4-battery",
         "updated": "2026-12-08",
-        "title": "Cheapest 24V LiFePO4 Battery from ${minppw}/Wh (2026)",
+        "title": "Cheapest 24V LiFePO4 Battery from ${minppw}/Wh ({year})",
         "desc": "The cheapest native 24V LiFePO4 battery per watt-hour, priced live from the makers' stores ({n} models, refreshed {date}): the floor is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh).",
         "h1": "The Cheapest 24V LiFePO4 Battery, Ranked by Cost per Watt-Hour",
         "blurb": "Native 24V is a thin market, so the floor matters: the live cheapest $/Wh, the brand floors, and when two 12V batteries beat one 24V.",
@@ -2161,7 +2172,7 @@ GUIDES["serverrackbatteries.com"] += [
     {
         "slug": "cheapest-server-rack-battery",
         "updated": "2026-12-08",
-        "title": "Cheapest Server Rack Battery from ${minppw}/Wh (2026)",
+        "title": "Cheapest Server Rack Battery from ${minppw}/Wh ({year})",
         "desc": "The cheapest 48V server rack battery per watt-hour, priced live from the makers' stores ({n} models, refreshed {date}): the floor is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh).",
         "h1": "The Cheapest Server Rack Battery, Ranked by Cost per Watt-Hour",
         "blurb": "Rack modules are a commodity format, so $/Wh is nearly the whole story: the live floor, and the three specs that can still make the cheapest the wrong buy.",
@@ -2239,7 +2250,7 @@ GUIDES["48vlifepo4battery.com"] += [
     {
         "slug": "wholesale-48v-lifepo4-batteries",
         "updated": "2026-12-08",
-        "title": "Wholesale 48V LiFePO4 Batteries from ${minppw}/Wh (2026)",
+        "title": "Wholesale 48V LiFePO4 Batteries from ${minppw}/Wh ({year})",
         "desc": "What a fair wholesale price for a 48V LiFePO4 battery looks like: the live maker-direct floor (${minppw}/Wh) and median (${medppw}/Wh) across {n} models, a bulk ladder from 5kWh to 51kWh, and how to check a vendor quote. Refreshed {date}.",
         "h1": "Wholesale 48V LiFePO4 Batteries: Bulk Prices per kWh and the Vendor Math",
         "blurb": "Most 48V brands sell maker-direct, so the maker-store $/Wh is the wholesale benchmark: the live floor, a bulk ladder to 51kWh, and how to check any vendor's quote.",
@@ -3714,7 +3725,7 @@ GUIDES["12vlifepo4battery.com"] += [
     {
         "slug": "are-cheap-lifepo4-batteries-safe",
         "updated": "2026-12-16",
-        "title": "Are Cheap LiFePO4 Batteries Safe? What Teardowns and Fires Show (2026)",
+        "title": "Are Cheap LiFePO4 Batteries Safe? What Teardowns and Fires Show ({year})",
         "desc": "Cheap 12V LiFePO4 batteries are not all unsafe, but teardowns keep finding missing cells, no overcurrent protection and missing BMS boards. What the evidence shows, a 7-point buyer check, and live 100Ah prices {date}.",
         "h1": "Are Cheap LiFePO4 Batteries Safe? The Evidence, Then a Buyer Check",
         "blurb": "Reported fires, what teardowns of budget 100Ah batteries found inside, what UL 1973 and UN 38.3 do and do not prove, and a 7-point check before you buy.",
@@ -3797,7 +3808,7 @@ GUIDES["12vlifepo4battery.com"] += [
     {
         "slug": "lifepo4-battery-warranty",
         "updated": "2026-12-19",
-        "title": "LiFePO4 Battery Warranty: What the 5 Years Really Cover (2026)",
+        "title": "LiFePO4 Battery Warranty: What the 5 Years Really Cover ({year})",
         "desc": "LiFePO4 battery warranties compared: LiTime, Renogy, Redodo, Eco-Worthy, SunGoldPower and BLUETTI terms side by side, how prorated refunds work, who pays shipping, what voids a claim, and what to keep from day one.",
         "h1": "LiFePO4 Battery Warranty: What the 5 Years Actually Cover",
         "blurb": "Six makers' warranty terms side by side: length, proration after year one, who pays shipping, the proof they ask for, and the exclusions buyers find too late.",
@@ -4804,3 +4815,9 @@ for _site_guides in GUIDES.values():
         if _g["slug"] == "battery-runtime-calculator":
             _g["sections"] = list(_g["sections"]) + [
                 ("Runtime table for eight common loads", [_rt_hub_section()])]
+
+# Fill ({year}) in titles here so every page gets it, whatever its table filter.
+_TITLE_YEAR = title_year()
+for _site_guides in GUIDES.values():
+    for _g in _site_guides:
+        _g["title"] = _g["title"].replace("{year}", _TITLE_YEAR)
