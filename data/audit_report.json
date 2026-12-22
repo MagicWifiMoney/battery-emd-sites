@@ -10,7 +10,7 @@
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
   "fetched_at": "2026-12-22T07:50:36Z",
-  "hours_since_fetch": 0.0,
+  "hours_since_fetch": 0.9,
   "moves_24h": [
    {
     "new": 1199.0,
@@ -1053,7 +1053,7 @@
    }
   ]
  },
- "internal_links_checked": 20794,
+ "internal_links_checked": 18278,
  "outbound_check": {
   "awin_links_checked": 100,
   "flagged": [],

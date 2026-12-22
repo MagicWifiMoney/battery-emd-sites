@@ -649,7 +649,7 @@ GUIDES = {
                 "<tr><td>12V 200Ah</td><td>2,560Wh</td><td>400–800W</td><td>~4–5 sun-hours at 600W</td></tr>"
                 "<tr><td>12V 314Ah</td><td>4,019Wh</td><td>600–1,200W</td><td>~4–5 sun-hours at 900W</td></tr>"
                 "</tbody></table>",
-                "<p>*After controller losses, on a clear day, with the battery as the only load. Undersize the panels and a big bank never fills (a LiFePO4 tolerates that, but you paid for capacity you can't fill); oversize them and a small bank is full by 10am while harvest is thrown away. Daily cycling is also where LiFePO4's cycle life pays: at one cycle a day, a 4,000-cycle rating is a decade of service - the arithmetic is priced against lead-acid in the <a href=\"/lifepo4-vs-lead-acid-cost/\">cost-per-delivered-kWh comparison</a>. Multi-pack banks behind those panels follow the <a href=\"/12v-lifepo4-series-parallel-guide/\">series-parallel guide's</a> matching rules, and the load most solar banks are sized around is the fridge, whose <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">runtime guide</a> works the duty-cycle math.</p>",
+                "<p>*After controller losses, on a clear day, with the battery as the only load. Undersize the panels and a big bank never fills (a LiFePO4 tolerates that, but you paid for capacity you can't fill); oversize them and a small bank is full by 10am while harvest is thrown away. Daily cycling is also where LiFePO4's cycle life pays: at one cycle a day, a 4,000-cycle rating is a decade of service - the arithmetic is priced against lead-acid in the <a href=\"/lifepo4-vs-lead-acid-cost/\">cost-per-delivered-kWh comparison</a>. Multi-pack banks behind those panels follow the <a href=\"/12v-lifepo4-series-parallel-guide/\">series-parallel guide's</a> matching rules, and the load most solar banks are sized around is the fridge, whose <a href=\"/12v-100ah-lifepo4-battery/#fridge-runtime\">runtime guide</a> works the duty-cycle math.</p>",
             ]),
             ("Solar-specific checks", [
                 "<ul><li><b>Charge controller profile:</b> your MPPT must have a lithium/LiFePO4 profile (14.2–14.6V absorption, no equalization). A lead-acid-only controller undercharges and can damage the BMS over time.</li><li><b>Low-temp protection:</b> an unheated shed or cabin install needs a BMS that blocks sub-freezing charging - solar charges whenever the sun shines, including at -5°F.</li><li><b>Idle draw:</b> a battery that sits in a cabin system all winter should have a true off state or very low self-discharge; LiFePO4's ~1–3%/month is one of its quiet advantages over lead-acid.</li></ul>",
@@ -931,7 +931,7 @@ GUIDES = {
                 "<p>So the decision rule is a single question: <b>how many cycles will this battery actually serve?</b> Daily or weekly cycling (solar, RV living, trolling, off-grid) makes LiFePO4 the cheaper battery by a wide margin. Rare-use standby keeps lead-acid rational. Everything else - brand, Bluetooth, case color - is priced in the table.</p>",
             ]),
             ("Making the swap without buying twice", [
-                "<ul><li><b>Charger profile:</b> your existing converter works only if it can hold a lithium profile (14.2–14.6V, no equalization) - the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a> has the settings table.</li><li><b>Size by usable Wh, not Ah:</b> one 100Ah LiFePO4 replaces roughly two 100Ah lead-acids in delivered energy, so a like-for-like Ah swap over-buys capacity - a pleasant surprise, but budget for the bank you need - the <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge runtime guide</a> shows what that usable figure buys in hours.</li><li><b>Low-temperature protection</b> matters if the battery charges anywhere unheated; lead-acid tolerates cold charging that damages unprotected lithium.</li></ul>",
+                "<ul><li><b>Charger profile:</b> your existing converter works only if it can hold a lithium profile (14.2–14.6V, no equalization) - the <a href=\"/12v-lifepo4-charging-guide/\">charging guide</a> has the settings table.</li><li><b>Size by usable Wh, not Ah:</b> one 100Ah LiFePO4 replaces roughly two 100Ah lead-acids in delivered energy, so a like-for-like Ah swap over-buys capacity - a pleasant surprise, but budget for the bank you need - the <a href=\"/12v-100ah-lifepo4-battery/#fridge-runtime\">fridge runtime guide</a> shows what that usable figure buys in hours.</li><li><b>Low-temperature protection</b> matters if the battery charges anywhere unheated; lead-acid tolerates cold charging that damages unprotected lithium.</li></ul>",
             ]),
         ],
         "faqs": [
@@ -1030,7 +1030,7 @@ GUIDES = {
                 "<tr><td>Starlink / mobile router</td><td>~40–75W while on</td><td>6–10</td><td>~300–600</td></tr>"
                 "<tr><td>Water pump, USB, standby odds and ends</td><td>mixed</td><td>varies</td><td>~50–100</td></tr>"
                 "</tbody></table>",
-                "<p>Planning ranges, not measurements - your fridge's duty cycle in a hot van and your heater's in a cold one move their rows the most, which is why winter full-timers audit a second, colder version of this table. Two rows deserve emphasis: the fridge is the only load that never sleeps, and the satellite internet row rivals it - a remote-work van's battery is mostly a fridge-and-Starlink battery. If a Starlink Mini keeps dropping offline on 12V with its long cable, that is voltage drop, not battery size: the <a href=\"/starlink-mini-12v-battery/\">Starlink Mini on 12V guide</a> covers the three fixes. The fridge row's own math, by fridge class and ambient temperature, is worked in the <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge runtime guide</a>. Inverter-powered loads (an induction hob, a kettle) draw hard but briefly; count them at their real minutes, not their sticker watts × a guessed hour.</p>",
+                "<p>Planning ranges, not measurements - your fridge's duty cycle in a hot van and your heater's in a cold one move their rows the most, which is why winter full-timers audit a second, colder version of this table. Two rows deserve emphasis: the fridge is the only load that never sleeps, and the satellite internet row rivals it - a remote-work van's battery is mostly a fridge-and-Starlink battery. If a Starlink Mini keeps dropping offline on 12V with its long cable, that is voltage drop, not battery size: the <a href=\"/starlink-mini-12v-battery/\">Starlink Mini on 12V guide</a> covers the three fixes. The fridge row's own math, by fridge class and ambient temperature, is worked in the <a href=\"/12v-100ah-lifepo4-battery/#fridge-runtime\">fridge runtime guide</a>. Inverter-powered loads (an induction hob, a kettle) draw hard but briefly; count them at their real minutes, not their sticker watts × a guessed hour.</p>",
             ]),
             ("Step 2 - the formula, and the class each total lands in", [
                 "<p><b>Amp-hours to buy = daily Wh × days between charges ÷ (12.8V × 0.8)</b>. The 0.8 is deliberate headroom: plan to use about 80% of nameplate so a cloudy day or a long drive-less stretch is an inconvenience, not a dead fridge. If you would rather not do the division by hand, the <a href=\"/battery-runtime-calculator/\">battery runtime calculator</a> takes a load, hours per day and days between charges and names the class. Worked at two days between charges:</p>",
@@ -1485,7 +1485,7 @@ GUIDES["12vlifepo4battery.com"] += [
             ]),
             ("The bottom of the chart: where voltage becomes useful again", [
                 "<p>Below about 20% the curve drops off a cliff: 12.8V at 20%, 12.0V at 10%, 10.0V at empty. That steep end is why voltage is a decent low-battery warning even though it is a poor mid-range gauge. The battery's BMS disconnects the output before the cells are damaged; the exact cutoff is each maker's choice (LiTime's guide puts the low-voltage cutoff around 2.5V per cell, about 10V on a 12V pack).</p>",
-                "<p>Do not rely on the BMS as your off switch. Set the inverter's or controller's low-voltage shutdown near the chart's 10% row so the equipment stops before the battery does (the makers' own cutoff figures and the restart rule are in the <a href=\"/inverter-low-voltage-cutoff-lifepo4/\">inverter low-voltage cutoff guide</a>), and recharge soon after a deep discharge. Running down to cutoff now and then does no harm; doing it every day spends cycles you paid for. How far a full charge goes on a common load is worked on our <a href=\"/how-long-will-12v-100ah-run-a-fridge/\">fridge runtime page</a>.</p>",
+                "<p>Do not rely on the BMS as your off switch. Set the inverter's or controller's low-voltage shutdown near the chart's 10% row so the equipment stops before the battery does (the makers' own cutoff figures and the restart rule are in the <a href=\"/inverter-low-voltage-cutoff-lifepo4/\">inverter low-voltage cutoff guide</a>), and recharge soon after a deep discharge. Running down to cutoff now and then does no harm; doing it every day spends cycles you paid for. How far a full charge goes on a common load is worked on our <a href=\"/12v-100ah-lifepo4-battery/#fridge-runtime\">fridge runtime page</a>.</p>",
             ]),
         ],
         "faqs": [
@@ -2550,14 +2550,14 @@ GUIDES["12vlifepo4battery.com"] += [
         "sections": [
             ("The calculator", [_RTC_FORM, _RTC_FIELDS, _RTC_STYLE, _RTC_JS]),
             ("The method, stated once", [
-                "<p>Every number on this page, and in the calculator, comes from one method, the same one behind this site's <a href='/how-long-will-12v-100ah-run-a-fridge/'>fridge runtime guide</a>, its <a href='/how-long-will-a-12v-lifepo4-battery-run/'>runtime tables</a> and the <a href='/12v-battery-for-cpap/'>CPAP battery guide</a>:</p>",
+                "<p>Every number on this page, and in the calculator, comes from one method, the same one behind this site's <a href='/12v-100ah-lifepo4-battery/#fridge-runtime'>fridge runtime guide</a>, its <a href='/battery-runtime-calculator/#runtime-table'>runtime tables</a> and the <a href='/12v-battery-for-cpap/'>CPAP battery guide</a>:</p>",
                 "<ol><li><b>Nameplate energy</b> = nominal volts × amp-hours. LiFePO4 cells are 3.2V each, so a 12V battery (4 cells) is 12.8V, a 24V battery (8 cells) is 25.6V and a 48V battery (16 cells) is 51.2V. A 12V 100Ah holds 1,280Wh; a 24V 100Ah holds 2,560Wh; a 48V 100Ah holds 5,120Wh.</li>"
                 "<li><b>Usable energy</b> = nameplate × 0.85. LiFePO4 tolerates deep cycling, but planning at 85% leaves a reserve for the BMS low-voltage cutoff, cold mornings and an ageing pack.</li>"
                 "<li><b>Daily energy from the battery</b> = for each load, watts × hours a day × how many, divided by its conversion factor: 1.0 for a DC load wired straight to the battery, 0.9 through a DC converter (a CPAP's power supply, a USB-C car charger), 0.85 through an inverter for AC appliances.</li>"
                 "<li><b>Runtime</b> = usable Wh ÷ daily Wh, in days of your normal pattern, or usable Wh ÷ the combined draw with everything on at once, in hours.</li>"
                 "<li><b>Bank size</b> = daily Wh × days between charges ÷ (nominal volts × 0.85), rounded up to a real battery: 100Ah, 200Ah or 314Ah at 12V and 48V, 100Ah, 200Ah or 230Ah at 24V.</li>"
                 "<li><b>Solar refill</b> = panel watts × peak sun hours × 0.75. The 0.75 is a deliberately conservative planning figure for what reaches the battery as stored energy after heat, dirt, wiring, controller and charging losses. The panel watts needed to refill one day of use is daily Wh ÷ (peak sun hours × 0.75).</li></ol>",
-                "<p>The input that matters most is <b>average</b> watts, not the nameplate. A fridge's compressor cycles on and off, so a 45W 12V fridge averages about 18W in a cool room; the <a href='/how-long-will-12v-100ah-run-a-fridge/'>fridge guide</a> works through that duty-cycle math. A plug-in energy meter or a battery monitor's shunt reading over a day or two replaces every typical figure in the load list. Peukert's effect, the capacity loss at high current that matters a lot for lead-acid, is small for LiFePO4 at the currents these loads draw, so the method leaves it out; cold is the bigger real-world factor, and the <a href='/lifepo4-cold-weather-charging/'>cold-weather charging guide</a> covers it.</p>",
+                "<p>The input that matters most is <b>average</b> watts, not the nameplate. A fridge's compressor cycles on and off, so a 45W 12V fridge averages about 18W in a cool room; the <a href='/12v-100ah-lifepo4-battery/#fridge-runtime'>fridge guide</a> works through that duty-cycle math. A plug-in energy meter or a battery monitor's shunt reading over a day or two replaces every typical figure in the load list. Peukert's effect, the capacity loss at high current that matters a lot for lead-acid, is small for LiFePO4 at the currents these loads draw, so the method leaves it out; cold is the bigger real-world factor, and the <a href='/lifepo4-cold-weather-charging/'>cold-weather charging guide</a> covers it.</p>",
             ]),
             ("Worked examples", [
                 "<table><thead><tr><th>Setup</th><th>Watt-hours a day from the battery</th><th>Days between charges</th><th>Ah needed</th><th>Smallest single battery</th></tr></thead><tbody>"
@@ -2598,8 +2598,9 @@ GUIDES["12vlifepo4battery.com"] += [
 # 23 load x capacity pages, generated in content_runtime_matrix.py on the
 # same single method as the calculator above. Matrix pages carry
 # "card": False so the homepage lists only the hub.
-from content_runtime_matrix import runtime_pages as _runtime_pages
-GUIDES["12vlifepo4battery.com"] += _runtime_pages()
+# Folded Dec 22, 2026 (Jay: "Fold them in"): the hub and the 23 matrix
+# pages are no longer generated; their tables live on the three capacity
+# pages and the calculator page (see content_runtime_matrix.py).
 
 # 48V battery bank size calculator (2026-12-14, growth experiment on a test
 # site; rolls the 12V runtime calculator out to the 48V flagship). Uses the
@@ -4095,9 +4096,9 @@ GUIDES["12vlifepo4battery.com"] += [
             ("How much battery overnight: 100Ah, 200Ah and 314Ah", [
                 "<p>Same method as every runtime page here: 12.8V × Ah × 85% usable, less about 10% if a boost converter or USB-C PD charger sits in between, divided by average watts. At 12.8V, 25W is about 2Ah an hour and 40W about 3.1Ah an hour.</p>",
                 "<table><thead><tr><th>Battery</th><th>Direct 12V, 25W</th><th>Direct 12V, 40W</th><th>Through a boost or PD charger, 25W</th><th>Runtime page</th></tr></thead><tbody>"
-                "<tr><td>12V 100Ah (1,280Wh)</td><td class='num'>~44 hrs</td><td class='num'>~27 hrs</td><td class='num'>~39 hrs</td><td><a href=\"/how-long-will-12v-100ah-run-starlink-mini/\">100Ah worked</a></td></tr>"
-                "<tr><td>12V 200Ah (2,560Wh)</td><td class='num'>~87 hrs</td><td class='num'>~54 hrs</td><td class='num'>~78 hrs</td><td><a href=\"/how-long-will-12v-200ah-run-starlink-mini/\">200Ah worked</a></td></tr>"
-                "<tr><td>12V 314Ah (4,019Wh)</td><td class='num'>~137 hrs</td><td class='num'>~85 hrs</td><td class='num'>~123 hrs</td><td><a href=\"/how-long-will-12v-314ah-run-starlink-mini/\">314Ah worked</a></td></tr>"
+                "<tr><td>12V 100Ah (1,280Wh)</td><td class='num'>~44 hrs</td><td class='num'>~27 hrs</td><td class='num'>~39 hrs</td><td><a href=\"/12v-100ah-lifepo4-battery/#runtime\">100Ah worked</a></td></tr>"
+                "<tr><td>12V 200Ah (2,560Wh)</td><td class='num'>~87 hrs</td><td class='num'>~54 hrs</td><td class='num'>~78 hrs</td><td><a href=\"/12v-200ah-lifepo4-battery/#runtime\">200Ah worked</a></td></tr>"
+                "<tr><td>12V 314Ah (4,019Wh)</td><td class='num'>~137 hrs</td><td class='num'>~85 hrs</td><td class='num'>~123 hrs</td><td><a href=\"/12v-314ah-lifepo4-battery/#runtime\">314Ah worked</a></td></tr>"
                 "</tbody></table>",
                 "<p>A 12-hour night at 25W costs about <b>24Ah</b>; running it 24 hours costs about 47Ah at 25W and 75Ah at 40W. That is the Mini alone. In a real rig it shares the battery with a fridge, and a Wander The West owner's rule of thumb from March 2025 is that most campers already use around 45Ah a day before Starlink: <i>\"Add the mini and your typical 75AH AGM in a FWC hasn't got much of a chance. 200AH Lithium is a nice middle of the road power supply.\"</i> Switching the Mini off or to sleep overnight is the biggest single saving; size the rest in the <a href=\"/van-life-battery-sizing/\">van-life sizing worksheet</a> or the <a href=\"/battery-runtime-calculator/\">runtime calculator</a>.</p>",
             ]),
@@ -4783,3 +4784,23 @@ GUIDES["48vlifepo4battery.com"] += [
         "related": ["golf-cart-batteries", "golf-cart-lithium-conversion-mistakes", "golf-cart-lithium-battery-calculator", "how-to-charge-48v-lifepo4-battery"],
     },
 ]
+
+
+# ---------- Dec 22, 2026: 12V runtime pages folded into capacity pages ----------
+from content_runtime_matrix import hub_section as _rt_hub_section
+_FOLDED = {"how-long-will-12v-100ah-run-a-fridge": "12v-100ah-lifepo4-battery",
+           "how-long-will-12v-100ah-run-starlink-mini": "12v-100ah-lifepo4-battery",
+           "how-long-will-a-12v-lifepo4-battery-run": "battery-runtime-calculator"}
+_g12 = GUIDES["12vlifepo4battery.com"]
+_fridge = next(g for g in _g12 if g["slug"] == "how-long-will-12v-100ah-run-a-fridge")
+# The hand-written fridge guide's sections render on the 12V 100Ah page.
+FRIDGE_FOLDED = {"sections": _fridge["sections"], "faqs": _fridge.get("faqs", [])}
+_g12.remove(_fridge)
+for _site_guides in GUIDES.values():
+    for _g in _site_guides:
+        if _g.get("related"):
+            _rel = [_FOLDED.get(r, r) for r in _g["related"]]
+            _g["related"] = [r for i, r in enumerate(_rel) if r != _g["slug"] and r not in _rel[:i]]
+        if _g["slug"] == "battery-runtime-calculator":
+            _g["sections"] = list(_g["sections"]) + [
+                ("Runtime table for eight common loads", [_rt_hub_section()])]
