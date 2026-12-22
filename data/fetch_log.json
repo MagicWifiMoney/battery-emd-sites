@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-22T01:51:06Z",
+  "fetched_at": "2026-12-22T06:28:55Z",
   "total_kept": 465,
   "stores": [
     {
@@ -161,13 +161,13 @@
       "store": "Renogy",
       "base_url": "https://www.renogy.com",
       "enabled": true,
-      "pages": 2,
-      "raw_products": 256,
+      "pages": 1,
+      "raw_products": 249,
       "kept": 58,
-      "skipped_irrelevant": 204,
+      "skipped_irrelevant": 198,
       "skipped_refurb": 18,
       "skipped_unparsed": 5,
-      "dropped_guard": 3,
+      "dropped_guard": 2,
       "errors": [],
       "unparsed_samples": [
         "200W N-Type Portable Solar Panel with 4-in-1 Extension Cable for Power Stations :: no Wh/Ah capacity parsed",
@@ -177,7 +177,6 @@
         "Package Bag for Renogy Portable Power Station 200 :: no Wh/Ah capacity parsed"
       ],
       "guard_samples": [
-        "\u3010Back Order 12/20\u30112-in-1 Smart PowerMax 1280Wh DC Portable Power Station & 12V 100Ah LiFePO4 Battery :: wh=1280.0 price=49.99 ppw=0.039 via explicit-wh",
         "Renogy Mounting Brackets for 12V 100Ah Pro LiFePO4 Batteries (Set of 4) :: wh=1280.0 price=12.99 ppw=0.01 via v-times-ah",
         "Renogy Mounting Brackets for 12V 200Ah Pro LiFePO4 Batteries (Set of 4) :: wh=2560.0 price=14.99 ppw=0.006 via v-times-ah"
       ]
