@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-22T00:36:34Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-22T01:51:06Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -13,7 +13,7 @@ Snapshot: 2026-12-22T00:36:34Z. Written by `pipeline/site_audit.py` after each r
 ## Catalog
 
 - Products in feed: 412
-- Listed as unavailable at the maker: 177
+- Listed as unavailable at the maker: 178
 - Dropped out of the feed in the last 7 days: 5
 
 ## Biggest price moves, last 7 days (5% or more)
@@ -33,6 +33,7 @@ Snapshot: 2026-12-22T00:36:34Z. Written by `pipeline/site_audit.py` after each r
 
 - -62.2%: EcoFlow DELTA 3 Series Smart Extra Battery ($1,029 to $389)
 - -36.5%: HomePower 2000 Plus v2 ($1,889 to $1,199)
+- -15.3%: EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) ($1,769 to $1,499)
 - +6.7%: BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W ($1,499 to $1,599)
 - +8.8%: Elite 10 +60W（Green） ($239 to $260)
 - +8.8%: Elite 10 +60W — Gray ($239 to $260)
