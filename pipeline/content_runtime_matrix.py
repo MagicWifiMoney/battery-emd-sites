@@ -388,7 +388,7 @@ def capacity_faqs(ah):
         (f"How long will a 12V {ah}Ah LiFePO4 battery last?",
          f"It depends on the load: about {wh(delivered(ah, 'dc'))} reaches a 12V DC load on this site's method, "
          f"so a 20W load runs about {hours(ah, 20, 'dc'):.0f} hours and a 360W trolling motor about "
-         f"{hours(ah, 360, 'dc'):.1f} hours. The runtime table on this page covers eight common loads."),
+         f"{hours(ah, 360, 'dc'):.1f} hours. The runtime table on this page works eight common loads, with a lighter and a heavier case for most of them."),
     ]
 
 
