@@ -510,7 +510,7 @@ GUIDES = {
                 "<tr><td>One chemistry</td><td>All lead-acid out; bank is a single brand and model</td></tr>"
                 "<tr><td>Cold plan</td><td>Low-temp charge protection verified, or charging happens somewhere above freezing</td></tr>"
                 "</tbody></table>",
-                "<p>Run those six and the remaining decision is the pleasant one: which row of the table. The <a href=\"/golf-cart-batteries/\">48V LiFePO4 golf cart batteries</a> table carries the same packs with the full buying notes, and the <a href=\"/eco-worthy-vs-litime-48v/\">Eco-Worthy vs LiTime 48V comparison</a> covers the two brands that dominate this catalog if your cart build grows into a storage build.</p>",
+                "<p>Run those six and the remaining decision is the pleasant one: which row of the table. The <a href=\"/golf-cart-batteries/\">48V LiFePO4 golf cart batteries</a> page carries the same packs with the full buying notes and a <a href=\"/golf-cart-batteries/#will-it-fit-a-club-car-ezgo-or-yamaha\">Club Car, EZGO and Yamaha fit table</a>, and the <a href=\"/eco-worthy-vs-litime-48v/\">Eco-Worthy vs LiTime 48V comparison</a> covers the two brands that dominate this catalog if your cart build grows into a storage build.</p>",
             ]),
         ],
         "faqs": [
@@ -2013,6 +2013,15 @@ GUIDES["48vlifepo4battery.com"] += [
     },
 ]
 
+_BB_SRC = ("<p class='note'>Sources, read December 18 to 22, 2026: Battle Born, "
+           "<a href=\"https://battlebornbatteries.com/products/100ah-12v-lifepo4-deep-cycle-battery\" rel=\"nofollow noopener\">100Ah 12V battery</a> and "
+           "<a href=\"https://battlebornbatteries.com/cdn/shop/files/BB10012_Data_Sheet.pdf\" rel=\"nofollow noopener\">BB10012 data sheet</a>; "
+           "<a href=\"https://sokbattery.com/sk12v100h-12v-100ah-self-heating-lifepo4-battery.html\" rel=\"nofollow noopener\">SOK SK12V100H</a>; "
+           "<a href=\"https://www.litime.com/products/litime-12v-100ah-lithium-lifepo4-battery\" rel=\"nofollow noopener\">LiTime 12V 100Ah</a>; "
+           "<a href=\"https://www.redodopower.com/products/12v-100ah-lithium-battery\" rel=\"nofollow noopener\">Redodo 12V 100Ah</a>; Mortons on the Move, "
+           "<a href=\"https://www.mortonsonthemove.com/quality-vs-budget-battery-testing/\" rel=\"nofollow noopener\">Quality vs Budget Battery Testing</a>. "
+           "Prices in this section are dated and don't refresh; the live table does.</p>")
+
 GUIDES["12vlifepo4battery.com"] += [
     {
         "slug": "cheapest-12v-lifepo4-battery",
@@ -2052,7 +2061,7 @@ GUIDES["12vlifepo4battery.com"] += [
     },
     {
         "slug": "battle-born-alternatives",
-        "updated": "2026-12-08",
+        "updated": "2026-12-22",
         "title": "Battle Born Alternatives: 12V LiFePO4 Batteries That Cost Less per Watt-Hour",
         "desc": "Battle Born is the premium 12V benchmark. These maker-direct alternatives deliver the same chemistry for a fraction of the $/Wh - {n} models priced live from the makers' stores, refreshed {date}.",
         "h1": "Battle Born Alternatives, Priced Live per Watt-Hour",
@@ -2063,6 +2072,20 @@ GUIDES["12vlifepo4battery.com"] += [
         "sections": [
             ("What the Battle Born premium buys", [
                 "<p>Stated fairly: a US company that answers the phone, a 10-year warranty with a real service process, conservative ratings, and a long track record in RV and marine installs. For a battery buried in a van build that has to work for a decade, those are worth money. What the premium does not buy is different chemistry - every battery on this page is LiFePO4 with a BMS - or proportionally more capacity: the watt-hours are the watt-hours, and the table prices them.</p>",
+            ]),
+            ("Battle Born vs LiTime vs SOK vs Redodo, spec by spec", [
+                "<p>All four are 12.8V 100Ah LiFePO4 batteries rated for 100A continuous. <b>The money buys warranty length, cold-charging protection and pack-level safety listings, not energy.</b></p>",
+                "<table><thead><tr><th></th><th>Battle Born BB10012</th><th>SOK SK12V100H</th><th>LiTime 12V 100Ah</th><th>Redodo 12V 100Ah</th></tr></thead><tbody>"
+                "<tr><td>Price on December 22, 2026</td><td class='num'>$799</td><td class='num'>$369</td><td class='num'>$335.99</td><td class='num'>$242.99</td></tr>"
+                "<tr><td>$/Wh at that price</td><td class='num'>$0.624</td><td class='num'>$0.288</td><td class='num'>$0.262</td><td class='num'>$0.190</td></tr>"
+                "<tr><td>Warranty</td><td>10 years</td><td>7-year limited</td><td>5 years</td><td>5 years</td></tr>"
+                "<tr><td>Charging in the cold</td><td>BMS blocks it; rated from 25°F</td><td>Built-in heater</td><td>No protection; keep above 32°F</td><td>No protection; keep above 32°F</td></tr>"
+                "<tr><td>Safety marks the maker names</td><td>Pack ETL listed to UL 2054 and UL 62133-2</td><td>UL 1973 document for its cells</td><td>FCC, CE, RoHS, UN38.3</td><td>FCC, CE, RoHS, UN38.3</td></tr>"
+                "<tr><td>Weight</td><td class='num'>31 lb</td><td class='num'>27 lb</td><td class='num'>24.25 lb</td><td class='num'>22.05 lb</td></tr>"
+                "</tbody></table>",
+                "<p>The cold row covers the basic LiTime and Redodo models only; both brands also sell versions with low-temperature protection or heating, and those are in the live table below. If you charge below freezing, start with <a href=\"/lifepo4-cold-weather-charging/\">cold weather charging</a>.</p>",
+                "<p>We don't bench-test batteries. Mortons on the Move did, in a teardown published July 2024 and updated May 2025: every brand came close to its rated capacity, Battle Born shut down safely in the overcurrent and short-circuit tests, and the one LiTime unit they tested failed the overcurrent test and smoked in the short-circuit test. It was one sample per brand, the LiTime model isn't named, SOK and Redodo weren't included, and the article carries a Battle Born discount code. <a href=\"/are-cheap-lifepo4-batteries-safe/\">Are cheap LiFePO4 batteries safe?</a> collects more teardowns and a checklist for any listing.</p>",
+                _BB_SRC,
             ]),
             ("The alternatives, brand by brand", [
                 "<p><b>LiTime</b> is the default alternative: {litime_n} models tracked, floor the {litime_cheap_title} at {litime_min_price} (${litime_min_ppw}/Wh), with heated, Bluetooth and high-capacity variants the benchmark range does not match one-for-one. <b>Renogy</b> splits the difference - retail presence and support infrastructure, floor the {renogy_cheap_title} at {renogy_min_price} (${renogy_min_ppw}/Wh). <b>Eco-Worthy</b> plays the value end, floor the {eco_worthy_cheap_title} at {eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh). The most common head-to-head is priced live on the <a href=\"/eco-worthy-vs-litime-12v/\">Eco-Worthy vs LiTime 12V</a> page.</p>",
@@ -2075,8 +2098,10 @@ GUIDES["12vlifepo4battery.com"] += [
             ]),
         ],
         "faqs": [
+            ("Is Battle Born worth it?",
+             "It is if you'll use the 10-year warranty, the cold-charging cutoff or the UL 2054 and UL 62133-2 pack listings. If the battery charges above freezing and nobody requires a listed pack, LiTime, SOK and Redodo 100Ah batteries store the same 1,280Wh for about a third to a half of the price, based on the makers' prices on December 22, 2026."),
             ("Why isn't Battle Born in the table?",
-             "The table is built from live maker-store listings this tracker reads several times a day. Battle Born's range is covered by the comparison in the text; the table's job is to price the alternatives against each other on the same live basis."),
+             "The live table is built from live maker-store listings this tracker reads several times a day. Battle Born's range is covered by the comparison in the text; the table's job is to price the alternatives against each other on the same live basis."),
             ("What is the closest alternative to a Battle Born 100Ah?",
              "Same chemistry, same 12.8V 100Ah format: the {litime_cheap_title} is LiTime's entry in the class at {litime_min_price}, and the 100Ah class as a whole is priced on the 100Ah page. Match on discharge rating and low-temperature protection for your use, not just capacity."),
             ("Do the alternatives last as long?",
@@ -2157,6 +2182,14 @@ GUIDES["24vlifepo4battery.com"] += [
     },
 ]
 
+_RACK4_SRC = ("<p class='note'>Sources, read December 18 to 22, 2026: EG4, "
+              "<a href=\"https://eg4electronics.com/categories/batteries/lifepower4-48v-v2/\" rel=\"nofollow noopener\">LifePower4 48V v2</a> and "
+              "<a href=\"https://eg4electronics.com/categories/batteries/eg4-ll-s-48v-100ah-lithium-iron-phosphate-battery/\" rel=\"nofollow noopener\">LL-S 48V 100Ah</a>; "
+              "<a href=\"https://sokbattery.com/sk48v100n-48v100ah-server-rack-lifepo4-battery.html\" rel=\"nofollow noopener\">SOK SK48V100N</a>; "
+              "<a href=\"https://www.ruixubattery.com/product-page/rx-lfp48v100-19-rack-mounted-3u-module-ul1973-certified\" rel=\"nofollow noopener\">RUiXU RX-LFP48100</a> and its "
+              "<a href=\"https://dealer.ruixubattery.com/products/lithiflex/\" rel=\"nofollow noopener\">LithiFlex spec page</a>. "
+              "SOK and RUiXU prices are dated and don't refresh. Listing status changes, so check the current certificate for the exact model before a permit.</p>")
+
 GUIDES["serverrackbatteries.com"] += [
     {
         "slug": "cheapest-server-rack-battery",
@@ -2194,7 +2227,7 @@ GUIDES["serverrackbatteries.com"] += [
     },
     {
         "slug": "eg4-ll-s-alternatives",
-        "updated": "2026-12-08",
+        "updated": "2026-12-22",
         "title": "EG4 LL-S Alternatives: Maker-Direct Server Rack Batteries Priced Live by $/Wh",
         "desc": "The EG4 LL-S is the rack benchmark and sells through dealers. The maker-direct alternatives, priced live by $/Wh from the brands' own stores ({n} models, refreshed {date}).",
         "h1": "EG4 LL-S Alternatives, Priced Live per Watt-Hour",
@@ -2209,6 +2242,19 @@ GUIDES["serverrackbatteries.com"] += [
             ("The alternatives, brand by brand", [
                 "<p><b>Eco-Worthy</b> holds the class floor more often than anyone: its cheapest rack module is the {eco_worthy_cheap_title} at {eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh) - its Cubix100 line is compared head-to-head with LiTime's rack entry on the <a href=\"/eco-worthy-cubix100-vs-litime-comflex/\">Cubix100 vs ComFlex</a> page. <b>SunGoldPower</b> brings the deepest rack catalog here ({sungoldpower_n} models), floor the {sungoldpower_cheap_title} at {sungoldpower_min_price} (${sungoldpower_min_ppw}/Wh). <b>LiTime's</b> rack module is the {litime_cheap_title} at {litime_min_price} (${litime_min_ppw}/Wh). The class floor overall is tracked on the <a href=\"/cheapest-server-rack-battery/\">cheapest server rack battery</a> page.</p>",
             ]),
+            ("EG4 vs SOK vs RUiXU, the names not in the table", [
+                "<p>Three rack modules buyers compare most don't sell through a store feed this site reads. All three are 51.2V 100Ah (5.12kWh) and rated 100A, so <b>warranty, heating and paperwork separate them</b>:</p>",
+                "<table><thead><tr><th></th><th>EG4 LL-S / LifePower4 v2</th><th>SOK SK48V100N</th><th>RUiXU RX-LFP48100</th></tr></thead><tbody>"
+                "<tr><td>Price on December 22, 2026</td><td>None on EG4's site</td><td class='num'>$899 each, minimum 4 (pre-order)</td><td class='num'>$1,059 (pre-order)</td></tr>"
+                "<tr><td>$/kWh at that price</td><td>n/a</td><td class='num'>$176</td><td class='num'>$207</td></tr>"
+                "<tr><td>Warranty</td><td>10 years (LifePower4 v2)</td><td>5-year limited</td><td>10 years</td></tr>"
+                "<tr><td>Self-heating</td><td>Not mentioned</td><td>Built in</td><td>Separate -H model</td></tr>"
+                "<tr><td>Inverter communication</td><td>CAN and RS485 (LifePower4 v2)</td><td>CAN and RS485</td><td>CAN and RS485; page names Victron, Sol-Ark, SMA, Growatt, Deye, Luxpower, Schneider and others</td></tr>"
+                "<tr><td>UL status the maker states</td><td>UL 1973 on both; v2 page adds UL 9540A, with UL 9540 pending</td><td>None on the product page</td><td>UL 1973, UL 9540A</td></tr>"
+                "</tbody></table>",
+                "<p>SOK is the one to look at for an unheated garage if you need at least four modules; the <a href=\"/rack-battery-winter-heating-guide/\">winter heating guide</a> covers the heated models in our table. RUiXU publishes the longest named inverter list, which matters if you want closed-loop communication with something other than EG4; check it against the <a href=\"/inverter-compatibility/\">inverter compatibility guide</a>.</p>",
+                _RACK4_SRC,
+            ]),
             ("Who should stay with the benchmark", [
                 "<ul><li><b>EG4 inverter owners</b> who want the documented, listed pairing and one support throat for the system.</li>"
                 "<li><b>Permitted grid-tied installs</b> where the inspector's comfort with the listed combination matters - check the alternatives' listings on the <a href=\"/server-rack-battery-ul-listing/\">UL listing guide</a> before assuming equivalence.</li>"
@@ -2219,6 +2265,8 @@ GUIDES["serverrackbatteries.com"] += [
         "faqs": [
             ("Why isn't the EG4 LL-S in the table?",
              "This tracker prices maker-store listings. EG4 sells through dealers, so there is no live maker-store price to read; rather than scrape a dealer price that varies by seller, the LL-S is the benchmark in the text and the table prices the maker-direct alternatives."),
+            ("Is EG4 better than SOK?",
+             "They trade strengths. EG4's LifePower4 v2 has a 10-year warranty and names UL 1973 and UL 9540A, but EG4 lists no price of its own. SOK's SK48V100N has heating built in and was $899 each in fours on December 22, 2026, with a 5-year warranty and no UL listing named on its product page."),
             ("What is the cheapest LL-S alternative?",
              "By $/Wh today, the {cheap_title} at {cheap_price} (${cheap_ppw}/Wh). Feature-for-feature matching depends on heating, protocol and listings - the cheapest page and the UL guide break those down."),
             ("Can an alternative rack battery work with an EG4 inverter?",
@@ -3144,10 +3192,19 @@ _TM_SRC = ("<p class='note'>Sources, checked December 16, 2026: Minn Kota's "
            "(110Ah per battery for 6 to 8 hours as a general rule; the battery's continuous discharge rating must cover the motor's maximum draw; "
            "brushed motors on lithium should stay at speed 8.5 or lower). Other makers publish their own figures; use your motor's manual if it is not a Minn Kota.</p>")
 
+_TM80_SRC = ("<p class='note'>Sources, read December 18 to 22, 2026: Minn Kota's draw table (linked at the end of this guide); MotorGuide's "
+             "<a href=\"https://www.motorguide.com/content/dam/motorguide/owners-resources/sell-sheets/MG_SellSheet_Xi5Freshwater_1-9-23.pdf\" rel=\"nofollow noopener\">Xi5 sell sheet</a>; "
+             "<a href=\"https://www.litime.com/products/litime-24v-50ah-tm-bluetooth-lifepo4-battery\" rel=\"nofollow noopener\">LiTime 50Ah TM</a>, "
+             "<a href=\"https://www.redodopower.com/products/redodo-24v-50ah-trolling-motor-battery-with-bluetooth\" rel=\"nofollow noopener\">Redodo 50Ah</a>, "
+             "<a href=\"https://www.litime.com/products/24v-60ah-trolling-motor-battery-with-bluetooth\" rel=\"nofollow noopener\">LiTime 60Ah</a>, "
+             "<a href=\"https://www.litime.com/products/litime-24v-100ah-lifepo4-rv-marine-battery-with-bluetooth\" rel=\"nofollow noopener\">LiTime 100Ah</a>, "
+             "<a href=\"https://www.redodopower.com/products/24v-100ah-lifepo4-battery\" rel=\"nofollow noopener\">Redodo 100Ah</a> and "
+             "<a href=\"https://www.eco-worthy.com/products/eco-worthy-24v-100ah-bluetooth-lithium-battery-with-soc-led-display-built-in-bms-with-low-temperature-protection\" rel=\"nofollow noopener\">Eco-Worthy 100Ah</a> product pages.</p>")
+
 GUIDES["24vlifepo4battery.com"] += [
     {
         "slug": "24v-trolling-motor-battery-runtime-calculator",
-        "updated": "2026-12-16",
+        "updated": "2026-12-22",
         "title": "24V Trolling Motor Battery Runtime Calculator: Hours on the Water per Charge",
         "desc": "Free 24V trolling motor runtime calculator: pick your motor's thrust or enter measured amps, set how hard you run it and your battery's amp-hours, and get hours on the water plus the Ah you need. Formula shown. Prices refreshed {date}.",
         "h1": "24V Trolling Motor Battery Runtime Calculator",
@@ -3210,6 +3267,17 @@ GUIDES["24vlifepo4battery.com"] += [
                 "</tbody></table>",
                 "<p>Each row is the formula above and nothing else. The pattern: for an 8-hour day of slow trolling, a 70 lb motor needs about 119Ah and an 80 lb motor about 159Ah, so a single 24V 100Ah battery is a long morning, not a full day, and the <a href=\"/24v-200ah-lifepo4-battery/\">200Ah class</a> is the one-battery answer for tournament days. Two 24V 100Ah packs in parallel do the same job in lighter lifts.</p>",
             ]),
+            ("80 lb motors: check the battery's amp rating, not just its Ah", [
+                "<p>Minn Kota's 80 lb motor can draw 56A, and so can MotorGuide's Xi5-80. <b>The 24V 50Ah packs we checked are rated 50A continuous, 6A short of that</b>, even though their makers sell them for motors up to 100 lb. Against each maker's own rating:</p>",
+                "<table><thead><tr><th>24V battery</th><th>Continuous discharge</th><th>Against 56A</th></tr></thead><tbody>"
+                "<tr><td>LiTime 50Ah TM (Group 24)</td><td class='num'>50A</td><td>6A short</td></tr>"
+                "<tr><td>Redodo 50Ah (Group 24)</td><td class='num'>50A (60A for 30 minutes)</td><td>6A short, covered for 30 minutes</td></tr>"
+                "<tr><td>LiTime 60Ah (Group 24)</td><td class='num'>60A</td><td>4A spare</td></tr>"
+                "<tr><td>LiTime 100Ah, Redodo 100Ah, Eco-Worthy 100Ah</td><td class='num'>100A</td><td>44A spare</td></tr>"
+                "</tbody></table>",
+                "<p>Minn Kota says maximum draw happens only intermittently, so a 50Ah pack can still run an 80 lb motor at lower speeds. The risk is a cut-out at full power, in wind or current, when you need it most. Minn Kota also specifies a 60A breaker for its 80 lb motor, and heavier cable as the run gets longer: 8 AWG at 5 ft, 6 AWG at 10 to 15 ft, 4 AWG at 20 ft and 2 AWG at 25 ft.</p>",
+                _TM80_SRC,
+            ]),
             ("Before you buy for a trolling motor", [
                 "<ul><li><b>Continuous discharge rating.</b> Minn Kota's guidance is that a lithium battery's continuous discharge rating must cover the motor's maximum draw; a BMS that trips at full throttle shows up as a motor that cuts out or a Spot-Lock that wanders. Check each listing's rating against the 42A, 56A or 60A figure for your motor.</li>"
                 "<li><b>Brushed motors on lithium.</b> Minn Kota advises keeping brushed motors at speed 8.5 (85%) or lower on lithium, because LiFePO4 holds a higher voltage than the lead-acid those motors were built around. QUEST motors are built for lithium.</li>"
@@ -3225,6 +3293,8 @@ GUIDES["24vlifepo4battery.com"] += [
              "Multiply your average draw in amps by the hours you want on the water and divide by 0.85. For 8 hours of slow trolling with a 70 lb motor (about 12.6A), that is about 119Ah, so a 24V 200Ah-class battery or two 100Ah packs in parallel."),
             ("How many amps does a 24V trolling motor draw?",
              "Minn Kota publishes maximum draws of 42A for a 70 lb motor, 56A for an 80 lb motor and 60A for the QUEST 24V. Those maximums occur only intermittently; average draw while trolling is much lower and depends on speed, wind, current and boat weight."),
+            ("Can a 24V 50Ah battery run an 80 lb trolling motor?",
+             "At lower speeds, yes: about 2.5 hours of slow trolling. At full throttle it can cut out, because the 50Ah packs we checked are rated 50A continuous and Minn Kota's 80 lb motor draws up to 56A. A pack rated 60A or 100A is the safer match."),
             ("Can I use a 24V 50Ah battery for a trolling motor?",
              "Yes for short trips: on the method above a 50Ah pack runs a 70 lb motor about 3.4 hours at a slow pace or about 1 hour wide open. Check that its continuous discharge rating covers your motor's maximum draw, because small packs are often rated lower."),
             ("Why does the calculator use 85% of the battery's capacity?",
@@ -4550,9 +4620,9 @@ GUIDES["24vlifepo4battery.com"] += [
 # the homepage card, so "card": False). Its title is the one PR #50 set.
 # Live numbers come from golf_ctx() in build_sites.py ("golf_ctx": True):
 # prices only from the catalog rows on the page; specs and lead-acid prices
-# are dated constants there. Cart-model fit (Club Car / EZGO / Yamaha) is
-# left to the fit guide in PR #49; both pages list it under "related", which
-# the build skips until that page exists.
+# are dated constants there. The cart-model fit section (Club Car / EZGO /
+# Yamaha, added 2026-12-22) holds what PR #49 drafted as a separate page; the
+# publishing gate in docs/playbook-2027.md keeps it on this one.
 _GOLF_HUB_SRC = ("<p class='note'>Sources, checked December 18, 2026: LiTime, "
                  "<a href=\"https://www.litime.com/blogs/tips-and-tricks/how-many-batteries-in-a-golf-cart\" rel=\"nofollow noopener\" target=\"_blank\">How Many Batteries in a Golf Cart</a> "
                  "(dated December 4, 2026; battery configurations, lead-acid range for new batteries, range factors); "
@@ -4560,6 +4630,16 @@ _GOLF_HUB_SRC = ("<p class='note'>Sources, checked December 18, 2026: LiTime, "
                  "(updated September 16, 2026; capacity-to-range planning numbers, 120 to 160Wh a mile); "
                  "the product pages of each pack in the table (continuous discharge, charger in the box, warranty). "
                  "Both guides are published by companies that sell golf cart batteries.</p>")
+
+_GOLF_FIT_SRC = ("<p class='note'>Fit sources, read December 18 to 22, 2026: Epoch, "
+                 "<a href=\"https://www.epochbatteries.com/products/48v-105ah-lithium-golf-cart-kit\" rel=\"nofollow noopener\" target=\"_blank\">48V 105Ah golf cart kit</a>, "
+                 "<a href=\"https://www.epochbatteries.com/products/48v-105ah-club-car-ds-lithium-conversion-kit\" rel=\"nofollow noopener\" target=\"_blank\">48V 105Ah MINI kit</a> and "
+                 "<a href=\"https://www.epochbatteries.com/collections/lithium-golf-cart-batteries/lithium-battery-kits-for-club-car-precedent\" rel=\"nofollow noopener\" target=\"_blank\">Club Car Precedent kit guide</a>; "
+                 "Vatrer, <a href=\"https://www.vatrerpower.com/products/vatrer-48v-105ah-lithium-golf-cart-battery\" rel=\"nofollow noopener\" target=\"_blank\">48V 105Ah golf cart battery</a> and its Club Car, EZGO and Yamaha versions; "
+                 "LiTime, <a href=\"https://www.litime.com/products/48v-100ah-golf-cart-battery-kit\" rel=\"nofollow noopener\" target=\"_blank\">48V 100Ah golf cart kit</a> and "
+                 "<a href=\"https://www.litime.com/products/48v-150ah-lithium-golf-cart-utv-battery\" rel=\"nofollow noopener\" target=\"_blank\">48V 150Ah golf cart and UTV battery</a>; "
+                 "Renogy, <a href=\"https://www.renogy.com/products/48v-105ah-golf-cart-lithium-iron-phosphate-battery\" rel=\"nofollow noopener\" target=\"_blank\">48V 105Ah golf cart battery</a>. "
+                 "We have not test-fitted any of these packs.</p>")
 
 _GOLF_COST_SRC = ("<p class='note'>Sources: lithium prices from the makers' own stores, refreshed {date}. "
                   "Lead-acid set prices checked December 18, 2026: Golf Cart Tire Supply, "
@@ -4575,12 +4655,12 @@ GUIDES["48vlifepo4battery.com"] += [
         "slug": "golf-cart-batteries",
         "card": False,
         "golf_ctx": True,
-        "updated": "2026-12-18",
+        "updated": "2026-12-22",
         "title": "48V Golf Cart Lithium Batteries: LiFePO4 Packs Ranked by $/Wh",
         "desc": "Lithium golf cart batteries compared: {golf_n} LiFePO4 golf cart packs at 48V from {golf_brands}, {golf_lo_price} to {golf_hi_price} at the makers' stores, with price per kWh, discharge ratings, chargers and a cart sizing table. Refreshed {date}.",
         "h1": "Lithium Golf Cart Batteries: 48V Packs Compared by Price per kWh",
         "blurb": "Every 48V lithium golf cart pack in the makers' price feeds, by price per kWh, with discharge ratings, chargers and a sizing table.",
-        "lede": "A 48V lithium golf cart battery replaces the six 8V or four 12V lead-acid batteries in a 48V cart with one pack (or a few matched modules). The makers' own stores list <b>{golf_n} golf cart packs at 48V</b> from {golf_brands} today, from <b>{golf_lo_price} to {golf_hi_price}</b> in stock, or {golf_lo_kwh} to {golf_hi_kwh} per kWh. The 100 to 105Ah size, the one Vatrer's sizing guide calls standard daily use, runs <b>{golf_100_lo} to {golf_100_hi}</b>. Below: every pack by price per kWh with its discharge rating and whether a charger is in the box, a cart sizing table, and what changes range. Prices refreshed {date}.",
+        "lede": "A 48V lithium golf cart battery replaces the six 8V or four 12V lead-acid batteries in a 48V cart with one pack (or a few matched modules). The makers' own stores list <b>{golf_n} golf cart packs at 48V</b> from {golf_brands} today, from <b>{golf_lo_price} to {golf_hi_price}</b> in stock, or {golf_lo_kwh} to {golf_hi_kwh} per kWh. The 100 to 105Ah size, the one Vatrer's sizing guide calls standard daily use, runs <b>{golf_100_lo} to {golf_100_hi}</b>. Below: every pack by price per kWh with its discharge rating and whether a charger is in the box, a cart sizing table, which packs are sold for Club Car, EZGO and Yamaha carts, and what changes range. Prices refreshed {date}.",
         "filter": "golf",
         "table_heading": "48V golf cart lithium batteries, ranked by $/Wh",
         "sections": [
@@ -4610,6 +4690,30 @@ GUIDES["48vlifepo4battery.com"] += [
                 "</tbody></table>",
                 "<p>For comparison, LiTime puts a new 48V lead-acid set at 25 to 35 miles and a 36V set at 20 to 25 miles. Treat every range here as a starting point, not a promise: the next section is why.</p>",
             ]),
+            ("Will it fit a Club Car, EZGO or Yamaha?", [
+                "<p><b>Usually, but the case size, the bracket and the charging path decide it, not the 48V label.</b> Epoch and Vatrer publish which carts each kit is sold for:</p>",
+                "<table><thead><tr><th>48V cart</th><th>Epoch 105Ah kit</th><th>Vatrer 105Ah kit</th></tr></thead><tbody>"
+                "<tr><td>Club Car Precedent</td><td>Standard kit, Precedent bracket</td><td>Club Car version</td></tr>"
+                "<tr><td>Club Car DS</td><td>MINI kit (smaller case), DS bracket</td><td>Club Car version</td></tr>"
+                "<tr><td>EZGO TXT</td><td>Standard kit, TXT bracket</td><td>EZGO version</td></tr>"
+                "<tr><td>EZGO RXV</td><td>Standard kit, RXV bracket</td><td>EZGO version</td></tr>"
+                "<tr><td>Yamaha</td><td>Standard kit, 2007-2010 or 2011+ bracket</td><td>Yamaha version (Drive2, G-Series)</td></tr>"
+                "</tbody></table>",
+                "<p>LiTime says its 100Ah kit suits \"most 48V golf cart models of Club Car, EZGO, ICON &amp; Yamaha\" but gives no model list, and Renogy's page names no carts. So measure the tray, leave room for the cables to bend, and compare it with the case:</p>",
+                "<table><thead><tr><th>Pack</th><th>Case L × W × H (in)</th><th>Weight</th><th>Continuous discharge</th></tr></thead><tbody>"
+                "<tr><td>Epoch 105Ah MINI kit</td><td class='num'>15.8 × 11.1 × 10.9</td><td class='num'>99 lb</td><td class='num'>200A</td></tr>"
+                "<tr><td>Renogy 105Ah</td><td class='num'>15.55 × 12.99 × 10.63</td><td class='num'>106.92 lb</td><td class='num'>210A</td></tr>"
+                "<tr><td>Epoch 105Ah kit</td><td class='num'>18.1 × 13.4 × 9.8</td><td class='num'>99 lb</td><td class='num'>200A</td></tr>"
+                "<tr><td>Vatrer 105Ah kit</td><td class='num'>19.69 × 12.52 × 9.61</td><td class='num'>102.5 lb</td><td class='num'>200A</td></tr>"
+                "<tr><td>LiTime 150Ah</td><td class='num'>20 × 13 × 10.51</td><td class='num'>137 lb</td><td class='num'>300A</td></tr>"
+                "<tr><td>LiTime 100Ah kit</td><td class='num'>20.47 × 10.59 × 8.66</td><td class='num'>~82 lb</td><td class='num'>100A</td></tr>"
+                "</tbody></table>",
+                "<ul><li><b>Club Car with an onboard computer (OBC):</b> Epoch says an OBC bypass may be needed before the lithium charger can charge the pack.</li>"
+                "<li><b>Older Club Car DS:</b> this is the cart to measure twice. A December 13, 2026 review on LiTime's kit page says it \"has not been an easy upgrade\" to a 2001 DS.</li>"
+                "<li><b>Lights, horn and USB:</b> they need a 48V to 12V converter. Epoch's kit includes a 25A one, and Vatrer sells a package with one.</li></ul>",
+                "<p>The rest of the install, and where it goes wrong, is in <a href=\"/golf-cart-lithium-conversion-mistakes/\">golf cart lithium conversion mistakes</a>.</p>",
+                _GOLF_FIT_SRC,
+            ]),
             ("What changes range", [
                 "<p>LiTime and Vatrer list the same handful of factors:</p>",
                 "<ul><li><b>Terrain:</b> hills and soft or rough ground cost more energy per mile than flat paths.</li>"
@@ -4632,10 +4736,12 @@ GUIDES["48vlifepo4battery.com"] += [
              "Vatrer's planning numbers put a 100Ah pack at about 25 to 40 miles and a 150 to 160Ah pack at 45 to 65 miles, with 60 to 65Ah for light use on flat routes. Your terrain, load and tires move those numbers, and the pack's continuous discharge rating must also cover your controller's current. The golf cart calculator on this site works out both from your old lead-acid set."),
             ("Do lithium golf cart batteries come with a charger?",
              "Some do. When checked on December 18, 2026, LiTime's 48V 100Ah kit included a 58.4V 18A charger and Renogy's 48V 105Ah included a 20A charger, while LiTime's single packs did not. A lead-acid charger is not a substitute: a 48V LiFePO4 pack needs a lithium charge profile that tops out at 58.4V."),
+            ("What lithium battery fits a Club Car Precedent or DS?",
+             "Epoch sells its 48V 105Ah standard kit with a Precedent bracket (18.1 × 13.4 × 9.8 in) and a smaller MINI kit for the DS (15.8 × 11.1 × 10.9 in). Vatrer lists both carts for its Club Car version. Measure the tray first, and check whether your cart's onboard computer needs a bypass for the lithium charger."),
             ("Can I put a 48V lithium battery in a 36V golf cart?",
              "Not as a drop-in. A 36V cart's controller, motor and charger are built for 36V, so a 36V cart needs a 36V pack unless the whole drive system is being upgraded. Count the batteries in your tray and multiply by the volts on one to confirm which you have."),
         ],
-        "related": ["golf-cart-battery-cost", "golf-cart-lithium-battery-fit-guide", "golf-cart-lithium-battery-calculator",
+        "related": ["golf-cart-battery-cost", "golf-cart-lithium-battery-calculator",
                     "golf-cart-lithium-conversion-mistakes", "how-to-charge-48v-lifepo4-battery"],
     },
     {
@@ -4678,7 +4784,7 @@ GUIDES["48vlifepo4battery.com"] += [
             ("Does a lithium golf cart battery price include the charger?",
              "Sometimes. When checked on December 18, 2026, LiTime's 48V 100Ah kit included a 58.4V 18A charger, a shunt monitor and a hold-down bracket, and Renogy's 48V 105Ah included a 20A charger. LiTime's single packs did not, so add a LiFePO4 charger to those prices."),
         ],
-        "related": ["golf-cart-batteries", "golf-cart-lithium-battery-fit-guide", "golf-cart-lithium-battery-calculator",
+        "related": ["golf-cart-batteries", "golf-cart-lithium-battery-calculator",
                     "golf-cart-lithium-conversion-mistakes", "how-to-charge-48v-lifepo4-battery"],
     },
 ]
