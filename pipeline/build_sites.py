@@ -429,7 +429,7 @@ def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=Fals
             + '<th scope="col" class="by"><span class="sr">Store link</span></th></tr></thead>'
             f'<tbody>{"".join(trs)}</tbody></table></div>' + more)
 
-def spread_html(rows, me=None, note=""):
+def spread_html(rows, me=None, note="", sizes=False):
     """One dot per tracked model on a $/Wh scale, stacked where prices match.
     Plain positioned HTML, so it scales to any width; the ranked table on the
     same page holds the same numbers. Values past the end of the scale are
@@ -447,13 +447,19 @@ def spread_html(rows, me=None, note=""):
     live = [p for p in rows if p.get("available", True)] or rows
     best = min(live, key=ppw)
     bins, dots = {}, []
+    whs = [math.log(p["wh"]) for p in rows]
+    w0, w1 = min(whs), max(whs)
+    # second view: same dots, height = battery size (log scale)
+    sizes = sizes and math.exp(w1 - w0) >= 2.5
+    fy = lambda wh: (math.log(wh) - w0) / (w1 - w0)
     for i, p in enumerate(rows):
         b = round(x(ppw(p)) / 97 * 40)
         n = bins.get(b, 0)
         bins[b] = n + 1
         cls = " ".join(c for c, on in (("o", not p.get("available", True)), ("b", p["url"] == best["url"]),
                                        ("me", me is not None and p["url"] == me["url"])) if on)
-        dots.append(f'<i data-i="{i}" style="--x:{min(98.5, b / 40 * 97):.1f};--n:{n}"' + (f' class="{cls}"' if cls else "") + '></i>')
+        dots.append(f'<i data-i="{i}" style="--x:{min(98.5, b / 40 * 97):.1f};--n:{n}'
+                    + (f';--tx:{x(ppw(p)):.1f};--y:{fy(p["wh"]):.2f}' if sizes else "") + '"' + (f' class="{cls}"' if cls else "") + '></i>')
     ticks, t = [], d0
     while t <= d1 + 1e-9:
         lab = f'${t:.2f}' + ("+" if capped and t > d1 - step / 2 else "")
@@ -462,10 +468,22 @@ def spread_html(rows, me=None, note=""):
     has_o = any(not p.get("available", True) for p in rows)
     key = note or f'<b>Each dot is one battery.</b> Further left is cheaper energy{"; hollow means check stock" if has_o else ""}.'
     alt = (f'Price per watt-hour of {len(rows)} batteries: lowest ${lo:.3f}, median ${med:.3f}, highest ${hi:.3f}.')
-    return (f'<figure class="spread pricedata" style="--rows:{max(bins.values())}"><figcaption><span>{key}</span>'
-            f'<span>Price per watt-hour</span></figcaption>'
-            f'<div class="dots" role="img" aria-label="{alt}"><span class="med" style="--x:{x(med):.1f}"><span>median ${med:.3f}</span></span>'
-            f'{"".join(dots)}</div><div class="ax" aria-hidden="true">{"".join(ticks)}</div></figure>')
+    ctl = "<span>Price per watt-hour</span>"
+    ylab = ""
+    if sizes:
+        ctl = ('<span class="seg" role="group" aria-label="Chart view"><button type="button" aria-pressed="true">By price</button>'
+               '<button type="button" aria-pressed="false" data-sz>By price and size</button></span>')
+        kwh = lambda v: f"{v / 1000:.1f}".rstrip("0").rstrip(".") + "kWh"
+        lw, hw = min(p["wh"] for p in rows), max(p["wh"] for p in rows)
+        mid = statistics.median_low(p["wh"] for p in rows)
+        marks = [lw] + ([mid] if .18 < fy(mid) < .82 else []) + [hw]
+        ylab = "".join(f'<span class="yl" style="--y:{fy(w):.2f}">{kwh(w)}</span>' for w in marks)
+    bx = min(98.5, round(x(ppw(best)) / 97 * 40) / 40 * 97)  # same column as its dot
+    low = (f'<span class="med lowm" style="--x:{bx:.1f};--tx:{x(ppw(best)):.1f}"><span>cheapest in stock ${ppw(best):.3f}</span></span>' if x(med) - bx > 3 else "")
+    return (f'<figure class="spread pricedata{" two-v" if sizes else ""}" style="--rows:{max(bins.values())}"><figcaption><span>{key}</span>'
+            f'{ctl}</figcaption>'
+            f'<div class="dots" role="img" aria-label="{alt}">{ylab}{low}<span class="med" style="--x:{x(med):.1f}"><span>median ${med:.3f}</span></span>'
+            f'{"".join(dots)}</div><div class="ax{" many" if len(ticks) == 7 else ""}" aria-hidden="true">{"".join(ticks)}</div></figure>')
 
 def linechart_html(pts, fmt, label):
     """Step line of recorded values [(iso timestamp, value)], one point a day.
@@ -478,22 +496,121 @@ def linechart_html(pts, fmt, label):
     if len(pts) < 3 or max(vals) == min(vals):
         return ""
     lo, hi = min(vals), max(vals)
-    pad = (hi - lo) * .12
+    pad = (hi - lo) * .2
     t0, t1 = _parse_ts(pts[0][0]).timestamp(), _parse_ts(pts[-1][0]).timestamp()
     fx = lambda ts: (_parse_ts(ts).timestamp() - t0) / (t1 - t0) * 100
     fy = lambda v: (hi + pad - v) / (hi - lo + 2 * pad) * 100
     P = [(round(fx(ts), 1), round(fy(v), 1), fmt(v), _parse_ts(ts).strftime("%b %d").replace(" 0", " ")) for ts, v in pts]
     d = f"M{P[0][0]},{P[0][1]}" + "".join(f"H{a[0]}V{a[1]}" for a in P[1:])
     now = P[-1]
+    # first day at the recorded low, marked on the line unless that is today
+    low = next(a for a, (_, v) in zip(P, pts) if v == lo)
+    side = "r" if low[0] > 60 else ""
+    lowmark = (f'<span class="lo" style="left:{low[0]}%;top:{low[1]}%"></span><span class="lol {side}" style="left:{low[0]}%;top:{low[1]}%">'
+               f'Low {low[2]}, {low[3]}</span>') if vals[-1] != lo else ""
     grid = "".join(f'<span class="g" style="top:{fy(v):.1f}%"></span>'
-                   + (f'<span class="y" style="top:{fy(v):.1f}%">{fmt(v)}</span>' if abs(fy(v) - now[1]) > 11 else "")
+                   + (f'<span class="y" style="top:{fy(v):.1f}%">{fmt(v)}</span>' if abs(fy(v) - now[1]) > 11 and not (v == lo and lowmark) else "")
                    for v in (hi, lo))
     return (f'<figure class="lc pricedata" data-p="{esc(json.dumps(P, separators=(",", ":")))}"><div class="plot" role="img" aria-label="{esc(label)}">'
-            f'{grid}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="{d}" fill="none" stroke="var(--accs)" '
+            f'{grid}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="wash" d="{d}V100H0Z"/><path d="{d}" fill="none" stroke="var(--accs)" '
             f'stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'
-            f'<span class="xh"></span><span class="end" style="left:100%;top:{now[1]}%"></span><span class="cur"></span>'
+            f'{lowmark}<span class="xh"></span><span class="end" style="left:100%;top:{now[1]}%"></span><span class="cur"></span>'
             f'<span class="y now" style="top:{now[1]}%">{now[2]}</span></div>'
             f'<div class="x" aria-hidden="true"><span>{P[0][3]}</span><span>{now[3]}</span></div></figure>')
+
+def buys_html(items, note=""):
+    """What $100 buys, drawn as batteries: one cell is 50Wh. items is a list
+    of (label, $/Wh)."""
+    whs = [(lab, 100 / v) for lab, v in items]
+    n = math.ceil(max(w for _, w in whs) / 50)
+    lis = "".join(f'<li><span class="bl">{lab}</span><span class="bt"><i style="--w:{w / 50 / n * 100:.1f}"></i></span>'
+                  f'<b>{w:,.0f}Wh</b></li>' for lab, w in whs)
+    return (f'<figure class="buys pricedata" style="--c:{n}"><figcaption><b>What $100 buys</b>'
+            f'<span>One cell is 50Wh of rated energy.{note}</span></figcaption><ul>{lis}</ul></figure>')
+
+def pool_buys(rows):
+    if len(rows) < 5:
+        return ""
+    live = [p for p in rows if p.get("available", True)] or rows
+    lo, hi = min(live, key=ppw), max(rows, key=ppw)
+    return buys_html([(f'Cheapest in stock<small>{esc(lo["brand"])}</small>', ppw(lo)),
+                      (f'Median<small>of {len(rows)} models</small>', statistics.median(map(ppw, rows))),
+                      (f'Dearest tracked<small>{esc(hi["brand"])}</small>', ppw(hi))])
+
+def movers_html(rows, n=6):
+    """Small charts of the biggest recorded price moves among these models
+    since tracking began. Real snapshots only."""
+    snaps = load_snapshots()
+    if len(snaps) < 3:
+        return ""
+    first, mv = snaps[0]["prices"], []
+    for p in rows:
+        a = first.get(p["url"])
+        link = PROD_URL.get((segment(p), p["url"]))
+        if not a or not link or not p.get("available", True):
+            continue
+        pct = (p["price"] - a) / a * 100
+        if abs(pct) >= 3:
+            mv.append((pct, a, p, link))
+    if len(mv) < 3:
+        return ""
+    top, per = [], {}
+    for m in sorted(mv, key=lambda m: -abs(m[0])):
+        b = m[2]["brand"]
+        per[b] = per.get(b, 0) + 1
+        if per[b] <= 2:  # one brand's bundles must not fill the grid
+            top.append(m)
+    mv = sorted(top[:n] if len(top) >= n else top[:3], key=lambda m: m[0])
+    if len(mv) < 3:
+        return ""
+    t0, t1 = _parse_ts(snaps[0]["ts"]).timestamp(), _parse_ts(snaps[-1]["ts"]).timestamp()
+    out_ = []
+    for pct, a, p, link in mv:
+        daily = {ts[:10]: (ts, v) for ts, v in price_series(p["url"])}
+        vals = [v for _, v in daily.values()] + [p["price"]]
+        lo, hi = min(vals), max(vals)
+        xy = [((_parse_ts(ts).timestamp() - t0) / (t1 - t0) * 100, (hi - v) / (hi - lo) * 100) for ts, v in (daily[k] for k in sorted(daily))]
+        d = f"M0,{xy[0][1]:.1f}"
+        last = xy[0][1]
+        for x_, y_ in xy[1:]:
+            if abs(y_ - last) > .05:
+                d += f"H{x_:.1f}V{y_:.1f}"
+                last = y_
+        d += "H100"
+        cls, word = ("tdown", "Down") if pct < 0 else ("tup", "Up")
+        out_.append(f'<li><a href="{esc(link)}">{name_html(p)}</a><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+                    f'<path d="{d}" fill="none" stroke="var(--accs)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'
+                    f'<span class="mvn"><b class="{cls}">{word} {abs(pct):.0f}%</b><span>{money(a)} to {money(p["price"])}</span></span></li>')
+    since = _parse_ts(snaps[0]["ts"]).strftime("%B %d").replace(" 0", " ")
+    return (f'<figure class="movers pricedata"><figcaption><b>Biggest price moves since {since}</b>'
+            '<span>The maker\'s own price, in stock now. Each chart has its own scale.</span></figcaption>'
+            f'<ul>{"".join(out_)}</ul></figure>')
+
+def voltage_curve(block):
+    """The state-of-charge table drawn as a curve with a slider. Reads the
+    table that follows it, so chart and table cannot disagree."""
+    rows = re.findall(r"<tr><td>(\d+)%(?:, rested)?</td><td class='num'>([\d.]+)V</td><td class='num'>([\d.]+)V</td></tr>", block)
+    if len(rows) != 11:
+        return ""
+    pts = sorted((int(a), float(b), float(c)) for a, b, c in rows)
+    lo, hi = pts[0][1], pts[-1][1]
+    pad = (hi - lo) * .08
+    fy = lambda v: (hi + pad - v) / (hi - lo + 2 * pad) * 100
+    d = "M" + "L".join(f"{a},{fy(v):.1f}" for a, v, _ in pts)
+    data = json.dumps([[a, round(fy(v), 1), f"{v:.1f}", f"{c:.2f}"] for a, v, c in pts], separators=(",", ":"))
+    mid = pts[5]
+    rng = f"{pts[2][1]:.1f}V to {pts[9][1]:.1f}V"
+    ys = "".join(f'<span class="g" style="top:{fy(v):.1f}%"></span><span class="y" style="top:{fy(v):.1f}%">{v:.1f}V</span>' for v in (hi, pts[2][1], pts[1][1], lo))
+    dots = "".join(f'<span class="pt" style="left:{a}%;top:{fy(v):.1f}%"></span>' for a, v, _ in pts)
+    return (f'<figure class="vc" data-p="{esc(data)}"><figcaption><b>Voltage barely moves from 90% down to 20%</b>'
+            f'<span>Rested pack voltage: {rng} across most of the battery, then a steep drop.</span></figcaption>'
+            f'<div class="vcg"><div class="plot" role="img" aria-label="Rested voltage by state of charge, {lo:.1f}V at empty to {hi:.1f}V at full. The table below lists every point.">'
+            f'<span class="flat"></span>{ys}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="{d}" fill="none" stroke="var(--accs)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'
+            f'{dots}<span class="xh" style="left:50%"></span><span class="cur" style="left:50%;top:{fy(mid[1]):.1f}%"></span></div>'
+            f'<div class="x" aria-hidden="true"><span>Empty</span><span>50%</span><span>Full</span></div>'
+            f'<label class="sl"><span class="sr">State of charge, percent</span><input type="range" min="0" max="100" step="10" value="50"></label></div>'
+            f'<div class="cell"><span class="can" aria-hidden="true"><i style="--w:50"></i></span>'
+            f'<p aria-live="polite"><b class="vv">{mid[1]:.1f}V</b><span class="vs">50% charged, {mid[2]:.2f}V per cell</span></p></div></figure>')
 
 def stats_html(rows):
     prices = [p["price"] for p in rows]; ppws = [ppw(p) for p in rows]
@@ -664,6 +781,7 @@ def content_hash(f):
     m = re.search(rb"<main.*?</main>", raw, re.S)
     raw = m.group(0) if m else raw
     raw = re.sub(rb"<(script|style|figure)\b.*?</\1>", b"", raw, flags=re.S)
+    raw = re.sub(rb'<(span|p) class="gx.*?</\1>', b"", raw, flags=re.S)  # chart keys inside tables
     raw = re.sub(rb"\s+", b" ", re.sub(rb"<[^>]+>", b" ", raw))
     for rx in _VOLATILE:
         raw = rx.sub(b"", raw)
@@ -738,16 +856,16 @@ VERIFY_META = {
 # (datacenter hardware).
 THEMES = {
     "48vlifepo4battery.com": {"acc": "#e0670a", "accs": "#a8430a",
-        "accsoft": "#fdeedd", "hero2": "#3d1e02",
+        "accsoft": "#fdeedd", "hero2": "#4d1d05", "glow": "#ff9d45",
         "wm": "<b>48V</b>&nbsp;LiFePO4 Battery"},
     "12vlifepo4battery.com": {"acc": "#0b62d6", "accs": "#0a52b5",
-        "accsoft": "#e2eefb", "hero2": "#12275e",
+        "accsoft": "#e2eefb", "hero2": "#12275e", "glow": "#78b6ff",
         "wm": "<b>12V</b>&nbsp;LiFePO4 Battery"},
     "24vlifepo4battery.com": {"acc": "#0a8a72", "accs": "#086b59",
-        "accsoft": "#dcf3ec", "hero2": "#043f39",
+        "accsoft": "#dcf3ec", "hero2": "#043f39", "glow": "#45dcb8",
         "wm": "<b>24V</b>&nbsp;LiFePO4 Battery"},
     "serverrackbatteries.com": {"acc": "#6a3fd0", "accs": "#5a30bd",
-        "accsoft": "#ece7fa", "hero2": "#2c1065",
+        "accsoft": "#ece7fa", "hero2": "#2c1065", "glow": "#b9a0ff",
         "wm": "Server Rack&nbsp;<b>Batteries</b>"},
 }
 # Header switcher between the four trackers.
@@ -859,7 +977,7 @@ def page(site, path, title, desc, body, extra_head="", toc=False):
         f'<a href="https://{d}/"{" aria-current=true" if d == site["domain"] else ""}>{n}</a>' for d, n in VOLT_SWITCH)
     th = THEMES[site["domain"]]
     theme_css = (f":root{{--acc:{th['acc']};--accs:{th['accs']};"
-                 f"--accsoft:{th['accsoft']};--hero2:{th['hero2']}}}")
+                 f"--accsoft:{th['accsoft']};--hero2:{th['hero2']};--glow:{th['glow']};--accd:{th['accs']}}}")
     sisters = "".join(
         f'<a href="https://{d}/">{esc(n)}</a>'
         for d, n in SISTER_LINKS if d != site["domain"])
@@ -2257,10 +2375,21 @@ def facet_cards(hubs):
 def _parse_ts(ts):
     return datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
+def _shared_urls():
+    """Store URLs listed at more than one voltage. The history keeps one price
+    per URL, so for these it can belong to the other battery: never show it."""
+    segs = {}
+    for p in json.loads(DATA.read_text())["products"]:
+        segs.setdefault(p["url"], set()).add(segment(p))
+    return {u for u, s in segs.items() if len(s) > 1}
+
+
 def load_snapshots():
     try:
         h = json.loads(HISTORY_PATH.read_text())
-        snaps = [s for s in h.get("snapshots", []) if s.get("ts") and s.get("prices")]
+        shared = _shared_urls()
+        snaps = [{**s, "prices": {u: v for u, v in s["prices"].items() if u not in shared}}
+                 for s in h.get("snapshots", []) if s.get("ts") and s.get("prices")]
         return sorted(snaps, key=lambda s: s["ts"])
     except Exception:
         return []
@@ -2287,7 +2416,11 @@ def trend_html(p, site):
     d0 = _parse_ts(t0).strftime("%B %d, %Y")
     d1 = _parse_ts(t1).strftime("%B %d, %Y")
     svg = linechart_html(pts, money, f"Recorded maker price since {d0}")
-    if v1 == v0:
+    lo_, hi_ = min(v for _, v in pts), max(v for _, v in pts)
+    if v1 == v0 and lo_ != hi_:
+        txt = (f'Back at {money(v1)}, the same as when tracking began {d0}, after moving between '
+               f'{money(lo_)} and {money(hi_)} across {len(pts)} recorded snapshots.')
+    elif v1 == v0:
         txt = (f'Held steady at {money(v1)} across all {len(pts)} recorded snapshots '
                f'since tracking began {d0}.')
     else:
@@ -2531,17 +2664,18 @@ def product_runtime_html(p):
         if m and int(m.group(1)) <= a <= int(m.group(2)):
             cap = ah
     trs = []
+    longest = max(p["wh"] * RT_USABLE * RTM.EFF[l["scen"][0][2]] / l["scen"][0][1] for l in RTM.LOADS)
     for load in RTM.LOADS:
         label, w, path = load["scen"][0]
         hrs = p["wh"] * RT_USABLE * RTM.EFF[path] / w
         href = RTM.cap_anchor(cap)
-        trs.append(f'<tr><td><a href="{href}">{esc(label)}</a></td><td class="num">{w}W</td>'
+        trs.append(f'<tr><td>{RTM.load_cell(load["key"], f'<a href="{href}">{esc(label)}</a>', hrs / longest)}</td><td class="num">{w}W</td>'
                    f'<td class="num">{_rt_short(hrs, load["per"], load["unit"])}</td></tr>')
     return ('<h2>How long it runs common loads</h2>'
             f'<p>Worked from this model\'s rated {p["wh"]:,.0f}Wh on the site\'s one method: 85% usable, '
             'less about 10% through a DC converter or 15% through an inverter, divided by a typical '
             'average draw. Check your own equipment\'s label; each row links to the runtime table for its class.</p>'
-            '<div class="tw"><table><thead><tr><th>Load (typical)</th><th class="num">Average draw</th>'
+            f'<div class="tw rt"><table><thead><tr><th>Load (typical){RTM.BAR_KEY}</th><th class="num">Average draw</th>'
             f'<th class="num">Runtime</th></tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
 
 
@@ -2919,7 +3053,7 @@ def build():
                 f'<p class="lede">{lede}</p>'
                 f'<p class="hacts"><a class="jump" href="#all">See all {len(pool)} ranked</a>'
                 f'<a href="{esc(calc_url)}">{esc(calc_lab[0].upper() + calc_lab[1:])}</a></p></div>'
-                f'{hero_card(best_home, site)}</div>{spread_html(pool)}</div>')
+                f'{hero_card(best_home, site)}</div>{spread_html(pool, sizes=True)}</div>')
         show_buy_destination = site["domain"] in {
             "12vlifepo4battery.com", "24vlifepo4battery.com", "48vlifepo4battery.com",
             "serverrackbatteries.com",
@@ -2928,6 +3062,7 @@ def build():
                             if show_buy_destination else "")
         body = (hero
                 + DISCLOSURE.format(ts=fetched, date=date_str)
+                + pool_buys(pool)
                 + verdict_html(site, pool, home=True)
                 + f'<h2 id="all">All {len(pool)} {esc(site["phrase"].replace("batteries", "battery"))} prices, ranked by $/Wh</h2>'
                 + destination_note
@@ -2937,6 +3072,7 @@ def build():
                 + alert_capture_html(site, pool, "/")
                 + snapshot_passage(site, pool, date_str)
                 + price_record_html(pool, date_str)
+                + movers_html(pool)
                 + next_step_html(site, "", "", "/")
                 + cluster_cards(site)
                 + guide_cards(site, alt_guides)
@@ -2974,10 +3110,12 @@ def build():
                      + DISCLOSURE.format(ts=fetched, date=date_str)
                      + stats_html(sub)
                      + spread_html(sub)
+                     + pool_buys(sub)
                      + verdict_html(site, sub)
                      + f'<h2>Prices, ranked by $/Wh</h2>' + table_html(sub, show_buy_destination=show_buy_destination)
                      + capacity_spread_passage(site, c, sub, date_str)
                      + price_record_html(sub, date_str)
+                     + movers_html(sub, 3)
                      + f'<div class="prose">{paras}</div>'
                      + capacity_runtime_html(site, c)
                      + alert_capture_html(site, pool, f'/{c["slug"]}/', scope=(c["h1"], sub))
@@ -3014,6 +3152,8 @@ def build():
             for head, blocks in g.get("sections", []):
                 parts.append(f'<h2>{esc(head)}</h2>')
                 for b in blocks:
+                    if g["slug"].endswith("-voltage-chart") and "<th>State of charge</th>" in b:
+                        parts.append(voltage_curve(b))
                     parts.append(fmt(b, ctx))
             parts.append('</div>')
             if g.get("runtime") and rows:
@@ -3109,6 +3249,7 @@ def build():
                      + DISCLOSURE.format(ts=fetched, date=date_str)
                      + stats_html(rows)
                      + spread_html(rows)
+                     + pool_buys(rows)
                      + verdict_html(site, rows)
                      + f'<h2>Prices, ranked by $/Wh</h2>' + table_html(rows, show_buy_destination=show_buy_destination)
                      + price_record_html(rows, date_str)
@@ -3239,6 +3380,9 @@ def build():
                          + price_range_html(p)
                          + f'<h2>Where it ranks in its class</h2>{rankline}'
                          + spread_html(rows_c, me=p, note=f'<b>The dark dot is this battery</b>, among all {cc["n"]} in the {esc(cc["label"])} class.')
+                         + (buys_html([("This battery", myppw)]
+                                      + ([(f'Cheapest in class<small>{esc(cc["cheap"]["brand"])}</small>', ppw(cc["cheap"]))] if rank > 1 else [])
+                                      + [(f'Class median<small>of {cc["n"]} models</small>', med)]) if cc["n"] > 2 else "")
                          + mini_table(rows_c[lo:hi], p, lo)
                          + product_alert_html(site, p, f"/product/{slug}/")
                          + product_runtime_html(p)

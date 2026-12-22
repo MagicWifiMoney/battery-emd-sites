@@ -118,3 +118,14 @@ Every entry cost real time once. Dated, with the evidence.
   trigger IndexNow. Bump `HASH_V` if the function changes; dates carry over.
 - **Redesign PRs commit pipeline source only, not `sites/`.** The refresh
   job rebuilds `sites/` on main, so built files in a branch conflict within hours.
+- **Charts live in `<figure>` and labels inside tables use `class="gx"`,** so
+  `content_hash` skips them. Keep new graphics in one of the two, or every
+  page will claim a content change.
+- **Motion rule: the HTML is always the finished picture.** `site.js` adds
+  `.pre` only to charts below the first screen and removes it on scroll. No
+  JavaScript, reduced motion and print all show complete charts.
+- **`.hero` redefines the colour variables** for its dark background, and
+  `.hero .buybox` sets them back. Site hero colours are `hero2` and `glow`.
+- **`price_history.json` keeps one price per store URL.** Three LiTime URLs
+  list both a 12V and a 24V battery, so the 24V pages once showed a false
+  $0.036/Wh record low. `load_snapshots` now drops URLs that span voltages.

@@ -5,6 +5,13 @@ var f=id('fetched');
 if(f&&(Date.now()-new Date(f.dataset.ts).getTime())/36e5>72){id('stale').style.display='block';
   $('.pricedata').forEach(function(e){e.style.display='none';});
   $('a[data-alt]').forEach(function(e){e.textContent=e.dataset.alt;});}
+/* rows glide to their new place after a sort or filter */
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function glide(root,fn){var H=innerHeight,a=new Map();if(calm||!D.body.animate)return fn();
+  $('tbody tr',root).forEach(function(r){var b=r.getBoundingClientRect();if(b.height)a.set(r,b.top);});fn();
+  $('tbody tr',root).forEach(function(r){var b=r.getBoundingClientRect(),o=a.get(r);if(!b.height||b.top>H||b.bottom<0)return;
+    if(o===undefined)r.animate([{opacity:0},{opacity:1}],220);
+    else if(Math.abs(o-b.top)>1)r.animate([{transform:'translateY('+Math.max(-H,Math.min(H,o-b.top))+'px)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});});}
 /* search, brand and quick filters on the ranked table */
 var q=id('q'),brand=id('brandf'),chips=$('.fchip'),fc=id('fcount'),tw=id('tw-t'),sa=id('showall-t'),opened=false;
 function filt(){var s=(q?q.value:'').toLowerCase(),b=brand?brand.value:'',on={},n=0,rows=$('#t tbody tr'),act=!!(s||b);
@@ -14,10 +21,10 @@ function filt(){var s=(q?q.value:'').toLowerCase(),b=brand?brand.value:'',on={},
     r.style.display=ok?'':'none';if(ok)n++;});
   if(tw&&sa){if(act||opened)tw.removeAttribute('data-cap');else tw.setAttribute('data-cap','1');sa.parentNode.style.display=(act||opened)?'none':'';}
   if(fc)fc.textContent=act?(n?'Showing '+n+' of '+rows.length:'No match. Clear a filter or try another word.'):'';}
-if(q)q.addEventListener('input',filt);if(brand)brand.addEventListener('change',filt);
+if(q)q.addEventListener('input',filt);if(brand)brand.addEventListener('change',function(){glide(tw,filt);});
 chips.forEach(function(c){c.addEventListener('click',function(){var was=c.getAttribute('aria-pressed')==='true';
   chips.forEach(function(o){if(o.dataset.g===c.dataset.g)o.setAttribute('aria-pressed','false');});
-  c.setAttribute('aria-pressed',was?'false':'true');filt();});});
+  c.setAttribute('aria-pressed',was?'false':'true');glide(tw,filt);});});
 if(sa)sa.addEventListener('click',function(){opened=true;filt();});
 /* sortable columns */
 $('.sort').forEach(function(b){b.addEventListener('click',function(){var th=b.closest('th'),k=th.cellIndex,num=th.classList.contains('num'),
@@ -26,7 +33,7 @@ $('.sort').forEach(function(b){b.addEventListener('click',function(){var th=b.cl
   th.setAttribute('aria-sort',up?'ascending':'descending');
   function v(r){var c=r.cells[k];return c.dataset.v||c.textContent;}
   rows.sort(function(x,y){return (num?v(x)-v(y):v(x).localeCompare(v(y)))*(up?1:-1);});
-  rows.forEach(function(r){tb.appendChild(r);});});});
+  glide(th.closest('table'),function(){rows.forEach(function(r){tb.appendChild(r);});});});});
 function place(tip,box,x,y){tip.style.display='block';var w=tip.offsetWidth;
   tip.style.left=Math.max(0,Math.min(box.clientWidth-w,x-w/2))+'px';tip.style.top=(y-tip.offsetHeight-14)+'px';}
 function text(tip,a,b){tip.textContent='';var t=D.createElement('b');t.textContent=a;tip.appendChild(t);tip.appendChild(D.createTextNode(b));}
@@ -44,6 +51,16 @@ $('.dots').forEach(function(box){var ds=$('i',box),tip=mkTip(box),cur=null,rows=
     place(tip,box,b.left+b.width/2-R.left,b.top-R.top);});
   box.addEventListener('pointerleave',off);
   box.addEventListener('click',function(e){if(cur&&e.pointerType!=='touch')location.href=rows[cur.dataset.i].querySelector('a').href;});});
+/* second view of the spread: by price and size */
+$('.seg button').forEach(function(b){b.addEventListener('click',function(){$('button',b.parentNode).forEach(function(o){o.setAttribute('aria-pressed',o===b);});
+  b.closest('.spread').classList.toggle('sz',b.hasAttribute('data-sz'));});});
+/* state-of-charge curve */
+$('.vc').forEach(function(f){var p=JSON.parse(f.dataset.p),n=f.querySelector('input'),g=f.querySelector('.plot'),c=f.querySelector('.cur');
+  function set(){var o=p[n.value/10];f.querySelector('.xh').style.left=c.style.left=o[0]+'%';c.style.top=o[1]+'%';
+    f.querySelector('.can i').style.setProperty('--w',o[0]);f.querySelector('.vv').textContent=o[2]+'V';
+    f.querySelector('.vs').textContent=(o[0]===100?'Full and rested':o[0]===0?'Empty':o[0]+'% charged')+', '+o[3]+'V per cell';n.setAttribute('aria-valuetext',o[0]+'%, '+o[2]+' volts');}
+  n.addEventListener('input',set);set();
+  g.addEventListener('pointermove',function(e){var R=g.getBoundingClientRect(),v=Math.max(0,Math.min(10,Math.round((e.clientX-R.left)/R.width*10)))*10;if(v!=n.value){n.value=v;set();}});});
 /* line charts */
 $('.lc').forEach(function(fig){var p=JSON.parse(fig.dataset.p),box=fig.querySelector('.plot'),tip=mkTip(box),xh=box.querySelector('.xh'),c=box.querySelector('.cur');
   function hide(){tip.style.display=xh.style.display=c.style.display='none';}
@@ -52,6 +69,13 @@ $('.lc').forEach(function(fig){var p=JSON.parse(fig.dataset.p),box=fig.querySele
     xh.style.display=c.style.display='block';xh.style.left=c.style.left=m[0]+'%';c.style.top=m[1]+'%';
     text(tip,m[3],m[2]);place(tip,box,m[0]/100*w,m[1]/100*R.height);});
   box.addEventListener('pointerleave',hide);});
+/* charts below the first screen draw themselves when they scroll in */
+if(!calm&&window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px'});
+  $('.lc,.movers,.vc,.buys,.spread,.tw').forEach(function(f){if(f.getBoundingClientRect().top>innerHeight){f.classList.add('pre');io.observe(f);}});}
+/* a product name carries over into its page heading */
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="/product/"]'),h=D.querySelector('.phead.split h1');if(!a)return;
+  if(h)h.style.viewTransitionName='none';$('a[data-vt]').forEach(function(o){o.removeAttribute('data-vt');o.style.viewTransitionName='';});
+  a.dataset.vt=1;a.style.viewTransitionName='item';});
 /* phone buy bar */
 var bb=id('buybar'),an=D.querySelector('.buybox .ctas');
 if(bb&&an&&window.IntersectionObserver)new IntersectionObserver(function(e){var s=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;

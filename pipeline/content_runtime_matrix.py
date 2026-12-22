@@ -349,6 +349,25 @@ def make_hub():
 CAP_PAGE = {ah: slug for ah, slug, _ in CAPS}
 
 
+# One line icon per load, 24px grid, drawn for this site.
+ICONS = {
+    "fridge": "M6 3h12v18H6zM6 10h12M9 6v1.5M9 13v3",
+    "cpap": "M4 13a5 5 0 0 1 10 0v3H4zM14 14h2a3 3 0 0 0 3-3V4M7 19h4",
+    "starlink": "M3 8l13-4 5 6-13 4zM12 13l1 7M9 20h8",
+    "laptop": "M5 5h14v10H5zM2 19h20",
+    "heater": "M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9z",
+    "lights": "M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 4H9c0-2 0-3-1-4z",
+    "trolling": "M12 2v13M8 2h8M12 15v6M12 18c-3-3-6-2-7 0 2 2 5 2 7 0zM12 18c3-3 6-2 7 0-2 2-5 2-7 0z",
+    "ham": "M3 9h18v11H3zM7 9l9-6M6 13h6M6 16h6M16.5 12.5a2 2 0 1 0 .1 0z",
+}
+BAR_KEY = "<span class=\"gx\">Bar: hours of running</span>"
+
+
+def load_cell(key, label, share):
+    return (f"<span class='ld'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='{ICONS[key]}'/></svg><span>{label}"
+            f"<span class='bar' aria-hidden='true'><i style='--w:{max(1, share * 100):.0f}'></i></span></span></span>")
+
+
 def cap_anchor(ah):
     return f"/{CAP_PAGE[ah]}/#runtime" if ah in CAP_PAGE else "/battery-runtime-calculator/#runtime-table"
 
@@ -357,9 +376,10 @@ def capacity_section(ah):
     """Runtime for every common load on one capacity class, plus the method,
     a worked example and the per-load notes that the matrix pages carried."""
     rows = ""
+    longest = max(hours(ah, w, path) for load in LOADS for _, w, path in load["scen"])
     for load in LOADS:
         for label, w, path in load["scen"]:
-            rows += (f"<tr><td>{label}</td><td class='num'>{w}W</td>"
+            rows += (f"<tr><td>{load_cell(load['key'], label, hours(ah, w, path) / longest)}</td><td class='num'>{w}W</td>"
                      f"<td class='num'>{short(hours(ah, w, path), load['per'], load['unit'])}</td>"
                      f"<td>{PATH_LABEL[path]}</td></tr>")
     first = LOADS[0]["scen"][0]
@@ -373,7 +393,7 @@ def capacity_section(ah):
             f"{wh(delivered(ah, 'dc'))} to a 12V DC load, {wh(delivered(ah, 'conv'))} through a DC converter and "
             f"{wh(delivered(ah, 'ac'))} through an inverter. Divide by your load's average watts for hours. "
             "Draws below are typical planning figures; check your own equipment's label.</p></div>"
-            "<div class='tw'><table><thead><tr><th>Load (typical)</th><th class='num'>Draw</th>"
+            f"<div class='tw rt'><table><thead><tr><th>Load (typical){BAR_KEY}</th><th class='num'>Draw</th>"
             f"<th class='num'>Runtime</th><th>Powered by</th></tr></thead><tbody>{rows}</tbody></table></div>"
             "<p class='note'>CPAP nights and laptop workdays assume 8 hours each, diesel heater nights 10 hours "
             "and LED evenings 5 hours; everything else is continuous running.</p>"
