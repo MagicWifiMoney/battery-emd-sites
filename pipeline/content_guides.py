@@ -356,17 +356,17 @@ GUIDES = {
     },
     {
         "slug": "how-to-charge-48v-lifepo4-battery",
-        "updated": "2026-12-20",
+        "updated": "2026-12-22",
         "title": "48V Lithium Battery Charger Settings: How to Charge a 48V LiFePO4 at 58.4V",
-        "desc": "The correct charge profile for a 51.2V LiFePO4 pack: 58.4V absorption, no equalization, when closed-loop comms matter, and the charger mistakes that shorten battery life.",
+        "desc": "48V LiFePO4 charger settings: 58.4V for a 16-cell pack, 54V for a 15-cell one, no equalization, plus the charge, float and cold limits five makers publish.",
         "h1": "Charging a 48V LiFePO4 Battery: The 58.4V Rule",
         "blurb": "One voltage to remember, three ways to deliver it, and the lead-acid settings to never use.",
-        "lede": "A '48V' LiFePO4 battery is a 51.2V pack, and it charges at <b>58.4V absorption</b> (16 cells × 3.65V) - that single number, plus 'no equalization, ever,' is most of this guide. Whether the voltage comes from an inverter-charger, a solar controller or a bench charger matters less than the profile being a lithium one. What follows is the settings table and the failure modes.",
+        "lede": "Most '48V' LiFePO4 batteries are 51.2V packs with 16 cells, and they charge at up to <b>58.4V absorption</b> (16 × 3.65V) with <b>no equalization, ever</b>. Two exceptions matter: a true 48.0V pack has 15 cells and stops lower (Renogy's 48V 50Ah charges at <b>54V</b>), and some makers set a lower target than 58.4V. Whether the voltage comes from an inverter-charger, a solar controller or a bench charger matters less than the profile being a lithium one. Below: the settings table, what each maker publishes, how to tell 15 cells from 16, and the failure modes.",
         "filter": None,
         "sections": [
             ("The settings (for voltage-based charging)", [
                 "<table><thead><tr><th>Parameter</th><th>48V LiFePO4 (51.2V pack)</th><th>Notes</th></tr></thead><tbody>"
-                "<tr><td>Absorption / bulk target</td><td>58.4V (some makers specify 56.8–58.4V)</td><td>Hold briefly; LiFePO4 needs no long absorption soak</td></tr>"
+                "<tr><td>Absorption / bulk target</td><td>56.8–58.4V; 58.4V is the ceiling (some makers go lower, see below)</td><td>Hold briefly; LiFePO4 needs no long absorption soak</td></tr>"
                 "<tr><td>Float</td><td>54.0–54.4V, or float off</td><td>For standby systems; cyclic systems can skip float</td></tr>"
                 "<tr><td>Equalization</td><td><b>OFF - never</b></td><td>Equalize voltages (60V+) trip or damage the BMS</td></tr>"
                 "<tr><td>Low-temp charge cutoff</td><td>0°C / 32°F</td><td>The BMS should enforce it; the charger setting is the second lock</td></tr>"
@@ -375,6 +375,29 @@ GUIDES = {
                 "<p>If your battery talks to your inverter (CAN/RS485 closed-loop), the BMS sets these values itself and the table becomes a cross-check rather than an input - one reason rack modules, which almost all have comms, are forgiving in inverter systems. The <a href=\"/server-rack-batteries/\">rack-format page</a> covers that class.</p>",
                 "<p>To check a charge from the meter, compare against the <a href=\"/48v-lifepo4-voltage-chart/\">48V LiFePO4 voltage chart</a>: it lists full charge, absorption and float alongside the rested voltage at every 10% of charge, so you can tell a pack sitting at 58.4V on the charger from one resting full at about 54V.</p>",
             ]),
+            ("What each maker actually specifies", [
+                "<p>The table above is the general profile. Makers do not all publish the same numbers, so this one uses only their own manuals, spec sheets and product pages, checked December 22, 2026. Where we found no figure, the cell says so. Your model's manual wins over both tables.</p>",
+                "<table><thead><tr><th>Maker and model</th><th>Charge / absorption</th><th>Float</th><th>Cold charging</th><th>Cells in series</th></tr></thead><tbody>"
+                "<tr><td><a href=\"/brand/eco-worthy/\">Eco-Worthy</a> 48V 100Ah rack (51.2V)</td><td>58.4V maximum; 56.8–58.4V absorption for 60–120 minutes</td><td>56.0–56.8V</td><td>Blocked below 32°F / 0°C, resumes above 41°F / 5°C</td><td>Not stated</td></tr>"
+                "<tr><td><a href=\"/brand/litime/\">LiTime</a> 51.2V 100Ah</td><td>57.6V ±0.8V (56.8–58.4V)</td><td>Not stated</td><td>Blocked below 32°F / 0°C, resumes above 41°F / 5°C</td><td>16</td></tr>"
+                "<tr><td><a href=\"/brand/renogy/\">Renogy</a> 51.2V 105Ah golf cart</td><td>58.4V (its dedicated charger)</td><td>Not stated</td><td>Blocked at 32°F / 0°C, resumes at 37.4°F / 3°C</td><td>16</td></tr>"
+                "<tr><td><a href=\"/brand/renogy/\">Renogy</a> 48V 50Ah self-heating (48.0V)</td><td><b>54V</b> ±0.2V</td><td>Allowed; no separate voltage clearly stated</td><td>Blocked at 32°F / 0°C, resumes at 41°F / 5°C; heater starts below 32°F</td><td><b>15</b></td></tr>"
+                "<tr><td><a href=\"/brand/sungoldpower/\">SunGoldPower</a> SG48100P rack (51.2V)</td><td>54.5V recommended; 57.6V maximum</td><td>Not stated</td><td>Charging range starts at 32°F / 0°C</td><td>Not stated</td></tr>"
+                "<tr><td><a href=\"/brand/sungoldpower/\">SunGoldPower</a> SGH48100T self-heating rack (51.2V)</td><td>56.0V</td><td>54.6V</td><td>Charging range starts at 14°F / -10°C; heater runs below 41°F / 5°C</td><td>Not stated</td></tr>"
+                "<tr><td><a href=\"/brand/vatrer/\">Vatrer</a> 51.2V 100Ah rack</td><td>58.4V (56.8–58.4V)</td><td>Prolonged float prohibited</td><td>Blocked near 32°F / 0°C (±7.2°F)</td><td>16</td></tr>"
+                "</tbody></table>",
+                "<p>Three things stand out. <b>SunGoldPower sits well under 58.4V:</b> its SG48100P manual puts the battery's own overcharge warning at 57.6V, so a generic 58.4V setting is too high for it. <b>Float is where makers disagree most</b>, from 56.0–56.8V at Eco-Worthy to a ban on prolonged float at Vatrer. <b>And one Renogy pack is not a 51.2V battery at all.</b></p>",
+                "<p><b>Sources, checked December 22, 2026:</b> Eco-Worthy Cubix 100 manual and product page, and ECO-LFP48100 datasheet; LiTime 51.2V 100Ah user manual and ComFlex product page; Renogy RBT48105LFP-GC-G1 manual (April 2025) and RBT4850LFPSH manual (September 2024); SunGoldPower SG48100P and SGH48100T manuals; Vatrer 51.2V 100Ah rack product page and user guide. We read these documents; we did not test the batteries.</p>",
+            ]),
+            ("15 cells or 16? Check before you set 58.4V", [
+                "<p>'48V' is a class name, and two different packs share it. The nominal voltage on the label tells you which one you own, because each LiFePO4 cell is 3.2V.</p>",
+                "<table><thead><tr><th>Label says</th><th>Cells in series</th><th>Full charge at 3.65V per cell</th></tr></thead><tbody>"
+                "<tr><td>51.2V</td><td>16 (16S)</td><td>58.4V</td></tr>"
+                "<tr><td>48.0V</td><td>15 (15S)</td><td>54.75V</td></tr>"
+                "</tbody></table>",
+                "<p>Most packs tracked here are 51.2V. The exception to know is Renogy's 48V 50Ah self-heating battery: its manual lists 15 cells, a 54V charge voltage and an overvoltage disconnect of 56.3V. A charger set to 58.4V would run past that limit.</p>",
+                "<p>The mistake runs the other way too. A 16-cell pack on a 54V charger stays under most makers' absorption range, so it may stop short of full. Do not parallel a 15-cell pack with a 16-cell one: their full voltages are about 3.65V apart.</p>",
+            ]),
             ("The three charging mistakes that actually hurt", [
                 "<ul><li><b>The lead-acid charger with equalization:</b> a 48V golf-cart or forklift charger that runs an automatic equalize cycle will push the pack over-voltage until the BMS disconnects - repeatedly, every charge. If the charger can't disable equalization, it can't charge lithium.</li><li><b>Charging below freezing:</b> lithium plates permanently when charged under 0°C. Unheated garage installs need a BMS with low-temp cutoff (verify it - not all have it) or a self-heating model.</li><li><b>Bank charging with mixed states of charge:</b> paralleling a full module with an empty one creates a large equalizing current between them. Bring modules to a similar voltage before connecting, and charge the bank as one battery thereafter.</li></ul>",
                 "<p>Charging from solar follows the same profile through the MPPT's lithium setting; charging from the grid or a generator is the inverter-charger's job. Either way the battery only cares about the voltage curve and the temperature - see the batteries themselves, ranked by $/Wh, on the <a href=\"/\">48V table</a>.</p>",
@@ -382,9 +405,11 @@ GUIDES = {
         ],
         "faqs": [
             ("What is the full charge voltage of a 48V LiFePO4 battery?",
-             "58.4V while it is on the charger: 16 cells at 3.65V each, which is the same number as the absorption voltage setting. Once it rests off the charger, a full pack reads about 54.4V (3.40V per cell, from Renogy's published chart). The <a href=\"/48v-lifepo4-voltage-chart/\">48V voltage chart</a> lists every step down to empty."),
+             "58.4V while it is on the charger, for the usual 51.2V pack: 16 cells at 3.65V each, which is the same number as the absorption voltage setting. Once it rests off the charger, a full pack reads about 54.4V (3.40V per cell, from Renogy's published chart). The <a href=\"/48v-lifepo4-voltage-chart/\">48V voltage chart</a> lists every step down to empty."),
             ("What voltage should I charge a 48V LiFePO4 battery to?",
-             "58.4V for a 51.2V (16-cell) pack - some manufacturers specify a 56.8–58.4V window, and their manual wins. Never use a charger whose profile exceeds 58.4V or runs an equalization stage."),
+             "Up to 58.4V for a 51.2V (16-cell) pack; most makers publish 56.8–58.4V, and SunGoldPower goes lower (54.5V or 56.0V by model). A 48.0V (15-cell) pack stops lower: Renogy's 48V 50Ah charges at 54V. The manual for your model wins. Never use a charger whose profile exceeds 58.4V or runs an equalization stage."),
+            ("Is my 48V LiFePO4 battery 15S or 16S?",
+             "Read the nominal voltage on the label. 51.2V means 16 cells in series (16S), full at 58.4V. 48.0V means 15 cells (15S), full at 54.75V. If the label only says 48V, look for the charge voltage in the manual: about 54V usually points to 15 cells, and 56.8–58.4V to 16."),
             ("Can I use my 48V lead-acid golf cart charger on LiFePO4?",
              "Only if it has a lithium profile or its equalization can be fully disabled and its output capped at 58.4V. Most basic lead-acid cart chargers fail one of those tests; a LiFePO4-profile 58.4V charger is the correct replacement."),
             ("How long does a 48V 100Ah battery take to charge?",
