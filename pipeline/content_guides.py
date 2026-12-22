@@ -2375,10 +2375,15 @@ GUIDES["48vlifepo4battery.com"] += [
     },
 ]
 
+_SPLIT_SRC = ("<p class='note'>Sources, read December 22, 2026: EG4, <a href=\"https://eg4electronics.com/wp-content/uploads/2024/04/EG4%C2%AE-LL-S-100AH-User-Manual.pdf\" rel=\"nofollow noopener\">LL-S 100Ah manual</a> (version 2.3.3) and <a href=\"https://signaturesolar.com/content/documents/EG4/1511009-manual.pdf\" rel=\"nofollow noopener\">LL 100Ah manual</a>; Vatrer, <a href=\"https://www.vatrerpower.com/pages/warranty-policy\" rel=\"nofollow noopener\">warranty policy</a> (updated July 1, 2026); Eco-Worthy, <a href=\"https://af.eco-worthy.com/wp-content/uploads/2026/04/%EF%BC%88%E5%B7%B2%E5%8E%8B%E7%BC%A9%EF%BC%893U%E5%A0%86%E5%8F%A0%E7%94%B5%E6%B1%A0-48100-%E6%99%AE%E9%80%9A%E7%AB%AF%E5%AD%90-%E8%93%9D%E7%89%99-JBD-%E7%A9%BA%E5%BC%80-%E4%B8%80%E6%8A%A0-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C.pdf\" rel=\"nofollow noopener\">51.2V 100Ah 3U manual</a>; "
+              "Victron, <a href=\"https://www.victronenergy.com/media/pg/The%5FWiring%5FUnlimited%5Fbook/en/battery-bank-wiring.html\" rel=\"nofollow noopener\">Wiring Unlimited, battery bank wiring</a> and <a href=\"https://www.victronenergy.com/upload/documents/Datasheet-Orion-Tr-DC-DC-converters-isolated-100-250-400W-EN-.pdf\" rel=\"nofollow noopener\">Orion-Tr isolated datasheet</a>; Mike Builds, <a href=\"https://www.youtube.com/watch?v=cmHeaSFJd9c\" rel=\"nofollow noopener\">DE 51.2V 100Ah teardown</a> (April 25, 2026). "
+              "Forum threads on DIY Solar Power Forum: <a href=\"https://diysolarforum.com/threads/q-rebuild-48v-as-12v.129417/\" rel=\"nofollow noopener\">Rebuild 48V as 12V</a> (August 2026), <a href=\"https://diysolarforum.com/threads/advice-on-dissassembling-server-rack-batteries.103152/\" rel=\"nofollow noopener\">disassembling server rack batteries</a> (April 2025) and <a href=\"https://diysolarforum.com/threads/use-24v-and-12v-from-48v-16s-lifepo4.45661/\" rel=\"nofollow noopener\">24V and 12V from a 48V 16S pack</a> (August 2022). "
+              "We have not taken a rack battery apart ourselves.</p>")
+
 GUIDES["serverrackbatteries.com"] += [
     {
         "slug": "what-is-a-server-rack-battery",
-        "updated": "2026-12-08",
+        "updated": "2026-12-22",
         "title": "What Is a Server Rack Battery? 48V Rack Modules Explained, Priced Live",
         "desc": "A server rack battery is a 48V (51.2V) LiFePO4 module in a 19-inch rack case with a BMS that talks CAN/RS485 to the inverter. What it is, what it is used for, how it differs from a wall battery, and sizing basics. {n} modules priced live, {date}.",
         "h1": "What Is a Server Rack Battery?",
@@ -2411,6 +2416,28 @@ GUIDES["serverrackbatteries.com"] += [
                 "<p>Every 48V 100Ah module holds 51.2V × 100Ah = 5,120Wh. Bank size is a multiple of that: two modules make 10.24kWh, four make 20.48kWh. At today's prices one module costs {low5k} at the lowest tracked $/Wh and {med5k} at the median; two cost {low10k}–{med10k}, batteries only.</p>",
                 "<p>To size a bank, add up the watts of what must stay on, multiply by the hours you need, and divide by 5,120Wh. The full worksheet is on the <a href=\"/how-many-server-rack-batteries/\">how many server rack batteries</a> page, the cost of each size is on the <a href=\"/server-rack-battery-price-per-kwh/\">server rack battery price per kWh</a> page, and the lowest-priced module today is on the <a href=\"/cheapest-server-rack-battery/\">cheapest server rack battery</a> page. Wiring a bank up is covered in the <a href=\"/server-rack-battery-setup-guide/\">setup guide</a>.</p>",
             ]),
+            ("Can you split a 48V server rack battery into 12V or 24V?", [
+                "<p><b>Sometimes, but it means rebuilding the battery, and a converter or a 12V battery is usually the better answer.</b> It can work when the cells are joined with bolted busbars. When the busbars are welded, plan on not doing it. Either way, expect to lose the warranty: all three makers we checked exclude or disclaim it.</p>",
+                "<p>The arithmetic is simple. A 48V rack module is 16 cells of 3.2V in series, so a 100Ah module can become:</p>",
+                "<table><thead><tr><th>Target</th><th>Cell groups</th><th>Each new pack</th><th>In parallel</th></tr></thead><tbody>"
+                "<tr><td>24V (25.6V)</td><td>2 groups of 8</td><td class='num'>25.6V 100Ah</td><td class='num'>25.6V 200Ah</td></tr>"
+                "<tr><td>12V (12.8V)</td><td>4 groups of 4</td><td class='num'>12.8V 100Ah</td><td class='num'>12.8V 400Ah</td></tr>"
+                "</tbody></table>",
+                "<p>The energy stays at 5.12kWh. The current does not: 5,000W is about 98A at 51.2V, 195A at 25.6V and 391A at 12.8V, so the cables, fuses and busbars have to be sized again.</p>",
+                "<ul><li><b>Bolted or welded?</b> This decides it, so ask before you buy. EG4's LL manual says its cells have \"laser welded connections\". A teardown of a DE-brand 51.2V 100Ah module found busbars that appear to be bolted, with one bar joining two groups of 8. On welded packs, the forum advice is to cut or mill the bars, with a real chance of ruining the cell terminals.</li>"
+                "<li><b>One BMS per new pack.</b> The original manages 16 cells in series. Each new group needs its own, rated for the current it will carry. You also lose the CAN or RS485 link to the inverter.</li>"
+                "<li><b>Warranty.</b> EG4's LL-S manual says opening the battery without authorization voids it. Vatrer excludes packs that were opened, modified or disassembled. Eco-Worthy's manual says it is not responsible for damage from unauthorized disassembly.</li>"
+                "<li><b>Safety.</b> The terminals inside stay live with the breaker off, and a dropped tool can short them. EG4 warns of shock and fire from incorrect reassembly, and its LL-S also has two fire-extinguishing modules inside. If you have not built a LiFePO4 pack before, don't start with this one.</li></ul>",
+                "<p><b>Never tap 12V or 24V from the middle of the pack.</b> Running a wire from the 4th or 8th cell looks like a shortcut, but it drains those cells and not the rest. Victron's wiring guide says a load on the midpoint of a battery bank creates an imbalance far larger than a balancer can fix, and the battery feeding it fails early.</p>",
+                "<p><b>What to do instead:</b></p>",
+                "<table><thead><tr><th>Your 12V or 24V loads</th><th>Better answer</th></tr></thead><tbody>"
+                "<tr><td>Lights, fans, pump, fridge, up to about 360W at once</td><td>Keep the 48V module and add a 48V-to-12V converter. Victron's Orion-Tr 48/12-30 gives 30A (360W) at 87% efficiency, so 1,000Wh of 12V use takes about 1,150Wh from the battery</td></tr>"
+                "<tr><td>The whole system runs on 12V</td><td>Buy 12V batteries: <a href=\"https://12vlifepo4battery.com/cheapest-12v-lifepo4-battery/\">cheapest 12V LiFePO4 batteries</a>, priced live per Wh</td></tr>"
+                "<tr><td>The whole system runs on 24V</td><td>Buy 24V batteries: <a href=\"https://24vlifepo4battery.com/cheapest-24v-lifepo4-battery/\">cheapest 24V LiFePO4 batteries</a>, priced live per Wh</td></tr>"
+                "</tbody></table>",
+                "<p>Splitting makes the most sense for someone who already builds packs and has a bolted module out of warranty. If that module is second-hand, run the <a href=\"/used-server-rack-batteries/\">used battery checklist</a> first.</p>",
+                _SPLIT_SRC,
+            ]),
         ],
         "faqs": [
             ("What is a server rack battery?",
@@ -2419,12 +2446,16 @@ GUIDES["serverrackbatteries.com"] += [
              "Because the case is built to the 19-inch standard used for server and network racks, so modules mount in a standard equipment rack or battery cabinet. The batteries are mostly used for home solar and backup, not for servers."),
             ("How much does a server rack battery cost?",
              "Priced by energy, the {n} modules we track run from ${minppw}/Wh to a median of ${medppw}/Wh today, so a 5.12kWh module costs about {low5k} at the low end and {med5k} at the median, from the makers' own stores as of {date}."),
+            ("Can you turn a 48V server rack battery into a 12V battery?",
+             "Only by rebuilding it: 16 cells split into four groups of four, each with its own BMS, wired in parallel. It is realistic only if the busbars are bolted, and opening the case can void the warranty. For small 12V loads, use a 48V-to-12V converter instead."),
+            ("Can I take 12V from part of a 48V battery?",
+             "No. A wire from the middle of the pack drains some cells and not others, and the balancer cannot keep up. Use a DC-DC converter across the full 48V, so every cell shares the load."),
         ],
         "related": ["server-rack-battery-price-per-kwh", "how-many-server-rack-batteries", "cheapest-server-rack-battery"],
     },
     {
         "slug": "used-server-rack-batteries",
-        "updated": "2026-12-08",
+        "updated": "2026-12-22",
         "title": "Used Server Rack Batteries: Risks, Pre-Buy Checklist and the Price Rule vs New",
         "desc": "Buying a used server rack battery: the risks (unknown cycles, no warranty, BMS mismatch, swollen cells), a pre-buy test checklist, and our price rule against the cheapest new module - today {cheap_title} at {cheap_price} (${cheap_ppw}/Wh), {date}.",
         "h1": "Used Server Rack Batteries: When They Are Worth It, and When New Wins",
@@ -2456,6 +2487,7 @@ GUIDES["serverrackbatteries.com"] += [
             ]),
             ("When used makes sense", [
                 "<p>A used module is a reasonable buy when it is tested, the price clears the rule above with room to spare, and it goes into a standalone or experimental system where the missing warranty is acceptable: a workshop bank, a test bench, or a second bank kept separate from your main one. For a home backup bank you depend on, new modules of one model are the safer path. New to the format? Start with <a href=\"/what-is-a-server-rack-battery/\">what a server rack battery is</a>.</p>",
+                "<p>Buying one to break into 12V or 24V packs? Check whether the busbars are bolted or welded before you pay: <a href=\"/what-is-a-server-rack-battery/#can-you-split-a-48v-server-rack-battery-into-12v-or-24v\">splitting a 48V rack battery</a> covers what it takes and when a converter is the better buy.</p>",
             ]),
         ],
         "faqs": [

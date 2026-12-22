@@ -100,3 +100,5 @@
 2026-12-22 15:10 CST [Claude Code] guides — Folded four sourced buyer answers into existing guides instead of new pages (indexing gate): cart fit on the 48V golf cart hub, Battle Born vs LiTime/SOK/Redodo on the 12V alternatives page, 80 lb motor amp limits on the 24V runtime calculator, EG4 vs SOK/RUiXU on the rack alternatives page. Source only; built by the next refresh.
 
 2026-12-22 15:10 CST [Claude Code] 48V charging guide — Added the charge, float, cold-charging and cell-count figures five makers publish, and a 15-cell vs 16-cell check (Renogy's 48V 50Ah charges at 54V, not 58.4V). Existing page only; no new URL.
+
+2026-12-22 15:45 CST [Claude Code] rack guides: /what-is-a-server-rack-battery/ now answers "can you split a 48V server rack battery into 12V or 24V?" (cell groups, bolted vs welded, BMS, warranty, no mid-pack taps, converter or 12V/24V pack instead) with 2 FAQs, linked from the used battery guide. Existing pages only (publishing gate). Source only, the next refresh run builds it.
