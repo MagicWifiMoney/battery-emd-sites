@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-22T19:51:01Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-22T21:37:26Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -8,7 +8,7 @@ Snapshot: 2026-12-22T19:51:01Z. Written by `pipeline/site_audit.py` after each r
 
 ## Internal links
 
-21432 links checked, 0 broken targets.
+21438 links checked, 0 broken targets.
 
 ## Catalog
 
@@ -31,7 +31,7 @@ Snapshot: 2026-12-22T19:51:01Z. Written by `pipeline/site_audit.py` after each r
 
 ## Biggest price moves, last 24 hours (5% or more)
 
-- None.
+- +9.8%: LiTime 48V 100Ah LiFePO4 Lithium Battery – Golf Cart / Lawn Mower / Off-Grid Ene ($1,000 to $1,098)
 
 ## Outbound routing (/go/ redirects)
 

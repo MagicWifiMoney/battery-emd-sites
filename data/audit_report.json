@@ -9,9 +9,17 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-22T19:51:01Z",
+  "fetched_at": "2026-12-22T21:37:26Z",
   "hours_since_fetch": 0.0,
-  "moves_24h": [],
+  "moves_24h": [
+   {
+    "new": 1097.99,
+    "old": 999.99,
+    "pct": 9.8,
+    "title": "LiTime 48V 100Ah LiFePO4 Lithium Battery \u2013 Golf Cart / Lawn Mower / Off-Grid Energy Storage | Smart Bluetooth BMS \u2014 48V 100Ah Bluetooth Battery(Metal Case)",
+    "url": "https://www.litime.com/products/48v-lithium-lawn-mower-battery"
+   }
+  ],
   "moves_24h_since": "2026-12-21T19:50:34Z",
   "moves_7d": [
    {
@@ -99,6 +107,13 @@
     "url": "https://www.bluettipower.com/products/bluetti-b300k-expansion-battery"
    },
    {
+    "new": 1097.99,
+    "old": 999.99,
+    "pct": 9.8,
+    "title": "LiTime 48V 100Ah LiFePO4 Lithium Battery \u2013 Golf Cart / Lawn Mower / Off-Grid Energy Storage | Smart Bluetooth BMS \u2014 48V 100Ah Bluetooth Battery(Metal Case)",
+    "url": "https://www.litime.com/products/48v-lithium-lawn-mower-battery"
+   },
+   {
     "new": 549.0,
     "old": 499.0,
     "pct": 10.0,
@@ -111,13 +126,6 @@
     "pct": 15.4,
     "title": "BLUETTI Elite 10 Mini Power Station | 200W 128Wh \u2014 Gray",
     "url": "https://www.bluettipower.com/products/elite-10-mini-portable-power-station"
-   },
-   {
-    "new": 149.99,
-    "old": 129.99,
-    "pct": 15.4,
-    "title": "BLUETTI Elite 10 Mini Power Station | 200W 128Wh (Green)",
-    "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-green"
    }
   ],
   "moves_7d_since": "2026-12-15T19:50:43Z",
@@ -1010,7 +1018,7 @@
    }
   ]
  },
- "internal_links_checked": 21432,
+ "internal_links_checked": 21438,
  "outbound_check": {
   "awin_links_checked": 100,
   "flagged": [],

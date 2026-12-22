@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-22T19:51:01Z",
+  "fetched_at": "2026-12-22T21:37:26Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -543,23 +543,6 @@
     },
     {
       "brand": "LiTime",
-      "title": "LiTime 48V 100Ah LiFePO4 Lithium Battery \u2013 Golf Cart / Lawn Mower / Off-Grid Energy Storage | Smart Bluetooth BMS \u2014 48V 100Ah Bluetooth Battery(ABS Case)",
-      "type": "bare-battery",
-      "wh": 5120,
-      "voltage": 51.2,
-      "ah": 100.0,
-      "price": 999.99,
-      "compare_at": 1529.99,
-      "available": true,
-      "price_per_wh": 0.195,
-      "url": "https://www.litime.com/products/48v-lithium-lawn-mower-battery",
-      "variant_id": 47147198415068,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "variant-ah-x-title-v"
-    },
-    {
-      "brand": "LiTime",
       "title": "LiTime 36V 45Ah GC2 Bluetooth Lithium Golf Cart Battery \u2014 1 Pack 36V 45Ah GC2",
       "type": "bare-battery",
       "wh": 1728,
@@ -846,6 +829,23 @@
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "v-times-ah"
+    },
+    {
+      "brand": "LiTime",
+      "title": "LiTime 48V 100Ah LiFePO4 Lithium Battery \u2013 Golf Cart / Lawn Mower / Off-Grid Energy Storage | Smart Bluetooth BMS \u2014 48V 100Ah Bluetooth Battery(Metal Case)",
+      "type": "bare-battery",
+      "wh": 5120,
+      "voltage": 51.2,
+      "ah": 100.0,
+      "price": 1097.99,
+      "compare_at": 1499.99,
+      "available": true,
+      "price_per_wh": 0.214,
+      "url": "https://www.litime.com/products/48v-lithium-lawn-mower-battery",
+      "variant_id": 49908541030620,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "variant-ah-x-title-v"
     },
     {
       "brand": "LiTime",

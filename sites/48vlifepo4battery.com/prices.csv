@@ -10,13 +10,13 @@ rank,brand,model,capacity_ah,energy_wh,price_usd,usd_per_wh,usd_per_kwh,in_stock
 9,Eco-Worthy,"ECO-WORTHY Cubix100 Pro V3 48V 100Ah Self-Heating Server Rack Battery, Active Balancing, Low-Temp Charge, 10 Years Warranty, UL1973",100,5120,970.0,0.189,189,yes,https://serverrackbatteries.com/product/eco-worthy-48v-100ah-heated-rack-low-temp/
 10,LiTime,LiTime 48V 100Ah Bluetooth Marine House LiFePO4 Battery,100,5120,999.99,0.195,195,yes,https://48vlifepo4battery.com/product/litime-48v-100ah-bluetooth-marine/
 11,LiTime,"LiTime 48V 100Ah Bluetooth Lithium Battery, For Golf Carts and Lawn Mowers",100,5120,999.99,0.195,195,yes,https://48vlifepo4battery.com/product/litime-48v-100ah-bluetooth-golf-76de24/
-12,LiTime,"LiTime 48V 100Ah LiFePO4 Lithium Battery – Golf Cart / Lawn Mower / Off-Grid Energy Storage, Smart Bluetooth BMS",100,5120,999.99,0.195,195,yes,https://48vlifepo4battery.com/product/litime-48v-100ah-bluetooth-golf-smart/
-13,Vatrer,Vatrer 48V 100Ah Heated LiFePO4 Server Rack Battery for Off-Grid Solar Storage,100,5120,1009.99,0.197,197,yes,https://serverrackbatteries.com/product/vatrer-48v-100ah-heated-rack/
-14,SunGoldPower,SunGoldPower 4 X 48V 100AH Server Rack LiFePO4 Lithium Battery SG48100P UL1973 UL9540A,100,20480,4320.0,0.211,211,yes,https://serverrackbatteries.com/product/sungoldpower-48v-100ah-rack-b97c91/
-15,SunGoldPower,SunGoldPower 2 X 48V 100AH Server Rack LiFePO4 Lithium Battery SG48100P UL1973 UL9540A,100,10240,2170.0,0.212,212,yes,https://serverrackbatteries.com/product/sungoldpower-48v-100ah-rack-a60824/
-16,SunGoldPower,SunGoldPower 48V 100AH Server Rack LiFePO4 Lithium Battery SG48100P UL1973 UL9540A,100,5120,1090.0,0.213,213,yes,https://serverrackbatteries.com/product/sungoldpower-48v-100ah-rack-e94d83/
-17,LiTime,LiTime 48V(51.2V) 100Ah Bluetooth Golf Cart & Lawn Mower Lithium Battery,100,5120,1097.99,0.214,214,yes,https://48vlifepo4battery.com/product/litime-48v-100ah-bluetooth-golf-44efad/
-18,LiTime,LiTime 48V(51.2V) 100Ah Smart ComFlex Lithium Battery with Bluetooth & Victron Communication,100,5120,1097.99,0.214,214,yes,https://48vlifepo4battery.com/product/litime-48v-100ah-bluetooth-smart/
+12,Vatrer,Vatrer 48V 100Ah Heated LiFePO4 Server Rack Battery for Off-Grid Solar Storage,100,5120,1009.99,0.197,197,yes,https://serverrackbatteries.com/product/vatrer-48v-100ah-heated-rack/
+13,SunGoldPower,SunGoldPower 4 X 48V 100AH Server Rack LiFePO4 Lithium Battery SG48100P UL1973 UL9540A,100,20480,4320.0,0.211,211,yes,https://serverrackbatteries.com/product/sungoldpower-48v-100ah-rack-b97c91/
+14,SunGoldPower,SunGoldPower 2 X 48V 100AH Server Rack LiFePO4 Lithium Battery SG48100P UL1973 UL9540A,100,10240,2170.0,0.212,212,yes,https://serverrackbatteries.com/product/sungoldpower-48v-100ah-rack-a60824/
+15,SunGoldPower,SunGoldPower 48V 100AH Server Rack LiFePO4 Lithium Battery SG48100P UL1973 UL9540A,100,5120,1090.0,0.213,213,yes,https://serverrackbatteries.com/product/sungoldpower-48v-100ah-rack-e94d83/
+16,LiTime,LiTime 48V(51.2V) 100Ah Bluetooth Golf Cart & Lawn Mower Lithium Battery,100,5120,1097.99,0.214,214,yes,https://48vlifepo4battery.com/product/litime-48v-100ah-bluetooth-golf-44efad/
+17,LiTime,LiTime 48V(51.2V) 100Ah Smart ComFlex Lithium Battery with Bluetooth & Victron Communication,100,5120,1097.99,0.214,214,yes,https://48vlifepo4battery.com/product/litime-48v-100ah-bluetooth-smart/
+18,LiTime,"LiTime 48V 100Ah LiFePO4 Lithium Battery – Golf Cart / Lawn Mower / Off-Grid Energy Storage, Smart Bluetooth BMS",100,5120,1097.99,0.214,214,yes,https://48vlifepo4battery.com/product/litime-48v-100ah-bluetooth-golf-smart/
 19,LiTime,LiTime 48V(51.2V)100Ah ComFlex Edition Server Rack LiFePO4 Battery for Home Energy Storage,100,5120,1099.99,0.215,215,yes,https://serverrackbatteries.com/product/litime-48v-100ah-rack/
 20,LiTime,"LiTime 48V (51.2V) 150Ah Lithium Golf Cart and UTV Battery, 300A High Power",150,7680,1699.99,0.221,221,yes,https://48vlifepo4battery.com/product/litime-48v-150ah-golf/
 21,LiTime,LiTime 48V 30Ah GC2 Metal Case RS485 Monitor Lithium Battery for Golf Cart & Lawn Mower,30,1536,339.99,0.221,221,check,https://48vlifepo4battery.com/product/litime-48v-30ah-golf/
