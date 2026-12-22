@@ -9,53 +9,10 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-22T12:24:56Z",
+  "fetched_at": "2026-12-22T13:50:47Z",
   "hours_since_fetch": 0.0,
-  "moves_24h": [
-   {
-    "new": 1199.0,
-    "old": 1889.0,
-    "pct": -36.5,
-    "title": "HomePower 2000 Plus v2",
-    "url": "https://www.jackery.com/products/homepower-2000-plus-v2"
-   },
-   {
-    "new": 1599.0,
-    "old": 1499.0,
-    "pct": 6.7,
-    "title": "BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W",
-    "url": "https://www.bluettipower.com/products/elite-400-portable-power-station"
-   },
-   {
-    "new": 259.99,
-    "old": 239.0,
-    "pct": 8.8,
-    "title": "Elite 10 +60W\uff08Green\uff09",
-    "url": "https://www.bluettipower.com/products/elite-10-sora-60-green"
-   },
-   {
-    "new": 259.99,
-    "old": 239.0,
-    "pct": 8.8,
-    "title": "Elite 10 +60W \u2014 Gray",
-    "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-grey"
-   },
-   {
-    "new": 549.0,
-    "old": 499.0,
-    "pct": 10.0,
-    "title": "BLUETTI AC180 Solar Portable Power Station | 1,800W 1,152Wh \u2014 AC180 | 1800W, 1152Wh, Portable Power Station",
-    "url": "https://www.bluettipower.com/products/ac180"
-   },
-   {
-    "new": 149.99,
-    "old": 129.99,
-    "pct": 15.4,
-    "title": "BLUETTI Elite 10 Mini Power Station | 200W 128Wh (Green)",
-    "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-green"
-   }
-  ],
-  "moves_24h_since": "2026-12-21T07:50:33Z",
+  "moves_24h": [],
+  "moves_24h_since": "2026-12-21T12:25:51Z",
   "moves_7d": [
    {
     "new": 499.0,
@@ -163,7 +120,7 @@
     "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-green"
    }
   ],
-  "moves_7d_since": "2026-12-15T07:52:08Z",
+  "moves_7d_since": "2026-12-15T12:32:57Z",
   "products": 412,
   "unavailable": [
    {

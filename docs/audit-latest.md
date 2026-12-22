@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-22T12:24:56Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-22T13:50:47Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -31,12 +31,7 @@ Snapshot: 2026-12-22T12:24:56Z. Written by `pipeline/site_audit.py` after each r
 
 ## Biggest price moves, last 24 hours (5% or more)
 
-- -36.5%: HomePower 2000 Plus v2 ($1,889 to $1,199)
-- +6.7%: BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W ($1,499 to $1,599)
-- +8.8%: Elite 10 +60W（Green） ($239 to $260)
-- +8.8%: Elite 10 +60W — Gray ($239 to $260)
-- +10.0%: BLUETTI AC180 Solar Portable Power Station | 1,800W 1,152Wh — AC180 | 1800W, 115 ($499 to $549)
-- +15.4%: BLUETTI Elite 10 Mini Power Station | 200W 128Wh (Green) ($130 to $150)
+- None.
 
 ## Outbound routing (/go/ redirects)
 
