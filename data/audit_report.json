@@ -7,9 +7,10 @@
    "https://www.bluettipower.com/products/b500k-expansion-battery",
    "https://www.bluettipower.com/products/elite-10-sp100l-pv",
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
-   "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
+   "https://www.jackery.com/products/jackery-homepower-2000-plus-v2",
+   "https://www.jackery.com/products/jackery-solar-generator-homepower-3600-plus"
   ],
-  "fetched_at": "2026-12-23T00:37:18Z",
+  "fetched_at": "2026-12-23T01:50:49Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -128,7 +129,7 @@
     "url": "https://www.bluettipower.com/products/elite-10-mini-portable-power-station"
    }
   ],
-  "moves_7d_since": "2026-12-15T19:50:43Z",
+  "moves_7d_since": "2026-12-16T00:39:07Z",
   "products": 412,
   "unavailable": [
    {
