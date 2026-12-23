@@ -1,8 +1,8 @@
 rank,brand,model,capacity_ah,energy_wh,price_usd,usd_per_wh,usd_per_kwh,in_stock,page
-1,LiTime,LiTime Starry Sea LiFePO4 Battery - 12.8V 280Ah Bluetooth+Low-Temp Battery,280,3584,419.99,0.117,117,check,https://12vlifepo4battery.com/product/litime-12v-280ah-bluetooth-low-temp/
-2,Eco-Worthy,ECO-WORTHY EnergyRock 12V 392AH Metal Case LiFePO4 Lithium Battery with Bluetooth and Low-Temp Protection,392,5018,612.0,0.122,122,yes,https://12vlifepo4battery.com/product/eco-worthy-12v-392ah-bluetooth-low-temp/
-3,BLUETTI,"BLUETTI B1232 LiFePO₄ Battery, 12.8 V, 314 Ah",314,4019,499.0,0.124,124,yes,https://12vlifepo4battery.com/product/bluetti-12v-314ah/
-4,Eco-Worthy,"ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetooth, Safety Switch, Low-Temp Protection",314,4019,500.0,0.124,124,yes,https://12vlifepo4battery.com/product/eco-worthy-12v-314ah-bluetooth-low-temp/
+1,Eco-Worthy,"ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetooth, Safety Switch, Low-Temp Protection",314,4019,450.0,0.112,112,yes,https://12vlifepo4battery.com/product/eco-worthy-12v-314ah-bluetooth-low-temp/
+2,LiTime,LiTime Starry Sea LiFePO4 Battery - 12.8V 280Ah Bluetooth+Low-Temp Battery,280,3584,419.99,0.117,117,check,https://12vlifepo4battery.com/product/litime-12v-280ah-bluetooth-low-temp/
+3,Eco-Worthy,ECO-WORTHY EnergyRock 12V 392AH Metal Case LiFePO4 Lithium Battery with Bluetooth and Low-Temp Protection,392,5018,612.0,0.122,122,yes,https://12vlifepo4battery.com/product/eco-worthy-12v-392ah-bluetooth-low-temp/
+4,BLUETTI,"BLUETTI B1232 LiFePO₄ Battery, 12.8 V, 314 Ah",314,4019,499.0,0.124,124,yes,https://12vlifepo4battery.com/product/bluetti-12v-314ah/
 5,Eco-Worthy,ECO-WORTHY EnergyTrek 12V 314Ah LiFePO4 Lithium Battery with SOC LEDs and Low-temp Protection,314,4019,520.0,0.129,129,yes,https://12vlifepo4battery.com/product/eco-worthy-12v-314ah-low-temp/
 6,LiTime,LiTime Starry Sea LiFePO4 Battery - 12.8V 100Ah Group24 Bluetooth Battery,100,1280,189.99,0.148,148,check,https://12vlifepo4battery.com/product/litime-12v-100ah-bluetooth-479aa2/
 7,LiTime,LiTime 12V 300Ah LiFePO4 Lithium Battery for RV and Truck,300,3840,599.99,0.156,156,yes,https://12vlifepo4battery.com/product/litime-12v-300ah-rv/

@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-23T07:50:41Z",
+  "fetched_at": "2026-12-23T12:25:34Z",
   "total_kept": 466,
   "stores": [
     {
@@ -17,9 +17,9 @@
       "unparsed_samples": [
         "EcoFlow RIVER 260 Gen4 Portable Power Station :: no Wh/Ah capacity parsed",
         "EcoFlow RIVER 520 Gen4 Portable Power Station :: no Wh/Ah capacity parsed",
-        "TITAN Classic Solar Generator :: no Wh/Ah capacity parsed",
-        "TITAN Plus Solar Generator :: no Wh/Ah capacity parsed",
-        "TITAN Solar Generator :: no Wh/Ah capacity parsed",
+        "EcoFlow TITAN 5000 Classic Solar Generator :: no Wh/Ah capacity parsed",
+        "EcoFlow TITAN 5000 Plus Solar Generator :: no Wh/Ah capacity parsed",
+        "EcoFlow TITAN 5000 Solar Generator :: no Wh/Ah capacity parsed",
         "EcoFlow DELTA 3 Max Plus Solar Generator :: no Wh/Ah capacity parsed",
         "EcoFlow Double Voltage Hub (DELTA Pro) :: no Wh/Ah capacity parsed",
         "EcoFlow Portable Power Station Grounding Adapter :: no Wh/Ah capacity parsed"
@@ -43,9 +43,9 @@
       "pages": 2,
       "raw_products": 432,
       "kept": 167,
-      "skipped_irrelevant": 188,
+      "skipped_irrelevant": 190,
       "skipped_refurb": 0,
-      "skipped_unparsed": 86,
+      "skipped_unparsed": 84,
       "dropped_guard": 5,
       "errors": [],
       "unparsed_samples": [
@@ -162,9 +162,9 @@
       "base_url": "https://www.renogy.com",
       "enabled": true,
       "pages": 1,
-      "raw_products": 248,
+      "raw_products": 247,
       "kept": 58,
-      "skipped_irrelevant": 198,
+      "skipped_irrelevant": 197,
       "skipped_refurb": 18,
       "skipped_unparsed": 4,
       "dropped_guard": 2,

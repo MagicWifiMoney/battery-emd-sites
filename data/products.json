@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-23T07:50:41Z",
+  "fetched_at": "2026-12-23T12:25:34Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -48,6 +48,23 @@
     }
   ],
   "products": [
+    {
+      "brand": "Eco-Worthy",
+      "title": "ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetooth | Safety Switch | Low-Temp Protection \u2014 1 Pack",
+      "type": "bare-battery",
+      "wh": 4019,
+      "voltage": 12.8,
+      "ah": 314.0,
+      "price": 450.0,
+      "compare_at": 599.0,
+      "available": true,
+      "price_per_wh": 0.112,
+      "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-metal-case-lifepo4-lithium-battery-with-bluetooth-and-low-temp-protection",
+      "variant_id": 48539244921081,
+      "source_store": "https://www.eco-worthy.com",
+      "image": null,
+      "wh_method": "v-times-ah"
+    },
     {
       "brand": "LiTime",
       "title": "\u26a1Flash Sale\u26a1LiTime Starry Sea LiFePO4 Battery \u2014 12.8V 280Ah Bluetooth+Low-Temp Battery",
@@ -101,23 +118,6 @@
     },
     {
       "brand": "Eco-Worthy",
-      "title": "ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetooth | Safety Switch | Low-Temp Protection \u2014 1 Pack",
-      "type": "bare-battery",
-      "wh": 4019,
-      "voltage": 12.8,
-      "ah": 314.0,
-      "price": 500.0,
-      "compare_at": 599.0,
-      "available": true,
-      "price_per_wh": 0.124,
-      "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-metal-case-lifepo4-lithium-battery-with-bluetooth-and-low-temp-protection",
-      "variant_id": 48539244921081,
-      "source_store": "https://www.eco-worthy.com",
-      "image": null,
-      "wh_method": "v-times-ah"
-    },
-    {
-      "brand": "Eco-Worthy",
       "title": "ECO-WORTHY EnergyTrek 12V 314Ah LiFePO4 Lithium Battery with SOC LEDs and Low-temp Protection",
       "type": "bare-battery",
       "wh": 4019,
@@ -132,6 +132,23 @@
       "source_store": "https://www.eco-worthy.com",
       "image": null,
       "wh_method": "v-times-ah"
+    },
+    {
+      "brand": "Eco-Worthy",
+      "title": "ECO-WORTHY PowerMega 314 | 51.2V 314AH Lithium Battery 16kWh | Active Balance | UL1973 \u2014 1 Pack",
+      "type": "bare-battery",
+      "wh": 16000,
+      "voltage": null,
+      "ah": null,
+      "price": 2340.0,
+      "compare_at": 2999.0,
+      "available": true,
+      "price_per_wh": 0.146,
+      "url": "https://www.eco-worthy.com/products/eco-worthy-48v-314ah-lifepo4-battery-solar-battery-backup-for-home-wall-mount",
+      "variant_id": 47059697664249,
+      "source_store": "https://www.eco-worthy.com",
+      "image": null,
+      "wh_method": "explicit-wh"
     },
     {
       "brand": "LiTime",
@@ -149,23 +166,6 @@
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "variant-ah-x-title-v"
-    },
-    {
-      "brand": "Eco-Worthy",
-      "title": "ECO-WORTHY PowerMega 314 | 51.2V 314AH Lithium Battery 16kWh | Active Balance | UL1973 \u2014 1 Pack",
-      "type": "bare-battery",
-      "wh": 16000,
-      "voltage": null,
-      "ah": null,
-      "price": 2460.0,
-      "compare_at": 2999.0,
-      "available": true,
-      "price_per_wh": 0.154,
-      "url": "https://www.eco-worthy.com/products/eco-worthy-48v-314ah-lifepo4-battery-solar-battery-backup-for-home-wall-mount",
-      "variant_id": 47059697664249,
-      "source_store": "https://www.eco-worthy.com",
-      "image": null,
-      "wh_method": "explicit-wh"
     },
     {
       "brand": "LiTime",
@@ -5778,6 +5778,23 @@
       "wh_method": "body-wh-before-capacity-label"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Plus Portable Power Station",
+      "type": "station",
+      "wh": 1024,
+      "voltage": null,
+      "ah": null,
+      "price": 719.0,
+      "compare_at": 799.0,
+      "available": true,
+      "price_per_wh": 0.702,
+      "url": "https://ecoflow.com/products/delta-3-plus-portable-power-station",
+      "variant_id": 41826182496329,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
+    },
+    {
       "brand": "Renogy",
       "title": "Lithium Iron Phosphate Battery 12 Volt 50 Ah",
       "type": "bare-battery",
@@ -6781,23 +6798,6 @@
       "wh_method": "override-curated"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Plus Portable Power Station \u2014 (Members-only) DELTA 3 Plus + 800W Alternator Charger",
-      "type": "station",
-      "wh": 1024,
-      "voltage": null,
-      "ah": null,
-      "price": 919.0,
-      "compare_at": 949.0,
-      "available": true,
-      "price_per_wh": 0.897,
-      "url": "https://ecoflow.com/products/delta-3-plus-portable-power-station",
-      "variant_id": 54510228308041,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
-    },
-    {
       "brand": "BLUETTI",
       "title": "Apex 300 + 500W",
       "type": "station",
@@ -7274,6 +7274,40 @@
       "wh_method": "explicit-wh-variant-bundle-sum"
     },
     {
+      "brand": "Jackery",
+      "title": "Jackery Solar Generator  300 v2 \u2014 Explorer 300 v2 Portable Power Station",
+      "type": "station",
+      "wh": 288,
+      "voltage": null,
+      "ah": null,
+      "price": 299.0,
+      "compare_at": 299.0,
+      "available": true,
+      "price_per_wh": 1.038,
+      "url": "https://www.jackery.com/products/jackery-solar-generator-300-v2",
+      "variant_id": 44355807346775,
+      "source_store": "https://www.jackery.com",
+      "image": null,
+      "wh_method": "body-wh-before-capacity-label"
+    },
+    {
+      "brand": "Jackery",
+      "title": "Jackery Portable Power Station  Explorer 300 v2 \u2014 Explorer 300 v2 Portable Power Station",
+      "type": "station",
+      "wh": 288,
+      "voltage": null,
+      "ah": null,
+      "price": 299.0,
+      "compare_at": 299.0,
+      "available": true,
+      "price_per_wh": 1.038,
+      "url": "https://www.jackery.com/products/jackery-explorer-300-v2-portable-power-station",
+      "variant_id": 42522801766487,
+      "source_store": "https://www.jackery.com",
+      "image": null,
+      "wh_method": "body-wh-before-capacity-label"
+    },
+    {
       "brand": "BLUETTI",
       "title": "BLUETTI EP900 + B500 Home Battery Backup \u2014 EP900+2*B500+Sub Panel | 7600W, 9920Wh Grid-tie Home Power",
       "type": "station",
@@ -7714,40 +7748,6 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
-    },
-    {
-      "brand": "Jackery",
-      "title": "Jackery Solar Generator  300 v2 \u2014 Explorer 300 v2 + SolarSaga 40 Air",
-      "type": "station",
-      "wh": 288,
-      "voltage": null,
-      "ah": null,
-      "price": 419.0,
-      "compare_at": 419.0,
-      "available": true,
-      "price_per_wh": 1.455,
-      "url": "https://www.jackery.com/products/jackery-solar-generator-300-v2",
-      "variant_id": 42524060450903,
-      "source_store": "https://www.jackery.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
-    },
-    {
-      "brand": "Jackery",
-      "title": "Jackery Portable Power Station  Explorer 300 v2 \u2014 Explorer 300 v2 + SolarSaga 40 Air",
-      "type": "station",
-      "wh": 288,
-      "voltage": null,
-      "ah": null,
-      "price": 419.0,
-      "compare_at": 419.0,
-      "available": true,
-      "price_per_wh": 1.455,
-      "url": "https://www.jackery.com/products/jackery-explorer-300-v2-portable-power-station",
-      "variant_id": 42522801799255,
-      "source_store": "https://www.jackery.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
     },
     {
       "brand": "BLUETTI",

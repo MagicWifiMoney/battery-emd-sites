@@ -2,15 +2,41 @@
  "broken_internal_links": {},
  "catalog": {
   "dropped_from_feed_7d": [
-   "https://ecoflow.com/products/delta-3800-gen4",
-   "https://www.bluettipower.com/products/b500k-expansion-battery",
    "https://www.bluettipower.com/products/elite-10-sp100l-pv",
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-23T07:50:41Z",
+  "fetched_at": "2026-12-23T12:25:34Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
+   {
+    "new": 299.0,
+    "old": 419.0,
+    "pct": -28.6,
+    "title": "Jackery Solar Generator  300 v2 \u2014 Explorer 300 v2 Portable Power Station",
+    "url": "https://www.jackery.com/products/jackery-solar-generator-300-v2"
+   },
+   {
+    "new": 299.0,
+    "old": 419.0,
+    "pct": -28.6,
+    "title": "Jackery Portable Power Station  Explorer 300 v2 \u2014 Explorer 300 v2 Portable Power Station",
+    "url": "https://www.jackery.com/products/jackery-explorer-300-v2-portable-power-station"
+   },
+   {
+    "new": 719.0,
+    "old": 919.0,
+    "pct": -21.8,
+    "title": "EcoFlow DELTA 3 Plus Portable Power Station",
+    "url": "https://ecoflow.com/products/delta-3-plus-portable-power-station"
+   },
+   {
+    "new": 450.0,
+    "old": 500.0,
+    "pct": -10.0,
+    "title": "ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetooth | Safety Switch | Low-Temp Protection \u2014 1 Pack",
+    "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-metal-case-lifepo4-lithium-battery-with-bluetooth-and-low-temp-protection"
+   },
    {
     "new": 1097.99,
     "old": 999.99,
@@ -19,7 +45,7 @@
     "url": "https://www.litime.com/products/48v-lithium-lawn-mower-battery"
    }
   ],
-  "moves_24h_since": "2026-12-22T07:50:36Z",
+  "moves_24h_since": "2026-12-22T12:24:56Z",
   "moves_7d": [
    {
     "new": 499.0,
@@ -36,11 +62,18 @@
     "url": "https://www.jackery.com/products/homepower-2000-plus-v2"
    },
    {
-    "new": 1899.0,
-    "old": 2499.0,
-    "pct": -24.0,
-    "title": "EcoFlow DELTA 3800 Gen4 Solar Generator",
-    "url": "https://ecoflow.com/products/ecoflow-delta-3800-gen4-solar-generator"
+    "new": 299.0,
+    "old": 419.0,
+    "pct": -28.6,
+    "title": "Jackery Solar Generator  300 v2 \u2014 Explorer 300 v2 Portable Power Station",
+    "url": "https://www.jackery.com/products/jackery-solar-generator-300-v2"
+   },
+   {
+    "new": 299.0,
+    "old": 419.0,
+    "pct": -28.6,
+    "title": "Jackery Portable Power Station  Explorer 300 v2 \u2014 Explorer 300 v2 Portable Power Station",
+    "url": "https://www.jackery.com/products/jackery-explorer-300-v2-portable-power-station"
    },
    {
     "new": 699.0,
@@ -57,6 +90,20 @@
     "url": "https://www.bluettipower.com/products/lifepo4-lithium-batteries"
    },
    {
+    "new": 450.0,
+    "old": 500.0,
+    "pct": -10.0,
+    "title": "ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetooth | Safety Switch | Low-Temp Protection \u2014 1 Pack",
+    "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-metal-case-lifepo4-lithium-battery-with-bluetooth-and-low-temp-protection"
+   },
+   {
+    "new": 849.0,
+    "old": 899.0,
+    "pct": -5.6,
+    "title": "BLUETTI Elite 200 mini Portable Power Station | 2,009.6Wh 1,500W",
+    "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station"
+   },
+   {
     "new": 1999.0,
     "old": 1899.0,
     "pct": 5.3,
@@ -69,13 +116,6 @@
     "pct": 5.3,
     "title": "10kWh RV Kit \u2014 RV5+2*B4810+Epanel+Epad",
     "url": "https://www.bluettipower.com/products/rv5-2-b4810-epanel-epad"
-   },
-   {
-    "new": 849.0,
-    "old": 799.0,
-    "pct": 6.3,
-    "title": "BLUETTI Elite 200 mini Portable Power Station | 2,009.6Wh 1,500W",
-    "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station"
    },
    {
     "new": 1599.0,
@@ -106,28 +146,14 @@
     "url": "https://www.bluettipower.com/products/bluetti-b300k-expansion-battery"
    },
    {
-    "new": 1097.99,
-    "old": 999.99,
-    "pct": 9.8,
-    "title": "LiTime 48V 100Ah LiFePO4 Lithium Battery \u2013 Golf Cart / Lawn Mower / Off-Grid Energy Storage | Smart Bluetooth BMS \u2014 48V 100Ah Bluetooth Battery(Metal Case)",
-    "url": "https://www.litime.com/products/48v-lithium-lawn-mower-battery"
-   },
-   {
-    "new": 549.0,
-    "old": 499.0,
-    "pct": 10.0,
-    "title": "BLUETTI AC180 Solar Portable Power Station | 1,800W 1,152Wh \u2014 AC180 | 1800W, 1152Wh, Portable Power Station",
-    "url": "https://www.bluettipower.com/products/ac180"
-   },
-   {
-    "new": 149.99,
-    "old": 129.99,
-    "pct": 15.4,
-    "title": "BLUETTI Elite 10 Mini Power Station | 200W 128Wh \u2014 Gray",
-    "url": "https://www.bluettipower.com/products/elite-10-mini-portable-power-station"
+    "new": 520.0,
+    "old": 476.0,
+    "pct": 9.2,
+    "title": "ECO-WORTHY EnergyTrek 12V 314Ah LiFePO4 Lithium Battery with SOC LEDs and Low-temp Protection",
+    "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-lifepo4-lithium-battery-bluetooth-with-soc-leds-and-low-temp-protection"
    }
   ],
-  "moves_7d_since": "2026-12-16T06:27:32Z",
+  "moves_7d_since": "2026-12-16T12:24:49Z",
   "products": 413,
   "unavailable": [
    {
@@ -1017,7 +1043,7 @@
    }
   ]
  },
- "internal_links_checked": 21465,
+ "internal_links_checked": 21462,
  "outbound_check": {
   "awin_links_checked": 100,
   "flagged": [],
