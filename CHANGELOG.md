@@ -102,3 +102,5 @@
 2026-12-22 15:10 CST [Claude Code] 48V charging guide — Added the charge, float, cold-charging and cell-count figures five makers publish, and a 15-cell vs 16-cell check (Renogy's 48V 50Ah charges at 54V, not 58.4V). Existing page only; no new URL.
 
 2026-12-22 15:45 CST [Claude Code] rack guides: /what-is-a-server-rack-battery/ now answers "can you split a 48V server rack battery into 12V or 24V?" (cell groups, bolted vs welded, BMS, warranty, no mid-pack taps, converter or 12V/24V pack instead) with 2 FAQs, linked from the used battery guide. Existing pages only (publishing gate). Source only, the next refresh run builds it.
+
+2026-12-22 18:30 CST [Claude Code] 12V internal links — the ice fishing guide (one of four indexed 12V pages) now links in its copy to the cold-weather charging, heated, compact, 50Ah and storage voltage pages, none of which Google has indexed. Existing pages only; no new URLs, claims or prices.
