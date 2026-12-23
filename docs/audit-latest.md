@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-23T06:28:53Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-23T07:50:41Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -13,7 +13,7 @@ Snapshot: 2026-12-23T06:28:53Z. Written by `pipeline/site_audit.py` after each r
 ## Catalog
 
 - Products in feed: 413
-- Listed as unavailable at the maker: 178
+- Listed as unavailable at the maker: 177
 - Dropped out of the feed in the last 7 days: 5
 
 ## Biggest price moves, last 7 days (5% or more)

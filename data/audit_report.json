@@ -8,7 +8,7 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-23T06:28:53Z",
+  "fetched_at": "2026-12-23T07:50:41Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -19,7 +19,7 @@
     "url": "https://www.litime.com/products/48v-lithium-lawn-mower-battery"
    }
   ],
-  "moves_24h_since": "2026-12-22T01:51:06Z",
+  "moves_24h_since": "2026-12-22T07:50:36Z",
   "moves_7d": [
    {
     "new": 499.0,
@@ -839,11 +839,6 @@
     "brand": "EcoFlow",
     "title": "EcoFlow RIVER 2 Max 500 Portable Power Station",
     "url": "https://ecoflow.com/products/river-2-max-500-portable-power-station"
-   },
-   {
-    "brand": "EcoFlow",
-    "title": "EcoFlow RIVER 2 Pro Portable Power Station",
-    "url": "https://ecoflow.com/products/river-2-pro-portable-power-station"
    },
    {
     "brand": "BLUETTI",

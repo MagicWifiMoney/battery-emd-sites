@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-23T06:28:53Z",
+  "fetched_at": "2026-12-23T07:50:41Z",
   "total_kept": 466,
   "stores": [
     {
@@ -162,16 +162,15 @@
       "base_url": "https://www.renogy.com",
       "enabled": true,
       "pages": 1,
-      "raw_products": 249,
+      "raw_products": 248,
       "kept": 58,
       "skipped_irrelevant": 198,
       "skipped_refurb": 18,
-      "skipped_unparsed": 5,
+      "skipped_unparsed": 4,
       "dropped_guard": 2,
       "errors": [],
       "unparsed_samples": [
         "200W N-Type Portable Solar Panel with 4-in-1 Extension Cable for Power Stations :: no Wh/Ah capacity parsed",
-        "400W N-Type Portable Solar Panel Blanket with 4-in-1 Extension Cable for Power Stations :: no Wh/Ah capacity parsed",
         "220W Portable Solar Panel with Universal 5-in-1 Compatibility  Connector Cable to Power Station :: no Wh/Ah capacity parsed",
         "4-in-1 Solar Connector Extension Cable for Portable Panel to Power Station :: no Wh/Ah capacity parsed",
         "Package Bag for Renogy Portable Power Station 200 :: no Wh/Ah capacity parsed"
