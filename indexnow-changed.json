@@ -4,7 +4,11 @@
  "sites": {
   "48vlifepo4battery.com": [],
   "12vlifepo4battery.com": [],
-  "24vlifepo4battery.com": [],
+  "24vlifepo4battery.com": [
+   "https://24vlifepo4battery.com/24v-230ah-lifepo4-battery/",
+   "https://24vlifepo4battery.com/rv-batteries/",
+   "https://24vlifepo4battery.com/solar-batteries/"
+  ],
   "serverrackbatteries.com": []
  }
 }

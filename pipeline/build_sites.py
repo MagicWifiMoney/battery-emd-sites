@@ -1456,6 +1456,117 @@ def capacity_spread_passage(site, c, sub, date_str):
             f'{esc(date_str)}.</p></div>')
 
 
+def _listing_use(p):
+    """'truck' or 'RV' when the maker's title names one of them, else ''."""
+    truck, rv = title_has(p, "truck"), bool(re.search(r"\brvs?\b", p["title"], re.I))
+    return "truck" if truck and not rv else "RV" if rv and not truck else ""
+
+
+def _pair_text(truck, rv):
+    """How the truck and RV listings have been priced, snapshot by snapshot."""
+    pt, pr = dict(price_series(truck["url"])), dict(price_series(rv["url"]))
+    both = sorted(set(pt) & set(pr))
+    if len(both) < 2:
+        return ""
+    diff = [(t, pr[t] - pt[t]) for t in both if abs(pr[t] - pt[t]) >= 0.01]
+    if not diff:
+        return f"The truck and RV listings had the same price in all {len(both)} snapshots."
+    d0, d1 = (_parse_ts(t).strftime("%B %d, %Y") for t in (diff[0][0], diff[-1][0]))
+    when = f"on {d0}" if d0 == d1 else f"between {d0} and {d1}"
+    top = max((d for _, d in diff), key=abs)
+    dearer = "RV" if top > 0 else "truck"
+    return (f"The truck and RV listings had different prices in {len(diff)} of {len(both)} snapshots, {when}, "
+            f"when the {dearer} listing cost up to {money(abs(top))} more. Open both before you order.")
+
+
+def same_size_listings(site, c, sub, pool):
+    """24V 230Ah page (2026-12-22): one maker sells this size under several
+    near-identical titles, so say what differs between them, and price one
+    pack against two 100Ah packs. Returns (html, faqs). Every figure comes
+    from the page's rows and this tracker's recorded snapshots. Prices typed
+    into config/manual_products.json never enter the comparison: they are not
+    refreshed with the feed."""
+    if (site["domain"], c["slug"]) != ("24vlifepo4battery.com", "24v-230ah-lifepo4-battery"):
+        return "", []
+    rows = sorted(sub, key=ppw)
+    if len(rows) < 2 or len({(p["brand"], p["wh"]) for p in rows}) != 1:
+        return "", []
+    snaps = load_snapshots()
+    if not snaps:
+        return "", []
+    brand, wh = rows[0]["brand"], f'{rows[0]["wh"]:,.0f}Wh'
+    since = _parse_ts(snaps[0]["ts"]).strftime("%B %d, %Y")
+    heated = [p for p in rows if HEATED_TEST(p)]
+    plain = [p for p in rows if not HEATED_TEST(p)]
+    trs = ""
+    for p in rows:
+        vals = [v for _, v in price_series(p["url"])]
+        rec = ("Not recorded" if not vals else money(vals[0]) if min(vals) == max(vals)
+               else f"{money(min(vals))} to {money(max(vals))}")
+        trs += (f'<tr><td>{_pname(p)}</td><td>{"Yes" if HEATED_TEST(p) else "No"}</td>'
+                f'<td class="num pricedata">{money(p["price"])}</td><td class="num">{rec}</td>'
+                f'<td>{"In stock" if p.get("available", True) else "Not in stock"}</td></tr>')
+    notes, faqs, pairs = "", [], []
+    for label, group in (("Without a heater", plain), ("Self-heating", heated)):
+        t = next((p for p in group if _listing_use(p) == "truck"), None)
+        r = next((p for p in group if _listing_use(p) == "RV"), None)
+        txt = _pair_text(t, r) if t and r else ""
+        if txt:
+            notes += f"<li><b>{label}, truck or RV:</b> {txt}</li>"
+            pairs.append(f"{label}: {txt[0].lower()}{txt[1:]}")
+    if pairs:
+        faqs.append((f"Is the {brand} 24V 230Ah truck battery different from the RV one?",
+                     f"{brand} lists them separately, but both are rated at 230Ah and {wh}. "
+                     + " ".join(pairs) + " We compare listings, not hardware, so check the dimensions, "
+                     "terminals and BMS rating on each maker page."))
+    in_stock = lambda g: [p for p in g if p.get("available", True)]
+    if in_stock(heated) and in_stock(plain):
+        base = min(p["price"] for p in in_stock(plain))
+        hot = min(p["price"] for p in in_stock(heated))
+        if hot - base >= 1:
+            notes += (f'<li class="pricedata"><b>What the heater adds:</b> {money(hot - base)} today, or '
+                      f'{(hot - base) / base * 100:.1f}% more, comparing the cheapest in-stock listing of each '
+                      "kind. The rated energy is the same.</li>")
+            faqs.append(("How much more does a self-heating 24V 230Ah battery cost?",
+                         f"{money(hot - base)} more today. The cheapest in-stock {brand} listing that names "
+                         f"self-heating is {money(hot)}, against {money(base)} without it. Both are rated at {wh}."))
+    body = ("<h2>Truck, RV or self-heating: what changes between these listings</h2>"
+            f'<div class="prose"><p>Every battery in the table above is a {esc(brand)} pack rated at 230Ah and {wh}. '
+            "The titles differ in the use they name and in whether they name a heater. The recorded price column "
+            f"is our own record of the maker's store since {since}.</p>"
+            '<table><thead><tr><th>Listing</th><th>Heater in title</th><th class="num">Price now</th>'
+            f'<th class="num">Recorded price</th><th>Last stock check</th></tr></thead><tbody>{trs}</tbody></table>'
+            + (f"<ul>{notes}</ul>" if notes else "")
+            + "<p>We compare listings, not hardware. Check the dimensions, terminals and BMS rating on each maker "
+              "page before you treat two listings as the same battery.</p></div>")
+    # one pack against two 100Ah packs, feed-priced and in-stock rows only
+    fed = set(snaps[-1]["prices"])
+    singles = [p for p in in_stock(rows) if p["url"] in fed]
+    hundreds = [p for p in in_stock(FILTERS["ah90_115_native"](pool)) if p["url"] in fed and not _multipack(p)]
+    if singles and hundreds:
+        a, b = min(singles, key=lambda p: p["price"]), min(hundreds, key=lambda p: p["price"])
+        cost, energy = 2 * b["price"], 2 * b["wh"]
+        dc, de = a["price"] - cost, a["wh"] - energy
+        if dc > 0 and de > 0:
+            verdict = (f"The single pack costs {money(dc)} more and stores {de:,.0f}Wh more, so the extra "
+                       f"energy works out at ${dc / de:.3f}/Wh.")
+        elif de > 0:
+            verdict = f"The single pack stores {de:,.0f}Wh more and does not cost more."
+        else:
+            verdict = ""
+        body += ("<h2>One 230Ah pack or two 100Ah packs: today's prices</h2>"
+                 '<div class="prose"><table class="pricedata"><thead><tr><th>Option</th><th class="num">Total price</th>'
+                 '<th class="num">Rated energy</th><th class="num">$/Wh</th></tr></thead><tbody>'
+                 f'<tr><td>1 × {_pname(a)}</td><td class="num">{money(a["price"])}</td>'
+                 f'<td class="num">{a["wh"]:,.0f}Wh</td><td class="num">${ppw(a):.3f}</td></tr>'
+                 f'<tr><td>2 × {_pname(b)}</td><td class="num">{money(cost)}</td>'
+                 f'<td class="num">{energy:,.0f}Wh</td><td class="num">${cost / energy:.3f}</td></tr></tbody></table>'
+                 f'<p class="pricedata">{verdict} These are battery prices only.</p>'
+                 '<p>The <a href="/24v-200ah-lifepo4-battery/">24V 200Ah page</a> covers what one pack and two '
+                 "packs each give up, and adds the 200Ah packs to the ranking.</p></div>")
+    return body, faqs
+
+
 # ---------- playbook blocks (Dec 20, 2026) ----------
 # Jay's 2027 affiliate playbook, rules 6, 10 and 11. Every claim below is
 # computed from the rows the page already renders (price, Wh, $/Wh and the
@@ -1889,8 +2000,8 @@ SITES = [
             C("24v-230ah-lifepo4-battery", "230Ah", "24V 230Ah LiFePO4 Batteries",
               "5,888Wh in one Group 8D case - the big-bank option, compared by $/Wh.",
               "ah220_240",
-              ["A 24V 230Ah battery stores 5,888Wh - as much energy as a 48V 100Ah rack module - in a single Group 8D case. It is the one-box answer for trucks, larger RVs and off-grid cabins that would otherwise wire two 100Ah packs in parallel, and one BMS means nothing to balance.",
-               "The trade-offs are honest ones: an 8D lithium pack is still a heavy two-hand lift, and a single battery is a single point of failure where paralleled 100Ah units degrade gracefully. The heated variants in the table add self-heating for winter use; check each row's availability, as the heated models sell out first."]),
+              ["A 24V 230Ah battery stores 5,888Wh in one case, 15% more than a 48V 100Ah rack module (5,120Wh). It is the one-box answer for trucks, larger RVs and off-grid cabins that would otherwise wire two 100Ah packs in parallel, and one BMS means nothing to balance.",
+               "The trade-offs are honest ones: an 8D lithium pack is still a heavy two-hand lift, and a single battery is a single point of failure where paralleled 100Ah units degrade gracefully. The heated variants in the table add self-heating for winter use; check each row's availability before you plan around one."]),
             C("trolling-motor-batteries", "Trolling motor", "24V LiFePO4 Trolling Motor Batteries",
               "Lightweight 24V packs for 70–112 lb-thrust trolling motors, ranked by $/Wh.",
               "marine",
@@ -1900,12 +2011,13 @@ SITES = [
               "24V house banks for larger RVs, trucks and off-grid rigs - the models makers sell for vehicle systems, by $/Wh.",
               "rv",
               ["Most RV house banks are 12V, but 24V is the right call for larger rigs: at the same wattage it halves the current, so cables run thinner and inverter losses drop - which is why trucks, big fifth-wheels and serious off-grid builds standardize on it. The models below are the 24V packs the makers sell for RV, truck and off-grid vehicle use, ranked by $/Wh.",
-               "Sizing: a 24V 100Ah pack stores 2,560Wh (about a day of lights, fridge, furnace fan and device charging); the 230Ah class stores 5,888Wh for multi-day boondocking. If your rig is wired 12V today, price the conversion honestly - DC-DC charging from the alternator and 24V-native loads are part of the bill - and compare the 12V table on our sister tracker before switching."]),
+               "Sizing: a 24V 100Ah pack stores 2,560Wh (about a day of lights, fridge, furnace fan and device charging); the <a href=\"/24v-230ah-lifepo4-battery/\">24V 230Ah class</a> stores 5,888Wh for multi-day boondocking. If your rig is wired 12V today, price the conversion honestly - DC-DC charging from the alternator and 24V-native loads are part of the bill - and compare the 12V table on our sister tracker before switching."]),
             C("solar-batteries", "Solar", "24V LiFePO4 Batteries for Solar & Off-Grid",
               "24V batteries sold for solar and off-grid use, compared on $/Wh.",
               "solar_kw",
               ["Solar is the daily-cycling job: the bank charges from the panels by day and carries the loads at night, so cycle life and cost per watt-hour matter more than peak specs. The packs below are the 24V LiFePO4 models the makers sell for solar and off-grid use, ranked by $/Wh.",
-               "When is 24V the right solar bus voltage? In the middle: a 24V bank pairs with the 1–3kW inverter class that runs cabins, workshops, larger RVs and small off-grid homes - at 2,000W a 24V system draws about half the current of a 12V one (~78A vs ~156A), so cables and losses stay sane, while the bank stays one or two batteries instead of a rack. Below that class, 12V is simpler; above it, 48V takes over. Building the bank from two 12V packs in series instead of a native 24V battery is the other real option - our <a href=\"/series-vs-native-24v/\">series vs native 24V guide</a> walks through the trade-offs, and the <a href=\"/how-to-choose-24v-lifepo4-battery/\">24V buying guide</a> covers sizing from your daily loads."]),
+               "When is 24V the right solar bus voltage? In the middle: a 24V bank pairs with the 1–3kW inverter class that runs cabins, workshops, larger RVs and small off-grid homes - at 2,000W a 24V system draws about half the current of a 12V one (~78A vs ~156A), so cables and losses stay sane, while the bank stays one or two batteries instead of a rack. Below that class, 12V is simpler; above it, 48V takes over. Building the bank from two 12V packs in series instead of a native 24V battery is the other real option - our <a href=\"/series-vs-native-24v/\">series vs native 24V guide</a> walks through the trade-offs, and the <a href=\"/how-to-choose-24v-lifepo4-battery/\">24V buying guide</a> covers sizing from your daily loads.",
+               "Want the most energy in one battery? LiTime sells its 5,888Wh size under several near-identical titles, and the <a href=\"/24v-230ah-lifepo4-battery/\">24V 230Ah comparison</a> shows what changes between the truck, RV and self-heating listings. If the system is going in a vehicle, the <a href=\"/rv-batteries/\">24V RV and truck table</a> lists the packs sold for that."]),
         ],
     },
     {
@@ -3105,6 +3217,7 @@ def build():
                 _g = next((x for x in GUIDES.get(site["domain"], []) if x["slug"] == _x), None)
                 if _g:
                     sib_html += f'<li><a href="/{_x}/">{esc(_g["h1"])}</a><p>{esc(_g["blurb"])}</p></li>'
+            same_html, same_faqs = same_size_listings(site, c, sub, pool)
             cbody = (f'<h1>{esc(c["h1"])}</h1>'
                      f'<p class="lede">{esc(c["blurb"])}</p>'
                      + DISCLOSURE.format(ts=fetched, date=date_str)
@@ -3114,6 +3227,7 @@ def build():
                      + verdict_html(site, sub)
                      + f'<h2>Prices, ranked by $/Wh</h2>' + table_html(sub, show_buy_destination=show_buy_destination)
                      + capacity_spread_passage(site, c, sub, date_str)
+                     + same_html
                      + price_record_html(sub, date_str)
                      + movers_html(sub, 3)
                      + f'<div class="prose">{paras}</div>'
@@ -3121,7 +3235,7 @@ def build():
                      + alert_capture_html(site, pool, f'/{c["slug"]}/', scope=(c["h1"], sub))
                      + next_step_html(site, "", "", f'/{c["slug"]}/')
                      + f'<h2>Keep comparing</h2><ul class="links"><li><a href="/">All {esc(site["phrase"])} prices</a><p>The full live table, every model ranked by $/Wh.</p></li>{sib_html}</ul>'
-                     + faq_html(cluster_faqs(c, sub, site, date_str) + capacity_runtime_faqs(site, c)))
+                     + faq_html(cluster_faqs(c, sub, site, date_str) + same_faqs + capacity_runtime_faqs(site, c)))
             d = root / c["slug"]; d.mkdir(exist_ok=True)
             (d / "index.html").write_text(page(
                 site, f'/{c["slug"]}/', c.get("seo_title") or f'{c["h1"]} - Prices by $/Wh',
