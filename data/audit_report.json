@@ -2,15 +2,13 @@
  "broken_internal_links": {},
  "catalog": {
   "dropped_from_feed_7d": [
-   "https://ecoflow.com/products/delta-2-max-portable-power-station",
    "https://ecoflow.com/products/delta-3800-gen4",
    "https://www.bluettipower.com/products/b500k-expansion-battery",
    "https://www.bluettipower.com/products/elite-10-sp100l-pv",
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
-   "https://www.jackery.com/products/jackery-homepower-2000-plus-v2",
-   "https://www.jackery.com/products/jackery-solar-generator-homepower-3600-plus"
+   "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-23T01:50:49Z",
+  "fetched_at": "2026-12-23T06:28:53Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -21,7 +19,7 @@
     "url": "https://www.litime.com/products/48v-lithium-lawn-mower-battery"
    }
   ],
-  "moves_24h_since": "2026-12-22T00:36:34Z",
+  "moves_24h_since": "2026-12-22T01:51:06Z",
   "moves_7d": [
    {
     "new": 499.0,
@@ -129,8 +127,8 @@
     "url": "https://www.bluettipower.com/products/elite-10-mini-portable-power-station"
    }
   ],
-  "moves_7d_since": "2026-12-16T00:39:07Z",
-  "products": 412,
+  "moves_7d_since": "2026-12-16T06:27:32Z",
+  "products": 413,
   "unavailable": [
    {
     "brand": "BLUETTI",
@@ -729,6 +727,11 @@
    },
    {
     "brand": "EcoFlow",
+    "title": "EcoFlow DELTA 2 Max Portable Power Station",
+    "url": "https://ecoflow.com/products/delta-2-max-portable-power-station"
+   },
+   {
+    "brand": "EcoFlow",
     "title": "EcoFlow DELTA 2 Max Smart Extra Battery",
     "url": "https://ecoflow.com/products/delta-2-max-smart-extra-battery"
    },
@@ -1019,7 +1022,7 @@
    }
   ]
  },
- "internal_links_checked": 21454,
+ "internal_links_checked": 21465,
  "outbound_check": {
   "awin_links_checked": 100,
   "flagged": [],
