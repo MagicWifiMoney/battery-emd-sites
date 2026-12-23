@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-23T13:50:55Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-23T18:23:02Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -36,6 +36,7 @@ Snapshot: 2026-12-23T13:50:55Z. Written by `pipeline/site_audit.py` after each r
 - -21.8%: EcoFlow DELTA 3 Plus Portable Power Station ($919 to $719)
 - -10.0%: ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetoot ($500 to $450)
 - +9.8%: LiTime 48V 100Ah LiFePO4 Lithium Battery – Golf Cart / Lawn Mower / Off-Grid Ene ($1,000 to $1,098)
+- +164.5%: EcoFlow DELTA 3 Series Smart Extra Battery — DELTA 3+DELTA 3 Series Smart Extra  ($389 to $1,029)
 
 ## Outbound routing (/go/ redirects)
 
