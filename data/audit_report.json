@@ -6,7 +6,7 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-23T12:25:34Z",
+  "fetched_at": "2026-12-23T13:50:55Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -45,7 +45,7 @@
     "url": "https://www.litime.com/products/48v-lithium-lawn-mower-battery"
    }
   ],
-  "moves_24h_since": "2026-12-22T12:24:56Z",
+  "moves_24h_since": "2026-12-22T13:50:47Z",
   "moves_7d": [
    {
     "new": 499.0,
@@ -153,7 +153,7 @@
     "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-lifepo4-lithium-battery-bluetooth-with-soc-leds-and-low-temp-protection"
    }
   ],
-  "moves_7d_since": "2026-12-16T12:24:49Z",
+  "moves_7d_since": "2026-12-16T13:50:38Z",
   "products": 413,
   "unavailable": [
    {
