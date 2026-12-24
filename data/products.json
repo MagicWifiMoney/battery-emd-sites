@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-24T00:36:55Z",
+  "fetched_at": "2026-12-24T01:51:10Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3372,7 +3372,7 @@
       "ah": null,
       "price": 899.0,
       "compare_at": null,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.439,
       "url": "https://ecoflow.com/products/delta-2-max-smart-extra-battery",
       "variant_id": 40954813448265,
