@@ -17,33 +17,33 @@ rank,brand,model,capacity_ah,energy_wh,price_usd,usd_per_wh,usd_per_kwh,in_stock
 16,LiTime,LiTime 12V 230Ah 2944Wh Plus Deep Cycle LiFePO4 Battery for Truck,245.333,2944,569.99,0.194,194,yes,https://12vlifepo4battery.com/product/litime-12v-245ah/
 17,LiTime,"LiTime 12V 230Ah 2944Wh Plus Deep Cycle LiFePO4 Battery for RV, off-grid",245.333,2944,569.99,0.194,194,yes,https://12vlifepo4battery.com/product/litime-12v-245ah-rv/
 18,BLUETTI,"BLUETTI B1210 LiFePO₄ Battery, 12.8 V, 100 Ah",100,1280,249.0,0.195,195,yes,https://12vlifepo4battery.com/product/bluetti-12v-100ah/
-19,Redodo,Redodo 12V 100Ah Self-Heating LiFePO4 Battery,100,1280,251.99,0.197,197,yes,https://12vlifepo4battery.com/product/redodo-12v-100ah-heated/
-20,LiTime,LiTime 12V 230Ah 2944Wh Bluetooth Lithium Battery for RV and Truck,245.333,2944,589.99,0.200,200,yes,https://12vlifepo4battery.com/product/litime-12v-245ah-bluetooth-rv/
-21,LiTime,"LiTime 12V 200Ah Bluetooth Lithium Battery for RVs, Marine",200,2560,519.99,0.203,203,yes,https://12vlifepo4battery.com/product/litime-12v-200ah-bluetooth-marine/
-22,LiTime,LiTime 12V 320Ah Mini Bluetooth Lithium Battery for Truck,320,4096,829.99,0.203,203,yes,https://12vlifepo4battery.com/product/litime-12v-320ah-bluetooth/
-23,LiTime,"LiTime 12V 320Ah Mini Bluetooth Lithium Battery for RV, Off-Grid and Marine",320,4096,829.99,0.203,203,yes,https://12vlifepo4battery.com/product/litime-12v-320ah-bluetooth-rv-marine/
-24,LiTime,"LiTime Deep Cycle Lithium Batteries for Marine, Solar & RV - 12V 320Ah Mini Bluetooth",320,4096,829.99,0.203,203,yes,https://12vlifepo4battery.com/product/litime-12v-320ah-bluetooth-rv-marine-842b99/
-25,Redodo,Redodo 12V 100Ah Bluetooth LiFePO4 Battery (Group 24),100,1280,259.99,0.203,203,yes,https://12vlifepo4battery.com/product/redodo-12v-100ah-bluetooth-e461d9/
-26,Redodo,Redodo 12V 100Ah Bluetooth LiFePO4 Battery (Group 31),100,1280,259.99,0.203,203,yes,https://12vlifepo4battery.com/product/redodo-12v-100ah-bluetooth-f47074/
-27,LiTime,LiTime LiHeat 12V 320Ah Mini Dual-Mode Self Heating Smart Lithium Battery for Truck,320,4096,859.99,0.210,210,yes,https://12vlifepo4battery.com/product/litime-12v-320ah-heated-smart/
-28,LiTime,LiTime LiHeat Dual-Mode Self Heating Best Lithium Battery for Winter - 12V 320Ah Self Heating,320,4096,859.99,0.210,210,yes,https://12vlifepo4battery.com/product/litime-12v-320ah-heated/
-29,LiTime,"LiTime LiHeat 12V 320Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Camping and Off-Grid",320,4096,859.99,0.210,210,yes,https://12vlifepo4battery.com/product/litime-12v-320ah-heated-rv/
-30,Redodo,Redodo 12V 100Ah Ultra-Mini Bluetooth LiFePO4 Battery (Group 22NF),100,1280,269.99,0.211,211,yes,https://12vlifepo4battery.com/product/redodo-12v-100ah-bluetooth-6601b9/
-31,Renogy,Renogy Reserve Mini Smart 12V 200Ah / 314Ah LiFePO4 Battery with Self Heating & Bluetooth - 314Ah / 1 Pack,314,4019,899.99,0.224,224,yes,https://12vlifepo4battery.com/product/renogy-12v-314ah-heated-bluetooth-smart/
-32,SunGoldPower,SunGoldPower 4 X 12V 200Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65,200,10240,2320.0,0.227,227,yes,https://12vlifepo4battery.com/product/sungoldpower-12v-200ah-heated-bluetooth-c6d23a/
-33,LiTime,"LiTime 12V 320Ah CAN & RS485 ComFlex Smart LiFePO4 Battery, Victron, RV-C & NMEA 2000 Integration",320,4096,929.99,0.227,227,yes,https://12vlifepo4battery.com/product/litime-12v-320ah-rv-smart/
-34,SunGoldPower,SunGoldPower 4 X 12V 100AH LiFePO4 Deep Cycle Lithium Battery / Bluetooth /Self-heating / IP65,100,5120,1165.0,0.228,228,yes,https://12vlifepo4battery.com/product/sungoldpower-12v-100ah-heated-bluetooth-91d5e2/
-35,Renogy,Renogy 12V 300Ah LiFePO4 Battery w/ Low-Temperature Protection - 300Ah Mini / 1 Pack,300,3840,879.99,0.229,229,yes,https://12vlifepo4battery.com/product/renogy-12v-300ah-low-temp-577a63/
-36,SunGoldPower,SunGoldPower 2 X 12V 200Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65,200,5120,1170.0,0.229,229,yes,https://12vlifepo4battery.com/product/sungoldpower-12v-200ah-heated-bluetooth-c6bfb5/
-37,SunGoldPower,SunGoldPower 2 X 12V 100AH LiFePO4 Deep Cycle Lithium Battery / Bluetooth /Self-heating / IP65,100,2560,585.0,0.229,229,yes,https://12vlifepo4battery.com/product/sungoldpower-12v-100ah-heated-bluetooth-ac8190/
-38,Renogy,Renogy Core Mini - LiFePO4 12.8V 300/200/100Ah Lithium Batteries - 300Ah Mini / 1 Pack,300,3840,879.99,0.229,229,yes,https://12vlifepo4battery.com/product/renogy-12v-300ah/
-39,SunGoldPower,SunGoldPower 12V 100AH LiFePO4 Deep Cycle Lithium Battery / Bluetooth /Self-heating / IP65,100,1280,295.0,0.230,230,yes,https://12vlifepo4battery.com/product/sungoldpower-12v-100ah-heated-bluetooth-5a5547/
-40,SunGoldPower,SunGoldPower 12V 100Ah/ 200Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65 - 100ah / 1 Unit,100,1280,295.0,0.230,230,yes,https://12vlifepo4battery.com/product/sungoldpower-12v-100ah-heated-bluetooth-d2a750/
-41,SunGoldPower,SunGoldPower 12V 100Ah/ 200Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65 - 200ah / 1 Unit,200,2560,589.0,0.230,230,yes,https://12vlifepo4battery.com/product/sungoldpower-12v-200ah-heated-bluetooth/
-42,LiTime,LiTime 12V 165Ah Bluetooth Lithium Deep Cycle Battery for RV and Marine,165,2112,505.99,0.240,240,yes,https://12vlifepo4battery.com/product/litime-12v-165ah-bluetooth-rv-marine/
-43,Renogy,Renogy 12.8V 100Ah Lithium Iron Phosphate Battery - 100Ah Mini / 1 Pack,100,1280,307.99,0.241,241,yes,https://12vlifepo4battery.com/product/renogy-12v-100ah-11a8b2/
-44,Renogy,Renogy Core Mini - LiFePO4 12.8V 300/200/100Ah Lithium Batteries - 100Ah Mini / 1 Pack,100,1280,307.99,0.241,241,yes,https://12vlifepo4battery.com/product/renogy-12v-100ah/
-45,LiTime,"LiTime LiHeat 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Truck and Off-Grid",460,5888,1425.48,0.242,242,yes,https://12vlifepo4battery.com/product/litime-12v-460ah-heated-rv/
+19,LiTime,"LiTime LiHeat 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Truck and Off-Grid",460,5888,1149.99,0.195,195,yes,https://12vlifepo4battery.com/product/litime-12v-460ah-heated-rv/
+20,Redodo,Redodo 12V 100Ah Self-Heating LiFePO4 Battery,100,1280,251.99,0.197,197,yes,https://12vlifepo4battery.com/product/redodo-12v-100ah-heated/
+21,LiTime,LiTime 12V 230Ah 2944Wh Bluetooth Lithium Battery for RV and Truck,245.333,2944,589.99,0.200,200,yes,https://12vlifepo4battery.com/product/litime-12v-245ah-bluetooth-rv/
+22,LiTime,"LiTime 12V 200Ah Bluetooth Lithium Battery for RVs, Marine",200,2560,519.99,0.203,203,yes,https://12vlifepo4battery.com/product/litime-12v-200ah-bluetooth-marine/
+23,LiTime,LiTime 12V 320Ah Mini Bluetooth Lithium Battery for Truck,320,4096,829.99,0.203,203,yes,https://12vlifepo4battery.com/product/litime-12v-320ah-bluetooth/
+24,LiTime,"LiTime 12V 320Ah Mini Bluetooth Lithium Battery for RV, Off-Grid and Marine",320,4096,829.99,0.203,203,yes,https://12vlifepo4battery.com/product/litime-12v-320ah-bluetooth-rv-marine/
+25,LiTime,"LiTime Deep Cycle Lithium Batteries for Marine, Solar & RV - 12V 320Ah Mini Bluetooth",320,4096,829.99,0.203,203,yes,https://12vlifepo4battery.com/product/litime-12v-320ah-bluetooth-rv-marine-842b99/
+26,Redodo,Redodo 12V 100Ah Bluetooth LiFePO4 Battery (Group 24),100,1280,259.99,0.203,203,yes,https://12vlifepo4battery.com/product/redodo-12v-100ah-bluetooth-e461d9/
+27,Redodo,Redodo 12V 100Ah Bluetooth LiFePO4 Battery (Group 31),100,1280,259.99,0.203,203,yes,https://12vlifepo4battery.com/product/redodo-12v-100ah-bluetooth-f47074/
+28,LiTime,LiTime LiHeat 12V 320Ah Mini Dual-Mode Self Heating Smart Lithium Battery for Truck,320,4096,859.99,0.210,210,yes,https://12vlifepo4battery.com/product/litime-12v-320ah-heated-smart/
+29,LiTime,LiTime LiHeat Dual-Mode Self Heating Best Lithium Battery for Winter - 12V 320Ah Self Heating,320,4096,859.99,0.210,210,yes,https://12vlifepo4battery.com/product/litime-12v-320ah-heated/
+30,LiTime,"LiTime LiHeat 12V 320Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Camping and Off-Grid",320,4096,859.99,0.210,210,yes,https://12vlifepo4battery.com/product/litime-12v-320ah-heated-rv/
+31,Redodo,Redodo 12V 100Ah Ultra-Mini Bluetooth LiFePO4 Battery (Group 22NF),100,1280,269.99,0.211,211,yes,https://12vlifepo4battery.com/product/redodo-12v-100ah-bluetooth-6601b9/
+32,Renogy,Renogy Reserve Mini Smart 12V 200Ah / 314Ah LiFePO4 Battery with Self Heating & Bluetooth - 314Ah / 1 Pack,314,4019,899.99,0.224,224,yes,https://12vlifepo4battery.com/product/renogy-12v-314ah-heated-bluetooth-smart/
+33,SunGoldPower,SunGoldPower 4 X 12V 200Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65,200,10240,2320.0,0.227,227,yes,https://12vlifepo4battery.com/product/sungoldpower-12v-200ah-heated-bluetooth-c6d23a/
+34,LiTime,"LiTime 12V 320Ah CAN & RS485 ComFlex Smart LiFePO4 Battery, Victron, RV-C & NMEA 2000 Integration",320,4096,929.99,0.227,227,yes,https://12vlifepo4battery.com/product/litime-12v-320ah-rv-smart/
+35,SunGoldPower,SunGoldPower 4 X 12V 100AH LiFePO4 Deep Cycle Lithium Battery / Bluetooth /Self-heating / IP65,100,5120,1165.0,0.228,228,yes,https://12vlifepo4battery.com/product/sungoldpower-12v-100ah-heated-bluetooth-91d5e2/
+36,Renogy,Renogy 12V 300Ah LiFePO4 Battery w/ Low-Temperature Protection - 300Ah Mini / 1 Pack,300,3840,879.99,0.229,229,yes,https://12vlifepo4battery.com/product/renogy-12v-300ah-low-temp-577a63/
+37,SunGoldPower,SunGoldPower 2 X 12V 200Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65,200,5120,1170.0,0.229,229,yes,https://12vlifepo4battery.com/product/sungoldpower-12v-200ah-heated-bluetooth-c6bfb5/
+38,SunGoldPower,SunGoldPower 2 X 12V 100AH LiFePO4 Deep Cycle Lithium Battery / Bluetooth /Self-heating / IP65,100,2560,585.0,0.229,229,yes,https://12vlifepo4battery.com/product/sungoldpower-12v-100ah-heated-bluetooth-ac8190/
+39,Renogy,Renogy Core Mini - LiFePO4 12.8V 300/200/100Ah Lithium Batteries - 300Ah Mini / 1 Pack,300,3840,879.99,0.229,229,yes,https://12vlifepo4battery.com/product/renogy-12v-300ah/
+40,SunGoldPower,SunGoldPower 12V 100AH LiFePO4 Deep Cycle Lithium Battery / Bluetooth /Self-heating / IP65,100,1280,295.0,0.230,230,yes,https://12vlifepo4battery.com/product/sungoldpower-12v-100ah-heated-bluetooth-5a5547/
+41,SunGoldPower,SunGoldPower 12V 100Ah/ 200Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65 - 100ah / 1 Unit,100,1280,295.0,0.230,230,yes,https://12vlifepo4battery.com/product/sungoldpower-12v-100ah-heated-bluetooth-d2a750/
+42,SunGoldPower,SunGoldPower 12V 100Ah/ 200Ah LiFePo4 Deep Cycle Lithium Battery Bluetooth / Self-Heating / IP65 - 200ah / 1 Unit,200,2560,589.0,0.230,230,yes,https://12vlifepo4battery.com/product/sungoldpower-12v-200ah-heated-bluetooth/
+43,LiTime,LiTime 12V 165Ah Bluetooth Lithium Deep Cycle Battery for RV and Marine,165,2112,505.99,0.240,240,yes,https://12vlifepo4battery.com/product/litime-12v-165ah-bluetooth-rv-marine/
+44,Renogy,Renogy 12.8V 100Ah Lithium Iron Phosphate Battery - 100Ah Mini / 1 Pack,100,1280,307.99,0.241,241,yes,https://12vlifepo4battery.com/product/renogy-12v-100ah-11a8b2/
+45,Renogy,Renogy Core Mini - LiFePO4 12.8V 300/200/100Ah Lithium Batteries - 100Ah Mini / 1 Pack,100,1280,307.99,0.241,241,yes,https://12vlifepo4battery.com/product/renogy-12v-100ah/
 46,Renogy,Renogy Mini Size 12V 300Ah LiFePO4 Battery w/ Low-Temperature Protection - 3.6kWh (1x3.6kWh),300,3600,879.99,0.244,244,yes,https://12vlifepo4battery.com/product/renogy-12v-300ah-low-temp-dbc178/
 47,LiTime,LiTime LiHeat 12V 165Ah Dual-Mode Self Heating Lithium Battery,165,2112,515.99,0.244,244,yes,https://12vlifepo4battery.com/product/litime-12v-165ah-heated/
 48,LiTime,LiTime LiHeat Dual-Mode Self Heating Best Lithium Battery for Winter - 12V 165Ah Self Heating,165,2112,515.99,0.244,244,yes,https://12vlifepo4battery.com/product/litime-12v-165ah-heated-b911a7/

@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-24T06:28:41Z",
+  "fetched_at": "2026-12-24T07:50:37Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -540,6 +540,23 @@
       "source_store": "https://www.litime.com",
       "image": null,
       "wh_method": "variant-ah-x-title-v"
+    },
+    {
+      "brand": "LiTime",
+      "title": "LiTime LiHeat\u00ae 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Truck and Off-Grid \u2014 1 Pack",
+      "type": "bare-battery",
+      "wh": 5888,
+      "voltage": 12.8,
+      "ah": 460.0,
+      "price": 1149.99,
+      "compare_at": 1599.99,
+      "available": true,
+      "price_per_wh": 0.195,
+      "url": "https://www.litime.com/products/12v-460ah-smart-self-heating-lithium-battery",
+      "variant_id": 67715574333660,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "v-times-ah"
     },
     {
       "brand": "LiTime",
@@ -1410,6 +1427,23 @@
     },
     {
       "brand": "LiTime",
+      "title": "LiTime 48V 100Ah Victron-Ready Marine LiFePO4 Battery \u2014 51.2V 100Ah ComFlex",
+      "type": "bare-battery",
+      "wh": 5120,
+      "voltage": 51.2,
+      "ah": 100.0,
+      "price": 1219.99,
+      "compare_at": 1699.99,
+      "available": true,
+      "price_per_wh": 0.238,
+      "url": "https://www.litime.com/products/48v-100ah-bluetooth-marine-lithium-battery",
+      "variant_id": 50366824317148,
+      "source_store": "https://www.litime.com",
+      "image": null,
+      "wh_method": "variant-ah-x-title-v"
+    },
+    {
+      "brand": "LiTime",
       "title": "LiTime 12V 165Ah Bluetooth Lithium Deep Cycle Battery for RV and Marine \u2014 1 Pack",
       "type": "bare-battery",
       "wh": 2112,
@@ -1475,23 +1509,6 @@
       "source_store": "https://www.renogy.com",
       "image": null,
       "wh_method": "explicit-wh"
-    },
-    {
-      "brand": "LiTime",
-      "title": "LiTime LiHeat\u00ae 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Truck and Off-Grid \u2014 1 Pack + 80A Charger",
-      "type": "bare-battery",
-      "wh": 5888,
-      "voltage": 12.8,
-      "ah": 460.0,
-      "price": 1425.48,
-      "compare_at": 1999.99,
-      "available": true,
-      "price_per_wh": 0.242,
-      "url": "https://www.litime.com/products/12v-460ah-smart-self-heating-lithium-battery",
-      "variant_id": 67852331221212,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "v-times-ah"
     },
     {
       "brand": "Renogy",
@@ -2801,23 +2818,6 @@
       "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "override-curated"
-    },
-    {
-      "brand": "LiTime",
-      "title": "LiTime 48V 100Ah Victron-Ready Marine LiFePO4 Battery \u2014 51.2V 100Ah ComFlex Battery+48V 5kW Inverter Charger",
-      "type": "bare-battery",
-      "wh": 5120,
-      "voltage": 51.2,
-      "ah": 100.0,
-      "price": 1767.92,
-      "compare_at": 2999.99,
-      "available": true,
-      "price_per_wh": 0.345,
-      "url": "https://www.litime.com/products/48v-100ah-bluetooth-marine-lithium-battery",
-      "variant_id": 50366824382684,
-      "source_store": "https://www.litime.com",
-      "image": null,
-      "wh_method": "variant-ah-x-title-v"
     },
     {
       "brand": "Renogy",
@@ -6058,7 +6058,7 @@
       "ah": null,
       "price": 4643.0,
       "compare_at": null,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.756,
       "url": "https://ecoflow.com/products/ecoflow-delta-pro-ultra-whole-home-backup-power",
       "variant_id": 42110437261385,
@@ -6194,7 +6194,7 @@
       "ah": null,
       "price": 4799.0,
       "compare_at": null,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.781,
       "url": "https://ecoflow.com/products/delta-pro-ultra-solar-generator",
       "variant_id": 41963264540745,
@@ -7061,7 +7061,7 @@
       "ah": null,
       "price": 5899.0,
       "compare_at": null,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.96,
       "url": "https://ecoflow.com/products/delta-pro-ultra-includes-smart-home-panel2",
       "variant_id": 41793325498441,

@@ -25,15 +25,16 @@ rank,brand,model,capacity_ah,energy_wh,price_usd,usd_per_wh,usd_per_kwh,in_stock
 24,SunGoldPower,SunGoldPower SGH48100T Server Rack 48V 100AH Lithium Battery Self-Heating,100,5120,1150.0,0.225,225,yes,https://serverrackbatteries.com/product/sungoldpower-48v-100ah-heated-rack-0b15a6/
 25,SunGoldPower,SunGoldPower CoreX 5 Pro Server Rack 48V 100AH Residential Energy Storage Battery Pack Wi‑Fi & Bluetooth,100,5120,1150.0,0.225,225,yes,https://serverrackbatteries.com/product/sungoldpower-48v-100ah-bluetooth-rack/
 26,SunGoldPower,SunGoldPower Wall-mounted X LiFePO4 LITHIUM BATTERY 10.24kWh 51.2V 200AH SG48200T,200,10240,2390.0,0.233,233,yes,https://48vlifepo4battery.com/product/sungoldpower-48v-200ah-wall/
-27,SunGoldPower,SunGoldPower CoreX 5 Elite Wall Mounted 48V 100AH Residential Energy Storage Battery Pack Wi‑Fi & Bluetooth,100,5120,1250.0,0.244,244,yes,https://48vlifepo4battery.com/product/sungoldpower-48v-100ah-bluetooth-wall/
-28,LiTime,LiTime 48V 100Ah Lithium Battery Conversion Kit for Golf Cart & Lawn Mower - 51.2V 100Ah Golf Cart Complete Install Kit (Save 10%),100,5120,1281.66,0.250,250,yes,https://48vlifepo4battery.com/product/litime-48v-100ah-golf/
-29,Eco-Worthy,ECO-WORTHY 5.12KWh Home Backup Power With 48V 100Ah LiFePO4 And 3500W 48V Off-Grid Inverter,106.667,5120,1299.0,0.254,254,yes,https://48vlifepo4battery.com/product/eco-worthy-48v-107ah/
-30,LiTime,LiTime 48V 60Ah RS485 Marine LiFePO4 Battery,60,3072,799.99,0.260,260,yes,https://48vlifepo4battery.com/product/litime-48v-60ah-marine/
-31,LiTime,"LiTime 48V 60Ah Lithium Battery for Golf Cart, Lawn Mower, Off-Grid, Home Backup & Trolling Motor – 120A BMS & Real-Time Monitoring",60,3072,799.99,0.260,260,yes,https://48vlifepo4battery.com/product/litime-48v-60ah-trolling-golf/
-32,LiTime,LiTime 48V 30Ah Compact Marine LiFePO4 Battery,30,1536,409.99,0.267,267,check,https://48vlifepo4battery.com/product/litime-48v-30ah-marine/
-33,LiTime,LiTime 48V 30Ah GC2 Lithium Bluetooth Battery for Golf Cart & Lawn Mower,30,1536,409.99,0.267,267,yes,https://48vlifepo4battery.com/product/litime-48v-30ah-bluetooth-golf/
-34,Renogy,Renogy 51.2V 100Ah/200Ah Off-Grid Home LiFePO4 Battery - 5kWh,97.6562,5000,1429.99,0.286,286,yes,https://48vlifepo4battery.com/product/renogy-48v-98ah/
-35,Renogy,"Renogy 48V 50Ah Smart Lithium Iron Phosphate Battery w/Self-heating, Core Series - 2.4 kWh (1x2.4kWh)",50,2400,701.99,0.292,292,yes,https://48vlifepo4battery.com/product/renogy-48v-50ah-heated-smart/
-36,Renogy,Renogy Golf Cart 48V 105Ah Lithium Iron Phosphate Battery,105,5376,1583.99,0.295,295,yes,https://48vlifepo4battery.com/product/renogy-48v-105ah-golf/
-37,BLUETTI,"BLUETTI B4810 LiFePO₄ Battery, 51.2 V, 100 Ah",100,5120,1999.0,0.390,390,yes,https://48vlifepo4battery.com/product/bluetti-48v-100ah/
-38,EcoFlow,EcoFlow LFP Battery for 48V Systems,41.6667,2000,1818.0,0.909,909,yes,https://48vlifepo4battery.com/product/ecoflow-48v-42ah/
+27,LiTime,LiTime 48V 100Ah Victron-Ready Marine LiFePO4 Battery - 51.2V 100Ah ComFlex,100,5120,1219.99,0.238,238,yes,https://48vlifepo4battery.com/product/litime-48v-100ah-marine/
+28,SunGoldPower,SunGoldPower CoreX 5 Elite Wall Mounted 48V 100AH Residential Energy Storage Battery Pack Wi‑Fi & Bluetooth,100,5120,1250.0,0.244,244,yes,https://48vlifepo4battery.com/product/sungoldpower-48v-100ah-bluetooth-wall/
+29,LiTime,LiTime 48V 100Ah Lithium Battery Conversion Kit for Golf Cart & Lawn Mower - 51.2V 100Ah Golf Cart Complete Install Kit (Save 10%),100,5120,1281.66,0.250,250,yes,https://48vlifepo4battery.com/product/litime-48v-100ah-golf/
+30,Eco-Worthy,ECO-WORTHY 5.12KWh Home Backup Power With 48V 100Ah LiFePO4 And 3500W 48V Off-Grid Inverter,106.667,5120,1299.0,0.254,254,yes,https://48vlifepo4battery.com/product/eco-worthy-48v-107ah/
+31,LiTime,LiTime 48V 60Ah RS485 Marine LiFePO4 Battery,60,3072,799.99,0.260,260,yes,https://48vlifepo4battery.com/product/litime-48v-60ah-marine/
+32,LiTime,"LiTime 48V 60Ah Lithium Battery for Golf Cart, Lawn Mower, Off-Grid, Home Backup & Trolling Motor – 120A BMS & Real-Time Monitoring",60,3072,799.99,0.260,260,yes,https://48vlifepo4battery.com/product/litime-48v-60ah-trolling-golf/
+33,LiTime,LiTime 48V 30Ah Compact Marine LiFePO4 Battery,30,1536,409.99,0.267,267,check,https://48vlifepo4battery.com/product/litime-48v-30ah-marine/
+34,LiTime,LiTime 48V 30Ah GC2 Lithium Bluetooth Battery for Golf Cart & Lawn Mower,30,1536,409.99,0.267,267,yes,https://48vlifepo4battery.com/product/litime-48v-30ah-bluetooth-golf/
+35,Renogy,Renogy 51.2V 100Ah/200Ah Off-Grid Home LiFePO4 Battery - 5kWh,97.6562,5000,1429.99,0.286,286,yes,https://48vlifepo4battery.com/product/renogy-48v-98ah/
+36,Renogy,"Renogy 48V 50Ah Smart Lithium Iron Phosphate Battery w/Self-heating, Core Series - 2.4 kWh (1x2.4kWh)",50,2400,701.99,0.292,292,yes,https://48vlifepo4battery.com/product/renogy-48v-50ah-heated-smart/
+37,Renogy,Renogy Golf Cart 48V 105Ah Lithium Iron Phosphate Battery,105,5376,1583.99,0.295,295,yes,https://48vlifepo4battery.com/product/renogy-48v-105ah-golf/
+38,BLUETTI,"BLUETTI B4810 LiFePO₄ Battery, 51.2 V, 100 Ah",100,5120,1999.0,0.390,390,yes,https://48vlifepo4battery.com/product/bluetti-48v-100ah/
+39,EcoFlow,EcoFlow LFP Battery for 48V Systems,41.6667,2000,1818.0,0.909,909,yes,https://48vlifepo4battery.com/product/ecoflow-48v-42ah/
