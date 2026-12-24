@@ -1,8 +1,8 @@
 rank,brand,model,capacity_ah,energy_wh,price_usd,usd_per_wh,usd_per_kwh,in_stock,page
 1,Eco-Worthy,"ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetooth, Safety Switch, Low-Temp Protection",314,4019,450.0,0.112,112,yes,https://12vlifepo4battery.com/product/eco-worthy-12v-314ah-bluetooth-low-temp/
 2,LiTime,LiTime Starry Sea LiFePO4 Battery - 12.8V 280Ah Bluetooth+Low-Temp Battery,280,3584,419.99,0.117,117,check,https://12vlifepo4battery.com/product/litime-12v-280ah-bluetooth-low-temp/
-3,Eco-Worthy,ECO-WORTHY EnergyRock 12V 392AH Metal Case LiFePO4 Lithium Battery with Bluetooth and Low-Temp Protection,392,5018,612.0,0.122,122,yes,https://12vlifepo4battery.com/product/eco-worthy-12v-392ah-bluetooth-low-temp/
-4,BLUETTI,"BLUETTI B1232 LiFePO₄ Battery, 12.8 V, 314 Ah",314,4019,499.0,0.124,124,yes,https://12vlifepo4battery.com/product/bluetti-12v-314ah/
+3,BLUETTI,"BLUETTI B1232 LiFePO₄ Battery, 12.8 V, 314 Ah",314,4019,499.0,0.124,124,yes,https://12vlifepo4battery.com/product/bluetti-12v-314ah/
+4,Eco-Worthy,ECO-WORTHY EnergyRock 12V 392AH Metal Case LiFePO4 Lithium Battery with Bluetooth and Low-Temp Protection,392,5018,630.0,0.126,126,yes,https://12vlifepo4battery.com/product/eco-worthy-12v-392ah-bluetooth-low-temp/
 5,Eco-Worthy,ECO-WORTHY EnergyTrek 12V 314Ah LiFePO4 Lithium Battery with SOC LEDs and Low-temp Protection,314,4019,520.0,0.129,129,yes,https://12vlifepo4battery.com/product/eco-worthy-12v-314ah-low-temp/
 6,LiTime,LiTime Starry Sea LiFePO4 Battery - 12.8V 100Ah Group24 Bluetooth Battery,100,1280,189.99,0.148,148,check,https://12vlifepo4battery.com/product/litime-12v-100ah-bluetooth-479aa2/
 7,LiTime,LiTime 12V 300Ah LiFePO4 Lithium Battery for RV and Truck,300,3840,599.99,0.156,156,yes,https://12vlifepo4battery.com/product/litime-12v-300ah-rv/
@@ -79,7 +79,7 @@ rank,brand,model,capacity_ah,energy_wh,price_usd,usd_per_wh,usd_per_kwh,in_stock
 78,LiTime,LiTime LiHeat Dual-Mode Self Heating Best Lithium Battery for Winter - 12V 100Ah Group24 Self Heating,100,1280,409.99,0.320,320,yes,https://12vlifepo4battery.com/product/litime-12v-100ah-heated/
 79,Renogy,Renogy 12V 200Ah Lithium Iron Phosphate Battery w/ Bluetooth - 2.4 kWh (1×2.4kWh),200,2400,769.99,0.321,321,yes,https://12vlifepo4battery.com/product/renogy-12v-200ah-bluetooth/
 80,LiTime,"LiTime 12V 50Ah Lithium Battery for RV, Marine and Fish Finder",50,640,209.99,0.328,328,yes,https://12vlifepo4battery.com/product/litime-12v-50ah-rv-marine/
-81,Renogy,Renogy Pro S1 12V 120Ah / 240Ah LiFePO4 Battery - 240Ah / 1 Only,240,3072,1069.99,0.348,348,check,https://12vlifepo4battery.com/product/renogy-12v-240ah/
+81,Renogy,Renogy Pro S1 12V 120Ah / 240Ah LiFePO4 Battery - 240Ah / 1 Only,240,3072,1069.99,0.348,348,yes,https://12vlifepo4battery.com/product/renogy-12v-240ah/
 82,Renogy,Renogy Mini Size 12V 20Ah Trolling Motor Lithium Iron Phosphate Battery,20,256,89.99,0.352,352,yes,https://12vlifepo4battery.com/product/renogy-12v-20ah-trolling/
 83,LiTime,LiTime LiHeat 12V 100Ah Ultra Slim Dual-Mode Self Heating Smart Lithium Battery,100,1280,469.99,0.367,367,yes,https://12vlifepo4battery.com/product/litime-12v-100ah-heated-smart/
 84,LiTime,LiTime LiHeat 12V 100Ah Ultra Slim Dual-Mode Self Heating Lithium Battery for Truck,100,1280,469.99,0.367,367,yes,https://12vlifepo4battery.com/product/litime-12v-100ah-heated-e9feab/

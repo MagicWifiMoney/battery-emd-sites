@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-24T07:50:37Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-24T12:25:23Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -8,13 +8,13 @@ Snapshot: 2026-12-24T07:50:37Z. Written by `pipeline/site_audit.py` after each r
 
 ## Internal links
 
-21487 links checked, 0 broken targets.
+21511 links checked, 0 broken targets.
 
 ## Catalog
 
-- Products in feed: 413
-- Listed as unavailable at the maker: 180
-- Dropped out of the feed in the last 7 days: 3
+- Products in feed: 411
+- Listed as unavailable at the maker: 174
+- Dropped out of the feed in the last 7 days: 5
 
 ## Biggest price moves, last 7 days (5% or more)
 
@@ -37,6 +37,9 @@ Snapshot: 2026-12-24T07:50:37Z. Written by `pipeline/site_audit.py` after each r
 - -21.8%: EcoFlow DELTA 3 Plus Portable Power Station ($919 to $719)
 - -19.3%: LiTime LiHeat® 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Tru ($1,425 to $1,150)
 - -10.0%: ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetoot ($500 to $450)
+- +11.1%: LiTime 24V 100Ah Bluetooth Lithium Battery with Low-Temp Cut-Off Protection, for ($486 to $540)
+- +11.1%: LiTime 16V 70Ah Deep Cycle Bluetooth LiFePO4 Lithium Battery For Fish Finder, Fi ($301 to $335)
+- +11.1%: LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing  ($198 to $220)
 - +164.5%: EcoFlow DELTA 3 Series Smart Extra Battery — DELTA 3+DELTA 3 Series Smart Extra  ($389 to $1,029)
 
 ## Outbound routing (/go/ redirects)
