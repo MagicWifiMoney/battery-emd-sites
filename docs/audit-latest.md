@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-24T12:25:23Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-24T13:50:27Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -32,11 +32,7 @@ Snapshot: 2026-12-24T12:25:23Z. Written by `pipeline/site_audit.py` after each r
 ## Biggest price moves, last 24 hours (5% or more)
 
 - -31.0%: LiTime 48V 100Ah Victron-Ready Marine LiFePO4 Battery — 51.2V 100Ah ComFlex ($1,768 to $1,220)
-- -28.6%: Jackery Solar Generator  300 v2 — Explorer 300 v2 Portable Power Station ($419 to $299)
-- -28.6%: Jackery Portable Power Station  Explorer 300 v2 — Explorer 300 v2 Portable Power ($419 to $299)
-- -21.8%: EcoFlow DELTA 3 Plus Portable Power Station ($919 to $719)
 - -19.3%: LiTime LiHeat® 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Tru ($1,425 to $1,150)
-- -10.0%: ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetoot ($500 to $450)
 - +11.1%: LiTime 24V 100Ah Bluetooth Lithium Battery with Low-Temp Cut-Off Protection, for ($486 to $540)
 - +11.1%: LiTime 16V 70Ah Deep Cycle Bluetooth LiFePO4 Lithium Battery For Fish Finder, Fi ($301 to $335)
 - +11.1%: LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing  ($198 to $220)
