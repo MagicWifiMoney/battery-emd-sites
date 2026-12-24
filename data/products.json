@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-24T13:50:27Z",
+  "fetched_at": "2026-12-24T18:22:04Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3874,23 +3874,6 @@
       "wh_method": "explicit-wh"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh)",
-      "type": "station",
-      "wh": 3072,
-      "voltage": null,
-      "ah": null,
-      "price": 1499.0,
-      "compare_at": 1599.0,
-      "available": true,
-      "price_per_wh": 0.488,
-      "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh",
-      "variant_id": 55609357140041,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
       "brand": "Jackery",
       "title": "Jackery Solar Generator  HomePower 3000 \u2014 Jackery HomePower 3000",
       "type": "station",
@@ -5623,6 +5606,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra (3072Wh) + Smart Generator 3000 (Dual Fuel)",
+      "type": "station",
+      "wh": 3072,
+      "voltage": null,
+      "ah": null,
+      "price": 2099.0,
+      "compare_at": null,
+      "available": true,
+      "price_per_wh": 0.683,
+      "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh",
+      "variant_id": 56019045548105,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "explicit-wh-variant-bundle-sum"
     },
     {
       "brand": "BLUETTI",

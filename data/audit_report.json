@@ -8,7 +8,7 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-24T13:50:27Z",
+  "fetched_at": "2026-12-24T18:22:04Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -47,6 +47,13 @@
     "url": "https://www.litime.com/products/16v-30ah-lifepo4-lithium-fish-finder-battery"
    },
    {
+    "new": 2099.0,
+    "old": 1499.0,
+    "pct": 40.0,
+    "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra (3072Wh) + Smart Generator 3000 (Dual Fuel)",
+    "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh"
+   },
+   {
     "new": 1029.0,
     "old": 389.0,
     "pct": 164.5,
@@ -54,7 +61,7 @@
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
    }
   ],
-  "moves_24h_since": "2026-12-23T12:25:34Z",
+  "moves_24h_since": "2026-12-23T13:50:55Z",
   "moves_7d": [
    {
     "new": 499.0,
@@ -90,6 +97,13 @@
     "pct": -28.6,
     "title": "Jackery Portable Power Station  Explorer 300 v2 \u2014 Explorer 300 v2 Portable Power Station",
     "url": "https://www.jackery.com/products/jackery-explorer-300-v2-portable-power-station"
+   },
+   {
+    "new": 1149.99,
+    "old": 1425.48,
+    "pct": -19.3,
+    "title": "LiTime LiHeat\u00ae 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Truck and Off-Grid \u2014 1 Pack",
+    "url": "https://www.litime.com/products/12v-460ah-smart-self-heating-lithium-battery"
    },
    {
     "new": 699.0,
@@ -153,16 +167,9 @@
     "pct": 8.8,
     "title": "Elite 10 +60W \u2014 Gray",
     "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-grey"
-   },
-   {
-    "new": 1199.0,
-    "old": 1099.0,
-    "pct": 9.1,
-    "title": "BLUETTI B300K Expansion Battery | 2,764.8Wh",
-    "url": "https://www.bluettipower.com/products/bluetti-b300k-expansion-battery"
    }
   ],
-  "moves_7d_since": "2026-12-17T12:23:31Z",
+  "moves_7d_since": "2026-12-17T18:20:39Z",
   "products": 411,
   "unavailable": [
    {
