@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-24T18:22:04Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-24T19:50:32Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -37,7 +37,6 @@ Snapshot: 2026-12-24T18:22:04Z. Written by `pipeline/site_audit.py` after each r
 - +11.1%: LiTime 16V 70Ah Deep Cycle Bluetooth LiFePO4 Lithium Battery For Fish Finder, Fi ($301 to $335)
 - +11.1%: LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing  ($198 to $220)
 - +40.0%: EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) — DELTA 3 Ultra (3072Wh) + ($1,499 to $2,099)
-- +164.5%: EcoFlow DELTA 3 Series Smart Extra Battery — DELTA 3+DELTA 3 Series Smart Extra  ($389 to $1,029)
 
 ## Outbound routing (/go/ redirects)
 

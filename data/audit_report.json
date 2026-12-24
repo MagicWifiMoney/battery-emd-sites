@@ -8,7 +8,7 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-24T18:22:04Z",
+  "fetched_at": "2026-12-24T19:50:32Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -52,16 +52,9 @@
     "pct": 40.0,
     "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra (3072Wh) + Smart Generator 3000 (Dual Fuel)",
     "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh"
-   },
-   {
-    "new": 1029.0,
-    "old": 389.0,
-    "pct": 164.5,
-    "title": "EcoFlow DELTA 3 Series Smart Extra Battery \u2014 DELTA 3+DELTA 3 Series Smart Extra Battery",
-    "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
    }
   ],
-  "moves_24h_since": "2026-12-23T13:50:55Z",
+  "moves_24h_since": "2026-12-23T18:23:02Z",
   "moves_7d": [
    {
     "new": 499.0,
