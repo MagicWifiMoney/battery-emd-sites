@@ -6,7 +6,7 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-23T19:50:58Z",
+  "fetched_at": "2026-12-24T00:36:55Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -38,13 +38,6 @@
     "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-metal-case-lifepo4-lithium-battery-with-bluetooth-and-low-temp-protection"
    },
    {
-    "new": 1097.99,
-    "old": 999.99,
-    "pct": 9.8,
-    "title": "LiTime 48V 100Ah LiFePO4 Lithium Battery \u2013 Golf Cart / Lawn Mower / Off-Grid Energy Storage | Smart Bluetooth BMS \u2014 48V 100Ah Bluetooth Battery(Metal Case)",
-    "url": "https://www.litime.com/products/48v-lithium-lawn-mower-battery"
-   },
-   {
     "new": 1029.0,
     "old": 389.0,
     "pct": 164.5,
@@ -52,7 +45,7 @@
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
    }
   ],
-  "moves_24h_since": "2026-12-22T18:22:51Z",
+  "moves_24h_since": "2026-12-22T21:45:18Z",
   "moves_7d": [
    {
     "new": 499.0,
@@ -160,7 +153,7 @@
     "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-lifepo4-lithium-battery-bluetooth-with-soc-leds-and-low-temp-protection"
    }
   ],
-  "moves_7d_since": "2026-12-16T18:20:53Z",
+  "moves_7d_since": "2026-12-17T00:36:23Z",
   "products": 413,
   "unavailable": [
    {
@@ -762,11 +755,6 @@
     "brand": "EcoFlow",
     "title": "EcoFlow DELTA 2 Max Portable Power Station",
     "url": "https://ecoflow.com/products/delta-2-max-portable-power-station"
-   },
-   {
-    "brand": "EcoFlow",
-    "title": "EcoFlow DELTA 2 Max Smart Extra Battery",
-    "url": "https://ecoflow.com/products/delta-2-max-smart-extra-battery"
    },
    {
     "brand": "EcoFlow",

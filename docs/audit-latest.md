@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-23T19:50:58Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-24T00:36:55Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -13,7 +13,7 @@ Snapshot: 2026-12-23T19:50:58Z. Written by `pipeline/site_audit.py` after each r
 ## Catalog
 
 - Products in feed: 413
-- Listed as unavailable at the maker: 177
+- Listed as unavailable at the maker: 176
 - Dropped out of the feed in the last 7 days: 3
 
 ## Biggest price moves, last 7 days (5% or more)
@@ -35,7 +35,6 @@ Snapshot: 2026-12-23T19:50:58Z. Written by `pipeline/site_audit.py` after each r
 - -28.6%: Jackery Portable Power Station  Explorer 300 v2 — Explorer 300 v2 Portable Power ($419 to $299)
 - -21.8%: EcoFlow DELTA 3 Plus Portable Power Station ($919 to $719)
 - -10.0%: ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetoot ($500 to $450)
-- +9.8%: LiTime 48V 100Ah LiFePO4 Lithium Battery – Golf Cart / Lawn Mower / Off-Grid Ene ($1,000 to $1,098)
 - +164.5%: EcoFlow DELTA 3 Series Smart Extra Battery — DELTA 3+DELTA 3 Series Smart Extra  ($389 to $1,029)
 
 ## Outbound routing (/go/ redirects)
