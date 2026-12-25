@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-25T13:50:32Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-25T18:22:24Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -32,6 +32,7 @@ Snapshot: 2026-12-25T13:50:32Z. Written by `pipeline/site_audit.py` after each r
 ## Biggest price moves, last 24 hours (5% or more)
 
 - -62.2%: EcoFlow DELTA 3 Series Smart Extra Battery ($1,029 to $389)
+- -28.6%: EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) ($2,099 to $1,499)
 - -5.2%: LiTime 36V 50Ah Marine Trolling Motor Lithium Bluetooth Battery — 1 Pack ($496 to $470)
 - +5.3%: LiTime 36V 100Ah Compact Bluetooth Lithium Battery for Trolling Motors & Electri ($883 to $930)
 - +11.1%: LiTime 48V(51.2V) 100Ah Bluetooth Golf Cart & Lawn Mower Lithium Battery — 1 Pac ($1,098 to $1,220)

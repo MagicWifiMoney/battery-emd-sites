@@ -8,7 +8,7 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-25T13:50:32Z",
+  "fetched_at": "2026-12-25T18:22:24Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -17,6 +17,13 @@
     "pct": -62.2,
     "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
+   },
+   {
+    "new": 1499.0,
+    "old": 2099.0,
+    "pct": -28.6,
+    "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh)",
+    "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh"
    },
    {
     "new": 469.99,
@@ -47,7 +54,7 @@
     "url": "https://www.litime.com/products/litime-48v-100ah-smart-comflex-lithium-battery"
    }
   ],
-  "moves_24h_since": "2026-12-24T13:50:27Z",
+  "moves_24h_since": "2026-12-24T18:22:04Z",
   "moves_7d": [
    {
     "new": 389.0,
@@ -155,7 +162,7 @@
     "url": "https://www.bluettipower.com/products/bluetti-b4810-lifepo-battery-51-2-v-100-ah"
    }
   ],
-  "moves_7d_since": "2026-12-18T12:24:43Z",
+  "moves_7d_since": "2026-12-18T13:50:49Z",
   "products": 411,
   "unavailable": [
    {
