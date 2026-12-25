@@ -8,7 +8,7 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-25T07:51:02Z",
+  "fetched_at": "2026-12-25T12:24:36Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -176,7 +176,7 @@
     "url": "https://www.bluettipower.com/products/rv5-2-b4810-epanel-epad"
    }
   ],
-  "moves_7d_since": "2026-12-18T06:27:36Z",
+  "moves_7d_since": "2026-12-18T07:51:03Z",
   "products": 411,
   "unavailable": [
    {
@@ -938,11 +938,6 @@
     "brand": "Jackery",
     "title": "Jackery Explorer 100D Portable Power Station \u2014 Black / Explorer 100D Portable Power Station",
     "url": "https://www.jackery.com/products/jackery-explorer-100d-portable-power-station"
-   },
-   {
-    "brand": "Jackery",
-    "title": "Jackery Explorer 300 Portable Power Station",
-    "url": "https://www.jackery.com/products/explorer-300-portable-power-station"
    },
    {
     "brand": "Jackery",

@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-25T07:51:02Z",
+  "fetched_at": "2026-12-25T12:24:36Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3389,7 +3389,7 @@
       "ah": null,
       "price": 899.0,
       "compare_at": 1329.0,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.439,
       "url": "https://ecoflow.com/products/delta-3-max-plus-smart-extra-battery",
       "variant_id": 55069632790601,
@@ -6091,7 +6091,7 @@
       "voltage": null,
       "ah": null,
       "price": 699.0,
-      "compare_at": 699.0,
+      "compare_at": 899.0,
       "available": true,
       "price_per_wh": 0.777,
       "url": "https://www.bluettipower.com/products/sodium-ion-battery-pioneer-na",
@@ -7112,7 +7112,7 @@
       "ah": null,
       "price": 289.0,
       "compare_at": 289.0,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.99,
       "url": "https://www.jackery.com/products/explorer-300-portable-power-station",
       "variant_id": 44638374494295,
