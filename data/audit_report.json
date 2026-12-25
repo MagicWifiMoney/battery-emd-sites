@@ -8,7 +8,7 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-25T12:24:36Z",
+  "fetched_at": "2026-12-25T13:50:32Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -33,13 +33,6 @@
     "url": "https://www.litime.com/products/36v-100ah-electric-outboard-motors-lithium-battery"
    },
    {
-    "new": 539.99,
-    "old": 485.99,
-    "pct": 11.1,
-    "title": "LiTime 24V 100Ah Bluetooth Lithium Battery with Low-Temp Cut-Off Protection, for Trolling Motors, RVs, Marine and Off-Grid \u2014 1 Pack 24V 100Ah Bluetooth",
-    "url": "https://www.litime.com/products/litime-24v-100ah-lifepo4-rv-marine-battery-with-bluetooth"
-   },
-   {
     "new": 1219.99,
     "old": 1097.99,
     "pct": 11.1,
@@ -52,23 +45,9 @@
     "pct": 11.1,
     "title": "LiTime 48V(51.2V) 100Ah Smart ComFlex Lithium Battery with Bluetooth & Victron Communication \u2014 1 Pack 51.2V 100 COM",
     "url": "https://www.litime.com/products/litime-48v-100ah-smart-comflex-lithium-battery"
-   },
-   {
-    "new": 334.99,
-    "old": 301.48,
-    "pct": 11.1,
-    "title": "LiTime 16V 70Ah Deep Cycle Bluetooth LiFePO4 Lithium Battery For Fish Finder, Fishing Electronics \u2014 1 Pack 16V 70A Bluetooth",
-    "url": "https://www.litime.com/products/16v-70ah-lithium-fish-finder-battery"
-   },
-   {
-    "new": 219.99,
-    "old": 197.98,
-    "pct": 11.1,
-    "title": "LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing Electronics \u2014 1 Pack 16V 30Ah Bluetooth",
-    "url": "https://www.litime.com/products/16v-30ah-lifepo4-lithium-fish-finder-battery"
    }
   ],
-  "moves_24h_since": "2026-12-24T07:50:37Z",
+  "moves_24h_since": "2026-12-24T13:50:27Z",
   "moves_7d": [
    {
     "new": 389.0,
@@ -111,6 +90,13 @@
     "pct": -28.6,
     "title": "Jackery Portable Power Station  Explorer 300 v2 \u2014 Explorer 300 v2 Portable Power Station",
     "url": "https://www.jackery.com/products/jackery-explorer-300-v2-portable-power-station"
+   },
+   {
+    "new": 719.0,
+    "old": 919.0,
+    "pct": -21.8,
+    "title": "EcoFlow DELTA 3 Plus Portable Power Station",
+    "url": "https://ecoflow.com/products/delta-3-plus-portable-power-station"
    },
    {
     "new": 1149.99,
@@ -167,16 +153,9 @@
     "pct": 5.3,
     "title": "BLUETTI B4810 LiFePO\u2084 Battery | 51.2 V, 100 Ah",
     "url": "https://www.bluettipower.com/products/bluetti-b4810-lifepo-battery-51-2-v-100-ah"
-   },
-   {
-    "new": 5999.0,
-    "old": 5699.0,
-    "pct": 5.3,
-    "title": "10kWh RV Kit \u2014 RV5+2*B4810+Epanel+Epad",
-    "url": "https://www.bluettipower.com/products/rv5-2-b4810-epanel-epad"
    }
   ],
-  "moves_7d_since": "2026-12-18T07:51:03Z",
+  "moves_7d_since": "2026-12-18T12:24:43Z",
   "products": 411,
   "unavailable": [
    {
