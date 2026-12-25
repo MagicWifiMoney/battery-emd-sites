@@ -8,9 +8,16 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-25T01:50:41Z",
+  "fetched_at": "2026-12-25T06:28:57Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
+   {
+    "new": 389.0,
+    "old": 1029.0,
+    "pct": -62.2,
+    "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
+    "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
+   },
    {
     "new": 1219.99,
     "old": 1767.92,
@@ -24,6 +31,13 @@
     "pct": -19.3,
     "title": "LiTime LiHeat\u00ae 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Truck and Off-Grid \u2014 1 Pack",
     "url": "https://www.litime.com/products/12v-460ah-smart-self-heating-lithium-battery"
+   },
+   {
+    "new": 469.99,
+    "old": 495.99,
+    "pct": -5.2,
+    "title": "LiTime 36V 50Ah Marine Trolling Motor Lithium Bluetooth Battery \u2014 1 Pack",
+    "url": "https://www.litime.com/products/36v-50ah-trolling-motor-bluetooth-battery"
    },
    {
     "new": 929.99,
@@ -66,24 +80,17 @@
     "pct": 11.1,
     "title": "LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing Electronics \u2014 1 Pack 16V 30Ah Bluetooth",
     "url": "https://www.litime.com/products/16v-30ah-lifepo4-lithium-fish-finder-battery"
-   },
-   {
-    "new": 5599.0,
-    "old": 4399.0,
-    "pct": 27.3,
-    "title": "EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) \u2014 DELTA Pro Ultra + 2 \u00d7 500W Solar Kit",
-    "url": "https://ecoflow.com/products/delta-pro-ultra"
-   },
-   {
-    "new": 2099.0,
-    "old": 1499.0,
-    "pct": 40.0,
-    "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra (3072Wh) + Smart Generator 3000 (Dual Fuel)",
-    "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh"
    }
   ],
-  "moves_24h_since": "2026-12-24T00:36:55Z",
+  "moves_24h_since": "2026-12-24T06:28:41Z",
   "moves_7d": [
+   {
+    "new": 389.0,
+    "old": 1029.0,
+    "pct": -62.2,
+    "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
+    "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
+   },
    {
     "new": 499.0,
     "old": 799.0,
@@ -155,6 +162,13 @@
     "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station"
    },
    {
+    "new": 469.99,
+    "old": 495.99,
+    "pct": -5.2,
+    "title": "LiTime 36V 50Ah Marine Trolling Motor Lithium Bluetooth Battery \u2014 1 Pack",
+    "url": "https://www.litime.com/products/36v-50ah-trolling-motor-bluetooth-battery"
+   },
+   {
     "new": 929.99,
     "old": 883.49,
     "pct": 5.3,
@@ -174,23 +188,9 @@
     "pct": 5.3,
     "title": "10kWh RV Kit \u2014 RV5+2*B4810+Epanel+Epad",
     "url": "https://www.bluettipower.com/products/rv5-2-b4810-epanel-epad"
-   },
-   {
-    "new": 1599.0,
-    "old": 1499.0,
-    "pct": 6.7,
-    "title": "BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W",
-    "url": "https://www.bluettipower.com/products/elite-400-portable-power-station"
-   },
-   {
-    "new": 259.99,
-    "old": 239.0,
-    "pct": 8.8,
-    "title": "Elite 10 +60W\uff08Green\uff09",
-    "url": "https://www.bluettipower.com/products/elite-10-sora-60-green"
    }
   ],
-  "moves_7d_since": "2026-12-18T00:36:25Z",
+  "moves_7d_since": "2026-12-18T06:27:36Z",
   "products": 411,
   "unavailable": [
    {
@@ -320,8 +320,18 @@
    },
    {
     "brand": "BLUETTI",
+    "title": "Apex 300 + B300K \u2014 Apex 300+B300K",
+    "url": "https://www.bluettipower.com/products/apex-300-b300k"
+   },
+   {
+    "brand": "BLUETTI",
     "title": "Apex 300 + B500K + 500W",
     "url": "https://www.bluettipower.com/products/apex-300-b500k-350w"
+   },
+   {
+    "brand": "BLUETTI",
+    "title": "Apex 300 Versatile Power Station | 3,840W, 2,764.8Wh",
+    "url": "https://www.bluettipower.com/products/apex-300-home-battery-backup"
    },
    {
     "brand": "BLUETTI",
@@ -335,6 +345,11 @@
    },
    {
     "brand": "BLUETTI",
+    "title": "Apex 300+2*B300K",
+    "url": "https://www.bluettipower.com/products/apex-300-2-b300k"
+   },
+   {
+    "brand": "BLUETTI",
     "title": "Apex 300+2*B300K+2*200W",
     "url": "https://www.bluettipower.com/products/apex-300-2-b300k-2-200w"
    },
@@ -342,6 +357,11 @@
     "brand": "BLUETTI",
     "title": "Apex 300+3*200W",
     "url": "https://www.bluettipower.com/products/apex-300-3-200w"
+   },
+   {
+    "brand": "BLUETTI",
+    "title": "Apex 300+350W",
+    "url": "https://www.bluettipower.com/products/apex-300-350w"
    },
    {
     "brand": "BLUETTI",
