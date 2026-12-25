@@ -8,7 +8,7 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-25T00:37:16Z",
+  "fetched_at": "2026-12-25T01:50:41Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -26,11 +26,32 @@
     "url": "https://www.litime.com/products/12v-460ah-smart-self-heating-lithium-battery"
    },
    {
+    "new": 929.99,
+    "old": 883.49,
+    "pct": 5.3,
+    "title": "LiTime 36V 100Ah Compact Bluetooth Lithium Battery for Trolling Motors & Electric Outboards \u2014 1 Pack 36V 100Ah Compact",
+    "url": "https://www.litime.com/products/36v-100ah-electric-outboard-motors-lithium-battery"
+   },
+   {
     "new": 539.99,
     "old": 485.99,
     "pct": 11.1,
     "title": "LiTime 24V 100Ah Bluetooth Lithium Battery with Low-Temp Cut-Off Protection, for Trolling Motors, RVs, Marine and Off-Grid \u2014 1 Pack 24V 100Ah Bluetooth",
     "url": "https://www.litime.com/products/litime-24v-100ah-lifepo4-rv-marine-battery-with-bluetooth"
+   },
+   {
+    "new": 1219.99,
+    "old": 1097.99,
+    "pct": 11.1,
+    "title": "LiTime 48V(51.2V) 100Ah Bluetooth Golf Cart & Lawn Mower Lithium Battery \u2014 1 Pack 51.2V 100Ah COM",
+    "url": "https://www.litime.com/products/48v-100ah-bluetooth-golf-cart-lithium-battery"
+   },
+   {
+    "new": 1219.99,
+    "old": 1097.99,
+    "pct": 11.1,
+    "title": "LiTime 48V(51.2V) 100Ah Smart ComFlex Lithium Battery with Bluetooth & Victron Communication \u2014 1 Pack 51.2V 100 COM",
+    "url": "https://www.litime.com/products/litime-48v-100ah-smart-comflex-lithium-battery"
    },
    {
     "new": 334.99,
@@ -134,6 +155,13 @@
     "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station"
    },
    {
+    "new": 929.99,
+    "old": 883.49,
+    "pct": 5.3,
+    "title": "LiTime 36V 100Ah Compact Bluetooth Lithium Battery for Trolling Motors & Electric Outboards \u2014 1 Pack 36V 100Ah Compact",
+    "url": "https://www.litime.com/products/36v-100ah-electric-outboard-motors-lithium-battery"
+   },
+   {
     "new": 1999.0,
     "old": 1899.0,
     "pct": 5.3,
@@ -160,13 +188,6 @@
     "pct": 8.8,
     "title": "Elite 10 +60W\uff08Green\uff09",
     "url": "https://www.bluettipower.com/products/elite-10-sora-60-green"
-   },
-   {
-    "new": 259.99,
-    "old": 239.0,
-    "pct": 8.8,
-    "title": "Elite 10 +60W \u2014 Gray",
-    "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-grey"
    }
   ],
   "moves_7d_since": "2026-12-18T00:36:25Z",
@@ -1044,7 +1065,7 @@
    }
   ]
  },
- "internal_links_checked": 21511,
+ "internal_links_checked": 21506,
  "outbound_check": {
   "awin_links_checked": 100,
   "flagged": [],

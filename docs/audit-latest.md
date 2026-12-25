@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-25T00:37:16Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-25T01:50:41Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -8,7 +8,7 @@ Snapshot: 2026-12-25T00:37:16Z. Written by `pipeline/site_audit.py` after each r
 
 ## Internal links
 
-21511 links checked, 0 broken targets.
+21506 links checked, 0 broken targets.
 
 ## Catalog
 
@@ -33,7 +33,10 @@ Snapshot: 2026-12-25T00:37:16Z. Written by `pipeline/site_audit.py` after each r
 
 - -31.0%: LiTime 48V 100Ah Victron-Ready Marine LiFePO4 Battery — 51.2V 100Ah ComFlex ($1,768 to $1,220)
 - -19.3%: LiTime LiHeat® 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Tru ($1,425 to $1,150)
+- +5.3%: LiTime 36V 100Ah Compact Bluetooth Lithium Battery for Trolling Motors & Electri ($883 to $930)
 - +11.1%: LiTime 24V 100Ah Bluetooth Lithium Battery with Low-Temp Cut-Off Protection, for ($486 to $540)
+- +11.1%: LiTime 48V(51.2V) 100Ah Bluetooth Golf Cart & Lawn Mower Lithium Battery — 1 Pac ($1,098 to $1,220)
+- +11.1%: LiTime 48V(51.2V) 100Ah Smart ComFlex Lithium Battery with Bluetooth & Victron C ($1,098 to $1,220)
 - +11.1%: LiTime 16V 70Ah Deep Cycle Bluetooth LiFePO4 Lithium Battery For Fish Finder, Fi ($301 to $335)
 - +11.1%: LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing  ($198 to $220)
 - +27.3%: EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) — DELTA P ($4,399 to $5,599)

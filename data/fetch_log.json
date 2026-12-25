@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-25T00:37:16Z",
+  "fetched_at": "2026-12-25T01:50:41Z",
   "total_kept": 464,
   "stores": [
     {
@@ -43,9 +43,9 @@
       "pages": 2,
       "raw_products": 432,
       "kept": 167,
-      "skipped_irrelevant": 190,
+      "skipped_irrelevant": 189,
       "skipped_refurb": 0,
-      "skipped_unparsed": 84,
+      "skipped_unparsed": 85,
       "dropped_guard": 5,
       "errors": [],
       "unparsed_samples": [
