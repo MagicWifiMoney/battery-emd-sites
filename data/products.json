@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-24T19:50:32Z",
+  "fetched_at": "2026-12-25T00:37:16Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -5864,23 +5864,6 @@
     },
     {
       "brand": "EcoFlow",
-      "title": "EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) \u2014 DELTA Pro Ultra (1 \u00d7 Inverter + 1 \u00d7 Battery)",
-      "type": "station",
-      "wh": 6144,
-      "voltage": null,
-      "ah": null,
-      "price": 4399.0,
-      "compare_at": 5799.0,
-      "available": true,
-      "price_per_wh": 0.716,
-      "url": "https://ecoflow.com/products/delta-pro-ultra",
-      "variant_id": 40758830071881,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
-    },
-    {
-      "brand": "EcoFlow",
       "title": "EcoFlow DELTA 3 Classic Solar Generator \u2014 With 110W Solar Panel",
       "type": "station",
       "wh": 1024,
@@ -6813,6 +6796,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) \u2014 DELTA Pro Ultra + 2 \u00d7 500W Solar Kit",
+      "type": "station",
+      "wh": 6144,
+      "voltage": null,
+      "ah": null,
+      "price": 5599.0,
+      "compare_at": null,
+      "available": true,
+      "price_per_wh": 0.911,
+      "url": "https://ecoflow.com/products/delta-pro-ultra",
+      "variant_id": 68018820317257,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
     },
     {
       "brand": "EcoFlow",
