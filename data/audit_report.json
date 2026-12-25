@@ -8,7 +8,7 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-25T06:28:57Z",
+  "fetched_at": "2026-12-25T07:51:02Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -17,20 +17,6 @@
     "pct": -62.2,
     "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
-   },
-   {
-    "new": 1219.99,
-    "old": 1767.92,
-    "pct": -31.0,
-    "title": "LiTime 48V 100Ah Victron-Ready Marine LiFePO4 Battery \u2014 51.2V 100Ah ComFlex",
-    "url": "https://www.litime.com/products/48v-100ah-bluetooth-marine-lithium-battery"
-   },
-   {
-    "new": 1149.99,
-    "old": 1425.48,
-    "pct": -19.3,
-    "title": "LiTime LiHeat\u00ae 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Truck and Off-Grid \u2014 1 Pack",
-    "url": "https://www.litime.com/products/12v-460ah-smart-self-heating-lithium-battery"
    },
    {
     "new": 469.99,
@@ -82,7 +68,7 @@
     "url": "https://www.litime.com/products/16v-30ah-lifepo4-lithium-fish-finder-battery"
    }
   ],
-  "moves_24h_since": "2026-12-24T06:28:41Z",
+  "moves_24h_since": "2026-12-24T07:50:37Z",
   "moves_7d": [
    {
     "new": 389.0,

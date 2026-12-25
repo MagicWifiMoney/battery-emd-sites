@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-25T06:28:57Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-25T07:51:02Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -32,8 +32,6 @@ Snapshot: 2026-12-25T06:28:57Z. Written by `pipeline/site_audit.py` after each r
 ## Biggest price moves, last 24 hours (5% or more)
 
 - -62.2%: EcoFlow DELTA 3 Series Smart Extra Battery ($1,029 to $389)
-- -31.0%: LiTime 48V 100Ah Victron-Ready Marine LiFePO4 Battery — 51.2V 100Ah ComFlex ($1,768 to $1,220)
-- -19.3%: LiTime LiHeat® 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Tru ($1,425 to $1,150)
 - -5.2%: LiTime 36V 50Ah Marine Trolling Motor Lithium Bluetooth Battery — 1 Pack ($496 to $470)
 - +5.3%: LiTime 36V 100Ah Compact Bluetooth Lithium Battery for Trolling Motors & Electri ($883 to $930)
 - +11.1%: LiTime 24V 100Ah Bluetooth Lithium Battery with Low-Temp Cut-Off Protection, for ($486 to $540)
