@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-26T13:50:31Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-26T18:20:48Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -13,7 +13,7 @@ Snapshot: 2026-12-26T13:50:31Z. Written by `pipeline/site_audit.py` after each r
 ## Catalog
 
 - Products in feed: 411
-- Listed as unavailable at the maker: 178
+- Listed as unavailable at the maker: 179
 - Dropped out of the feed in the last 7 days: 3
 
 ## Biggest price moves, last 7 days (5% or more)
@@ -34,7 +34,6 @@ Snapshot: 2026-12-26T13:50:31Z. Written by `pipeline/site_audit.py` after each r
 - -20.1%: EcoFlow TRAIL Series DC Portable Power Station — TRAIL 200 DC (192Wh) ($149 to $119)
 - +5.1%: EcoFlow DELTA 3 Series Smart Extra Battery ($389 to $409)
 - +5.4%: EcoFlow RIVER 2 Pro Portable Power Station ($369 to $389)
-- +27.3%: EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) — DELTA P ($4,399 to $5,599)
 
 ## Outbound routing (/go/ redirects)
 

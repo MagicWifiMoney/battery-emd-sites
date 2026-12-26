@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-26T13:50:31Z",
+  "fetched_at": "2026-12-26T18:20:48Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -5642,6 +5642,23 @@
       "wh_method": "explicit-wh"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) \u2014 EcoFlow DELTA Pro Ultra + EcoFlow Power Pulse EV Charger (9.6kW) - Flash Sale",
+      "type": "station",
+      "wh": 6144,
+      "voltage": null,
+      "ah": null,
+      "price": 4199.0,
+      "compare_at": null,
+      "available": false,
+      "price_per_wh": 0.683,
+      "url": "https://ecoflow.com/products/delta-pro-ultra",
+      "variant_id": 54838189949001,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
+    },
+    {
       "brand": "BLUETTI",
       "title": "Apex 300+Hub D1",
       "type": "station",
@@ -6813,23 +6830,6 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) \u2014 DELTA Pro Ultra + 2 \u00d7 500W Solar Kit",
-      "type": "station",
-      "wh": 6144,
-      "voltage": null,
-      "ah": null,
-      "price": 5599.0,
-      "compare_at": null,
-      "available": true,
-      "price_per_wh": 0.911,
-      "url": "https://ecoflow.com/products/delta-pro-ultra",
-      "variant_id": 68018820317257,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
     },
     {
       "brand": "EcoFlow",
