@@ -6,9 +6,30 @@
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-26T07:50:26Z",
+  "fetched_at": "2026-12-26T12:23:30Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
+   {
+    "new": 119.0,
+    "old": 149.0,
+    "pct": -20.1,
+    "title": "EcoFlow TRAIL Series DC Portable Power Station \u2014 TRAIL 200 DC (192Wh)",
+    "url": "https://ecoflow.com/products/trail-series"
+   },
+   {
+    "new": 409.0,
+    "old": 389.0,
+    "pct": 5.1,
+    "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
+    "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
+   },
+   {
+    "new": 389.0,
+    "old": 369.0,
+    "pct": 5.4,
+    "title": "EcoFlow RIVER 2 Pro Portable Power Station",
+    "url": "https://ecoflow.com/products/river-2-pro-portable-power-station"
+   },
    {
     "new": 5599.0,
     "old": 4399.0,
@@ -17,12 +38,12 @@
     "url": "https://ecoflow.com/products/delta-pro-ultra"
    }
   ],
-  "moves_24h_since": "2026-12-25T06:28:57Z",
+  "moves_24h_since": "2026-12-25T07:51:02Z",
   "moves_7d": [
    {
-    "new": 389.0,
+    "new": 409.0,
     "old": 1029.0,
-    "pct": -62.2,
+    "pct": -60.3,
     "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
    },
@@ -67,6 +88,13 @@
     "pct": -21.8,
     "title": "EcoFlow DELTA 3 Plus Portable Power Station",
     "url": "https://ecoflow.com/products/delta-3-plus-portable-power-station"
+   },
+   {
+    "new": 119.0,
+    "old": 149.0,
+    "pct": -20.1,
+    "title": "EcoFlow TRAIL Series DC Portable Power Station \u2014 TRAIL 200 DC (192Wh)",
+    "url": "https://ecoflow.com/products/trail-series"
    },
    {
     "new": 1149.99,
@@ -116,16 +144,9 @@
     "pct": 5.3,
     "title": "LiTime 36V 100Ah Compact Bluetooth Lithium Battery for Trolling Motors & Electric Outboards \u2014 1 Pack 36V 100Ah Compact",
     "url": "https://www.litime.com/products/36v-100ah-electric-outboard-motors-lithium-battery"
-   },
-   {
-    "new": 1999.0,
-    "old": 1899.0,
-    "pct": 5.3,
-    "title": "BLUETTI B4810 LiFePO\u2084 Battery | 51.2 V, 100 Ah",
-    "url": "https://www.bluettipower.com/products/bluetti-b4810-lifepo-battery-51-2-v-100-ah"
    }
   ],
-  "moves_7d_since": "2026-12-19T07:50:21Z",
+  "moves_7d_since": "2026-12-19T12:22:39Z",
   "products": 411,
   "unavailable": [
    {

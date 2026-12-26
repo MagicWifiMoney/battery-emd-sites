@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-26T07:50:26Z",
+  "fetched_at": "2026-12-26T12:23:30Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -2990,23 +2990,6 @@
       "wh_method": "variant-ah-x-title-v"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
-      "type": "expansion",
-      "wh": 1024,
-      "voltage": null,
-      "ah": null,
-      "price": 389.0,
-      "compare_at": 499.0,
-      "available": true,
-      "price_per_wh": 0.38,
-      "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery",
-      "variant_id": 41631849971785,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "body-mode-wh"
-    },
-    {
       "brand": "LiTime",
       "title": "LiTime 12V 45Ah U1 Lithium Battery for Trolling Motor, Wheelchair & Mobility Scooter \u2014 1 Pack 12V 45Ah",
       "type": "bare-battery",
@@ -3175,6 +3158,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
+      "type": "expansion",
+      "wh": 1024,
+      "voltage": null,
+      "ah": null,
+      "price": 409.0,
+      "compare_at": 499.0,
+      "available": true,
+      "price_per_wh": 0.399,
+      "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery",
+      "variant_id": 41631849971785,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "body-mode-wh"
     },
     {
       "brand": "BLUETTI",
@@ -3840,23 +3840,6 @@
       "wh_method": "explicit-wh"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow RIVER 2 Pro Portable Power Station",
-      "type": "station",
-      "wh": 768,
-      "voltage": null,
-      "ah": null,
-      "price": 369.0,
-      "compare_at": 529.0,
-      "available": true,
-      "price_per_wh": 0.48,
-      "url": "https://ecoflow.com/products/river-2-pro-portable-power-station",
-      "variant_id": 54320636198985,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
-    },
-    {
       "brand": "Jackery",
       "title": "Jackery HomePower 3000",
       "type": "station",
@@ -4078,6 +4061,23 @@
       "wh_method": "body-mode-wh"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow RIVER 2 Pro Portable Power Station",
+      "type": "station",
+      "wh": 768,
+      "voltage": null,
+      "ah": null,
+      "price": 389.0,
+      "compare_at": 529.0,
+      "available": true,
+      "price_per_wh": 0.507,
+      "url": "https://ecoflow.com/products/river-2-pro-portable-power-station",
+      "variant_id": 54320636198985,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "body-wh-before-capacity-label"
+    },
+    {
       "brand": "BLUETTI",
       "title": "2*Apex 300+4*B300K+Hub A1",
       "type": "station",
@@ -4110,23 +4110,6 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow TRAIL Series DC Portable Power Station \u2014 TRAIL 200 DC (192Wh)",
-      "type": "station",
-      "wh": 192,
-      "voltage": null,
-      "ah": null,
-      "price": 99.0,
-      "compare_at": null,
-      "available": true,
-      "price_per_wh": 0.516,
-      "url": "https://ecoflow.com/products/trail-series",
-      "variant_id": 54553979682889,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "explicit-wh"
     },
     {
       "brand": "EcoFlow",
@@ -5077,6 +5060,23 @@
       "url": "https://www.jackery.com/products/jackery-explorer-5000-plus-series-1",
       "variant_id": 44054773497943,
       "source_store": "https://www.jackery.com",
+      "image": null,
+      "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow TRAIL Series DC Portable Power Station \u2014 TRAIL 200 DC (192Wh)",
+      "type": "station",
+      "wh": 192,
+      "voltage": null,
+      "ah": null,
+      "price": 119.0,
+      "compare_at": null,
+      "available": true,
+      "price_per_wh": 0.62,
+      "url": "https://ecoflow.com/products/trail-series",
+      "variant_id": 54553979682889,
+      "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "explicit-wh"
     },
