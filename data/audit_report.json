@@ -8,7 +8,7 @@
    "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-25T19:50:42Z",
+  "fetched_at": "2026-12-26T00:37:01Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -52,6 +52,13 @@
     "pct": 11.1,
     "title": "LiTime 48V(51.2V) 100Ah Smart ComFlex Lithium Battery with Bluetooth & Victron Communication \u2014 1 Pack 51.2V 100 COM",
     "url": "https://www.litime.com/products/litime-48v-100ah-smart-comflex-lithium-battery"
+   },
+   {
+    "new": 5599.0,
+    "old": 4399.0,
+    "pct": 27.3,
+    "title": "EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) \u2014 DELTA Pro Ultra + 2 \u00d7 500W Solar Kit",
+    "url": "https://ecoflow.com/products/delta-pro-ultra"
    }
   ],
   "moves_24h_since": "2026-12-24T19:50:32Z",
@@ -162,7 +169,7 @@
     "url": "https://www.bluettipower.com/products/bluetti-b4810-lifepo-battery-51-2-v-100-ah"
    }
   ],
-  "moves_7d_since": "2026-12-18T19:50:30Z",
+  "moves_7d_since": "2026-12-19T00:35:12Z",
   "products": 411,
   "unavailable": [
    {

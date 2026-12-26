@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-25T19:50:42Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-26T00:37:01Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -37,6 +37,7 @@ Snapshot: 2026-12-25T19:50:42Z. Written by `pipeline/site_audit.py` after each r
 - +5.3%: LiTime 36V 100Ah Compact Bluetooth Lithium Battery for Trolling Motors & Electri ($883 to $930)
 - +11.1%: LiTime 48V(51.2V) 100Ah Bluetooth Golf Cart & Lawn Mower Lithium Battery — 1 Pac ($1,098 to $1,220)
 - +11.1%: LiTime 48V(51.2V) 100Ah Smart ComFlex Lithium Battery with Bluetooth & Victron C ($1,098 to $1,220)
+- +27.3%: EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) — DELTA P ($4,399 to $5,599)
 
 ## Outbound routing (/go/ redirects)
 
