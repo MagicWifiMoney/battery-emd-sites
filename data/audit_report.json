@@ -4,11 +4,9 @@
   "dropped_from_feed_7d": [
    "https://ecoflow.com/products/delta-2-max-portable-power-station",
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator",
-   "https://www.bluettipower.com/products/elite-10-sp100l-pv",
-   "https://www.bluettipower.com/products/elite-10-sp100l-pv-green",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-26T01:50:41Z",
+  "fetched_at": "2026-12-26T06:26:48Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -141,7 +139,7 @@
     "url": "https://www.bluettipower.com/products/bluetti-b4810-lifepo-battery-51-2-v-100-ah"
    }
   ],
-  "moves_7d_since": "2026-12-19T01:50:31Z",
+  "moves_7d_since": "2026-12-19T06:25:24Z",
   "products": 411,
   "unavailable": [
    {
@@ -803,6 +801,11 @@
     "brand": "EcoFlow",
     "title": "EcoFlow DELTA 3 Ultra Plus Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra Plus (3072Wh)",
     "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-plus-portable-power-station-3072wh"
+   },
+   {
+    "brand": "EcoFlow",
+    "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh)",
+    "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh"
    },
    {
     "brand": "EcoFlow",

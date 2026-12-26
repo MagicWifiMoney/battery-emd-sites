@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-26T01:50:41Z",
+  "fetched_at": "2026-12-26T06:26:48Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3899,7 +3899,7 @@
       "ah": null,
       "price": 1499.0,
       "compare_at": 1599.0,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.488,
       "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh",
       "variant_id": 55609357140041,
