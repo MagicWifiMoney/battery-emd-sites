@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-26T06:26:48Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-26T07:50:26Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -31,9 +31,7 @@ Snapshot: 2026-12-26T06:26:48Z. Written by `pipeline/site_audit.py` after each r
 
 ## Biggest price moves, last 24 hours (5% or more)
 
-- -62.2%: EcoFlow DELTA 3 Series Smart Extra Battery ($1,029 to $389)
-- -28.6%: EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) ($2,099 to $1,499)
-- -5.2%: LiTime 36V 50Ah Marine Trolling Motor Lithium Bluetooth Battery — 1 Pack ($496 to $470)
+- +27.3%: EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) — DELTA P ($4,399 to $5,599)
 
 ## Outbound routing (/go/ redirects)
 

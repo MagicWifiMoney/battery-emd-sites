@@ -6,32 +6,18 @@
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-26T06:26:48Z",
+  "fetched_at": "2026-12-26T07:50:26Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
-    "new": 389.0,
-    "old": 1029.0,
-    "pct": -62.2,
-    "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
-    "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
-   },
-   {
-    "new": 1499.0,
-    "old": 2099.0,
-    "pct": -28.6,
-    "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh)",
-    "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh"
-   },
-   {
-    "new": 469.99,
-    "old": 495.99,
-    "pct": -5.2,
-    "title": "LiTime 36V 50Ah Marine Trolling Motor Lithium Bluetooth Battery \u2014 1 Pack",
-    "url": "https://www.litime.com/products/36v-50ah-trolling-motor-bluetooth-battery"
+    "new": 5599.0,
+    "old": 4399.0,
+    "pct": 27.3,
+    "title": "EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) \u2014 DELTA Pro Ultra + 2 \u00d7 500W Solar Kit",
+    "url": "https://ecoflow.com/products/delta-pro-ultra"
    }
   ],
-  "moves_24h_since": "2026-12-25T01:50:41Z",
+  "moves_24h_since": "2026-12-25T06:28:57Z",
   "moves_7d": [
    {
     "new": 389.0,
@@ -139,7 +125,7 @@
     "url": "https://www.bluettipower.com/products/bluetti-b4810-lifepo-battery-51-2-v-100-ah"
    }
   ],
-  "moves_7d_since": "2026-12-19T06:25:24Z",
+  "moves_7d_since": "2026-12-19T07:50:21Z",
   "products": 411,
   "unavailable": [
    {
