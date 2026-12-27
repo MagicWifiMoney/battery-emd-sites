@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-27T13:50:29Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-27T18:21:18Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -31,7 +31,7 @@ Snapshot: 2026-12-27T13:50:29Z. Written by `pipeline/site_audit.py` after each r
 
 ## Biggest price moves, last 24 hours (5% or more)
 
-- -25.0%: EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) — EcoFlow ($5,599 to $4,199)
+- None.
 
 ## Outbound routing (/go/ redirects)
 
