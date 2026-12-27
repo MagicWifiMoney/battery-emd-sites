@@ -6,7 +6,7 @@
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-27T07:50:29Z",
+  "fetched_at": "2026-12-27T12:24:04Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -15,30 +15,9 @@
     "pct": -25.0,
     "title": "EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) \u2014 EcoFlow DELTA Pro Ultra + EcoFlow Power Pulse EV Charger (9.6kW) - Flash Sale",
     "url": "https://ecoflow.com/products/delta-pro-ultra"
-   },
-   {
-    "new": 119.0,
-    "old": 149.0,
-    "pct": -20.1,
-    "title": "EcoFlow TRAIL Series DC Portable Power Station \u2014 TRAIL 200 DC (192Wh)",
-    "url": "https://ecoflow.com/products/trail-series"
-   },
-   {
-    "new": 409.0,
-    "old": 389.0,
-    "pct": 5.1,
-    "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
-    "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
-   },
-   {
-    "new": 389.0,
-    "old": 369.0,
-    "pct": 5.4,
-    "title": "EcoFlow RIVER 2 Pro Portable Power Station",
-    "url": "https://ecoflow.com/products/river-2-pro-portable-power-station"
    }
   ],
-  "moves_24h_since": "2026-12-26T07:50:26Z",
+  "moves_24h_since": "2026-12-26T12:23:30Z",
   "moves_7d": [
    {
     "new": 409.0,
@@ -46,13 +25,6 @@
     "pct": -60.3,
     "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
-   },
-   {
-    "new": 499.0,
-    "old": 799.0,
-    "pct": -37.5,
-    "title": "BLUETTI B1232 LiFePO\u2084 Battery | 12.8 V, 314 Ah",
-    "url": "https://www.bluettipower.com/products/bluetti-b1232-lifepo-battery-12-8-v-314-ah"
    },
    {
     "new": 1199.0,
@@ -104,32 +76,11 @@
     "url": "https://www.litime.com/products/12v-460ah-smart-self-heating-lithium-battery"
    },
    {
-    "new": 699.0,
-    "old": 799.0,
-    "pct": -12.5,
-    "title": "BLUETTI Pioneer Na(Sodium) Portable Power Station | 1,500W 900Wh",
-    "url": "https://www.bluettipower.com/products/sodium-ion-battery-pioneer-na"
-   },
-   {
-    "new": 249.0,
-    "old": 279.0,
-    "pct": -10.8,
-    "title": "BLUETTI B1210 LiFePO\u2084 Battery | 12.8 V, 100 Ah",
-    "url": "https://www.bluettipower.com/products/lifepo4-lithium-batteries"
-   },
-   {
     "new": 450.0,
     "old": 500.0,
     "pct": -10.0,
     "title": "ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetooth | Safety Switch | Low-Temp Protection \u2014 1 Pack",
     "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-metal-case-lifepo4-lithium-battery-with-bluetooth-and-low-temp-protection"
-   },
-   {
-    "new": 849.0,
-    "old": 899.0,
-    "pct": -5.6,
-    "title": "BLUETTI Elite 200 mini Portable Power Station | 2,009.6Wh 1,500W",
-    "url": "https://www.bluettipower.com/products/elite-200-mini-portable-power-station"
    },
    {
     "new": 469.99,
@@ -144,9 +95,37 @@
     "pct": 5.3,
     "title": "LiTime 36V 100Ah Compact Bluetooth Lithium Battery for Trolling Motors & Electric Outboards \u2014 1 Pack 36V 100Ah Compact",
     "url": "https://www.litime.com/products/36v-100ah-electric-outboard-motors-lithium-battery"
+   },
+   {
+    "new": 389.0,
+    "old": 369.0,
+    "pct": 5.4,
+    "title": "EcoFlow RIVER 2 Pro Portable Power Station",
+    "url": "https://ecoflow.com/products/river-2-pro-portable-power-station"
+   },
+   {
+    "new": 1599.0,
+    "old": 1499.0,
+    "pct": 6.7,
+    "title": "BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W",
+    "url": "https://www.bluettipower.com/products/elite-400-portable-power-station"
+   },
+   {
+    "new": 259.99,
+    "old": 239.0,
+    "pct": 8.8,
+    "title": "Elite 10 +60W\uff08Green\uff09",
+    "url": "https://www.bluettipower.com/products/elite-10-sora-60-green"
+   },
+   {
+    "new": 259.99,
+    "old": 239.0,
+    "pct": 8.8,
+    "title": "Elite 10 +60W \u2014 Gray",
+    "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-grey"
    }
   ],
-  "moves_7d_since": "2026-12-20T06:26:39Z",
+  "moves_7d_since": "2026-12-20T12:22:39Z",
   "products": 411,
   "unavailable": [
    {
@@ -1046,7 +1025,7 @@
    }
   ]
  },
- "internal_links_checked": 21506,
+ "internal_links_checked": 21646,
  "outbound_check": {
   "awin_links_checked": 100,
   "flagged": [],
