@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-27T01:50:34Z",
+  "fetched_at": "2026-12-27T06:27:29Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3389,7 +3389,7 @@
       "ah": null,
       "price": 899.0,
       "compare_at": 1329.0,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.439,
       "url": "https://ecoflow.com/products/delta-3-max-plus-smart-extra-battery",
       "variant_id": 55069632790601,
