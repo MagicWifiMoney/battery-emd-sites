@@ -6,9 +6,16 @@
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-26T19:50:54Z",
+  "fetched_at": "2026-12-27T00:39:15Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
+   {
+    "new": 4199.0,
+    "old": 5599.0,
+    "pct": -25.0,
+    "title": "EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) \u2014 EcoFlow DELTA Pro Ultra + EcoFlow Power Pulse EV Charger (9.6kW) - Flash Sale",
+    "url": "https://ecoflow.com/products/delta-pro-ultra"
+   },
    {
     "new": 119.0,
     "old": 149.0,
@@ -31,7 +38,7 @@
     "url": "https://ecoflow.com/products/river-2-pro-portable-power-station"
    }
   ],
-  "moves_24h_since": "2026-12-25T19:50:42Z",
+  "moves_24h_since": "2026-12-26T00:37:01Z",
   "moves_7d": [
    {
     "new": 409.0,
@@ -139,7 +146,7 @@
     "url": "https://www.litime.com/products/36v-100ah-electric-outboard-motors-lithium-battery"
    }
   ],
-  "moves_7d_since": "2026-12-19T19:50:41Z",
+  "moves_7d_since": "2026-12-20T00:36:42Z",
   "products": 411,
   "unavailable": [
    {

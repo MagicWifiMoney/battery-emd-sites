@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-26T19:50:54Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-27T00:39:15Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -31,6 +31,7 @@ Snapshot: 2026-12-26T19:50:54Z. Written by `pipeline/site_audit.py` after each r
 
 ## Biggest price moves, last 24 hours (5% or more)
 
+- -25.0%: EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) — EcoFlow ($5,599 to $4,199)
 - -20.1%: EcoFlow TRAIL Series DC Portable Power Station — TRAIL 200 DC (192Wh) ($149 to $119)
 - +5.1%: EcoFlow DELTA 3 Series Smart Extra Battery ($389 to $409)
 - +5.4%: EcoFlow RIVER 2 Pro Portable Power Station ($369 to $389)
