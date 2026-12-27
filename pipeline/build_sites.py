@@ -30,6 +30,12 @@ try:
 except ImportError:
     GUIDES = {}
 
+try:
+    from internal_link_batch import apply_internal_links
+except ImportError:
+    def apply_internal_links(domain, path, body):
+        return body
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "products.json"
 OUT = ROOT / "sites"
@@ -950,6 +956,7 @@ def anchor_headings(body):
                    for x in parts), toc
 
 def page(site, path, title, desc, body, extra_head="", toc=False):
+    body = apply_internal_links(site["domain"], path, body)
     body, heads = anchor_headings(body)
     if site["domain"] in OG_DOMAINS:
         LLMS_REGISTRY.setdefault(site["domain"], []).append((path, title, desc))
