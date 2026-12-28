@@ -114,3 +114,4 @@
 2026-12-28 05:55 CST [Claude Code] sitemap - The one product page listed per battery is now the listing that names the most features, so the pages our picks link to are the ones in the sitemap. Counts unchanged.
 
 2026-12-27 23:58 CST [Claude] second read of the comparison pages. "Cheapest" in copy, stats and FAQs now means in stock on every page. Picks say when a cheaper battery is sold out, the 24V motor guides start at 60Ah, golf cart pages no longer warn about inverters, and pages with Amazon search links say the price can differ.
+2026-12-28 15:55 CST [claude-code] agent rules: how much testing is enough for small edits (run what changed once, full suite once at the end; risky changes and required checks unchanged). .claude/rules/testing.md
