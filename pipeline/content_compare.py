@@ -1262,16 +1262,16 @@ DEALS_SEG = {D12: ("12v", "12V LiFePO4 batteries"), D24: ("24v", "24V LiFePO4 ba
 
 # Price pages retitled for the search they answer. The address never changes.
 HUB_META = {
-    (D12, "under-500"): {"h1": "Best 12V LiFePO4 Battery Under $500",
+    (D12, "under-500"): {"h1": "Best 12V LiFePO4 Battery Under $500", "noun": "12V LiFePO4 batteries under $500",
                          "title": f"Best 12V LiFePO4 Battery Under $500, $300 and $250 ({_Y})",
                          "blurb": "The battery that stores the most energy at each budget from $100 to $1,000."},
-    (D24, "under-500"): {"h1": "Best 24V LiFePO4 Battery Under $500",
+    (D24, "under-500"): {"h1": "Best 24V LiFePO4 Battery Under $500", "noun": "24V LiFePO4 batteries under $500",
                          "title": f"Best 24V LiFePO4 Battery Under $500 and $300 ({_Y})",
                          "blurb": "The battery that stores the most energy at each budget from $300 to $1,200."},
-    (D48, "under-1000"): {"h1": "Best 48V LiFePO4 Battery Under $1,000",
+    (D48, "under-1000"): {"h1": "Best 48V LiFePO4 Battery Under $1,000", "noun": "48V LiFePO4 batteries under $1,000",
                           "title": f"Best 48V LiFePO4 Battery Under $1,000 and $500 ({_Y})",
                           "blurb": "The battery that stores the most energy at each budget from $500 to $2,500."},
-    (RACK, "500-to-1000"): {"h1": "Best Server Rack Battery Under $1,000",
+    (RACK, "500-to-1000"): {"h1": "Best Server Rack Battery Under $1,000", "noun": "server rack batteries under $1,000",
                             "title": f"Best Server Rack Battery Under $1,000 ({_Y}): 48V 100Ah Picks",
                             "blurb": "The best 48V rack battery for under $900 and under $1,000, plus each brand's cheapest."},
 }
