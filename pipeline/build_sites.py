@@ -1319,7 +1319,7 @@ VOLT_PPW_CTX = {}  # filled in build(); see the runtime calculator
 
 def fmt(s, ctx):
     if callable(s):  # content_compare.py: text computed from the live catalog
-        return s()
+        return content_compare.render(s)
     try:
         return s.format(**ctx)
     except (KeyError, IndexError, ValueError):
@@ -3119,7 +3119,7 @@ def deals_body(site, pool, fetched, date_str):
             f'and $25, still listed as available. Prices refreshed {esc(date_str)}.</p>'
             + DISCLOSURE.format(ts=fetched, date=date_str)
             + '<h2>Biggest recorded drops</h2>' + table
-            + content_compare.on_sale(*content_compare.DEALS_SEG[site["domain"]])
+            + content_compare.render(lambda: content_compare.on_sale(*content_compare.DEALS_SEG[site["domain"]]))
             + '<div class="prose"><h2>Method</h2>'
               '<p>Drops are measured against the oldest price snapshot at least 6 days old - the '
               'maker\'s own store price then versus now. A struck-through "was" price elsewhere on '

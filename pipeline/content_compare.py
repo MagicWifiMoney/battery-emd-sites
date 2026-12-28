@@ -36,6 +36,17 @@ def setup(ns, pools):
     POOLS.update(pools)
 
 
+def render(fn):
+    """Run one computed block. A gap in the catalog (a brand sold out, a class
+    with nothing left) must never stop the price refresh, so a block that
+    can't be computed is left out and named in the build log."""
+    try:
+        return fn() or ""
+    except (TypeError, IndexError, KeyError, ValueError, ZeroDivisionError) as e:
+        print(f"[compare] skipped a block: {getattr(fn, '__name__', fn)}: {type(e).__name__}: {e}")
+        return ""
+
+
 # ---------- picking rows ----------
 def is_single(p):
     """One battery sold on its own: no multi-pack, kit or inverter bundle."""
@@ -1271,7 +1282,7 @@ CLUSTER_META = {
 
 
 def extra(domain, slug, lead=False):
-    return "".join(f() or "" for f in (LEAD_TABLES if lead else EXTRA_TABLES).get((domain, slug), []))
+    return "".join(render(f) for f in (LEAD_TABLES if lead else EXTRA_TABLES).get((domain, slug), []))
 
 
 # ---------- sitemaps ----------

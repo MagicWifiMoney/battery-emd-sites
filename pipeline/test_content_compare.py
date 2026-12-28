@@ -62,6 +62,16 @@ class Picks(unittest.TestCase):
         self.assertNotRegex(re.sub(r"Under \$[\d,]+", "", stripped), r"\$\d")
 
 
+    def test_an_empty_catalog_never_breaks_the_build(self):
+        c.setup(vars(b), {"12v": []})
+        blocks = [f for g in (x for gs in b.GUIDES.values() for x in gs) for f in
+                  [g["lede"]] + [y for _, bl in g.get("sections", []) for y in bl] + [a for _, a in g.get("faqs", [])]
+                  if callable(f)] + [f for t in (c.EXTRA_TABLES, c.LEAD_TABLES) for v in t.values() for f in v]
+        self.assertGreater(len(blocks), 25)
+        for f in blocks:
+            self.assertIsInstance(c.render(f), str)
+
+
 class SitemapRules(unittest.TestCase):
     def test_pages_with_impressions_always_stay(self):
         for dom, paths in c.SITEMAP_KEEP.items():
