@@ -7,18 +7,19 @@
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2",
    "https://www.jackery.com/products/jackery-solar-generator-homepower-3600-plus"
   ],
-  "fetched_at": "2026-12-28T01:50:50Z",
+  "fetched_at": "2026-12-28T05:44:58Z",
   "hours_since_fetch": 0.0,
-  "moves_24h": [],
+  "moves_24h": [
+   {
+    "new": 1029.0,
+    "old": 409.0,
+    "pct": 151.6,
+    "title": "EcoFlow DELTA 3 Series Smart Extra Battery \u2014 DELTA 3+DELTA 3 Series Smart Extra Battery",
+    "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
+   }
+  ],
   "moves_24h_since": "2026-12-27T01:50:34Z",
   "moves_7d": [
-   {
-    "new": 409.0,
-    "old": 1029.0,
-    "pct": -60.3,
-    "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
-    "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
-   },
    {
     "new": 1199.0,
     "old": 1889.0,
@@ -116,10 +117,17 @@
     "pct": 8.8,
     "title": "Elite 10 +60W\uff08Green\uff09",
     "url": "https://www.bluettipower.com/products/elite-10-sora-60-green"
+   },
+   {
+    "new": 259.99,
+    "old": 239.0,
+    "pct": 8.8,
+    "title": "Elite 10 +60W \u2014 Gray",
+    "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-grey"
    }
   ],
-  "moves_7d_since": "2026-12-21T00:43:10Z",
-  "products": 411,
+  "moves_7d_since": "2026-12-21T01:54:14Z",
+  "products": 412,
   "unavailable": [
    {
     "brand": "BLUETTI",
@@ -703,6 +711,11 @@
    },
    {
     "brand": "BLUETTI",
+    "title": "BLUETTI Elite 30 V2 Portable Power Station | 600W 288Wh  (Twilight Glow Purple) \u2014 Elite 30 V2 Twilight Glow Purple",
+    "url": "https://www.bluettipower.com/products/bluetti-elite-30-v2-portable-power-station-600w-288wh-twilight-glow-purple"
+   },
+   {
+    "brand": "BLUETTI",
     "title": "BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W",
     "url": "https://www.bluettipower.com/products/elite-400-portable-power-station"
    },
@@ -1018,7 +1031,7 @@
    }
   ]
  },
- "internal_links_checked": 21646,
+ "internal_links_checked": 22662,
  "outbound_check": {
   "awin_links_checked": 100,
   "flagged": [],

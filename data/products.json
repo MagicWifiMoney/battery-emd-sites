@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2026-12-28T01:50:50Z",
+  "fetched_at": "2026-12-28T05:44:58Z",
   "stores": [
     {
       "store": "EcoFlow",
       "enabled": true,
-      "kept": 64
+      "kept": 65
     },
     {
       "store": "EcoFlow US (duplicate)",
@@ -48,6 +48,23 @@
     }
   ],
   "products": [
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow Foldable Handtruck (For DELTA 2 & DELTA 2 Max)",
+      "type": "station",
+      "wh": 2048,
+      "voltage": null,
+      "ah": null,
+      "price": 129.0,
+      "compare_at": null,
+      "available": true,
+      "price_per_wh": 0.063,
+      "url": "https://ecoflow.com/products/foldable-handtruck-for-delta-2-delta-2-max",
+      "variant_id": 41258211934281,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
+    },
     {
       "brand": "Eco-Worthy",
       "title": "ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetooth | Safety Switch | Low-Temp Protection \u2014 1 Pack",
@@ -3160,23 +3177,6 @@
       "wh_method": "explicit-wh"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
-      "type": "expansion",
-      "wh": 1024,
-      "voltage": null,
-      "ah": null,
-      "price": 409.0,
-      "compare_at": 499.0,
-      "available": true,
-      "price_per_wh": 0.399,
-      "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery",
-      "variant_id": 41631849971785,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "body-mode-wh"
-    },
-    {
       "brand": "BLUETTI",
       "title": "B500K for AC500",
       "type": "expansion",
@@ -3389,7 +3389,7 @@
       "ah": null,
       "price": 899.0,
       "compare_at": 1329.0,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.439,
       "url": "https://ecoflow.com/products/delta-3-max-plus-smart-extra-battery",
       "variant_id": 55069632790601,
@@ -7172,6 +7172,23 @@
       "wh_method": "body-mode-wh"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Series Smart Extra Battery \u2014 DELTA 3+DELTA 3 Series Smart Extra Battery",
+      "type": "expansion",
+      "wh": 1024,
+      "voltage": null,
+      "ah": null,
+      "price": 1029.0,
+      "compare_at": null,
+      "available": true,
+      "price_per_wh": 1.005,
+      "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery",
+      "variant_id": 41631881297993,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "body-mode-wh"
+    },
+    {
       "brand": "BLUETTI",
       "title": "BLUETTI AC500+B300K+2*200W Solar (Free P090D-P150D Cable) | Home Battery Backup \u2014 AC500+B300K+2*200W Solar (Free P090D-P150D Cable) | 5000W, 2764.8Wh, 400W Solar Kit",
       "type": "station",
@@ -7384,7 +7401,7 @@
       "ah": null,
       "price": 299.99,
       "compare_at": 299.99,
-      "available": true,
+      "available": false,
       "price_per_wh": 1.042,
       "url": "https://www.bluettipower.com/products/bluetti-elite-30-v2-portable-power-station-600w-288wh-twilight-glow-purple",
       "variant_id": 47844883005659,

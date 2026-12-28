@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-28T01:50:50Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-28T05:44:58Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -8,17 +8,16 @@ Snapshot: 2026-12-28T01:50:50Z. Written by `pipeline/site_audit.py` after each r
 
 ## Internal links
 
-21646 links checked, 0 broken targets.
+22662 links checked, 0 broken targets.
 
 ## Catalog
 
-- Products in feed: 411
-- Listed as unavailable at the maker: 179
+- Products in feed: 412
+- Listed as unavailable at the maker: 180
 - Dropped out of the feed in the last 7 days: 4
 
 ## Biggest price moves, last 7 days (5% or more)
 
-- -60.3%: EcoFlow DELTA 3 Series Smart Extra Battery ($1,029 to $409)
 - -36.5%: HomePower 2000 Plus v2 ($1,889 to $1,199)
 - -31.0%: LiTime 48V 100Ah Victron-Ready Marine LiFePO4 Battery — 51.2V 100Ah ComFlex ($1,768 to $1,220)
 - -28.6%: Jackery Solar Generator  300 v2 — Explorer 300 v2 Portable Power Station ($419 to $299)
@@ -28,10 +27,11 @@ Snapshot: 2026-12-28T01:50:50Z. Written by `pipeline/site_audit.py` after each r
 - -19.3%: LiTime LiHeat® 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Tru ($1,425 to $1,150)
 - -15.3%: EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) ($1,769 to $1,499)
 - -10.0%: ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetoot ($500 to $450)
+- -5.2%: LiTime 36V 50Ah Marine Trolling Motor Lithium Bluetooth Battery — 1 Pack ($496 to $470)
 
 ## Biggest price moves, last 24 hours (5% or more)
 
-- None.
+- +151.6%: EcoFlow DELTA 3 Series Smart Extra Battery — DELTA 3+DELTA 3 Series Smart Extra  ($409 to $1,029)
 
 ## Outbound routing (/go/ redirects)
 
