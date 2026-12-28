@@ -27,6 +27,11 @@ Status key: Pass, Partial, Missing. "Now" is after the Dec 20 build.
 | 16 | Automate the boring stuff | Partial | Pass | Already: price refresh every 6h, stale prices hidden past 72h. New `pipeline/site_audit.py` after every refresh: 20,792 internal links checked (found and fixed 1), 178 of 413 feed rows listed unavailable, 6 dropped from feeds in 7 days, biggest price moves, outbound routing counts. Weekly workflow checks every Awin deep link for closed-merchant redirects. |
 | 17 | Know when to stop | Missing | Pass | Stop lines below, also written into the repo docs. |
 
+## Update, December 28, 2026
+- The "no new pages until about 70% is indexed" gate was our own rule. Jay asked for more comparison and long-tail pages on Dec 28, so it no longer blocks them. Pace: a few pages per site, then wait for Google to index them before the next batch.
+- Sitemaps now list only pages worth crawling (341 URLs to 230). The rules and the reasons are in `pipeline/content_compare.py` (`SITEMAP_KEEP`, `SITEMAP_DROP`, `product_keepers`). Pages left out stay online.
+- One search, one page. Before adding a page, check that no page on any of the four sites already answers the search. The golf cart fit guide drafted on Dec 18 was dropped for that reason: /golf-cart-batteries/ covers it.
+
 ## Stop lines (rule 17)
 - serverrackbatteries.com (47 URLs): done building. Refresh only. One exception worth considering later: an EG4 explainer (4,400 searches a month) if EG4 ever gets a price source.
 - 24vlifepo4battery.com (56 URLs): done building. It has no tracked rankings yet, so more pages will not fix that; links and time will.

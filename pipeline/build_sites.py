@@ -36,6 +36,8 @@ except ImportError:
     def apply_internal_links(domain, path, body):
         return body
 
+import content_compare  # noqa: E402  comparison pages, tables and sitemap rules (Dec 28, 2026)
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "products.json"
 OUT = ROOT / "sites"
@@ -372,6 +374,17 @@ def ppw_bar(p, top):
     return (f'<div class="pwc"><span class="bar" aria-hidden="true"><i style="--w:{min(100, ppw(p) / top * 100):.0f}"></i></span>'
             f'<span class="ppw">${ppw(p):.3f}</span></div>')
 
+def hand_checked_note(rows):
+    """Say which rows' prices are read by hand, and when they were last read."""
+    hand = [p for p in rows if p.get("checked")]
+    if not hand:
+        return ""
+    names = " and ".join(sorted({p["brand"] for p in hand}))
+    a, z = min(p["checked"] for p in hand), max(p["checked"] for p in hand)
+    when = f"on {_long_date(a)}" if a == z else f"between {_long_date(a)} and {_long_date(z)}"
+    return (f'<p class="muted">{esc(names)} prices are read by hand on the maker\'s own product pages, last {when}. '
+            'Every other price refreshes several times a day.</p>')
+
 def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=False):
     brands = sorted({p["brand"] for p in rows})
     ctrl = ""
@@ -433,7 +446,7 @@ def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=Fals
             '<th scope="col" class="rk">#</th>' + th("Battery", "t") + th("Capacity", "num cp") + th("Price", "num pc")
             + th("$/Wh", "num pw", ' aria-sort="ascending"') + th("$/kWh", "num kw")
             + '<th scope="col" class="by"><span class="sr">Store link</span></th></tr></thead>'
-            f'<tbody>{"".join(trs)}</tbody></table></div>' + more)
+            f'<tbody>{"".join(trs)}</tbody></table></div>' + more + hand_checked_note(rows))
 
 def spread_html(rows, me=None, note="", sizes=False):
     """One dot per tracked model on a $/Wh scale, stacked where prices match.
@@ -1305,6 +1318,8 @@ def golf_ctx(rows, date_str, year):
 VOLT_PPW_CTX = {}  # filled in build(); see the runtime calculator
 
 def fmt(s, ctx):
+    if callable(s):  # content_compare.py: text computed from the live catalog
+        return content_compare.render(s)
     try:
         return s.format(**ctx)
     except (KeyError, IndexError, ValueError):
@@ -1336,6 +1351,7 @@ def guide_cards(site, extra=()):
 # Every target exists on that domain (cluster or content_guides.py slug).
 HOME_ANCHORS = {
     "48vlifepo4battery.com":
+        'Not sure which to get? <a href="/best-48v-lifepo4-battery/">The best 48V LiFePO4 battery</a> page has one pick per job. '
         'Shopping on price? The <a href="/cheapest-48v-lifepo4-battery/">cheapest 48V LiFePO4 battery</a> '
         'page ranks the live floor, the guide to <a href="/wholesale-48v-lifepo4-batteries/">wholesale 48V LiFePO4 batteries</a> '
         'prices bulk banks and vendor quotes against it, the <a href="/48v-lifepo4-voltage-chart/">48V LiFePO4 voltage chart</a> '
@@ -1344,6 +1360,7 @@ HOME_ANCHORS = {
         'and cart owners can go straight to '
         '<a href="/golf-cart-batteries/">48V LiFePO4 golf cart batteries</a>.',
     "12vlifepo4battery.com":
+        'Not sure which to get? <a href="/best-12v-lifepo4-battery/">The best 12V LiFePO4 battery</a> page has one pick per job. '
         'For the lowest price per watt-hour right now, see the <a href="/cheapest-12v-lifepo4-battery/">cheapest 12V LiFePO4 battery</a> '
         'ranking, and to read a pack\'s state of charge from the meter, use the '
         '<a href="/12v-lifepo4-voltage-chart/">12V LiFePO4 voltage chart</a>.',
@@ -1884,6 +1901,14 @@ ABOUT_BODY = """
 
 
 # ---------- cluster definitions ----------
+# Google shows the rack site's about page for "what is a server rack battery"
+# (Dec 17, 2026 export), so it points at the page that answers that.
+ABOUT_EXTRA = {"serverrackbatteries.com": (
+    '<div class="prose"><h2>New to rack batteries?</h2><p>Start with <a href="/what-is-a-server-rack-battery/">what is a server rack battery</a>, '
+    'then see <a href="/server-rack-vs-wall-mount-battery/">server rack vs wall mount batteries</a> and '
+    '<a href="/500-to-1000/">the best server rack battery under $1,000</a>. Shopping second-hand? Read '
+    '<a href="/used-server-rack-batteries/">used server rack batteries</a> first.</p></div>')}
+
 def C(slug, nav, h1, blurb, filt, intro, title=None, seo_title=None):
     return {"slug": slug, "nav": nav, "h1": h1, "blurb": blurb, "filter": filt,
             "intro": intro, "title": title or h1, "seo_title": seo_title}
@@ -2084,11 +2109,16 @@ for _s in SITES:
 # older pages that cover the same question. Unknown slugs are skipped at build.
 EXTRA_RELATED = {
     "12vlifepo4battery.com": {
-        "12v-100ah-lifepo4-battery": ["group-24-27-31-lithium-battery"],
-        "12v-200ah-lifepo4-battery": ["12v-400ah-lifepo4-battery", "group-24-27-31-lithium-battery"],
+        "12v-100ah-lifepo4-battery": ["best-12v-lifepo4-battery", "litime-vs-redodo", "is-battle-born-worth-it", "group-24-27-31-lithium-battery"],
+        "12v-200ah-lifepo4-battery": ["12v-400ah-lifepo4-battery", "group-24-27-31-lithium-battery", "best-12v-lifepo4-battery"],
         "12v-314ah-lifepo4-battery": ["12v-400ah-lifepo4-battery"],
-        "marine-trolling-motor-batteries": ["group-24-27-31-lithium-battery", "ice-fishing-battery-guide"],
-        "rv-batteries": ["group-24-27-31-lithium-battery", "lifepo4-storage-voltage"],
+        "marine-trolling-motor-batteries": ["kayak-fish-finder-battery", "group-24-27-31-lithium-battery", "ice-fishing-battery-guide"],
+        "ice-fishing-battery-guide": ["kayak-fish-finder-battery"],
+        "12v-50ah-lifepo4-battery": ["kayak-fish-finder-battery"],
+        "litime-vs-renogy-12v-100ah": ["litime-vs-redodo"],
+        "eco-worthy-vs-litime-12v": ["litime-vs-redodo"],
+        "battle-born-alternatives": ["is-battle-born-worth-it"],
+        "rv-batteries": ["best-12v-lifepo4-battery", "group-24-27-31-lithium-battery", "lifepo4-storage-voltage"],
         "12v-lifepo4-charging-guide": ["lifepo4-storage-voltage"],
         "12v-lifepo4-voltage-chart": ["lifepo4-storage-voltage"],
         "lifepo4-battery-charger": ["lifepo4-storage-voltage"],
@@ -2101,7 +2131,7 @@ EXTRA_RELATED = {
         "eco-worthy-alternatives": ["lifepo4-battery-warranty"],
         "sungoldpower-alternatives": ["lifepo4-battery-warranty"],
         "bluetti-alternatives": ["lifepo4-battery-warranty"],
-        "cheapest-12v-lifepo4-battery": ["lifepo4-battery-warranty"],
+        "cheapest-12v-lifepo4-battery": ["best-12v-lifepo4-battery", "litime-vs-redodo", "lifepo4-battery-warranty"],
         "battery-runtime-calculator": ["12v-400ah-lifepo4-battery"],
         "van-life-battery-sizing": ["12v-400ah-lifepo4-battery"],
     },
@@ -2111,6 +2141,27 @@ EXTRA_RELATED = {
         "what-size-inverter-for-24v-lifepo4-battery": ["12v-vs-24v-vs-48v-solar-system"],
         "solar-batteries": ["12v-vs-24v-vs-48v-solar-system"],
         "24v-100ah-lifepo4-battery": ["12v-vs-24v-vs-48v-solar-system"],
+        "trolling-motor-batteries": ["24v-battery-for-80-lb-trolling-motor", "24v-vs-36v-trolling-motor-battery"],
+        "24v-trolling-motor-battery-runtime-calculator": ["24v-vs-36v-trolling-motor-battery"],
+    },
+    "48vlifepo4battery.com": {
+        "golf-cart-batteries": ["36v-vs-48v-golf-cart-battery"],
+        "golf-cart-battery-cost": ["36v-vs-48v-golf-cart-battery"],
+        "golf-cart-lithium-battery-calculator": ["36v-vs-48v-golf-cart-battery"],
+        "cheapest-48v-lifepo4-battery": ["best-48v-lifepo4-battery"],
+        "48v-100ah-lifepo4-battery": ["best-48v-lifepo4-battery"],
+        "home-battery-backup": ["best-48v-lifepo4-battery"],
+        "how-to-charge-48v-lifepo4-battery": ["best-48v-lifepo4-battery"],
+        "server-rack-batteries": ["best-48v-lifepo4-battery"],
+    },
+    "serverrackbatteries.com": {
+        "cheapest-server-rack-battery": ["vatrer-vs-eco-worthy-server-rack-battery", "eg4-vs-sok-vs-ruixu-vs-eco-worthy", "server-rack-vs-wall-mount-battery"],
+        "inverter-compatibility": ["vatrer-vs-eco-worthy-server-rack-battery", "eg4-vs-sok-vs-ruixu-vs-eco-worthy"],
+        "what-is-a-server-rack-battery": ["server-rack-vs-wall-mount-battery", "eg4-vs-sok-vs-ruixu-vs-eco-worthy"],
+        "where-to-install-server-rack-battery": ["server-rack-vs-wall-mount-battery"],
+        "how-many-server-rack-batteries": ["server-rack-vs-wall-mount-battery"],
+        "server-rack-battery-vs-powerwall-cost": ["server-rack-vs-wall-mount-battery"],
+        "rack-battery-winter-heating-guide": ["vatrer-vs-eco-worthy-server-rack-battery"],
     },
 }
 
@@ -2438,6 +2489,8 @@ def facet_hubs(site, pool):
                          "h1": "12V LiFePO4 Batteries by Group Size",
                          "blurb": "Drop-in group-size cases (Group 24, 27, 31, 8D and similar), ranked by $/Wh.",
                          "rows": rows})
+    for h in hubs:
+        h.update(content_compare.HUB_META.get((site["domain"], h["slug"]), {}))
     return hubs
 
 def hub_prose(site, hub):
@@ -3065,13 +3118,14 @@ def deals_body(site, pool, fetched, date_str):
             f'{esc(base_date)}, ranked by percentage. A model qualifies at a drop of at least 5% '
             f'and $25, still listed as available. Prices refreshed {esc(date_str)}.</p>'
             + DISCLOSURE.format(ts=fetched, date=date_str)
-            + table
+            + '<h2>Biggest recorded drops</h2>' + table
+            + content_compare.render(lambda: content_compare.on_sale(*content_compare.DEALS_SEG[site["domain"]]))
             + '<div class="prose"><h2>Method</h2>'
               '<p>Drops are measured against the oldest price snapshot at least 6 days old - the '
               'maker\'s own store price then versus now. A struck-through "was" price elsewhere on '
               'this site is the maker\'s list price, a different thing; this page only reports '
               'actual price movement we recorded. A few hand-tracked models (for example Vatrer) '
-              'have no snapshot history and never appear here.</p></div>')
+              'have no snapshot history and never appear among the recorded drops.</p></div>')
     return body + alert_capture_html(site, pool, "/deals/"), True
 
 
@@ -3129,6 +3183,11 @@ def build():
         VOLT_PPW_CTX[f"ppw_{seg}_min"] = f"{min(vals):.3f}" if vals else ""
         VOLT_PPW_CTX[f"ppw_{seg}_med"] = f"{statistics.median(vals):.3f}" if vals else ""
         VOLT_PPW_CTX[f"ppw_{seg}_n"] = str(len(vals))
+
+    cmp_pools = dict(home_pools)
+    cmp_pools["36v"] = [p for p in prods if p["type"] == "bare-battery" and volts(p) and 36 <= volts(p) <= 40]
+    cmp_pools["all"] = prods
+    content_compare.setup(globals(), cmp_pools)
 
     summary = {}
     indexnow_changes = {}
@@ -3233,6 +3292,7 @@ def build():
                      + pool_buys(sub)
                      + verdict_html(site, sub)
                      + f'<h2>Prices, ranked by $/Wh</h2>' + table_html(sub, show_buy_destination=show_buy_destination)
+                     + content_compare.extra(site["domain"], c["slug"])
                      + capacity_spread_passage(site, c, sub, date_str)
                      + same_html
                      + price_record_html(sub, date_str)
@@ -3245,7 +3305,7 @@ def build():
                      + faq_html(cluster_faqs(c, sub, site, date_str) + same_faqs + capacity_runtime_faqs(site, c)))
             d = root / c["slug"]; d.mkdir(exist_ok=True)
             (d / "index.html").write_text(page(
-                site, f'/{c["slug"]}/', c.get("seo_title") or f'{c["h1"]} - Prices by $/Wh',
+                site, f'/{c["slug"]}/', content_compare.CLUSTER_META.get((site["domain"], c["slug"])) or c.get("seo_title") or f'{c["h1"]} - Prices by $/Wh',
                 f'{c["blurb"]} Prices from the makers\' own stores, refreshed {date_str}.', cbody))
         # guide / comparison / blog pages (content_guides.py + wave-2 generated)
         guides = list(GUIDES.get(site["domain"], [])) + alt_guides
@@ -3286,6 +3346,7 @@ def build():
                 if site["domain"] == "24vlifepo4battery.com" and g["slug"] == "eco-worthy-alternatives":
                     parts.append(SHOPPING_DISCLOSURE)
                 parts.append(table_html(rows, show_buy_destination=show_buy_destination))
+                parts.append(content_compare.extra(site["domain"], g["slug"]))
             if g["slug"].startswith("cheapest-") or g["slug"].endswith("-alternatives") \
                     or g["slug"] == "wholesale-48v-lifepo4-batteries":
                 parts.append(alert_capture_html(site, pool, f'/{g["slug"]}/'))
@@ -3370,9 +3431,11 @@ def build():
                      + DISCLOSURE.format(ts=fetched, date=date_str)
                      + stats_html(rows)
                      + spread_html(rows)
+                     + content_compare.extra(site["domain"], h["slug"], lead=True)
                      + pool_buys(rows)
                      + verdict_html(site, rows)
                      + f'<h2>Prices, ranked by $/Wh</h2>' + table_html(rows, show_buy_destination=show_buy_destination)
+                     + content_compare.extra(site["domain"], h["slug"])
                      + price_record_html(rows, date_str)
                      + f'<div class="prose">{hub_prose(site, h)}</div>'
                      + alert_capture_html(site, pool, f'/{h["slug"]}/', scope=(h["h1"], rows))
@@ -3384,7 +3447,7 @@ def build():
                 hd = hd / part
             hd.mkdir(parents=True, exist_ok=True)
             (hd / "index.html").write_text(page(
-                site, f'/{h["slug"]}/', f'{h["h1"]} - Prices by $/Wh',
+                site, f'/{h["slug"]}/', h.get("title") or f'{h["h1"]} - Prices by $/Wh',
                 f'{h["blurb"]} Prices from the makers\' own stores, refreshed {date_str}.',
                 hbody, extra_head=itemlist_ld(rows, site)))
         # phase 2: product pages (home site only - one canonical page each)
@@ -3585,7 +3648,7 @@ def build():
         lastmods["/about/"] = "2026-11-21"
         adir = root / "about"; adir.mkdir(exist_ok=True)
         (adir / "index.html").write_text(page(site, "/about/", f'About & method - {site["name"]}',
-                                              "How this tracker gathers prices and computes price per watt-hour.", ABOUT_BODY))
+                                              "How this tracker gathers prices and computes price per watt-hour.", ABOUT_BODY + ABOUT_EXTRA.get(site["domain"], "")))
         # site index (indexing fix, 2026-12-18): one crawlable page that
         # links every sitemap URL in plain <a href>, linked from every
         # page's header and footer, so no page is more than two clicks deep.
@@ -3625,7 +3688,13 @@ def build():
         seed = previous_sitemap_lastmods(root)
         new_state = {}
         sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-        for u in urls:
+        # Thin and near-duplicate pages stay online but leave the sitemap
+        # (rules and reasons in content_compare.py, Dec 28, 2026).
+        seg_ = DOMAIN_SEG[site["domain"]]
+        keepers = content_compare.product_keepers(site["domain"], [
+            (f"/product/{SLUG_OF[(seg_, p['url'])]}/", p) for p in home_pools[seg_] if (seg_, p["url"]) in SLUG_OF])
+        listed = [u for u in urls if not content_compare.sitemap_reason(site["domain"], u, keepers)]
+        for u in listed:
             f = page_file(root, u)
             h = content_hash(f) if f.exists() else ""
             prev = lm_state.get(u)
@@ -3720,10 +3789,10 @@ def build():
                 shutil.copyfile(ff, fdir / ff.name)
         post_hashes = _hash_tree(root)
         indexnow_changes[site["domain"]] = [
-            f"https://{site['domain']}{u}" for u in urls
+            f"https://{site['domain']}{u}" for u in listed
             if post_hashes.get(u) != pre_hashes.get(u)]
         summary[site["domain"]] = {"pages": len(urls), "products": len(pool)}
-        print(f'[build] {site["domain"]}: {len(urls)} pages, {len(pool)} products in pool')
+        print(f'[build] {site["domain"]}: {len(urls)} pages, {len(listed)} in the sitemap, {len(pool)} products in pool')
     LASTMOD_PATH.write_text(json.dumps(LASTMOD_ALL, indent=0, sort_keys=True))
     (ROOT / "indexnow-changed.json").write_text(json.dumps(
         {"key": INDEXNOW_KEY, "generated_at": fetched,

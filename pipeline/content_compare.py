@@ -1,0 +1,1340 @@
+"""Comparison and long-tail pages (added 2026-12-28).
+
+Three things live here, all driven by the same live catalog as every table:
+
+1. Table builders. Each returns HTML computed at build time from in-stock,
+   single-battery listings, so a pick can never go stale or name a kit, a
+   multi-pack or a sold-out battery.
+2. New guide pages (GUIDES entries). Any text field may be a callable; the
+   builder calls it with no arguments once the catalog is loaded.
+3. EXTRA_TABLES / HUB_META: comparison tables and "best X under $Y" titles
+   for pages that already exist, keyed by (domain, slug).
+
+Ground rules: a pick always states the measurable reason it was picked. No
+hands-on testing is claimed. Specs that are not in the feed were read on the
+makers' own pages on the date printed next to them. Prices only ever come
+from the catalog, except in the Dec 18 pages, where each one carries its date.
+"""
+import re
+import statistics
+
+from content_guides import GUIDES, title_year
+
+_Y = title_year()
+D12, D24, D48, RACK = ("12vlifepo4battery.com", "24vlifepo4battery.com",
+                       "48vlifepo4battery.com", "serverrackbatteries.com")
+H = None       # the build_sites namespace, set by setup()
+POOLS = {}     # "12v" | "24v" | "36v" | "48v" | "rack" -> catalog rows
+
+_BUNDLE = re.compile(r"\bkits?\b|inverter|\bcomflex battery and\b|[2-9]\s*[x×]\s*\d+\s*v|\((?:[2-9]|1\d)\s*[x×]", re.I)
+
+
+def setup(ns, pools):
+    global H
+    H = ns
+    POOLS.clear()
+    POOLS.update(pools)
+
+
+def render(fn):
+    """Run one computed block. A gap in the catalog (a brand sold out, a class
+    with nothing left) must never stop the price refresh, so a block that
+    can't be computed is left out and named in the build log."""
+    try:
+        return fn() or ""
+    except (TypeError, IndexError, KeyError, ValueError, ZeroDivisionError) as e:
+        print(f"[compare] skipped a block: {getattr(fn, '__name__', fn)}: {type(e).__name__}: {e}")
+        return ""
+
+
+# ---------- picking rows ----------
+def is_single(p):
+    """One battery sold on its own: no multi-pack, kit or inverter bundle."""
+    t = p.get("title") or ""
+    return bool(p.get("wh")) and not H["_multipack"](p) and not _BUNDLE.search(t)
+
+
+def _perks(p):
+    """Tie-breaker: at the same price, the battery that names more features."""
+    return -(len(set(H["_row_feats"](p)) - {"sale"}) + bool(re.search(r"low[- ]?temp", p["title"], re.I)))
+
+
+def ah(p):
+    return p.get("display_ah") or H["ah_of"](p) or 0
+
+
+def rows(seg, lo=0, hi=1e9, brand=None, feats=(), cap=None, title=None):
+    """In-stock single batteries of one voltage class, cheapest $/Wh first."""
+    out = []
+    for p in POOLS.get(seg, []):
+        if not p.get("available", True) or not is_single(p):
+            continue
+        if not lo <= ah(p) <= hi or (brand and p["brand"] != brand) or (cap and p["price"] > cap):
+            continue
+        if any(f not in H["_row_feats"](p) for f in feats):
+            continue
+        if title and not re.search(title, p["title"], re.I):
+            continue
+        out.append(p)
+    return sorted(out, key=lambda p: (H["ppw"](p), p["price"], _perks(p), p["title"]))
+
+
+def cheapest(seg, *a, **k):
+    r = rows(seg, *a, **k)
+    return min(r, key=lambda p: (p["price"], H["ppw"](p), _perks(p), p["title"])) if r else None
+
+
+def value(seg, *a, **k):
+    r = rows(seg, *a, **k)
+    return r[0] if r else None
+
+
+def biggest(seg, *a, **k):
+    r = rows(seg, *a, **k)
+    return min(r, key=lambda p: (-p["wh"], p["price"], _perks(p), p["title"])) if r else None
+
+
+# ---------- small HTML helpers ----------
+def m(x):
+    return H["money"](x)
+
+
+def d0(x):
+    """A price difference, to the dollar."""
+    return f"${abs(x):,.0f}"
+
+
+_MODEL = re.compile(r"Cubix100 Pro V3|Cubix100|EnergyRock|EnergyTrek|PowerMega|PowerMax|CoreX \d \w+|ComFlex|Starry Sea|DuoHeat|"
+                    r"Reserve Mini|Core Mini|Core Series|Pro Series|Pro S1|Xtra[- ]Mini|Ultra[- ]Mini|Ultra Slim|\bSGH?\d{4,}\w*|\bB\d{4}\b|"
+                    r"Group ?\d+\w*|\b8D\b|\bGC2\b|\b\d+ CCA\b|Off-Grid Home", re.I)
+
+
+def label(p):
+    """Short, readable name for a table cell: brand, size, model, features."""
+    v = 48 if (p["wh"] / ah(p) if ah(p) else 48) > 44 else H["volts"](p) or 0
+    v = {12: 12, 13: 12, 24: 24, 25: 24, 26: 24, 36: 36, 38: 36}.get(int(round(v)), 48)
+    t = p["title"]
+    said = {int(x) for x in re.findall(r"\b(\d{2,3}) ?Ah\b", t, re.I)}  # the maker's own name for the size
+    a = said.pop() if len(said) == 1 else ah(p)
+    size = f"{a:.0f}Ah" if a else f'{p["wh"] / 1000:.1f}kWh'
+    seen = []
+    for x in _MODEL.findall(t):
+        if x.lower() not in (y.lower() for y in seen):
+            seen.append(x)
+    f = H["_row_feats"](p)
+    tags = ([w for w, rx in (("rack", r"rack"), ("wall mount", r"wall"), ("golf cart", r"golf"), ("trolling motor", r"trolling|\bTM\b"))
+             if re.search(rx, t, re.I)][:1]
+            + (["Bluetooth"] if "bt" in f else []) + (["self-heating"] if "heat" in f else [])
+            + (["low-temp protection"] if re.search(r"low[- ]?temp", t, re.I) and "heat" not in f else []))
+    return " ".join([p["brand"], f"{v}V", size] + seen[:2]) + (", " + ", ".join(tags) if tags else "")
+
+
+def name(p):
+    return f'<a href="{H["esc"](H["_pref"](p))}">{H["esc"](label(p))}</a>'
+
+
+def pr(p):
+    """Price and $/Wh, hidden with every other price when the feed goes stale."""
+    return f'<span class="pricedata">{m(p["price"])} (${H["ppw"](p):.3f}/Wh)</span>'
+
+
+def cell(p, none="None in stock"):
+    return f'{name(p)}<br>{pr(p)}' if p else none
+
+
+def table(head, body, num=()):
+    ths = "".join(f"<th>{h}</th>" for h in head)
+    trs = "".join("<tr>" + "".join(
+        f"<td class='num'>{c}</td>" if i in num else f"<td>{c}</td>" for i, c in enumerate(r)) + "</tr>"
+        for r in body)
+    return f"<table><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table>"
+
+
+def feats_txt(p):
+    f = H["_row_feats"](p)
+    return ", ".join(x for x in (("Bluetooth" if "bt" in f else ""), ("heater" if "heat" in f else "")) if x) or "Neither named"
+
+
+RULE = ("<p class='muted'>Picks come from the live catalog: open for orders at the maker's store, one battery per listing, no kits "
+        "or multi-packs. Bluetooth and heaters count only when the maker names them in the listing title. We haven't "
+        "tested these batteries, and nobody pays for a spot.</p>")
+
+
+# ---------- reusable tables ----------
+def budget_ladder(seg, caps, what):
+    """'Best <what> under $Y': the most energy each budget buys in one battery."""
+    body, prev = [], None
+    for c in caps:
+        p = biggest(seg, cap=c)
+        if not p:
+            continue
+        v = value(seg, cap=c)
+        h_ = biggest(seg, cap=c, feats=("heat",))
+        same = prev is not None and prev[0] == p["url"]
+        if same and prev[1] == (h_ and h_["url"]):
+            continue  # nothing changes at this budget
+        body.append([f"Under {m(c)}", cell(p) + ("<br>Same pick: this extra budget buys nothing bigger" if same else ""),
+                     f'{p["wh"]:,.0f}Wh', cell(h_, "None at this price"),
+                     cell(v) if v["url"] != p["url"] else "Same battery"])
+        prev = (p["url"], h_ and h_["url"])
+    if len(body) < 2:
+        return ""
+    return (f"<h2>Best {what} at each budget</h2><div class='prose'>"
+            "<p>The pick in each row is the battery that stores the most energy without going over the budget. "
+            "That's the number that turns into hours of runtime.</p>"
+            + table(["Budget", "Most energy for the money", "Stores", "Most energy with a built-in heater", "Lowest price per Wh"], body, (2,))
+            + RULE + "</div>")
+
+
+def brand_matrix(seg, lo, hi, label, head=None, cap=None):
+    """Each brand's cheapest plain, Bluetooth and heated battery in one class."""
+    brands = sorted({p["brand"] for p in rows(seg, lo, hi, cap=cap)})
+    if len(brands) < 2:
+        return ""
+    body, none = [], "None at this price" if cap else "None named"
+    for b in brands:
+        a = cheapest(seg, lo, hi, brand=b, cap=cap)
+        bt = cheapest(seg, lo, hi, brand=b, feats=("bt",), cap=cap)
+        ht = cheapest(seg, lo, hi, brand=b, feats=("heat",), cap=cap)
+        body.append((a["price"], [f"<b>{H['esc'](b)}</b>", cell(a),
+                                  "Same battery" if bt and bt["url"] == a["url"] else cell(bt, none),
+                                  "Same battery" if ht and ht["url"] == a["url"] else cell(ht, none)]))
+    body.sort(key=lambda r: r[0])
+    return (f"<h2>{head or f'{label}, brand by brand'}</h2><div class='prose'>"
+            f"<p>The lowest price each maker has in stock, and what the same maker charges once you ask for Bluetooth or a heater.</p>"
+            + table(["Brand", "Cheapest", "Cheapest with Bluetooth", "Cheapest with a heater"], [r for _, r in body])
+            + RULE + "</div>")
+
+
+def heater_cost(seg, label):
+    """What the built-in heater adds, maker by maker, at the same capacity."""
+    body = []
+    keys = sorted({(p["brand"], round(ah(p))) for p in rows(seg, feats=("heat",))}, key=lambda k: (k[1], k[0]))
+    for b, a in keys:
+        hot = cheapest(seg, a - .5, a + .5, brand=b, feats=("heat",))
+        cold = [p for p in rows(seg, a - .5, a + .5, brand=b) if "heat" not in H["_row_feats"](p)]
+        if not hot or not cold:
+            continue
+        plain = min(cold, key=lambda p: p["price"])
+        d = hot["price"] - plain["price"]
+        diff = f'{d0(d)} {"more" if d > 0 else "less"}' if abs(d) >= 1 else "No difference"
+        body.append([f"<b>{H['esc'](b)}</b> {a:.0f}Ah", cell(plain), cell(hot),
+                     f'<span class="pricedata">{diff}</span>'])
+    if not body:
+        return ""
+    return (f"<h2>What the heater costs on {label}</h2><div class='prose'>"
+            "<p>Same maker, same capacity, with and without self-heating. The heater only earns its price if you have to "
+            "<b>charge</b> below freezing. Running the battery in the cold is fine without one.</p>"
+            + table(["Battery", "Cheapest without a heater", "Cheapest with a heater", "Heater version costs"], body, (3,))
+            + RULE + "</div>")
+
+
+def on_sale(seg, what):
+    """Maker markdowns next to the lowest price this tracker has recorded."""
+    got = [p for p in rows(seg) if p.get("compare_at") and p["compare_at"] > p["price"] * 1.02]
+    got.sort(key=lambda p: (-(1 - p["price"] / p["compare_at"]), p["price"]))
+    seen, body = set(), []
+    for p in got:
+        k = (p["brand"], round(ah(p)), p["price"])
+        if k in seen:
+            continue
+        seen.add(k)
+        pts = H["price_series"](p["url"])
+        if len(pts) >= 3:
+            low = min(pts, key=lambda t: t[1])
+            rec = (f'{m(low[1])}, {H["_parse_ts"](low[0]).strftime("%b %-d")}' if low[1] < p["price"] - .5
+                   else "Today's price is the lowest we've recorded")
+        else:
+            rec = "Read by hand, no daily record"
+        body.append([name(p), f'<span class="pricedata">{m(p["price"])}</span>', f'<span class="pricedata">{m(p["compare_at"])}</span>',
+                     f'<span class="pricedata">{100 * (1 - p["price"] / p["compare_at"]):.0f}%</span>',
+                     f'<span class="pricedata">{rec}</span>'])
+        if len(body) == 15:
+            break
+    if len(body) < 3:
+        return ""
+    return (f"<h2>{what} on sale right now</h2><div class='prose'>"
+            "<p>The list price is the maker's own struck-through number, and makers can leave a \"sale\" up all year. "
+            "So the last column is the one to trust: the lowest price we've recorded for that same battery since late November.</p>"
+            + table(["Battery", "Price now", "Maker's list price", "Off list", "Lowest we've recorded"], body, (1, 2, 3)) + "</div>")
+
+
+def _hrs(h):
+    return f"{h:.0f}h" if h >= 10 else f"{h:.1f}h"
+
+
+# ---------- comparison tables used by the new pages ----------
+def _pair(seg, a, b, jobs):
+    """Same job, two brands: cheapest in-stock battery from each, and who wins."""
+    body, wins = [], {a: 0, b: 0}
+    for label, sg, lo, hi, fe in jobs:
+        pa, pb = cheapest(sg or seg, lo, hi, brand=a, feats=fe), cheapest(sg or seg, lo, hi, brand=b, feats=fe)
+        if not pa and not pb:
+            continue
+        if pa and pb:
+            d = pa["price"] - pb["price"]
+            if abs(d) < 1:
+                res = "Same price"
+            else:
+                w = b if d > 0 else a
+                wins[w] += 1
+                res = f'<span class="pricedata">{w}, by {d0(d)}</span>'
+        else:
+            res = f"Only {a if pa else b}"
+        body.append([label, cell(pa, "None in stock"), cell(pb, "None in stock"), res])
+    return table(["Battery", a, b, "Cheaper today"], body), wins
+
+
+_LR_JOBS = [("12V 100Ah, any version", "12v", 95, 105, ()),
+            ("12V 100Ah with Bluetooth", "12v", 95, 105, ("bt",)),
+            ("12V 100Ah with a heater", "12v", 95, 105, ("heat",)),
+            ("12V 300Ah class", "12v", 280, 330, ()),
+            ("12V 400Ah and up", "12v", 380, 480, ()),
+            ("24V 50Ah", "24v", 45, 55, ()),
+            ("24V 100Ah, any version", "24v", 95, 105, ()),
+            ("24V 100Ah with Bluetooth", "24v", 95, 105, ("bt",)),
+            ("24V 200Ah class", "24v", 190, 240, ()),
+            ("48V 100Ah", "48v", 95, 105, ())]
+
+
+def _lr_table():
+    return _pair("12v", "LiTime", "Redodo", _LR_JOBS)[0]
+
+
+def _lr_wins():
+    w = _pair("12v", "LiTime", "Redodo", _LR_JOBS)[1]
+    a, b = w["Redodo"], w["LiTime"]
+    if a > b:
+        return f"<b>Redodo is cheaper in {a} of the {a + b} sizes both have in stock today</b>"
+    if b > a:
+        return f"<b>LiTime is cheaper in {b} of the {a + b} sizes both have in stock today</b>"
+    return "<b>the two split the sizes evenly on price today</b>"
+
+
+def _uses(seg, jobs):
+    body = []
+    for need, why, fn in jobs:
+        p = fn()
+        if p:
+            body.append([f"<b>{need}</b>", cell(p), why])
+    return table(["What you need", "Pick today", "Why it's the pick"], body)
+
+
+_BEST12 = [
+    ("Most stored energy per dollar", "Lowest price per Wh of every 12V battery in stock", lambda: value("12v")),
+    ("One 100Ah battery, lowest price", "Cheapest 100Ah in stock", lambda: cheapest("12v", 95, 105)),
+    ("100Ah you can check on your phone", "Cheapest 100Ah that names Bluetooth", lambda: cheapest("12v", 95, 105, feats=("bt",))),
+    ("Charging below freezing", "Cheapest 100Ah that names a built-in heater", lambda: cheapest("12v", 95, 105, feats=("heat",))),
+    ("RV or van house battery", "Lowest price per Wh from 200Ah to 330Ah with Bluetooth", lambda: value("12v", 195, 330, feats=("bt",))),
+    ("55 lb trolling motor", "Cheapest 100Ah listed for trolling motors", lambda: cheapest("12v", 95, 105, title=r"trolling")),
+    ("Fish finder or small electronics", "Cheapest battery of 10Ah to 30Ah", lambda: cheapest("12v", 10, 31)),
+    ("The most energy in one case", "Biggest single 12V battery in stock", lambda: biggest("12v")),
+]
+_BEST48 = [
+    ("Most stored energy per dollar", "Lowest price per Wh of every 48V battery in stock", lambda: value("48v")),
+    ("One 100Ah battery, lowest price", "Cheapest 48V 100Ah in stock", lambda: cheapest("48v", 95, 110)),
+    ("100Ah you can check on your phone", "Cheapest 48V 100Ah that names Bluetooth", lambda: cheapest("48v", 95, 110, feats=("bt",))),
+    ("Golf cart", "Cheapest 100Ah class listed for golf carts", lambda: cheapest("48v", 95, 110, title=r"golf")),
+    ("Home battery on the wall", "Lowest price per Wh of the wall-mounted batteries", lambda: value("48v", title=r"wall")),
+    ("Charging below freezing", "Cheapest 48V battery that names a built-in heater", lambda: cheapest("48v", feats=("heat",))),
+    ("Smallest bill", "Lowest price of any 48V battery in stock", lambda: cheapest("48v")),
+    ("The most energy in one case", "Biggest single 48V battery in stock", lambda: biggest("48v")),
+]
+
+
+def _brand_board(seg, lo, hi):
+    """One line per brand: how many we track, and its best price per Wh."""
+    body = []
+    for b in sorted({p["brand"] for p in rows(seg, lo, hi)}):
+        r = rows(seg, lo, hi, brand=b)
+        body.append((H["ppw"](r[0]), [f"<b>{H['esc'](b)}</b>", str(len(r)), cell(r[0]),
+                                      "Yes" if any("bt" in H["_row_feats"](p) for p in r) else "Not named",
+                                      "Yes" if any("heat" in H["_row_feats"](p) for p in r) else "Not named"]))
+    body.sort(key=lambda x: x[0])
+    return table(["Brand", "In stock", "Its best price per Wh", "Sells Bluetooth", "Sells a heated one"], [r for _, r in body], (1,))
+
+
+_SONAR = [("Basic sonar", 10), ("Color sonar and GPS combo", 18), ("Forward-facing sonar", 25)]
+
+
+def _sonar_table():
+    body = []
+    for a, lb, p in ((12, "3.4 lb", cheapest("12v", 11, 13)), (20, "6.0 lb", cheapest("12v", 19, 21)),
+                     (30, "6.2 lb", cheapest("12v", 29, 31)), (50, "11 to 12 lb", cheapest("12v", 45, 55)),
+                     (100, "about 22 lb", cheapest("12v", 95, 105))):
+        if p:
+            body.append([f"{a}Ah", lb] + [_hrs(p["wh"] * .85 / w) for _, w in _SONAR] + [cell(p)])
+    return table(["Battery", "Weight"] + [f"{n} ({w}W)" for n, w in _SONAR] + ["Cheapest in stock"], body, (1, 2, 3, 4))
+
+
+# Continuous output read on the maker's own page (Dec 28, 2026): LiTime 50Ah
+# 50A; Eco-Worthy, LiTime and Redodo 100Ah 100A. Renogy lists none for its
+# 50Ah Core Series, so it can't be a pick on a page about amps.
+_RATED = {50: ("LiTime",), 100: ("Eco-Worthy", "LiTime", "Redodo")}
+
+
+def _rated(a):
+    got = [p for b in _RATED[a] for p in rows("12v", a - 2, a + 2, brand=b)]
+    return min(got, key=lambda p: (p["price"], _perks(p), p["title"])) if got else None
+
+
+_KAYAK_M = [("30 lb", 30), ("45 lb", 42), ("55 lb", 50)]
+
+
+def thrust_12v():
+    """12V motors by thrust: amps, hours and the cheapest battery that covers them."""
+    p50, p100, p200 = cheapest("12v", 48, 52), cheapest("12v", 95, 105), cheapest("12v", 195, 250)
+    body = []
+    for n, a in _KAYAK_M:
+        fit = _rated(50) if a < 50 else _rated(100)
+        body.append([f"{n} thrust", f"{a}A"] + [_hrs(ah(p) * .85 / a) if p else "" for p in (p50, p100, p200)] + [cell(fit)])
+    return table(["Motor", "Most it draws", "50Ah at full speed", "100Ah at full speed", "200Ah at full speed", "Cheapest one rated for it"],
+                 body, (1, 2, 3, 4))
+
+
+def _marine_by_motor():
+    return ("<h2>Best 12V battery for a trolling motor, by thrust</h2><div class='prose'>"
+            "<p>Match the battery to the motor's biggest draw first, then buy hours. These are the full-speed numbers, using 85% of the "
+            "battery. Most people run slower than that, and slower running lasts far longer.</p>" + thrust_12v()
+            + "<p>A 55 lb motor can pull 50A, which is right at the limit of a typical 50Ah battery. That's why it gets a 100Ah pick. "
+            "Fishing from a kayak? The <a href=\"/kayak-fish-finder-battery/\">kayak battery guide</a> covers sonar and small motors together. "
+            "Motors over 55 lb need <a href=\"https://24vlifepo4battery.com/24v-battery-for-80-lb-trolling-motor/\">24V</a> or "
+            "<a href=\"https://24vlifepo4battery.com/24v-vs-36v-trolling-motor-battery/\">36V</a>.</p>"
+            "<p class='muted'>A battery counts as rated for the motor only when its maker's page states the amps. Motor draws are Minn Kota's published figures as listed in Dakota Lithium's "
+            "<a href=\"https://dakotalithium.com/how-to-choose-a-lithium-battery-for-trolling-motors/\" rel=\"nofollow noopener\">trolling motor battery guide</a>, "
+            "read December 28, 2026.</p>" + RULE + "</div>")
+
+
+def _rv_by_use():
+    jobs = [("Weekends on hookups: lights, water pump, phones", 300, 95, 105),
+            ("Weekends off-grid: 12V fridge, fan, lights", 1000, 195, 250),
+            ("Weeks off-grid: fridge, laptops, TV, furnace fan", 2000, 280, 330),
+            ("Full-time: all that plus a microwave or coffee maker", 3000, 380, 480)]
+    body = []
+    for label, wh, lo, hi in jobs:
+        p, h_ = value("12v", lo, hi), value("12v", lo, hi, feats=("heat",))
+        if p:
+            body.append([label, f"{wh:,}Wh", f'{p["wh"] * .85 / wh:.1f} days', cell(p),
+                         "Same battery" if h_ and h_["url"] == p["url"] else cell(h_, "None in stock")])
+    return ("<h2>Best RV battery by how you camp</h2><div class='prose'>"
+            "<p>Pick the row that sounds like your trips. The days column is how long the battery lasts with no charging at all, using 85% of it.</p>"
+            + table(["How you camp", "Uses per day", "Lasts", "Best price per Wh in that size", "Best with a heater"], body, (1, 2))
+            + "<p>The daily figures are round planning numbers, so swap in your own with the <a href=\"/battery-runtime-calculator/\">runtime calculator</a>. "
+            "Get the heater only if the battery charges below freezing, like in an outside bay while you ski.</p>" + RULE + "</div>")
+
+
+def _two_vs_one():
+    body = []
+    pairs = [("Any brand", None)] + [(b, b) for b in sorted({p["brand"] for p in rows("12v", 95, 105)})]
+    for label, b in pairs:
+        s, d = cheapest("12v", 95, 105, brand=b), cheapest("12v", 195, 205, brand=b)
+        if not s or not d:
+            continue
+        two = 2 * s["price"]
+        diff = d["price"] - two
+        body.append([f"<b>{label}</b>", f'{name(s)} × 2<br><span class="pricedata">{m(two)} for {2 * s["wh"]:,.0f}Wh</span>',
+                     f'{name(d)}<br><span class="pricedata">{m(d["price"])} for {d["wh"]:,.0f}Wh</span>',
+                     f'<span class="pricedata">{"Two 100Ah" if diff > 0 else "One 200Ah"}, by {d0(diff)}</span>'])
+    if not body:
+        return ""
+    return ("<h2>Two 100Ah batteries or one 200Ah?</h2><div class='prose'>"
+            + table(["Brand", "Two 100Ah", "One 200Ah", "Cheaper today"], body)
+            + "<ul><li><b>Two 100Ah:</b> each one is light enough to lift easily, and if one fails you still have the other. You'll need matching "
+            "cables, and they should be the same model bought together.</li>"
+            "<li><b>One 200Ah:</b> fewer cables, less space, and one battery to watch. If it shuts itself off, everything goes dark.</li></ul>"
+            "<p>Wiring two? Read <a href=\"/12v-lifepo4-series-parallel-guide/\">the parallel wiring guide</a> first, and "
+            "<a href=\"/how-to-fuse-parallel-lifepo4-batteries/\">fuse each battery</a>.</p>" + RULE + "</div>")
+
+
+def _vs_volt():
+    """24V against 36V trolling setups at today's prices."""
+    a24, a12, b36s, b36b = cheapest("24v", 95, 105), cheapest("12v", 95, 105), cheapest("36v", 48, 52), cheapest("36v", 95, 105)
+    body = []
+
+    def add(label, p, n, amps, motor):
+        if p:
+            wh = p["wh"] * n
+            body.append([label, (f"{name(p)} × {n}" if n > 1 else name(p)), f'<span class="pricedata">{m(p["price"] * n)}</span>', f"{wh:,.0f}Wh",
+                         f"{_hrs(ah(p) * .85 / amps)} ({motor})"])
+    add("24V, one battery", a24, 1, 56, "80 lb")
+    add("24V, two 12V in series", a12, 2, 56, "80 lb")
+    add("36V, one 50Ah", b36s, 1, 52, "112 lb")
+    add("36V, one 100Ah", b36b, 1, 52, "112 lb")
+    add("36V, three 12V in series", a12, 3, 52, "112 lb")
+    return table(["Setup", "Cheapest in stock", "Price", "Stores", "Full-speed run time"], body, (2, 3))
+
+
+def _golf_volt():
+    body = []
+    for label, lo, hi in (("50Ah to 60Ah class", 45, 65), ("100Ah class", 95, 110), ("150Ah class", 140, 170)):
+        a = cheapest("36v", lo, hi, title=r"golf")
+        b = cheapest("48v", lo, hi, title=r"golf")
+        if a or b:
+            body.append([label, cell(a, "None in stock"), cell(b, "None in stock")])
+    return table(["Size", "36V", "48V"], body)
+
+
+_RACK_JOBS = [("Cheapest", ()), ("Cheapest with a heater", ("heat",)), ("Cheapest with Bluetooth", ("bt",))]
+
+
+def _ve_table():
+    body, done = [], set()
+    for label, fe in _RACK_JOBS:
+        a, b = cheapest("rack", brand="Vatrer", feats=fe), cheapest("rack", brand="Eco-Worthy", feats=fe)
+        pair = (a and a["url"], b and b["url"])
+        if not (a or b) or pair in done:
+            continue
+        done.add(pair)
+        if a and b:
+            d = a["price"] - b["price"]
+            res = f'<span class="pricedata">{"Eco-Worthy" if d > 0 else "Vatrer"}, by {d0(d)}</span>' if abs(d) >= 1 else "Same price"
+        else:
+            res = "Only one sells it"
+        body.append([label, cell(a, "None named"), cell(b, "None named"), res])
+    return table(["Rack battery", "Vatrer", "Eco-Worthy", "Cheaper today"], body)
+
+
+def _wall_rack():
+    pool = POOLS.get("all", [])
+    single = [p for p in pool if p.get("available", True) and is_single(p) and p.get("price")]
+    racks = [p for p in single if H["segment"](p) == "rack"]
+    done = set()
+    walls = [p for p in single if re.search(r"wall", p["title"], re.I) and p["wh"] >= 4500]
+    body = []
+    for label, r, w in (("Cheapest of any brand, 5kWh", racks, [p for p in walls if p["wh"] < 7000]),
+                        ("SunGoldPower, 5kWh", [p for p in racks if p["brand"] == "SunGoldPower" and p["wh"] < 7000],
+                         [p for p in walls if p["brand"] == "SunGoldPower" and p["wh"] < 7000]),
+                        ("Cheapest per Wh, any size", racks, walls)):
+        if not r or not w:
+            continue
+        key = H["ppw"] if "per Wh" in label else (lambda p: p["price"])
+        a, b = min(r, key=key), min(w, key=key)
+        if (a["url"], b["url"]) not in done:
+            done.add((a["url"], b["url"]))
+            body.append([label, cell(a), cell(b)])
+    return table(["Compared like for like", "Server rack", "Wall mount"], body)
+
+
+# ---------- three pages drafted Dec 18, 2026 (PR #49) ----------
+# AI-answer pages (2026-12-18). One page per site, each answering the buyer
+# question an AI search visibility pass (Dec 18, 2026) found the site had no
+# page for. Every spec, warranty and checked price below was read from the
+# maker's own page (or the motor maker's spec sheet) on December 18, 2026 and
+# is labeled as dated context; live prices only come through placeholders.
+# No brand placeholders, so a brand leaving the catalog can't leave a block
+# unformatted. No hands-on testing is claimed; third-party test findings are
+# attributed and dated.
+_BB_SRC = ("<p class='note'>Sources, checked December 18, 2026: Battle Born Batteries, "
+           "<a href=\"https://battlebornbatteries.com/products/100ah-12v-lifepo4-deep-cycle-battery\" rel=\"nofollow noopener\">100Ah 12V LiFePO4 Deep Cycle Battery</a> "
+           "(sale price $799.00, regular $949.00; 10-year warranty; 31 lb; 12.76 × 6.86 × 8.95 in; ETL listed to UL 2054 and UL 62133-2, UN 38.3, cells UL recognized to UL 1642) and its "
+           "<a href=\"https://battlebornbatteries.com/cdn/shop/files/BB10012_Data_Sheet.pdf\" rel=\"nofollow noopener\">BB10012 data sheet</a> "
+           "(100A continuous; cold charging protection; charge temperature 25°F to 135°F; cylindrical cells); "
+           "LiTime, <a href=\"https://www.litime.com/products/litime-12v-100ah-lithium-lifepo4-battery\" rel=\"nofollow noopener\">12V 100Ah LiFePO4 Lithium Deep Cycle Battery</a> "
+           "($335.99; 5 years; 100A; 24.25 lb; 13 × 6.77 × 8.43 in; no low-temperature protection, charge above 32°F; FCC, CE, RoHS, UN38.3); "
+           "SOK, <a href=\"https://sokbattery.com/sk12v100h-12v-100ah-self-heating-lifepo4-battery.html\" rel=\"nofollow noopener\">SK12V100H</a> "
+           "($369.00; 7-year limited warranty; 100A; 27 lb; built-in heater; serviceable BMS and cells; UL 1973 document for its cells) and "
+           "<a href=\"https://sokbattery.com/sk12v100pc-sok-12v100ah-lithium-battery-bluetooth-clear-sealed-box.html\" rel=\"nofollow noopener\">SK12V100PC</a> "
+           "($319.00; 3 years; 100A; 24.7 lb; 10.24 × 6.69 × 8.27 in; IP65); "
+           "Redodo, <a href=\"https://www.redodopower.com/products/12v-100ah-lithium-battery\" rel=\"nofollow noopener\">12V 100Ah LiFePO4 Lithium Battery</a> "
+           "($242.99; 5 years; 100A; 22.05 lb; 13 × 6.77 × 8.43 in; no low-temperature protection; CE, FCC, RoHS, UN38.3; prismatic cells). "
+           "Mortons on the Move, <a href=\"https://www.mortonsonthemove.com/quality-vs-budget-battery-testing/\" rel=\"nofollow noopener\">Quality vs Budget Battery Testing</a> "
+           "(published July 13, 2024, updated May 23, 2025; includes a Battle Born discount code).</p>")
+
+GUIDES[D12] += [
+    {
+        "slug": "is-battle-born-worth-it",
+        "updated": "2026-12-18",
+        "title": "Is Battle Born Worth It? Battle Born vs LiTime vs SOK vs Redodo (2026)",
+        "desc": "Battle Born vs LiTime, SOK and Redodo 12V 100Ah: price per watt-hour, warranty, low-temperature charging, certifications and what independent testing found. Makers' pages checked December 18, 2026.",
+        "h1": "Is Battle Born Worth It? Battle Born vs LiTime vs SOK vs Redodo",
+        "blurb": "The four 12V 100Ah batteries people compare most: price, warranty, cold-charging protection and listings side by side.",
+        "lede": "Battle Born is worth it if you'll use what the extra money buys: a 10-year warranty, assembly in Reno, Nevada, built-in cold-charging protection and UL safety listings for the whole pack. If you won't, LiTime, SOK and Redodo store the same 1,280Wh for roughly a third to a half of the price. On December 18, 2026 the Battle Born 100Ah was $799 on its maker's site, against $242.99 to $369 for the LiTime, SOK and Redodo 100Ah models we checked, so one Battle Born cost about the same as two or three of them. The live table below ranks the {n} LiTime and Redodo 100Ah-class listings we track, from ${minppw}/Wh.",
+        "filter": "brand:LiTime+Redodo@ah90_115",
+        "table_heading": "LiTime and Redodo 12V 100Ah-class batteries, live from the makers' stores, ranked by $/Wh",
+        "sections": [
+            ("The four batteries side by side", [
+                "<table><thead><tr><th></th><th>Battle Born BB10012</th><th>LiTime 12V 100Ah</th><th>SOK SK12V100H</th><th>SOK SK12V100PC</th><th>Redodo 12V 100Ah</th></tr></thead><tbody>"
+                "<tr><td>Price checked</td><td class='num'>$799 (reg. $949)</td><td class='num'>$335.99</td><td class='num'>$369 (reg. $630)</td><td class='num'>$319</td><td class='num'>$242.99 (reg. $329.99)</td></tr>"
+                "<tr><td>$/Wh at that price</td><td class='num'>$0.624</td><td class='num'>$0.262</td><td class='num'>$0.288</td><td class='num'>$0.249</td><td class='num'>$0.190</td></tr>"
+                "<tr><td>Warranty</td><td>10 years</td><td>5 years</td><td>7-year limited</td><td>3 years</td><td>5 years</td></tr>"
+                "<tr><td>Price per warranty year</td><td class='num'>$80</td><td class='num'>$67</td><td class='num'>$53</td><td class='num'>$106</td><td class='num'>$49</td></tr>"
+                "<tr><td>Continuous discharge</td><td class='num'>100A</td><td class='num'>100A</td><td class='num'>100A</td><td class='num'>100A</td><td class='num'>100A</td></tr>"
+                "<tr><td>Cold-charging protection</td><td>Yes, low-temp cutoff (charges 25°F to 135°F)</td><td>No; charge above 32°F only</td><td>Built-in heater and low-temp protection</td><td>Not stated</td><td>No; charge above 32°F only</td></tr>"
+                "<tr><td>Safety listings the maker names</td><td>Pack ETL listed to UL 2054 and UL 62133-2; UN 38.3; cells UL 1642</td><td>FCC, CE, RoHS, UN38.3</td><td>UL 1973 document for its cells</td><td>Not on the product page</td><td>CE, FCC, RoHS, UN38.3</td></tr>"
+                "<tr><td>Weight</td><td class='num'>31 lb</td><td class='num'>24.25 lb</td><td class='num'>27 lb</td><td class='num'>24.7 lb</td><td class='num'>22.05 lb</td></tr>"
+                "<tr><td>Case (L × W × H, in)</td><td class='num'>12.76 × 6.86 × 8.95</td><td class='num'>13 × 6.77 × 8.43</td><td>Not listed</td><td class='num'>10.24 × 6.69 × 8.27</td><td class='num'>13 × 6.77 × 8.43</td></tr>"
+                "</tbody></table>",
+                "<p>Every battery here is 12.8V 100Ah LiFePO4 with a 100A continuous rating, so they do the same job on paper. The differences are in the rows below capacity: who stands behind it for how long, whether it protects itself when you charge it in the cold, and what independent safety listing the pack carries. Prices are the makers' own on December 18, 2026, and sales move them often; the LiTime and Redodo rows refresh live in the table at the bottom of this page.</p>",
+            ]),
+            ("What independent testing found", [
+                "<p>We don't test batteries ourselves. The most-cited head-to-head is Mortons on the Move's teardown and bench test of Battle Born, Dakota Lithium, Renogy, LION Energy and LiTime batteries, published in July 2024 and updated in May 2025. The article includes a Battle Born discount code, so weigh it with that in mind. What it reported:</p>",
+                "<ul><li>All the batteries delivered close to their rated capacity in a 1C discharge test.</li>"
+                "<li>Battle Born was the only one with UL 62133-2 and UL 2054 certifications, and it shut down safely in the temperature, overcurrent and short-circuit tests.</li>"
+                "<li>The LiTime battery they tested had poor cell matching, failed their overcurrent test, smoked in the short-circuit test, and was the only one without a cold-temperature disconnect.</li></ul>",
+                "<p>Two cautions before you read too much into it. It tested one sample of each brand, and it doesn't name the LiTime model, so it describes that unit rather than every battery LiTime sells today. SOK and Redodo weren't in it. Our own guide to <a href=\"/are-cheap-lifepo4-batteries-safe/\">whether cheap LiFePO4 batteries are safe</a> collects other teardowns and a 7-point check you can run on any listing.</p>",
+            ]),
+            ("When Battle Born is worth it", [
+                "<ul><li><b>You charge below freezing.</b> Battle Born's BMS blocks charging in the cold, and its data sheet allows charging from 25°F. The basic LiTime and Redodo 100Ah models have no low-temperature protection at all, so they must only be charged above 32°F. SOK's SK12V100H gets there differently, with a built-in heater. See <a href=\"/lifepo4-cold-weather-charging/\">cold weather charging</a> for why this matters.</li>"
+                "<li><b>The install needs a listed pack.</b> If an RV maker, boat builder or insurer asks for a UL-listed battery, Battle Born names pack-level listings (UL 2054, UL 62133-2) on its product page. The others name cell-level or general marks.</li>"
+                "<li><b>You'll use a decade of warranty support.</b> Ten years is the longest here. Per warranty year it isn't the most expensive, either: about $80 a year against $49 to $106 for the others.</li>"
+                "<li><b>You're adding to a Battle Born bank.</b> Don't parallel different brands or models.</li></ul>",
+            ]),
+            ("When it isn't", [
+                "<p>If the battery lives somewhere that stays above freezing when it charges, you don't need a UL pack listing, and you'd rather spend the difference on more capacity, the cheaper brands win on stored energy per dollar. At the prices above, the $799 for one Battle Born buys two Redodo 100Ah batteries with money left over, or two SOK SK12V100PC packs. Of the three, SOK's heated model is the closest match to Battle Born's cold-weather protection and has the longest warranty after it, at 7 years.</p>",
+                "<p>For the rest of the market, the <a href=\"/battle-born-alternatives/\">Battle Born alternatives</a> page ranks every 12V model we track by $/Wh, and the <a href=\"/12v-100ah-lifepo4-battery/\">12V 100Ah page</a> prices the whole 100Ah class live.</p>",
+                _BB_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("Is Battle Born worth the money?",
+             "It is if you'll use its 10-year warranty, its cold-charging protection and its UL 2054 and UL 62133-2 pack listings. If your battery charges above freezing and you don't need a listed pack, LiTime, SOK and Redodo 100Ah batteries store the same 1,280Wh for about a third to a half of the price, based on the makers' prices on December 18, 2026."),
+            ("What is the difference between Battle Born and LiTime?",
+             "Both are 12V 100Ah LiFePO4 with a 100A continuous rating. Battle Born has a 10-year warranty, a low-temperature charging cutoff and UL pack listings; the basic LiTime 100Ah has a 5-year warranty, no low-temperature protection and lists FCC, CE, RoHS and UN38.3. LiTime cost $335.99 against Battle Born's $799 on December 18, 2026."),
+            ("Is SOK as good as Battle Born?",
+             "On paper they're closer than the price suggests: SOK's SK12V100H has a 100A rating, a built-in heater for cold charging, a 7-year limited warranty and a serviceable case, and it was $369 on December 18, 2026. Battle Born still has the longer warranty and names pack-level UL listings."),
+            ("What is the cheapest of the four?",
+             "Redodo's 12V 100Ah was the cheapest we checked, at $242.99 ($0.190/Wh). The live table on this page ranks the LiTime and Redodo 100Ah-class listings we track: the cheapest today is the {cheap_title} at {cheap_price}."),
+        ],
+        "related": ["battle-born-alternatives", "are-cheap-lifepo4-batteries-safe", "12v-100ah-lifepo4-battery"],
+    },
+]
+
+_TM80_SRC = ("<p class='note'>Sources, checked December 18, 2026: Minn Kota, "
+             "<a href=\"https://minnkota-help.johnsonoutdoors.com/hc/en-us/articles/44251283735703-Fuse-Size-Current-Draw-and-Power-Cable-Extension-Requirements\" rel=\"nofollow noopener\">fuse size, current draw and cable extension table</a> "
+             "(80 lb: 56A maximum draw, 60A breaker at 24V; 70 lb: 42A; QUEST 24V: 60A; maximum draw occurs only intermittently and is not a continuous load rating; 80 lb cable gauges by length) and "
+             "<a href=\"https://minnkota-help.johnsonoutdoors.com/hc/en-us/articles/6470890831895\" rel=\"nofollow noopener\">Trolling Motor Power Considerations</a> "
+             "(lithium continuous discharge must cover the motor's maximum draw; 110Ah per battery for 6-8 hours; brushed motors at speed 8.5 or lower on lithium); "
+             "MotorGuide, <a href=\"https://www.motorguide.com/content/dam/motorguide/owners-resources/sell-sheets/MG_SellSheet_Xi5Freshwater_1-9-23.pdf\" rel=\"nofollow noopener\">Xi5 freshwater sell sheet</a> "
+             "(Xi5-80: 56A maximum draw at 24V); battery ratings from each maker's product page: "
+             "<a href=\"https://www.litime.com/products/litime-24v-50ah-tm-bluetooth-lifepo4-battery\" rel=\"nofollow noopener\">LiTime 24V 50Ah TM</a>, "
+             "<a href=\"https://www.litime.com/products/24v-60ah-trolling-motor-battery-with-bluetooth\" rel=\"nofollow noopener\">LiTime 24V 60Ah</a>, "
+             "<a href=\"https://www.litime.com/products/litime-24v-100ah-lifepo4-rv-marine-battery-with-bluetooth\" rel=\"nofollow noopener\">LiTime 24V 100Ah Bluetooth</a>, "
+             "<a href=\"https://www.litime.com/products/24v-100ah-group-31-marine-lithium-battery\" rel=\"nofollow noopener\">LiTime 24V 100Ah Group 31</a>, "
+             "<a href=\"https://www.redodopower.com/products/redodo-24v-50ah-trolling-motor-battery-with-bluetooth\" rel=\"nofollow noopener\">Redodo 24V 50Ah</a>, "
+             "<a href=\"https://www.redodopower.com/products/24v-100ah-lifepo4-battery\" rel=\"nofollow noopener\">Redodo 24V 100Ah</a>, "
+             "<a href=\"https://www.redodopower.com/products/redodo-24v-100ah-group-31-bluetooth-lithium-battery\" rel=\"nofollow noopener\">Redodo 24V 100Ah Group 31</a> and "
+             "<a href=\"https://www.eco-worthy.com/products/eco-worthy-24v-100ah-bluetooth-lithium-battery-with-soc-led-display-built-in-bms-with-low-temperature-protection\" rel=\"nofollow noopener\">Eco-Worthy 24V 100Ah</a>. "
+             "LiTime's own <a href=\"https://www.litime.com/blogs/buying-guides/best-trolling-motor-battery-for-80-lb-thrust\" rel=\"nofollow noopener\">80 lb thrust buying guide</a> (November 4, 2026) cites the same 56A figure. "
+             "Where a maker's page gives two different figures, the table uses its spec table.</p>")
+
+GUIDES[D24] += [
+    {
+        "slug": "24v-battery-for-80-lb-trolling-motor",
+        "updated": "2026-12-18",
+        "title": "24V Battery for an 80 lb Thrust Trolling Motor: BMS Amps vs Motor Draw",
+        "desc": "Which 24V lithium battery can run an 80 lb thrust trolling motor: Minn Kota and MotorGuide's 56A maximum draw against each battery's continuous discharge rating, with runtimes and live $/Wh prices.",
+        "h1": "Which 24V Battery Can Run an 80 lb Thrust Trolling Motor?",
+        "blurb": "The motor makers' 56A draw figure against each battery's continuous rating, then runtime and $/Wh.",
+        "lede": "An 80 lb thrust 24V trolling motor draws up to <b>56A</b>, according to both Minn Kota and MotorGuide, so the battery's continuous discharge rating needs to be at least 56A. That rules out the 24V 50Ah packs we checked, which are rated 50A continuous even though their makers list them for 70-100 lb motors. A 60Ah pack rated 60A clears it by 4A, and the 24V 100Ah packs, rated 100A, clear it easily and run about twice as long. The live table below ranks the trolling and marine listings we track ({n} today) by price per watt-hour, from ${minppw}/Wh.",
+        "filter": "marine",
+        "table_heading": "24V trolling motor and marine batteries, live from the makers' stores, ranked by $/Wh",
+        "sections": [
+            ("The motor side: 56A at full throttle", [
+                "<table><thead><tr><th>Motor (24V)</th><th>Maximum draw</th><th>Breaker the maker specifies</th></tr></thead><tbody>"
+                "<tr><td>Minn Kota 80 lb thrust</td><td class='num'>56A</td><td>60A</td></tr>"
+                "<tr><td>MotorGuide Xi5-80</td><td class='num'>56A</td><td>Not on the sell sheet</td></tr>"
+                "<tr><td>Minn Kota 70 lb thrust (for comparison)</td><td class='num'>42A</td><td>50A</td></tr>"
+                "</tbody></table>",
+                "<p>Minn Kota says its maximum draw figures \"only occur intermittently\" and aren't continuous loads, but it also says a lithium battery's continuous discharge rating should cover the motor's maximum draw. If it doesn't, Minn Kota warns the motor can run for a short time and then shut off. That's the BMS protecting the battery, and it tends to happen exactly when you need full power: in wind, against current, or holding a spot.</p>",
+            ]),
+            ("The battery side: continuous ratings checked", [
+                "<table><thead><tr><th>24V battery</th><th>Continuous discharge</th><th>vs 56A</th><th>Case and weight</th><th>Low-temp charge protection</th></tr></thead><tbody>"
+                "<tr><td>LiTime 24V 50Ah TM (Group 24)</td><td class='num'>50A</td><td>6A short</td><td>Group 24, 21.15 lb</td><td>Yes</td></tr>"
+                "<tr><td>Redodo 24V 50Ah (Group 24)</td><td class='num'>50A (60A for 30 min)</td><td>6A short</td><td>Group 24, 21.14 lb</td><td>Yes</td></tr>"
+                "<tr><td>LiTime 24V 60Ah (Group 24)</td><td class='num'>60A</td><td>4A spare</td><td>Group 24, 26.9 lb</td><td>Yes</td></tr>"
+                "<tr><td>LiTime 24V 100Ah Group 31</td><td class='num'>100A</td><td>44A spare</td><td>13.11 × 6.93 × 9.45 in, 44.09 lb</td><td>Yes</td></tr>"
+                "<tr><td>Redodo 24V 100Ah Group 31</td><td class='num'>100A</td><td>44A spare</td><td>13.11 × 6.93 × 9.45 in, 44.09 lb</td><td>Yes</td></tr>"
+                "<tr><td>LiTime 24V 100Ah Bluetooth</td><td class='num'>100A</td><td>44A spare</td><td>20.94 × 8.15 × 8.5 in, 43.67 lb</td><td>Yes</td></tr>"
+                "<tr><td>Redodo 24V 100Ah</td><td class='num'>100A</td><td>44A spare</td><td>20.95 × 8.15 × 8.5 in, 45.58 lb</td><td>Not listed</td></tr>"
+                "<tr><td>Eco-Worthy 24V 100Ah Bluetooth</td><td class='num'>100A</td><td>44A spare</td><td>16.3 × 8.46 × 10.24 in, 44.1 lb</td><td>Yes</td></tr>"
+                "</tbody></table>",
+                "<p>The 50Ah packs are the trap. Both makers list them for 70-100 lb motors, and both rate them at 50A continuous in their spec tables (Redodo adds 60A for 30 minutes). On an 80 lb motor at full throttle that's 6A short of Minn Kota's figure, so expect cut-outs when you push it. The 60Ah pack meets the number with little margin, which is fine for most fishing but leaves nothing for a motor that draws a little over its rating. LiTime's own 80 lb buying guide quotes the same 56A figure and recommends its 60Ah and 100Ah packs, but doesn't put the two numbers side by side; this table does.</p>",
+            ]),
+            ("How long each size runs an 80 lb motor", [
+                "<p>Same method as our <a href=\"/24v-trolling-motor-battery-runtime-calculator/\">24V trolling motor runtime calculator</a>: hours = amp-hours × 0.85 ÷ average amps. The 30% and 50% throttle lines are planning assumptions, not maker data.</p>",
+                "<table><thead><tr><th>Use</th><th>Average draw</th><th>24V 50Ah</th><th>24V 60Ah</th><th>24V 100Ah</th></tr></thead><tbody>"
+                "<tr><td>Slow trolling (about 30%)</td><td class='num'>~16.8A</td><td class='num'>~2.5 hrs</td><td class='num'>~3.0 hrs</td><td class='num'>~5.1 hrs</td></tr>"
+                "<tr><td>Mixed (about 50%)</td><td class='num'>~28A</td><td class='num'>~1.5 hrs</td><td class='num'>~1.8 hrs</td><td class='num'>~3.0 hrs</td></tr>"
+                "<tr><td>Wide open</td><td class='num'>56A</td><td class='num'>~0.8 hr</td><td class='num'>~0.9 hr</td><td class='num'>~1.5 hrs</td></tr>"
+                "</tbody></table>",
+                "<p>An 8-hour day of slow trolling works out to about 158Ah (16.8A × 8 ÷ 0.85), so even a 24V 100Ah pack is a long morning, not a full tournament day. For that, look at the <a href=\"/24v-200ah-lifepo4-battery/\">24V 200Ah class</a> or two 100Ah packs in parallel.</p>",
+            ]),
+            ("Before you buy", [
+                "<ul><li><b>Brushed motors on lithium.</b> Minn Kota advises running brushed motors at speed 8.5 (85%) or lower on lithium, because LiFePO4 holds a higher voltage than the lead-acid those motors were designed for.</li>"
+                "<li><b>Cable and breaker.</b> Minn Kota specifies a 60A breaker for its 80 lb motor and cable gauges by extension length: 8 AWG at 5 ft, 6 AWG at 10-15 ft, 4 AWG at 20 ft and 2 AWG at 25 ft.</li>"
+                "<li><b>Case size.</b> The 100Ah packs come in two shapes: about 13 × 7 inches (Group 31 style) or about 21 × 8 inches. Measure the compartment. LiTime notes its Group 31-style 100Ah is not a standard BCI Group 31 battery and may not fit enclosed boxes.</li>"
+                "<li><b>Charging.</b> You'll need a 24V lithium profile on the charger; the <a href=\"/charging-24v-lifepo4-battery/\">24V charging guide</a> has the voltages, and <a href=\"/series-vs-native-24v/\">series vs native 24V</a> covers running two 12V batteries instead.</li></ul>",
+                _TM80_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("How many amps does an 80 lb thrust trolling motor draw?",
+             "Up to 56A at 24V, according to Minn Kota's current draw table and MotorGuide's Xi5-80 spec sheet. Minn Kota specifies a 60A breaker. Average draw while trolling is much lower and depends on speed, wind, current and boat weight."),
+            ("Can a 24V 50Ah lithium battery run an 80 lb trolling motor?",
+             "Not at full throttle without risk of cut-outs. The 24V 50Ah packs we checked are rated 50A continuous, below the 56A maximum draw. They'll run the motor at lower speeds for about 2.5 hours of slow trolling, but a 60A or 100A rated pack is the safer match."),
+            ("Is a 24V 60Ah battery enough for an 80 lb trolling motor?",
+             "LiTime's 24V 60Ah is rated 60A continuous, which covers the 56A maximum draw with 4A to spare. It runs about 3 hours of slow trolling or under 1 hour wide open. A 100Ah pack gives about 5 hours of slow trolling."),
+            ("What size battery do I need for a full day with an 80 lb motor?",
+             "About 158Ah for 8 hours of slow trolling at roughly 16.8A, using 85% of the rated capacity. That's a 24V 200Ah-class battery or two 24V 100Ah packs in parallel. The cheapest 24V trolling or marine listing in our table today is the {cheap_title} at {cheap_price}."),
+        ],
+        "related": ["24v-trolling-motor-battery-runtime-calculator", "trolling-motor-batteries", "24v-200ah-lifepo4-battery"],
+    },
+]
+
+_RACK4_SRC = ("<p class='note'>Sources, checked December 18, 2026: EG4 Electronics, "
+              "<a href=\"https://eg4electronics.com/categories/batteries/lifepower4-48v-v2/\" rel=\"nofollow noopener\">LifePower4 48V v2</a> "
+              "(UL 1973, UL 9540A, UL 9540 pending; 10-year warranty; 100A BMS; CAN and RS485; 64 in parallel; 6.1 × 19 × 17.4 in; 99.6 lb; no price listed) and "
+              "<a href=\"https://eg4electronics.com/categories/batteries/eg4-ll-s-48v-100ah-lithium-iron-phosphate-battery/\" rel=\"nofollow noopener\">LL-S 48V 100Ah</a> "
+              "(UL 1973; same size and weight; no price listed), with the LL-S user manual (100A maximum continuous, 50A recommended; UL1973, UL9540A); "
+              "Signature Solar's <a href=\"https://signaturesolar.com/eg4-lifepower4-v2-lithium-battery-48v-100ah-server-rack-battery-ul1973-ul9540a-10-year-warranty\" rel=\"nofollow noopener\">LifePower4 V2</a> and "
+              "<a href=\"https://signaturesolar.com/eg4-ll-s-lithium-battery-48v-100ah-server-rack-battery-ul1973-ul9540a-10-year-warranty\" rel=\"nofollow noopener\">LL-S</a> pages (both \"Currently unavailable\"; LifePower4 V2: UL 9540 listed with the EG4 18kPV-12LV); "
+              "SOK, <a href=\"https://sokbattery.com/sk48v100n-48v100ah-server-rack-lifepo4-battery.html\" rel=\"nofollow noopener\">SK48V100N</a> "
+              "($899 per battery, minimum order 4; 5-year limited warranty; 100A, 120A for 1 minute; built-in heating; CAN and RS485; 19.14 × 16.95 × 5.22 in; 100 lb); "
+              "RUiXU, <a href=\"https://www.ruixubattery.com/product-page/rx-lfp48v100-19-rack-mounted-3u-module-ul1973-certified\" rel=\"nofollow noopener\">RX-LFP48100</a> "
+              "($1,059 sale, $1,159 regular, pre-order shipping early January 2027; UL1973, UL9540A, CEC, SGIP; inverter protocol list; 19 × 18.1 × 5.23 in; 103.6 lb) and its "
+              "<a href=\"https://dealer.ruixubattery.com/products/lithiflex/\" rel=\"nofollow noopener\">LithiFlex spec page</a> "
+              "(100A maximum and 50A recommended discharge; 10-year warranty; heated RX-LFP48100-H); "
+              "Eco-Worthy, <a href=\"https://www.eco-worthy.com/products/eco-worthy-51-2v-100ah-lifepo4-lithium-battery-5-12kwh-capacity-server-rack-battery\" rel=\"nofollow noopener\">Cubix100</a> "
+              "($860 sale, presale; 10-year warranty; 100A; UL 1973, UL 9540A, CEC listed, system-level UL 9540 testing by Intertek; RS485, CAN, RS232; 22.09 × 19.02 × 5.63 in; 103 lb) and "
+              "<a href=\"https://www.eco-worthy.com/products/eco-worthy-cubix100-pro-v3-48v-100ah-self-heating-server-rack-battery-active-balancing-low-temp-charge-10-years-warranty-ul1973\" rel=\"nofollow noopener\">Cubix100 Pro V3</a> "
+              "($970; self-heating below 32°F; passed UL1973 test). Listing status changes; check a model's current certificate before relying on it for a permit.</p>")
+
+GUIDES[RACK] += [
+    {
+        "slug": "eg4-vs-sok-vs-ruixu-vs-eco-worthy",
+        "updated": "2026-12-18",
+        "title": "EG4 vs SOK vs Ruixu vs Eco-Worthy Server Rack Batteries (2026)",
+        "desc": "EG4 LifePower4 V2 and LL-S vs SOK SK48V100N vs Ruixu RX-LFP48100 vs Eco-Worthy Cubix100: price per kWh, warranty, discharge, heating, inverter communication and UL listings, from each maker's page on December 18, 2026.",
+        "h1": "EG4 vs SOK vs Ruixu vs Eco-Worthy Server Rack Batteries",
+        "blurb": "Four 48V 100Ah rack modules side by side: $/kWh, warranty, heating, comms and UL status, checked December 2026.",
+        "lede": "All four make the same thing, a 51.2V 100Ah (5.12kWh) rack module rated 100A, so the choice comes down to price, warranty, heating and paperwork. On December 18, 2026, <b>Eco-Worthy's Cubix100 was the cheapest at $860 ($168/kWh) with a 10-year warranty and UL 1973 and 9540A</b>; SOK's heated SK48V100N was $899 but sold in fours with a 5-year warranty; Ruixu's RX-LFP48100 was $1,059 on pre-order with a 10-year warranty and a long list of named inverter protocols; and EG4's LifePower4 V2 and LL-S showed no price on EG4's site and \"Currently unavailable\" at Signature Solar. The live table below ranks the {n} rack battery listings we track from the makers' stores, from ${minppw}/Wh.",
+        "filter": "all",
+        "table_heading": "Server rack batteries we track live from the makers' stores, ranked by $/Wh",
+        "sections": [
+            ("The four side by side", [
+                "<table><thead><tr><th></th><th>EG4 LifePower4 V2 / LL-S</th><th>SOK SK48V100N</th><th>Ruixu RX-LFP48100</th><th>Eco-Worthy Cubix100</th></tr></thead><tbody>"
+                "<tr><td>Price checked</td><td>None listed; both \"Currently unavailable\" at Signature Solar</td><td class='num'>$899 each (min. order 4)</td><td class='num'>$1,059 (pre-order)</td><td class='num'>$860 (presale)</td></tr>"
+                "<tr><td>$/kWh at that price</td><td>n/a</td><td class='num'>$176</td><td class='num'>$207</td><td class='num'>$168</td></tr>"
+                "<tr><td>Warranty</td><td>10 years</td><td>5-year limited</td><td>10 years</td><td>10 years</td></tr>"
+                "<tr><td>Max continuous discharge</td><td class='num'>100A (50A recommended)</td><td class='num'>100A</td><td class='num'>100A (50A recommended)</td><td class='num'>100A</td></tr>"
+                "<tr><td>Self-heating</td><td>Not mentioned</td><td>Built in</td><td>Separate -H model</td><td>Separate Pro V3 ($970)</td></tr>"
+                "<tr><td>Inverter comms</td><td>CAN, RS485; closed loop up to 64 units</td><td>CAN, RS485; Bluetooth</td><td>CAN, RS485; DIP-selectable protocol</td><td>RS485, CAN, RS232; Bluetooth, WiFi</td></tr>"
+                "<tr><td>UL status the maker states</td><td>UL 1973, UL 9540A; LifePower4 V2 UL 9540 listed with EG4 18kPV</td><td>Not stated on the product page</td><td>UL 1973, UL 9540A, CEC, SGIP</td><td>UL 1973, UL 9540A, CEC; system UL 9540 testing</td></tr>"
+                "<tr><td>Size (in) and weight</td><td>6.1 × 19 × 17.4, 99.6 lb</td><td>19.14 × 16.95 × 5.22, 100 lb</td><td>19 × 18.1 × 5.23, 103.6 lb</td><td>22.09 × 19.02 × 5.63, 103 lb</td></tr>"
+                "</tbody></table>",
+                "<p>$/kWh is the checked price divided by 5.12kWh. Prices are each maker's own on December 18, 2026 and move with sales; Eco-Worthy's rack modules are in our live table below, so their current price is there. SOK, Ruixu and EG4 aren't: SOK and Ruixu don't sell through a store feed we read, and EG4 sells through dealers.</p>",
+            ]),
+            ("Brand by brand", [
+                "<p><b>EG4</b>'s main draw is its inverter ecosystem: the LifePower4 V2 is UL 9540 listed as a system with EG4's own 18kPV inverter, which matters for a permitted install. Both of its 100Ah rack modules showed as unavailable at Signature Solar on December 18, so check stock with a dealer before planning around one. The <a href=\"/eg4-ll-s-alternatives/\">EG4 LL-S alternatives</a> page covers what to buy instead.</p>",
+                "<p><b>SOK</b> includes heating in its standard rack module, which the others sell as a separate model. Its catch is the 5-year warranty, half the others', and the product page's minimum order of four batteries (20.48kWh).</p>",
+                "<p><b>Ruixu</b> publishes the longest list of inverter protocols by name, over CAN for Victron, SMA, Sol-Ark, Growatt, Deye, Luxpower, Schneider and more, plus RS485 for MPP and Voltronic types. It costs the most per kWh here and was on pre-order for early January 2027 when we checked.</p>",
+                "<p><b>Eco-Worthy</b> was the cheapest per kWh with the same 10-year warranty as EG4 and Ruixu. Its Cubix100 page names UL 1973, UL 9540A and the CEC list, and says the system went through UL 9540 testing at Intertek. For a cold garage, its self-heating Cubix100 Pro V3 was $970. The <a href=\"/eco-worthy-cubix100-vs-litime-comflex/\">Cubix100 vs LiTime ComFlex</a> page compares it with LiTime's rack module.</p>",
+            ]),
+            ("Which one fits your install", [
+                "<ul><li><b>Permitted, grid-tied, EG4 inverter:</b> the EG4 module with the listed pairing, if you can get one. Otherwise ask your inspector which listing they need; the <a href=\"/server-rack-battery-ul-listing/\">UL listing guide</a> explains UL 1973, 9540A and 9540.</li>"
+                "<li><b>Cold room or unheated garage:</b> SOK (heating built in), Ruixu -H or Eco-Worthy Pro V3. See the <a href=\"/rack-battery-winter-heating-guide/\">winter heating guide</a>.</li>"
+                "<li><b>Lowest cost per kWh with a long warranty:</b> Eco-Worthy at the prices we checked, and compare against the live table.</li>"
+                "<li><b>A specific non-EG4 inverter:</b> check that the battery names your inverter's protocol before you buy. The <a href=\"/inverter-compatibility/\">inverter compatibility guide</a> walks through the settings.</li></ul>",
+                "<p>Whichever you pick, don't mix brands in a parallel bank. How many modules you need for a given backup time is worked out on the <a href=\"/how-many-server-rack-batteries/\">how many server rack batteries</a> calculator.</p>",
+                _RACK4_SRC,
+            ]),
+        ],
+        "faqs": [
+            ("Is EG4 better than SOK?",
+             "They trade strengths. EG4's rack modules have a 10-year warranty, UL 1973 and 9540A, and a UL 9540 system listing with EG4's own inverter, but showed no price on EG4's site and were unavailable at Signature Solar on December 18, 2026. SOK's SK48V100N has built-in heating and was $899 each in fours, with a 5-year warranty."),
+            ("Which server rack battery is cheapest per kWh?",
+             "Of these four on December 18, 2026, Eco-Worthy's Cubix100 at $860 ($168/kWh), then SOK at $176/kWh and Ruixu at $207/kWh. Across every rack module we track live, the cheapest today is the {cheap_title} at {cheap_price}."),
+            ("Do Ruixu batteries work with Sol-Ark and Victron inverters?",
+             "Ruixu lists Sol-Ark, Victron, SMA, Growatt, Deye, Luxpower, Schneider and others among its CAN protocols for the RX-LFP48100, set with DIP switches. Check your inverter's own battery list too."),
+            ("Are these batteries UL 9540 listed?",
+             "UL 9540 is a system listing, battery plus inverter. EG4's LifePower4 V2 is listed with the EG4 18kPV per Signature Solar; Eco-Worthy says its Cubix100 went through system-level UL 9540 testing; Ruixu's product page names UL 1973 and UL 9540A. SOK's rack product page names none."),
+        ],
+        "related": ["eg4-ll-s-alternatives", "server-rack-battery-ul-listing", "inverter-compatibility"],
+    },
+]
+
+
+
+# ---------- new pages, December 28, 2026 ----------
+_NF = "rel=\"nofollow noopener\""
+_LT = "https://www.litime.com/products/"
+_RD = "https://www.redodopower.com/products/"
+
+GUIDES[D12] += [
+    {
+        "slug": "litime-vs-redodo",
+        "updated": "2026-12-28",
+        "title": f"LiTime vs Redodo: Same Specs, Different Prices ({_Y})",
+        "desc": "LiTime vs Redodo compared size by size at today's prices: 12V, 24V and 48V, plain, Bluetooth and heated, plus the specs both makers publish side by side.",
+        "h1": "LiTime vs Redodo: Which One Should You Buy?",
+        "blurb": "The two brands size by size at today's prices, plus where their published specs match and where they don't.",
+        "lede": lambda: f"Buy whichever is cheaper in the size you need, because on paper these batteries are close to twins. {_lr_wins()}. "
+                        "Go with LiTime when you need a size Redodo doesn't sell, like a small 12Ah to 50Ah battery, a 36V pack or a 48V golf cart kit.",
+        "filter": "brand:LiTime+Redodo",
+        "table_heading": "Every 12V LiTime and Redodo we track, ranked by $/Wh",
+        "sections": [
+            ("Price by size, today", [
+                "<p>Each cell is the cheapest single battery that brand has in stock in that size. Kits and multi-packs are left out so the two are fair to compare.</p>",
+                _lr_table, RULE,
+            ]),
+            ("Specs side by side", [
+                "<p>This is the best-matched pair they sell: the 12V 100Ah Group 24 with Bluetooth. The numbers are from each maker's own product page.</p>",
+                "<table><thead><tr><th></th><th>LiTime</th><th>Redodo</th></tr></thead><tbody>"
+                "<tr><td>Continuous output</td><td class='num'>100A</td><td class='num'>100A</td></tr>"
+                "<tr><td>Weight</td><td class='num'>21.87 lb</td><td class='num'>21.8 lb</td></tr>"
+                "<tr><td>Case (L × W × H, in)</td><td class='num'>10.24 × 6.61 × 8.27</td><td class='num'>10.24 × 6.61 × 8.30</td></tr>"
+                "<tr><td>Stops charging in the cold</td><td>Below 32°F, starts again at 41°F</td><td>Below 32°F, starts again at 41°F</td></tr>"
+                "<tr><td>Most you can wire together</td><td>4 in series, 4 in parallel</td><td>4 in series, 4 in parallel</td></tr>"
+                "<tr><td>Water rating</td><td>IP65</td><td>IP65</td></tr>"
+                "<tr><td>Warranty</td><td>5 years</td><td>5 years</td></tr></tbody></table>",
+                "<p>The case, output, cold cutoff and warranty line up almost exactly. So when both have the size in stock, price is the honest tiebreaker.</p>",
+            ]),
+            ("The cheap models leave something out", [
+                "<p>Both brands sell a basic 12V 100Ah Group 31, and it's usually the lowest price on the shelf. Neither basic model has low-temperature charge "
+                "protection. Charge one below freezing and it won't stop you, and that damages the cells for good.</p>",
+                "<ul><li><b>It charges somewhere warm:</b> the basic one is fine.</li>"
+                "<li><b>It might see a freezing morning on solar or an alternator:</b> pay a little more for the version with a low-temperature cutoff.</li>"
+                "<li><b>It has to charge while it's freezing:</b> get a self-heating one. Redodo's warms itself below 32°F and wants a charger of at least 15A to do it.</li></ul>",
+                "<p>The <a href=\"/lifepo4-cold-weather-charging/\">cold weather charging guide</a> has the limits maker by maker.</p>",
+            ]),
+            ("When LiTime is the better buy", [
+                "<ul><li><b>Small batteries:</b> LiTime sells 12Ah, 30Ah and 50Ah batteries for fish finders and kayaks. We don't see a Redodo in those sizes. The "
+                "<a href=\"/kayak-fish-finder-battery/\">kayak battery guide</a> compares them.</li>"
+                "<li><b>Victron gear:</b> LiTime's ComFlex line is sold as talking to Victron systems.</li>"
+                "<li><b>36V motors and 48V golf carts:</b> LiTime has both, and they're priced in the <a href=\"https://48vlifepo4battery.com/36v-vs-48v-golf-cart-battery/\">36V vs 48V golf cart guide</a>.</li></ul>",
+            ]),
+            ("Before you order from either", [
+                "<p>Both stores run near-permanent sales, so ignore the percent-off badge and compare the price you'd pay. Both advertise extra discounts in the cart at times, "
+                "which our prices don't include. Warranty terms and who covers return shipping are in the <a href=\"/lifepo4-battery-warranty/\">LiFePO4 warranty guide</a>. "
+                "And don't mix the two brands in one bank, even though the specs match: parallel batteries should be the same model.</p>",
+                "<p class='note'>Specs read December 28, 2026 on the makers' product pages: Redodo "
+                f"<a href=\"{_RD}12v-100ah-group-24-battery-with-bluetooth\" {_NF}>12V 100Ah Group 24 Bluetooth</a>, "
+                f"<a href=\"{_RD}12v-100ah-lithium-battery\" {_NF}>12V 100Ah Group 31</a> and "
+                f"<a href=\"{_RD}self-heating-redodo-12v-100ah-lithium-battery\" {_NF}>12V 100Ah self-heating</a>; LiTime 12V 100Ah Group 24 Bluetooth and "
+                f"<a href=\"{_LT}litime-12v-100ah-lithium-lifepo4-battery\" {_NF}>12V 100Ah</a>.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("Is Redodo as good as LiTime?",
+             "On paper, yes. The 12V 100Ah Group 24 Bluetooth models list the same 100A output, the same cold cutoff, nearly the same weight and case, and the same 5-year warranty. We haven't tested either one."),
+            ("Are LiTime and Redodo the same company?",
+             "We couldn't confirm that from either maker's own site, so we won't say they are. What you can check is that their matching models publish nearly the same specs."),
+            ("Which is cheaper, LiTime or Redodo?",
+             lambda: re.sub("</?b>", "", _lr_wins()) + ". The size-by-size table on this page updates several times a day for LiTime, and Redodo's prices are read by hand."),
+            ("Can I use a LiTime and a Redodo battery together?",
+             "Not in the same bank. Batteries wired in parallel or series should be the same brand, model and age, or one ends up doing more of the work."),
+        ],
+        "related": ["12v-100ah-lifepo4-battery", "is-battle-born-worth-it", "litime-vs-renogy-12v-100ah", "eco-worthy-vs-litime-12v", "lifepo4-battery-warranty"],
+    },
+    {
+        "slug": "best-12v-lifepo4-battery",
+        "updated": "2026-12-28",
+        "title": f"Best 12V LiFePO4 Battery ({_Y}): Picks by Use and Price",
+        "desc": "The best 12V LiFePO4 battery for each job: best value, best 100Ah, Bluetooth, cold weather, RV, trolling motor and fish finder. Picked by price and published features, updated with live prices.",
+        "h1": "Best 12V LiFePO4 Battery for Each Job",
+        "blurb": "One pick per job, each chosen on a rule you can check: price per Wh, size, Bluetooth, a heater.",
+        "lede": lambda: (lambda p, q: f"The best value 12V LiFePO4 battery in stock today is the {name(p)} at {pr(p)}. If you want a normal 100Ah battery that drops into "
+                         f"most RVs and boats, the cheapest one is the {name(q)} at {pr(q)}. For anything more specific, find your job in the table.")(value("12v"), cheapest("12v", 95, 105)),
+        "sections": [
+            ("Best 12V battery by job", [lambda: _uses("12v", _BEST12), RULE]),
+            ("How we pick, and what we leave out", [
+                "<p>Every pick follows one rule, and the rule is printed next to it. There's no score and no \"editor's choice\". If the price moves or something sells out, the pick changes by itself.</p>",
+                "<ul><li><b>We only count what the maker states.</b> Bluetooth or a heater has to be in the listing name.</li>"
+                "<li><b>We haven't tested these batteries.</b> For what testing by others has found, see <a href=\"/are-cheap-lifepo4-batteries-safe/\">are cheap LiFePO4 batteries safe?</a></li>"
+                "<li><b>Some good brands aren't here.</b> We can't pull live prices from Battle Born, Dakota Lithium, Epoch or SOK, so we don't rank them. "
+                "<a href=\"/is-battle-born-worth-it/\">Is Battle Born worth it?</a> compares two of them on price, warranty and cold charging.</li></ul>",
+            ]),
+            ("Which brand is cheapest", [
+                "<p>Each brand's best price per watt-hour across every single 12V battery it has in stock.</p>",
+                lambda: _brand_board("12v", 5, 600),
+            ]),
+            ("Four checks before you buy", [
+                "<ol><li><b>Will it ever charge below freezing?</b> If so, you need a low-temperature cutoff at least, and a heater if charging can't wait.</li>"
+                "<li><b>What's the biggest thing you'll run?</b> A 100A battery tops out around 1,280W. A microwave on an inverter can need more, and "
+                "<a href=\"/what-size-inverter-for-12v-lifepo4-battery/\">the inverter guide</a> does that math.</li>"
+                "<li><b>Will it fit?</b> Measure the tray, then check the <a href=\"/group-24-27-31-lithium-battery/\">Group 24, 27 and 31 sizes</a>.</li>"
+                "<li><b>Can your charger do lithium?</b> If it has no lithium setting, <a href=\"/lifepo4-battery-charger/\">budget for one that does</a>.</li></ol>",
+                "<p>On a tight budget? <a href=\"/under-500/\">The best 12V battery under $500</a> shows the pick at every price step.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("What is the best 12V LiFePO4 battery right now?",
+             lambda: f"By stored energy per dollar, it's the {name(value('12v'))} at {pr(value('12v'))}. The best one for you depends on the job, so the table above has a pick for each."),
+            ("What is the best 12V 100Ah lithium battery?",
+             lambda: f"The cheapest single 12V 100Ah in stock is the {name(cheapest('12v', 95, 105))} at {pr(cheapest('12v', 95, 105))}. Add a low-temperature cutoff or a heater if it will charge in the cold."),
+            ("Are expensive LiFePO4 batteries better?",
+             "Sometimes, in ways you can check: longer warranties, full safety listings and support by phone. They don't store more energy. If you won't use those extras, a cheaper battery does the same work."),
+            ("How long does a 12V LiFePO4 battery last?",
+             "Makers in this group commonly rate them for thousands of full cycles, which is a decade or more of regular use. Heat, freezing charges and sitting empty shorten that."),
+        ],
+        "related": ["cheapest-12v-lifepo4-battery", "12v-100ah-lifepo4-battery", "litime-vs-redodo", "is-battle-born-worth-it", "kayak-fish-finder-battery"],
+    },
+    {
+        "slug": "kayak-fish-finder-battery",
+        "updated": "2026-12-28",
+        "title": f"Best Kayak Battery for a Fish Finder or Trolling Motor ({_Y})",
+        "desc": "What size lithium battery a kayak needs: hours for basic, combo and forward-facing sonar, amps for 30, 45 and 55 lb motors, weight and today's cheapest 12Ah, 20Ah, 30Ah, 50Ah and 100Ah.",
+        "h1": "Best Lithium Battery for a Kayak Fish Finder or Trolling Motor",
+        "blurb": "Hours on the water by sonar and motor size, with the weight and the cheapest battery for each.",
+        "lede": "For a fish finder alone, a <b>12Ah</b> battery is plenty: it weighs about 3.4 lb and runs a color sonar and GPS combo for a full morning. "
+                "For a small trolling motor, step up to <b>50Ah</b>, and for a 55 lb motor get <b>100Ah</b>. Don't run the motor and the sonar off the same small battery, "
+                "because the motor will drain it and leave you without both.",
+        "filter": "ah5_60",
+        "table_heading": "Small 12V lithium batteries (5Ah to 60Ah), ranked by $/Wh",
+        "sections": [
+            ("Fish finder run time by battery size", [
+                "<p>Hours of run time using 85% of the battery. Your unit's draw is printed in its manual, usually as watts or amps. Multiply amps by 12.8 to get watts.</p>",
+                _sonar_table,
+                "<p>A 20Ah battery covers a dawn-to-dusk day on a normal combo unit, and it's still only 6 lb. Forward-facing sonar is the one that justifies 30Ah or more.</p>",
+            ]),
+            ("Kayak trolling motor: match the amps first", [
+                "<p>A motor's thrust rating tells you how many amps it can pull. The battery has to be rated to deliver that, or it shuts itself off when you hit full speed.</p>",
+                thrust_12v,
+                "<p>Full speed is the worst case. Trolling at a slow walk uses a small part of that, so real days last several times longer. Kayak Angler's buying guide lands in the "
+                "same place: about 10Ah for a fish finder, 50Ah for a 33 to 55 lb motor and 100Ah when you're running a motor plus full electronics. We're stricter on 55 lb, because "
+                "that motor can pull 50A, the most a typical 50Ah battery is rated to give.</p>", RULE,
+            ]),
+            ("One battery or two?", [
+                "<ul><li><b>Two is safer.</b> Put the sonar on its own small battery. If the motor battery runs out, you still have your map to get home.</li>"
+                "<li><b>It also stops interference.</b> Motors put electrical noise on the line, and that can show up as clutter on the sonar screen.</li>"
+                "<li><b>Weight is the trade.</b> A 12Ah and a 50Ah together come to about 15 lb, still less than one lead-acid Group 24.</li></ul>",
+            ]),
+            ("Wiring and water", [
+                "<ul><li><b>Fuse it at the battery.</b> Use the size in your sonar or motor manual. Minn Kota and others publish the breaker size for each motor.</li>"
+                "<li><b>Look for IP65.</b> LiTime lists it on its 12Ah, 30Ah and 50Ah batteries, and Renogy lists it on its 20Ah. That covers splashes and rain, not a dunking, so use a dry box.</li>"
+                "<li><b>Charge it indoors.</b> The 12Ah and basic 50Ah don't list low-temperature protection, so don't charge them below freezing.</li>"
+                "<li><b>Check for a charger.</b> LiTime's 12Ah comes without one. You need a 12V <a href=\"/lifepo4-battery-charger/\">LiFePO4 charger</a>, not a lead-acid one.</li></ul>",
+                "<p>Fishing through winter too? The <a href=\"/ice-fishing-battery-guide/\">ice fishing battery guide</a> covers what cold does to the same batteries. On a bigger boat, start with "
+                "<a href=\"/marine-trolling-motor-batteries/\">12V marine batteries</a>.</p>",
+                "<p class='note'>Sources, read December 28, 2026: makers' product pages for weight, output and IP rating (LiTime 12V 12Ah, 30Ah and 50Ah, Renogy 12V 20Ah, LiTime and Redodo 12V 100Ah); "
+                f"motor draws from <a href=\"https://dakotalithium.com/how-to-choose-a-lithium-battery-for-trolling-motors/\" {_NF}>Dakota Lithium's motor battery guide</a>, which cites Minn Kota; "
+                f"battery sizes from <a href=\"https://kayakanglermag.com/gear/kayak-batteries/\" {_NF}>Kayak Angler</a>. The sonar watts are planning figures, not measurements.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("What size battery do I need for a kayak fish finder?",
+             "12Ah runs a typical color sonar and GPS combo for about 7 hours. Get 20Ah for a full day, and 30Ah or more for forward-facing sonar."),
+            ("What size battery for a 55 lb kayak trolling motor?",
+             "100Ah at 12V. A 55 lb motor can pull 50A at full speed, which is the most a typical 50Ah battery is rated for, so a 50Ah one leaves no margin."),
+            ("Can I run my trolling motor and fish finder off one battery?",
+             "You can, but two batteries work better. The motor can drain a shared battery and take your sonar and map with it, and motor noise can clutter the sonar screen."),
+            ("How much does a kayak lithium battery weigh?",
+             "About 3.4 lb for 12Ah, 6 lb for 20Ah or 30Ah, 11 to 12 lb for 50Ah and about 22 lb for 100Ah, going by the makers' specs."),
+        ],
+        "related": ["marine-trolling-motor-batteries", "ice-fishing-battery-guide", "12v-50ah-lifepo4-battery", "battery-runtime-calculator", "lifepo4-battery-charger"],
+    },
+]
+
+GUIDES[D24] += [
+    {
+        "slug": "24v-vs-36v-trolling-motor-battery",
+        "updated": "2026-12-28",
+        "title": f"24V vs 36V Trolling Motor: Battery Cost and Run Time ({_Y})",
+        "desc": "24V vs 36V trolling motors compared on battery cost, amps, run time and wiring, with today's prices for one 24V, one 36V, or two and three 12V lithium batteries.",
+        "h1": "24V vs 36V Trolling Motor Batteries",
+        "blurb": "What each voltage costs in batteries today, how long it runs, and whether three 12V batteries beat one 36V.",
+        "lede": "Let the motor decide. Motors up to about 80 lb of thrust run on <b>24V</b>, and the 100 lb and 112 lb class needs <b>36V</b>. The voltages don't mix, so a 36V battery won't work on a 24V motor. "
+                "If you're still choosing the motor, 24V is the cheaper system to feed, and 36V is for big boats, heavy current and wind.",
+        "filter": "marine",
+        "table_heading": "24V trolling motor batteries, ranked by $/Wh",
+        "sections": [
+            ("The two systems side by side", [
+                "<table><thead><tr><th></th><th>24V</th><th>36V</th></tr></thead><tbody>"
+                "<tr><td>Motors it runs</td><td>70 lb and 80 lb thrust</td><td>101 lb and 112 lb thrust</td></tr>"
+                "<tr><td>Most the motor draws</td><td class='num'>42A (70 lb), 56A (80 lb)</td><td class='num'>46A (101 lb), 52A (112 lb)</td></tr>"
+                "<tr><td>Power at full speed</td><td class='num'>About 1,340W (80 lb)</td><td class='num'>About 1,870W (112 lb)</td></tr>"
+                "<tr><td>Batteries</td><td>One 24V, or two 12V in series</td><td>One 36V, or three 12V in series</td></tr>"
+                "<tr><td>Breaker</td><td class='num'>60A</td><td class='num'>60A</td></tr></tbody></table>",
+                "<p>Look at the amps: a 112 lb motor pulls slightly less current than an 80 lb one, because the extra push comes from the higher voltage. That's the point of 36V. You get about 40% more power through the same size of wire.</p>",
+            ]),
+            ("What the batteries cost today", [
+                "<p>Run time is at full speed using 85% of the battery, so it's the worst case. Slower trolling lasts much longer.</p>",
+                _vs_volt, RULE,
+                "<p>We track 36V batteries from LiTime only, so treat those rows as one brand's price and not the whole market.</p>",
+            ]),
+            ("One 36V battery or three 12V?", [
+                "<ul><li><b>One 36V:</b> one case, two cables and one charger. If it quits, so does the motor.</li>"
+                "<li><b>Three 12V:</b> easy to spread around the boat for balance, and any one can be replaced. You need three matching batteries, two jumper cables and a three-bank charger.</li>"
+                "<li><b>Weight is close.</b> LiTime lists its 36V 100Ah at 63.6 lb. Three 12V 100Ah batteries come to about 65 lb.</li></ul>",
+                "<p>The same trade at 24V is worked through in <a href=\"/series-vs-native-24v/\">two 12V batteries or one 24V</a>.</p>",
+            ]),
+            ("Check the amp rating on small 36V batteries", [
+                "<p>LiTime's 36V 50Ah trolling battery is rated for 50A nonstop and 60A for 30 minutes. LiTime lists it for 100 to 120 lb motors. A 112 lb motor can pull 52A flat out, "
+                "so it's fine for normal use but has no margin if you fight wind at full speed all day. For that, the 100Ah model is rated at 100A.</p>",
+                "<p>On an 80 lb 24V motor the bar is 56A, and the <a href=\"/24v-battery-for-80-lb-trolling-motor/\">80 lb motor battery guide</a> checks each 24V battery against it.</p>",
+            ]),
+            ("Which one to pick", [
+                "<ul><li><b>Pick 24V if</b> your motor is 70 or 80 lb, or you want the lowest battery bill. One 24V 100Ah battery does it.</li>"
+                "<li><b>Pick 36V if</b> you already have or want a 101 or 112 lb motor.</li>"
+                "<li><b>Stay at 12V if</b> your motor is 55 lb or less. The <a href=\"https://12vlifepo4battery.com/marine-trolling-motor-batteries/\">12V trolling motor batteries</a> page covers those.</li></ul>",
+                "<p class='note'>Sources, read December 28, 2026: motor draws from "
+                f"<a href=\"https://dakotalithium.com/how-to-choose-a-lithium-battery-for-trolling-motors/\" {_NF}>Dakota Lithium's trolling motor guide</a>, which cites Minn Kota; wiring and breaker size from "
+                f"<a href=\"https://www.westmarine.com/marine-battery-hub/trolling-motor-battery-wiring-guide.html\" {_NF}>West Marine</a>; battery ratings from LiTime's "
+                f"<a href=\"{_LT}litime-36v-50ah-trolling-motor-lithium-battery\" {_NF}>36V 50Ah</a> and "
+                f"<a href=\"{_LT}36v-100ah-lithium-electric-outboard-motor-battery\" {_NF}>36V 100Ah</a> product pages.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("Is a 36V trolling motor better than 24V?",
+             "It's stronger, not better for everyone. A 112 lb 36V motor has roughly 40% more power than an 80 lb 24V one. On a lighter boat that's money and battery weight you won't use."),
+            ("Can I run a 24V trolling motor on 36V?",
+             "No. Match the battery to the voltage on the motor's label. Some motors are sold as 24V/36V and accept either, and the manual will say so."),
+            ("How many batteries does a 36V trolling motor need?",
+             "Three 12V batteries in series, or one 36V battery."),
+            ("How long will a 36V 100Ah battery run a 112 lb motor?",
+             "About 1.6 hours at nonstop full speed, using 85% of the battery and a 52A draw. Normal fishing uses far less, so expect it to last much longer than that."),
+        ],
+        "related": ["trolling-motor-batteries", "24v-battery-for-80-lb-trolling-motor", "series-vs-native-24v", "24v-trolling-motor-battery-runtime-calculator"],
+    },
+]
+
+GUIDES[D48] += [
+    {
+        "slug": "best-48v-lifepo4-battery",
+        "updated": "2026-12-28",
+        "title": f"Best 48V LiFePO4 Battery ({_Y}): Picks for Home, Solar and Golf Carts",
+        "desc": "The best 48V LiFePO4 battery for each job: best value, best 100Ah, golf cart, wall mount, cold weather and the most energy in one case. Picked by price and published features.",
+        "h1": "Best 48V LiFePO4 Battery for Each Job",
+        "blurb": "One pick per job with the rule behind it: price per Wh, golf cart, wall mount, heater, biggest.",
+        "lede": lambda: (lambda p, q: f"The best value 48V LiFePO4 battery in stock today is the {name(p)} at {pr(p)}. That's a lot of battery, so if you want to start smaller, "
+                         f"the cheapest 100Ah (about 5kWh) is the {name(q)} at {pr(q)}.")(value("48v"), cheapest("48v", 95, 110)),
+        "sections": [
+            ("Best 48V battery by job", [lambda: _uses("48v", _BEST48), RULE]),
+            ("Should it be a server rack battery instead?", [
+                lambda: (lambda r: "<p>For a home or cabin bank, often yes. Rack batteries are 48V too, they stack in a cabinet, and the good ones talk to the inverter. "
+                         + (f"The cheapest one we track is the {name(r)} at {pr(r)}. " if r else "")
+                         + "Our sister site compares <a href=\"https://serverrackbatteries.com/server-rack-vs-wall-mount-battery/\">server rack and wall mount batteries</a>. "
+                         "For a golf cart or a boat, stay with the single-case batteries on this page.</p>")(cheapest("rack")),
+            ]),
+            ("Which brand is cheapest at 48V", [
+                "<p>Each brand's best price per watt-hour across every single 48V battery it has in stock. Rack batteries are counted on the sister site.</p>",
+                lambda: _brand_board("48v", 5, 600),
+            ]),
+            ("How to choose", [
+                "<ol><li><b>Size it first.</b> A 100Ah battery holds about 5kWh. The <a href=\"/48v-battery-bank-calculator/\">battery bank calculator</a> turns your bills into a number of batteries.</li>"
+                "<li><b>Check the output.</b> 100A at 48V is about 5,000W. A golf cart controller or a big inverter can ask for more, so match the battery's continuous rating to it.</li>"
+                "<li><b>Check your inverter's list.</b> For solar, the battery and inverter should name each other. The <a href=\"https://serverrackbatteries.com/inverter-compatibility/\">compatibility guide</a> covers the common pairs.</li>"
+                "<li><b>Plan for cold.</b> If it lives in a garage or shed, look for a heater or keep it from charging below freezing.</li></ol>",
+                "<p>For carts, <a href=\"/golf-cart-batteries/\">48V golf cart batteries</a> has fit and range. If your cart is 36V, read <a href=\"/36v-vs-48v-golf-cart-battery/\">36V vs 48V golf cart batteries</a> before you order.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("What is the best 48V LiFePO4 battery right now?",
+             lambda: f"By stored energy per dollar, it's the {name(value('48v'))} at {pr(value('48v'))}. The table above has a pick for each job, and each one says why."),
+            ("What is the best 48V 100Ah lithium battery?",
+             lambda: f"The cheapest single 48V 100Ah in stock is the {name(cheapest('48v', 95, 110))} at {pr(cheapest('48v', 95, 110))}. For a home bank, compare it with rack batteries too."),
+            ("What is the best 48V battery under $1,000?",
+             lambda: f"The one that stores the most energy for the money is the {name(biggest('48v', cap=1000))} at {pr(biggest('48v', cap=1000))}. See the under $1,000 page for every price step."),
+            ("How many 48V batteries do I need to run a house?",
+             "It depends on what you back up. Essentials like a fridge, lights and internet can run overnight on one or two 5kWh batteries. A whole home with air conditioning takes far more."),
+        ],
+        "related": ["cheapest-48v-lifepo4-battery", "under-1000", "48v-100ah-lifepo4-battery", "golf-cart-batteries", "48v-battery-bank-calculator"],
+    },
+    {
+        "slug": "36v-vs-48v-golf-cart-battery",
+        "updated": "2026-12-28",
+        "title": f"36V vs 48V Golf Cart Battery: Price, Range and Converting ({_Y})",
+        "desc": "36V vs 48V golf cart batteries: how to tell which you have, today's lithium prices for both, range, and what else has to change if you convert a 36V cart to 48V.",
+        "h1": "36V vs 48V Golf Cart Batteries",
+        "blurb": "How to tell which cart you have, what lithium costs for each today, and what a 36V to 48V conversion really involves.",
+        "lede": "Buy the voltage your cart already runs. A 48V battery in a 36V cart can burn out the controller, so it isn't a cheap way to go faster. "
+                "Count the batteries under the seat to find out which you have: <b>six 6V batteries make 36V</b>, and <b>six 8V or four 12V make 48V</b>. "
+                "If your 36V cart runs fine, a 36V lithium battery is the simple upgrade.",
+        "filter": "golf",
+        "table_heading": "48V golf cart lithium batteries, ranked by $/Wh",
+        "sections": [
+            ("36V vs 48V at a glance", [
+                "<table><thead><tr><th></th><th>36V cart</th><th>48V cart</th></tr></thead><tbody>"
+                "<tr><td>Usual lead-acid set</td><td>Six 6V</td><td>Six 8V or four 12V</td></tr>"
+                "<tr><td>Energy in a 100Ah lithium battery</td><td class='num'>3,840Wh</td><td class='num'>5,120Wh</td></tr>"
+                "<tr><td>Amps to make 10kW on a hill</td><td class='num'>About 278A</td><td class='num'>About 208A</td></tr>"
+                "<tr><td>LiTime's range figures, lead-acid set</td><td class='num'>20 to 25 miles</td><td class='num'>25 to 35 miles</td></tr>"
+                "<tr><td>Lithium choice</td><td>Fewer batteries to pick from</td><td>Most of the market</td></tr></tbody></table>",
+                "<p>At the same amp-hours, 48V stores a third more energy, and it needs less current for the same climb. Less current means less heat in the cables, motor and controller.</p>",
+            ]),
+            ("What lithium costs for each today", [
+                "<p>The cheapest single golf cart battery in stock at each size. We track 36V batteries from LiTime only, so that column is one brand.</p>",
+                _golf_volt, RULE,
+                "<p>These are batteries on their own. Most carts also need a lithium charger and a hold-down, and those are priced in <a href=\"/golf-cart-battery-cost/\">what golf cart batteries cost</a>.</p>",
+            ]),
+            ("Converting a 36V cart to 48V", [
+                "<p>It can be done, but the battery is only one part of it. LiTime and Vatrer both list these jobs:</p>",
+                "<ol><li><b>Controller:</b> a 36V controller isn't built for 48V, and Vatrer warns that it can fail. This is usually the biggest cost after the battery.</li>"
+                "<li><b>Solenoid</b> rated for 48V, plus its diode and resistor.</li>"
+                "<li><b>Charger:</b> your 36V charger won't charge a 48V battery.</li>"
+                "<li><b>Motor:</b> check that it's rated for the higher voltage.</li>"
+                "<li><b>Lights and accessories:</b> you need a 48V to 12V converter.</li></ol>",
+                "<p>Convert if you want more speed and hill power and you're ready to replace the electronics anyway. If all you want is less weight and no more watering, stay at 36V.</p>",
+            ]),
+            ("Pick by the cart you have", [
+                "<ul><li><b>Your cart is 36V and works:</b> buy a 36V lithium battery and a matching charger. LiTime lists its 36V 100Ah for E-Z-GO TXT, Yamaha and Club Car.</li>"
+                "<li><b>Your cart is 48V:</b> go to <a href=\"/golf-cart-batteries/\">48V golf cart batteries</a>, which has the fit table by cart model.</li>"
+                "<li><b>You're shopping for a cart:</b> choose 48V. You get more range and far more batteries to choose from later.</li></ul>",
+                "<p>Whichever you buy, read <a href=\"/golf-cart-lithium-conversion-mistakes/\">the lithium conversion mistakes</a> before you pull the old batteries.</p>",
+                "<p class='note'>Sources, read December 28, 2026: "
+                f"<a href=\"https://www.litime.com/blogs/blogs/36v-vs-48v-golf-cart\" {_NF}>LiTime on 36V vs 48V carts</a>; Vatrer on "
+                f"<a href=\"https://www.vatrerpower.com/blogs/news/can-you-put-a-48-volt-lithium-battery-in-a-36-volt-golf-cart\" {_NF}>putting a 48V battery in a 36V cart</a>; LiTime's "
+                f"<a href=\"{_LT}36v-100ah-bluetooth-golf-cart-lithium-battery\" {_NF}>36V 100Ah golf cart battery</a>. Both companies sell golf cart batteries. The amps are 10,000W divided by the voltage.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("Can I put a 48V battery in a 36V golf cart?",
+             "Not on its own. The controller, solenoid and charger all have to be changed to 48V parts, and the motor has to be rated for it. Vatrer warns that a 36V controller can fail on 48V."),
+            ("How do I know if my golf cart is 36V or 48V?",
+             "Count the batteries and multiply by the volts printed on one. Six 6V batteries is 36V. Six 8V or four 12V batteries is 48V."),
+            ("Is a 48V golf cart faster than a 36V?",
+             "Usually, because the motor gets a third more voltage. How much faster depends on the motor, the gearing and what the controller allows."),
+            ("How far will a 36V 100Ah lithium battery go?",
+             "LiTime claims up to 35 miles for its 36V 100Ah golf cart battery. Hills, passengers and bigger tires all cut that."),
+        ],
+        "related": ["golf-cart-batteries", "golf-cart-battery-cost", "golf-cart-lithium-conversion-mistakes", "golf-cart-lithium-battery-calculator"],
+    },
+]
+
+GUIDES[RACK] += [
+    {
+        "slug": "vatrer-vs-eco-worthy-server-rack-battery",
+        "updated": "2026-12-28",
+        "title": f"Vatrer vs Eco-Worthy Server Rack Battery: 48V 100Ah Compared ({_Y})",
+        "desc": "Vatrer vs Eco-Worthy 48V 100Ah server rack batteries: today's prices, warranty, UL listings, heating, WiFi and Bluetooth, and which one to buy for your setup.",
+        "h1": "Vatrer vs Eco-Worthy: 48V 100Ah Server Rack Batteries",
+        "blurb": "Four Vatrer models and two Eco-Worthy ones on price, warranty, UL listings, heating and inverter support.",
+        "lede": lambda: (lambda a, b: "For most home setups, <b>Eco-Worthy is the stronger buy on paper</b>: a 10-year warranty against Vatrer's 5, more UL paperwork on the standard model, and named inverter brands on the heated one. "
+                         + (f"It's also the cheaper of the two today, {pr(b)} against {pr(a)}." if b["price"] < a["price"] - 1 else
+                            f"Vatrer costs less today, {pr(a)} against {pr(b)}, so you're weighing that saving against five fewer years of cover."))(
+                             cheapest("rack", brand="Vatrer"), cheapest("rack", brand="Eco-Worthy")) if cheapest("rack", brand="Vatrer") and cheapest("rack", brand="Eco-Worthy")
+                        else "Eco-Worthy lists a 10-year warranty against Vatrer's 5, and more UL paperwork on its standard model. The table has today's prices.",
+        "filter": "brand:Vatrer+Eco-Worthy",
+        "table_heading": "Every Vatrer and Eco-Worthy rack battery we track, ranked by $/Wh",
+        "sections": [
+            ("Price today", [_ve_table, RULE]),
+            ("Specs side by side", [
+                "<table><thead><tr><th></th><th>Vatrer WiFi</th><th>Vatrer heated WiFi</th><th>Eco-Worthy Cubix100</th><th>Eco-Worthy Cubix100 Pro V3</th></tr></thead><tbody>"
+                "<tr><td>Warranty</td><td>5 years</td><td>5 years</td><td>10 years</td><td>10 years, limited</td></tr>"
+                "<tr><td>UL paperwork the maker names</td><td>UL 1973</td><td>UL 1973</td><td>UL 1973, UL 9540A, CEC list, and UL 9540 testing</td><td>UL 1973</td></tr>"
+                "<tr><td>Heater</td><td>No, stops charging below 32°F</td><td>Yes, warms below 32°F, off above 41°F</td><td>No</td><td>Yes, warms from below 32°F up to 50°F</td></tr>"
+                "<tr><td>App and screen</td><td>WiFi and Bluetooth</td><td>WiFi and Bluetooth</td><td>WiFi and Bluetooth</td><td>Check the listing</td></tr>"
+                "<tr><td>Inverter link</td><td>CAN, RS485, RS232</td><td>Not checked</td><td>CAN, RS485, RS232</td><td>Names EG4, Sol-Ark, Deye, SRNE, Victron, Growatt</td></tr>"
+                "<tr><td>Weight</td><td class='num'>102.5 lb</td><td>Not checked</td><td class='num'>103 lb</td><td>Not checked</td></tr></tbody></table>",
+                "<p>Vatrer also sells two models without WiFi. The Bluetooth-only heated one doesn't name a UL standard on its page, so skip that one if an inspector will be looking.</p>",
+            ]),
+            ("Pick by your setup", [
+                "<ul><li><b>Indoors, any inverter you can set by voltage:</b> buy the cheaper standard model. Today's prices are at the top of the page.</li>"
+                "<li><b>A permit or an insurer is involved:</b> the Eco-Worthy Cubix100. It names UL 1973 and UL 9540A, and says the system went through UL 9540 testing. Ask your inspector which one they need. "
+                "The <a href=\"/server-rack-battery-ul-listing/\">UL listing guide</a> explains each one.</li>"
+                "<li><b>An unheated garage or shed:</b> either heated model. Vatrer's heated WiFi battery was listed as a pre-order when we checked, so look at the ship date first.</li>"
+                "<li><b>You want the battery and inverter to talk:</b> check your exact inverter on the <a href=\"/inverter-compatibility/\">inverter compatibility</a> page before you pick a brand.</li></ul>",
+            ]),
+            ("What to watch with each", [
+                "<ul><li><b>Vatrer:</b> its product page talks about a 10-year life, but the warranty is 5 years. Judge it on the 5. Our Vatrer prices are read by hand, so confirm on the store page.</li>"
+                "<li><b>Eco-Worthy:</b> \"10 years\" is the battery warranty on these rack models. Its 12V batteries have shorter terms, so don't assume it carries over.</li></ul>",
+                "<p>Thinking about a bigger name? <a href=\"/eg4-vs-sok-vs-ruixu-vs-eco-worthy/\">EG4 vs SOK vs Ruixu vs Eco-Worthy</a> covers the brands people usually shop next.</p>",
+                "<p class='note'>Sources, read December 27 and 28, 2026: Vatrer's "
+                f"<a href=\"https://www.vatrerpower.com/products/vatrer-48v-100ah-wifi-bluetooth-server-rack-lithium-solar-battery\" {_NF}>WiFi</a>, "
+                f"<a href=\"https://www.vatrerpower.com/products/vatrer-48v-51-2v-100ah-wifi-heated-server-rack-lithium-solar-battery\" {_NF}>heated WiFi</a> and "
+                f"<a href=\"https://www.vatrerpower.com/products/vatrer-48v-100ah-self-heating-lifepo4-lithium-solar-battery\" {_NF}>heated</a> product pages and its "
+                f"<a href=\"https://www.vatrerpower.com/pages/warranty-policy\" {_NF}>warranty policy</a>; Eco-Worthy's "
+                f"<a href=\"https://www.eco-worthy.com/products/eco-worthy-51-2v-100ah-lifepo4-lithium-battery-5-12kwh-capacity-server-rack-battery\" {_NF}>Cubix100</a> and "
+                f"<a href=\"https://www.eco-worthy.com/products/eco-worthy-cubix100-pro-v3-48v-100ah-self-heating-server-rack-battery-active-balancing-low-temp-charge-10-years-warranty-ul1973\" {_NF}>Cubix100 Pro V3</a>. We haven't tested either brand.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("Is Vatrer or Eco-Worthy better for a server rack battery?",
+             "On paper Eco-Worthy, for the 10-year warranty and the extra UL listings on the Cubix100. Vatrer is worth a look when its price is clearly lower and 5 years of cover is enough for you."),
+            ("Does Vatrer have a 10-year warranty?",
+             "Not on these rack batteries when we checked in December 2026. Vatrer's warranty policy gives 5 years for its 51.2V 100Ah to 200Ah rack and wall batteries."),
+            ("Which one works with my inverter?",
+             "Vatrer's WiFi model and Eco-Worthy's Cubix100 both list CAN and RS485 ports. Eco-Worthy names EG4, Sol-Ark, Deye, SRNE, Victron and Growatt for the Pro V3. For Vatrer, ask for the exact protocol for your inverter before you buy."),
+            ("Can I mix Vatrer and Eco-Worthy rack batteries?",
+             "No. Keep a bank to one brand and model, so the batteries share the load evenly and can report to the inverter as one."),
+        ],
+        "related": ["eg4-vs-sok-vs-ruixu-vs-eco-worthy", "cheapest-server-rack-battery", "server-rack-battery-ul-listing", "inverter-compatibility", "rack-battery-winter-heating-guide"],
+    },
+    {
+        "slug": "server-rack-vs-wall-mount-battery",
+        "updated": "2026-12-28",
+        "title": f"Server Rack vs Wall Mount Battery: Cost and Which to Buy ({_Y})",
+        "desc": "Server rack vs wall mount batteries for home solar: today's prices for both, the extra cabinet and bus bar cost, floor space, wiring and how each one grows.",
+        "h1": "Server Rack vs Wall Mount Batteries",
+        "blurb": "What each costs today, what the cabinet and cables add, and which suits a garage, a closet or a growing bank.",
+        "lede": "Buy <b>server rack</b> batteries if you'll add more later or want to do the swap yourself. Buy a <b>wall mount</b> if you want one or two batteries, clear floor space and less wiring. "
+                "Both hold the same kind of 48V LiFePO4 cells, so you're really choosing between two ways to install them.",
+        "filter": "all",
+        "table_heading": "Server rack batteries, ranked by $/Wh",
+        "sections": [
+            ("What each costs today", [
+                _wall_rack, RULE,
+                "<p>Add the parts around a rack battery before you compare. The Solar Lab puts a basic cabinet at about $100 plus bus bars and cables. One cabinet holds several batteries, so it stings on the first and fades by the third.</p>",
+            ]),
+            ("Side by side", [
+                "<table><thead><tr><th></th><th>Server rack</th><th>Wall mount</th></tr></thead><tbody>"
+                "<tr><td>Usual size of one</td><td>5kWh, about 100 lb</td><td>5kWh to 16kWh</td></tr>"
+                "<tr><td>Where it goes</td><td>A cabinet on the floor</td><td>On studs or a floor stand, clear of the floor</td></tr>"
+                "<tr><td>Wiring</td><td>Bus bars, plus two cables and a comms lead for each battery</td><td>Fewer connections, since each one is bigger</td></tr>"
+                "<tr><td>Adding more</td><td>Slide in another</td><td>Find more wall</td></tr>"
+                "<tr><td>If one fails</td><td>Pull it, and the rest keep running</td><td>You lose a bigger share of the bank</td></tr>"
+                "<tr><td>Choice of brands</td><td>Wide</td><td>Narrower</td></tr></tbody></table>",
+            ]),
+            ("Pick a rack if", [
+                "<ul><li>You want to start with 5kWh and build up. See <a href=\"/how-many-server-rack-batteries/\">how many rack batteries you need</a>.</li>"
+                "<li>You're installing it yourself, since each battery is a two-person lift and no more.</li>"
+                "<li>Price per kWh matters most. The <a href=\"/cheapest-server-rack-battery/\">cheapest rack batteries</a> are ranked live.</li></ul>",
+            ]),
+            ("Pick a wall mount if", [
+                "<ul><li>Floor space is tight, or water could reach the floor.</li>"
+                "<li>You want 10kWh or more in one tidy box with few cables.</li>"
+                "<li>Someone else is installing it. Check that your wall can carry it, because the big ones weigh more than a person.</li></ul>",
+                "<p>Either way, ask for the UL listing your inspector wants, and check <a href=\"/where-to-install-server-rack-battery/\">where a home battery is allowed to go</a> before you buy. "
+                "If you're weighing a fully installed system, <a href=\"/server-rack-battery-vs-powerwall-cost/\">rack bank vs Powerwall</a> compares the whole bill.</p>",
+                f"<p class='note'>Source for the cabinet cost and the wiring difference: The Solar Lab, <a href=\"https://www.thesolarlab.com/how-tos/server-rack-vs-wall-battery\" {_NF}>Server Rack vs Wall-Mounted Battery</a>, read December 28, 2026. "
+                "Battery prices are from the makers' stores. The wall mounts we track are mostly SunGoldPower, so that column is a small sample.</p>",
+            ]),
+        ],
+        "faqs": [
+            ("Are server rack batteries cheaper than wall mount?",
+             lambda: "Usually per kWh, before the cabinet. The table at the top of this page compares today's prices, and it includes one maker that sells the same 5kWh size both ways."),
+            ("Can I mount a server rack battery on the wall?",
+             "Some makers sell wall brackets for rack batteries. Use the bracket made for that model, and check the weight against your wall."),
+            ("Can I mix rack and wall mount batteries?",
+             "Not in one bank, unless the maker says those exact models can run together. Different batteries share the load unevenly."),
+            ("Which is better for a garage?",
+             "A wall mount keeps clear of cars and water. A rack in a cabinet is easier to grow. In a cold garage, the heater matters more than the shape."),
+        ],
+        "related": ["cheapest-server-rack-battery", "server-rack-battery-vs-powerwall-cost", "where-to-install-server-rack-battery", "how-many-server-rack-batteries"],
+    },
+]
+
+
+# ---------- tables and titles for pages that already existed ----------
+def _agm_section():
+    c = cheapest("12v", 95, 105)
+    return (table(["12V 100Ah", "LiFePO4", "AGM", "Flooded lead-acid"], [
+        ["Price", f"From {pr(c)}" if c else "See the table below", "About $180 to $250", "Usually the cheapest to buy"],
+        ["Energy you can use each time", "About 1,020Wh (80%)", "About 640Wh (50%)", "About 640Wh (50%)"],
+        ["Full cycles, planning figure", "About 3,000", "About 500", "About 500 or fewer"],
+        ["Weight", "About 24 lb", "About 60 lb", "About 60 lb"],
+        ["Charging below freezing", "Not without a heater", "Yes", "Yes"],
+        ["Upkeep", "None", "None", "Add water, keep it vented"],
+        ["Starting an engine", "Only models rated for it", "Yes, if it's a starting battery", "Yes, if it's a starting battery"],
+    ]) + "<ul><li><b>Pick LiFePO4 if</b> you'll cycle it every week: RV living, solar, trolling. It wins on weight, usable energy and cost over its life.</li>"
+        "<li><b>Pick AGM if</b> it sits on a charger most of the year, has to charge in the cold, or starts an engine.</li>"
+        "<li><b>Pick flooded if</b> the lowest price today is all that matters and you don't mind topping up the water.</li></ul>"
+        "<p class='muted'>Lead-acid prices, weights and cycle counts are typical planning figures. We only track LiFePO4 prices.</p>")
+
+
+for _g in GUIDES[D12]:
+    if _g["slug"] == "lifepo4-vs-lead-acid-cost":
+        _g["title"] = f"LiFePO4 vs AGM vs Lead-Acid Battery: Cost, Weight and Life ({_Y})"
+        _g["h1"] = "LiFePO4 vs AGM vs Lead-Acid: Which Costs Less in the End?"
+        _g["blurb"] = "The three battery types side by side, then what a delivered kWh costs from each over its working life."
+        _g["updated"] = "2026-12-28"
+        _g["sections"] = [("LiFePO4, AGM and flooded lead-acid side by side", [_agm_section])] + list(_g["sections"])
+
+for _g in GUIDES[D48]:
+    if _g["slug"] == "golf-cart-batteries":
+        _g["sections"] = [(h, [b.replace("A 36V pack. This site tracks 48V packs only",
+                                         'A 36V pack, priced in <a href="/36v-vs-48v-golf-cart-battery/">36V vs 48V golf cart batteries</a>')
+                               if isinstance(b, str) else b for b in bl]) for h, bl in _g["sections"]]
+
+# (domain, slug) -> [callables]. Rendered right after the page's ranked table,
+# or before the picks when the page is itself a budget question.
+EXTRA_TABLES = {
+    (D12, "marine-trolling-motor-batteries"): [_marine_by_motor],
+    (D12, "rv-batteries"): [_rv_by_use],
+    (D12, "12v-100ah-lifepo4-battery"): [lambda: brand_matrix("12v", 90, 115, "12V 100Ah")],
+    (D12, "12v-200ah-lifepo4-battery"): [_two_vs_one, lambda: brand_matrix("12v", 180, 235, "12V 200Ah")],
+    (D12, "heated-batteries"): [lambda: heater_cost("12v", "a 12V battery")],
+    (D24, "24v-100ah-lifepo4-battery"): [lambda: brand_matrix("24v", 90, 115, "24V 100Ah")],
+    (D24, "heated-batteries"): [lambda: heater_cost("24v", "a 24V battery")],
+    (D48, "48v-100ah-lifepo4-battery"): [lambda: brand_matrix("48v", 90, 115, "48V 100Ah")],
+    (RACK, "heated-batteries"): [lambda: heater_cost("rack", "a server rack battery")],
+    (RACK, "cheapest-server-rack-battery"): [lambda: brand_matrix("rack", 90, 115, "Server rack batteries")],
+}
+LEAD_TABLES = {
+    (D12, "under-500"): [lambda: budget_ladder("12v", (100, 250, 300, 400, 500, 700, 1000), "12V battery")],
+    (D24, "under-500"): [lambda: budget_ladder("24v", (300, 400, 500, 600, 900, 1200), "24V battery")],
+    (D48, "under-1000"): [lambda: budget_ladder("48v", (500, 750, 1000, 1500, 2000, 2500), "48V battery")],
+    (RACK, "500-to-1000"): [lambda: budget_ladder("rack", (900, 1000, 1200), "server rack battery"),
+                            lambda: brand_matrix("rack", 90, 115, "", head="Server rack batteries under $1,000, brand by brand", cap=1000)],
+}
+DEALS_SEG = {D12: ("12v", "12V LiFePO4 batteries"), D24: ("24v", "24V LiFePO4 batteries"),
+             D48: ("48v", "48V LiFePO4 batteries"), RACK: ("rack", "Server rack batteries")}
+
+# Price pages retitled for the search they answer. The address never changes.
+HUB_META = {
+    (D12, "under-500"): {"h1": "Best 12V LiFePO4 Battery Under $500",
+                         "title": f"Best 12V LiFePO4 Battery Under $500, $300 and $250 ({_Y})",
+                         "blurb": "The battery that stores the most energy at each budget from $100 to $1,000."},
+    (D24, "under-500"): {"h1": "Best 24V LiFePO4 Battery Under $500",
+                         "title": f"Best 24V LiFePO4 Battery Under $500 and $300 ({_Y})",
+                         "blurb": "The battery that stores the most energy at each budget from $300 to $1,200."},
+    (D48, "under-1000"): {"h1": "Best 48V LiFePO4 Battery Under $1,000",
+                          "title": f"Best 48V LiFePO4 Battery Under $1,000 and $500 ({_Y})",
+                          "blurb": "The battery that stores the most energy at each budget from $500 to $2,500."},
+    (RACK, "500-to-1000"): {"h1": "Best Server Rack Battery Under $1,000",
+                            "title": f"Best Server Rack Battery Under $1,000 ({_Y}): 48V 100Ah Picks",
+                            "blurb": "The best 48V rack battery for under $900 and under $1,000, plus each brand's cheapest."},
+}
+CLUSTER_META = {
+    (D12, "rv-batteries"): f"Best 12V Lithium Battery for RV: Picks by How You Camp ({_Y})",
+    (D12, "marine-trolling-motor-batteries"): f"Best 12V Lithium Trolling Motor Battery by Thrust ({_Y})",
+}
+
+
+def extra(domain, slug, lead=False):
+    return "".join(render(f) for f in (LEAD_TABLES if lead else EXTRA_TABLES).get((domain, slug), []))
+
+
+# ---------- sitemaps ----------
+# Dec 28, 2026: thin and near-duplicate pages leave the sitemaps. They keep
+# their address, their links and their place in /guides/; nothing is deleted
+# or blocked. The rules read stable facts (brand, capacity, page type), never
+# a price, so an hourly refresh can't put a page back. A page with any Google
+# impressions on record stays listed whatever the rules say.
+SITEMAP_KEEP = {
+    D12: {"/ice-fishing-battery-guide/", "/battle-born-alternatives/"},
+    D24: {"/solar-batteries/", "/litime-vs-eco-worthy-24v/", "/product/litime-24v-100ah-bluetooth-smart/"},
+    D48: {"/product/litime-48v-60ah-trolling-golf/", "/eg4-lifepower4-alternatives/", "/deals/", "/brand/renogy/",
+          "/heated-batteries/", "/compact-batteries/"},
+    RACK: {"/over-2000/", "/500-to-1000/", "/heated-batteries/", "/brand/vatrer/", "/brand/sungoldpower/",
+           "/eg4-ll-s-alternatives/"},
+}
+SITEMAP_DROP = {
+    D12: {"/500-to-1000/", "/over-1000/", "/deals/", "/group-size-batteries/", "/brand/bluetti/"},
+    D24: {"/500-to-1000/", "/over-1000/", "/deals/", "/bluetooth-batteries/", "/24v-battery-for-cpap/"},
+    D48: {"/1000-to-2000/", "/over-2000/", "/bluetooth-batteries/", "/brand/vatrer/"},
+    RACK: {"/1000-to-2000/", "/deals/", "/bluetooth-batteries/"},
+}
+
+
+def product_keepers(domain, items):
+    """One product page per distinct battery: (brand, capacity, heated or not).
+
+    `items` is [(path, product)]. Bundles never represent a battery. Among
+    near-identical listings the shortest address wins, which only changes when
+    a listing itself disappears."""
+    best = {}
+    kept = SITEMAP_KEEP.get(domain, ())
+    for path, p in items:
+        if path in kept:  # it already represents its battery
+            best[(p["brand"], round(ah(p)), "heat" in H["_row_feats"](p))] = path
+    for path, p in items:
+        if not is_single(p) or re.search(r"\bpackage\b", p.get("title") or "", re.I):
+            continue
+        k = (p["brand"], round(ah(p)), "heat" in H["_row_feats"](p))
+        if k not in best or (best[k] not in kept and (len(path), path) < (len(best[k]), best[k])):
+            best[k] = path
+    return set(best.values())
+
+
+def sitemap_reason(domain, path, keepers=None):
+    """Why a page is left out of its sitemap, or '' when it belongs there."""
+    if path in SITEMAP_KEEP.get(domain, ()):
+        return ""
+    if path in SITEMAP_DROP.get(domain, ()):
+        return "near-copy of another page"
+    if re.fullmatch(r"/[a-z0-9-]+-alternatives/", path):
+        return "template brand page"
+    if path.startswith("/product/") and domain != RACK and keepers is not None and path not in keepers:
+        return "duplicate, bundle or sold under another listing"
+    return ""
