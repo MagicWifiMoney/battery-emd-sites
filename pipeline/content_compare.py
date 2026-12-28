@@ -1311,9 +1311,10 @@ def product_keepers(domain, items):
     """One product page per distinct battery: (brand, capacity, heated or not).
 
     `items` is [(path, product)]. Bundles never represent a battery. Among
-    near-identical listings the shortest address wins, which only changes when
-    a listing itself disappears."""
-    best = {}
+    near-identical listings the one whose title names the most features wins
+    (that's the one the picks name when prices tie), then the shortest address.
+    Both only change when a listing itself changes."""
+    best, rank = {}, {}
     kept = SITEMAP_KEEP.get(domain, ())
     for path, p in items:
         if path in kept:  # it already represents its battery
@@ -1322,8 +1323,11 @@ def product_keepers(domain, items):
         if not is_single(p) or re.search(r"\bpackage\b", p.get("title") or "", re.I):
             continue
         k = (p["brand"], round(ah(p)), "heat" in H["_row_feats"](p))
-        if k not in best or (best[k] not in kept and (len(path), path) < (len(best[k]), best[k])):
-            best[k] = path
+        if best.get(k) in kept:
+            continue
+        score = (_perks(p), len(path), path)
+        if k not in rank or score < rank[k]:
+            best[k], rank[k] = path, score
     return set(best.values())
 
 
