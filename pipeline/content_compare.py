@@ -1262,16 +1262,16 @@ DEALS_SEG = {D12: ("12v", "12V LiFePO4 batteries"), D24: ("24v", "24V LiFePO4 ba
 
 # Price pages retitled for the search they answer. The address never changes.
 HUB_META = {
-    (D12, "under-500"): {"h1": "Best 12V LiFePO4 Battery Under $500",
+    (D12, "under-500"): {"h1": "Best 12V LiFePO4 Battery Under $500", "noun": "12V LiFePO4 batteries under $500",
                          "title": f"Best 12V LiFePO4 Battery Under $500, $300 and $250 ({_Y})",
                          "blurb": "The battery that stores the most energy at each budget from $100 to $1,000."},
-    (D24, "under-500"): {"h1": "Best 24V LiFePO4 Battery Under $500",
+    (D24, "under-500"): {"h1": "Best 24V LiFePO4 Battery Under $500", "noun": "24V LiFePO4 batteries under $500",
                          "title": f"Best 24V LiFePO4 Battery Under $500 and $300 ({_Y})",
                          "blurb": "The battery that stores the most energy at each budget from $300 to $1,200."},
-    (D48, "under-1000"): {"h1": "Best 48V LiFePO4 Battery Under $1,000",
+    (D48, "under-1000"): {"h1": "Best 48V LiFePO4 Battery Under $1,000", "noun": "48V LiFePO4 batteries under $1,000",
                           "title": f"Best 48V LiFePO4 Battery Under $1,000 and $500 ({_Y})",
                           "blurb": "The battery that stores the most energy at each budget from $500 to $2,500."},
-    (RACK, "500-to-1000"): {"h1": "Best Server Rack Battery Under $1,000",
+    (RACK, "500-to-1000"): {"h1": "Best Server Rack Battery Under $1,000", "noun": "server rack batteries under $1,000",
                             "title": f"Best Server Rack Battery Under $1,000 ({_Y}): 48V 100Ah Picks",
                             "blurb": "The best 48V rack battery for under $900 and under $1,000, plus each brand's cheapest."},
 }
@@ -1311,9 +1311,10 @@ def product_keepers(domain, items):
     """One product page per distinct battery: (brand, capacity, heated or not).
 
     `items` is [(path, product)]. Bundles never represent a battery. Among
-    near-identical listings the shortest address wins, which only changes when
-    a listing itself disappears."""
-    best = {}
+    near-identical listings the one whose title names the most features wins
+    (that's the one the picks name when prices tie), then the shortest address.
+    Both only change when a listing itself changes."""
+    best, rank = {}, {}
     kept = SITEMAP_KEEP.get(domain, ())
     for path, p in items:
         if path in kept:  # it already represents its battery
@@ -1322,8 +1323,11 @@ def product_keepers(domain, items):
         if not is_single(p) or re.search(r"\bpackage\b", p.get("title") or "", re.I):
             continue
         k = (p["brand"], round(ah(p)), "heat" in H["_row_feats"](p))
-        if k not in best or (best[k] not in kept and (len(path), path) < (len(best[k]), best[k])):
-            best[k] = path
+        if best.get(k) in kept:
+            continue
+        score = (_perks(p), len(path), path)
+        if k not in rank or score < rank[k]:
+            best[k], rank[k] = path, score
     return set(best.values())
 
 

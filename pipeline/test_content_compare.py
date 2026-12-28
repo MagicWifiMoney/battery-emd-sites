@@ -94,6 +94,8 @@ class SitemapRules(unittest.TestCase):
             p["price"], p["price_per_wh"], p["available"] = 999, .9, False
         self.assertEqual(first, c.product_keepers(c.D12, rows))
         self.assertEqual(first, {"/product/a/"})
+        rows.append(("/product/a-much-longer/", bat("Acme 12V 100Ah Bluetooth", 300, 100)))
+        self.assertEqual(c.product_keepers(c.D12, rows), {"/product/a-much-longer/"})
 
 
 class BuiltPages(unittest.TestCase):

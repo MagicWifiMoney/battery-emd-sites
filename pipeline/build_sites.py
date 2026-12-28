@@ -1742,7 +1742,8 @@ def guide_money_page(site, g):
         m = re.search(r"(\d+ah)", c["slug"])
         if m and m.group(1) in slug and c["slug"] != slug:
             return f'/{c["slug"]}/', f'{c["h1"]} table'
-    cl = {c["slug"]: c for c in site["clusters"]}
+    # The inverter page answers a wiring question, not "which one do I buy".
+    cl = {c["slug"]: c for c in site["clusters"] if c["slug"] != "inverter-compatibility"}
     for r in g.get("related", []):
         if r in cl and r != slug:
             return f'/{r}/', f'{cl[r]["h1"]} table'
@@ -3438,7 +3439,7 @@ def build():
                      + content_compare.extra(site["domain"], h["slug"])
                      + price_record_html(rows, date_str)
                      + f'<div class="prose">{hub_prose(site, h)}</div>'
-                     + alert_capture_html(site, pool, f'/{h["slug"]}/', scope=(h["h1"], rows))
+                     + alert_capture_html(site, pool, f'/{h["slug"]}/', scope=(h.get("noun") or h["h1"], rows))
                      + next_step_html(site, "/", f'full {site["phrase"]} price table', f'/{h["slug"]}/')
                      + f'<h2>Keep comparing</h2><ul class="links"><li><a href="/">All {esc(site["phrase"])} prices</a><p>The full live table, every model ranked by $/Wh.</p></li>{sib_html}</ul>'
                      + faq_html(hub_faqs(h, rows, site, date_str)))
