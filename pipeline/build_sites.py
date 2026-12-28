@@ -1701,7 +1701,7 @@ def verdict_html(site, rows, home=False, slug=None, min_ah=0):
     avoid, a_url, a_lab = AVOID_PAGE.get((site["domain"], slug)) or AVOID_BOTH[site["domain"]]
     skipped = [p for p in rows if not p.get("available", True) and p.get("wh") and ppw(p) < ppw(a)]
     oos = "Anything marked Check stock is left out, even when its price is lower. " if skipped else ""
-    size = f"On this page the picks start at {min_ah}Ah, because smaller ones can't cover the motor's full draw. " if min_ah else ""
+    size = f"On this page the picks start at {min_ah}Ah, because smaller ones can't cover an 80 lb motor's full draw. " if min_ah else ""
     return (f'<section class="verdict"><h2>{"Other picks, by what you need" if home else "Which one to buy"}</h2>'
             f'<ul class="picks">{"".join(out_)}</ul>'
             f'<p class="skipif"><b>Skip all of these if</b> {avoid}. Start with <a href="{esc(a_url)}">{esc(a_lab)}</a>.</p>'
