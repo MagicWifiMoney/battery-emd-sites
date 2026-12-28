@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-28T05:50:47Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-28T06:00:01Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -8,7 +8,7 @@ Snapshot: 2026-12-28T05:50:47Z. Written by `pipeline/site_audit.py` after each r
 
 ## Internal links
 
-22662 links checked, 0 broken targets.
+22665 links checked, 0 broken targets.
 
 ## Catalog
 

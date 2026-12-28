@@ -7,7 +7,7 @@
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2",
    "https://www.jackery.com/products/jackery-solar-generator-homepower-3600-plus"
   ],
-  "fetched_at": "2026-12-28T05:50:47Z",
+  "fetched_at": "2026-12-28T06:00:01Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -1031,7 +1031,7 @@
    }
   ]
  },
- "internal_links_checked": 22662,
+ "internal_links_checked": 22665,
  "outbound_check": {
   "awin_links_checked": 100,
   "flagged": [],
