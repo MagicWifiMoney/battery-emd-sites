@@ -42,4 +42,4 @@ Snapshot: 2026-12-28T13:50:30Z. Written by `pipeline/site_audit.py` after each r
 
 ## Awin link check (weekly)
 
-100 checked, 100 fine, 0 flagged.
+101 checked, 101 fine, 0 flagged.

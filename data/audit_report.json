@@ -6,7 +6,7 @@
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator"
   ],
   "fetched_at": "2026-12-28T13:50:30Z",
-  "hours_since_fetch": 0.0,
+  "hours_since_fetch": 0.6,
   "moves_24h": [
    {
     "new": 1029.0,
@@ -1041,9 +1041,9 @@
  },
  "internal_links_checked": 22665,
  "outbound_check": {
-  "awin_links_checked": 100,
+  "awin_links_checked": 101,
   "flagged": [],
-  "ok": 100
+  "ok": 101
  },
  "outbound_routing": {
   "12vlifepo4battery.com": {
