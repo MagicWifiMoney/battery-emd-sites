@@ -106,7 +106,9 @@
         "bougerv.com"
       ],
       "template": "https://www.awin1.com/cread.php?awinmid=52765&awinaffid=3113529&ued={url}",
-      "status": "pending"
+      "status": "joined",
+      "joined": "2026-12-24",
+      "note": "Accepted per Awin Activity Stream ('Bougerv accepted MN Cannabis Hub on to the BougeRV programme', grouped '4 days ago' at the 2026-12-28 weekly check = 2026-12-24); verified in the dashboard Joined list with Link Status Online (green) + test deep link 302s to bougerv.com with awc on 2026-12-28. NOT in the catalog yet (no bougerv.com products in config/manual_products.json or store feeds), so no live product pages serve its links yet; the flip takes effect automatically for any BougeRV product added later. 6-10% / 30-day cookie, product feed = Yes."
     },
     {
       "brand": "SunGoldPower",
