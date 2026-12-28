@@ -631,13 +631,19 @@ def voltage_curve(block):
             f'<div class="cell"><span class="can" aria-hidden="true"><i style="--w:50"></i></span>'
             f'<p aria-live="polite"><b class="vv">{mid[1]:.1f}V</b><span class="vs">50% charged, {mid[2]:.2f}V per cell</span></p></div></figure>')
 
+def in_stock(rows):
+    """Rows open for orders, or all of them when none is."""
+    return [p for p in rows if p.get("available", True)] or list(rows)
+
 def stats_html(rows):
-    prices = [p["price"] for p in rows]; ppws = [ppw(p) for p in rows]
-    cheap = min(rows, key=ppw)
+    live = in_stock(rows)
+    prices = [p["price"] for p in live]; ppws = [ppw(p) for p in rows]
+    cheap = min(live, key=ppw)
+    stk = " in stock" if len(live) < len(rows) else ""
     return ('<div class="stats pricedata">'
-            f'<div class="stat"><b>${min(ppws):.3f}/Wh</b><span>lowest, {esc(cheap["brand"])}</span></div>'
+            f'<div class="stat"><b>${ppw(cheap):.3f}/Wh</b><span>lowest{stk}, {esc(cheap["brand"])}</span></div>'
             f'<div class="stat"><b>${statistics.median(ppws):.3f}/Wh</b><span>median</span></div>'
-            f'<div class="stat"><b>{money(min(prices))} to {money(max(prices))}</b><span>price range</span></div>'
+            f'<div class="stat"><b>{money(min(prices))} to {money(max(prices))}</b><span>price range{stk}</span></div>'
             f'<div class="stat"><b>{len(rows)}</b><span>models tracked</span></div></div>')
 
 def faq_html(faqs):
@@ -1083,9 +1089,16 @@ SISTER_LINKS = [
 ]
 
 DISCLOSURE = ('<p class="src">Prices from the makers\' own stores, refreshed <time id="fetched" data-ts="{ts}" datetime="{ts}">{date}</time>. '
-              'Ranked by price per watt-hour. Listings are data, not reviews: we have not hands-on tested these batteries. '
+              '{amz}Ranked by price per watt-hour. Listings are data, not reviews: we have not hands-on tested these batteries. '
               'We may earn a commission if you buy through links here. <a href="/about/">How it works</a></p>'
               '<p id="stale">These prices are more than 72 hours old, so we have hidden the numbers. Click through to the store for the current price.</p>')
+
+def disclosure(rows, ts, date):
+    """The source line. Says so when a link on the page opens an Amazon
+    search, because the price beside it is still the maker's."""
+    amz = any((a := amazon_url(p)) and out(p) == a for p in rows or [])
+    return DISCLOSURE.format(ts=ts, date=date, amz=(
+        "Links marked Search Amazon open a search there, and Amazon's price can differ. " if amz else ""))
 
 def itemlist_ld(rows, site):
     items = []
@@ -1122,18 +1135,19 @@ def resolve_rows(spec, pool):
 def guide_ctx(rows, pool, date_str):
     base = rows if rows else pool
     ppws = [ppw(p) for p in base]; prices = [p["price"] for p in base]
-    cheap = min(base, key=ppw)
-    ctx = {"n": len(base), "minppw": f"{min(ppws):.3f}", "medppw": f"{statistics.median(ppws):.3f}",
-           "maxppw": f"{max(ppws):.3f}", "minprice": money(min(prices)), "maxprice": money(max(prices)),
+    # "The cheapest today" has to be one a reader can order.
+    cheap = min(in_stock(base), key=ppw); low = ppw(cheap)
+    ctx = {"n": len(base), "minppw": f"{low:.3f}", "medppw": f"{statistics.median(ppws):.3f}",
+           "maxppw": f"{max(ppws):.3f}", "minprice": money(min(p["price"] for p in in_stock(base))), "maxprice": money(max(prices)),
            "date": date_str, "cheap_title": esc(cheap["title"]), "cheap_brand": esc(cheap["brand"]),
            "cheap_price": money(cheap["price"]), "cheap_ppw": f"{ppw(cheap):.3f}",
            "cheap_cap": cap_label(cheap),
-           "low5k": money(min(ppws) * 5120), "med5k": money(statistics.median(ppws) * 5120),
-           "low10k": money(min(ppws) * 10240), "med10k": money(statistics.median(ppws) * 10240)}
+           "low5k": money(low * 5120), "med5k": money(statistics.median(ppws) * 5120),
+           "low10k": money(low * 10240), "med10k": money(statistics.median(ppws) * 10240)}
     for b in sorted({p["brand"] for p in base}):
         brows = [p for p in base if p["brand"] == b]
         bk = re.sub(r"[^a-z0-9]+", "_", b.lower()).strip("_")
-        bcheap = min(brows, key=lambda p: p["price"])
+        bcheap = min(in_stock(brows), key=lambda p: p["price"])
         ctx[f"{bk}_n"] = len(brows)
         ctx[f"{bk}_min_price"] = money(bcheap["price"])
         ctx[f"{bk}_min_ppw"] = f"{ppw(bcheap):.3f}"
@@ -1613,6 +1627,14 @@ AVOID_BOTH = {
     "serverrackbatteries.com": ("your inverter needs closed-loop communication and the battery maker does not list your inverter model",
                                 "/inverter-compatibility/", "the inverter compatibility guide"),
 }
+# Pages where the site-wide caution is about the wrong job (an inverter note on
+# a golf cart page).
+_CART = "your cart runs on 36V, or its controller can pull more amps than the battery is rated to give"
+AVOID_PAGE = {("48vlifepo4battery.com", s): (_CART, "/36v-vs-48v-golf-cart-battery/", "36V vs 48V golf cart batteries")
+              for s in ("golf-cart-batteries", "golf-cart-battery-cost", "golf-cart-lithium-battery-calculator",
+                        "golf-cart-lithium-conversion-mistakes", "golf-cart-lithium-winter-storage")}
+AVOID_PAGE[("48vlifepo4battery.com", "36v-vs-48v-golf-cart-battery")] = (
+    _CART, "/golf-cart-lithium-conversion-mistakes/", "the golf cart conversion mistakes guide")
 FEAT_WHY = {"heat": "you charge below freezing - its listing names a built-in heater",
             "bt": "you want to read charge and health on your phone - its listing names Bluetooth"}
 FEAT_NOUN = {"heat": "a heater", "bt": "Bluetooth"}
@@ -1642,12 +1664,12 @@ def home_best(rows):
     """The homepage hero pick: cheapest $/Wh among in-stock rows."""
     return min([p for p in rows if p.get("available", True)] or rows, key=ppw)
 
-def verdict_html(site, rows, home=False):
+def verdict_html(site, rows, home=False, slug=None, min_ah=0):
     """Decision rows (playbook rule 11): one line per kind of buyer, each a
     distinct in-stock product chosen by the numbers or by a feature its
     maker names. On the homepage the overall cheapest is in the hero, so
     the list starts with the next question."""
-    live = sorted((p for p in rows if p.get("available", True) and p.get("wh")), key=ppw)
+    live = sorted((p for p in rows if p.get("available", True) and p.get("wh") and (ah_of(p) or 0) >= min_ah), key=ppw)
     if len(live) < 3:
         return ""
     a = live[0]
@@ -1676,11 +1698,15 @@ def verdict_html(site, rows, home=False):
         add("You need the most energy in one battery", big[0])
     if not out_:
         return ""
-    avoid, a_url, a_lab = AVOID_BOTH[site["domain"]]
+    avoid, a_url, a_lab = AVOID_PAGE.get((site["domain"], slug)) or AVOID_BOTH[site["domain"]]
+    skipped = [p for p in rows if not p.get("available", True) and p.get("wh") and ppw(p) < ppw(a)]
+    oos = "Anything marked Check stock is left out, even when its price is lower. " if skipped else ""
+    size = f"On this page the picks start at {min_ah}Ah, because smaller ones can't cover the motor's full draw. " if min_ah else ""
     return (f'<section class="verdict"><h2>{"Other picks, by what you need" if home else "Which one to buy"}</h2>'
             f'<ul class="picks">{"".join(out_)}</ul>'
             f'<p class="skipif"><b>Skip all of these if</b> {avoid}. Start with <a href="{esc(a_url)}">{esc(a_lab)}</a>.</p>'
             '<p class="muted">Picked from the numbers in the table below and the features each maker names in its own listing. '
+            f'{size}{oos}'
             'Prices move several times a day, so the names here can change.</p></section>')
 
 def product_verdict_html(site, p, cc, cap_slug, by_slug_all):
@@ -1745,7 +1771,7 @@ def guide_money_page(site, g):
     # The inverter page answers a wiring question, not "which one do I buy".
     cl = {c["slug"]: c for c in site["clusters"] if c["slug"] != "inverter-compatibility"}
     for r in g.get("related", []):
-        if r in cl and r != slug:
+        if r in cl and r != slug and not re.search(r"how many|calculator|mistake|building", cl[r]["h1"], re.I):
             return f'/{r}/', f'{cl[r]["h1"]} table'
     return "/", f'full {site["phrase"]} price table'
 
@@ -3080,7 +3106,7 @@ def deals_body(site, pool, fetched, date_str):
                 f'stores over a rolling ~7-day window, by percentage and by $/Wh. It publishes its '
                 f'first edition once at least {DEALS_MIN_SPAN_DAYS} days and {DEALS_MIN_SNAPSHOTS} snapshots of price history exist - '
                 f'we would rather show no drops than invent them.</p>'
-                + DISCLOSURE.format(ts=fetched, date=date_str)
+                + disclosure([], fetched, date_str)
                 + f'<div class="prose"><p>{esc(status)}</p>'
                 f'<h2>How drops will be measured</h2>'
                 f'<p>Each refresh of this tracker stores a price snapshot. A model qualifies for '
@@ -3118,7 +3144,7 @@ def deals_body(site, pool, fetched, date_str):
             f'<p class="lede">The biggest price drops in the makers\' own stores since '
             f'{esc(base_date)}, ranked by percentage. A model qualifies at a drop of at least 5% '
             f'and $25, still listed as available. Prices refreshed {esc(date_str)}.</p>'
-            + DISCLOSURE.format(ts=fetched, date=date_str)
+            + disclosure(pool, fetched, date_str)
             + '<h2>Biggest recorded drops</h2>' + table
             + content_compare.render(lambda: content_compare.on_sale(*content_compare.DEALS_SEG[site["domain"]]))
             + '<div class="prose"><h2>Method</h2>'
@@ -3240,7 +3266,7 @@ def build():
         destination_note = ('<p class="muted">Amazon buttons open search results. The prices on this page are from the makers’ stores.</p>'
                             if show_buy_destination else "")
         body = (hero
-                + DISCLOSURE.format(ts=fetched, date=date_str)
+                + disclosure([], fetched, date_str)
                 + pool_buys(pool)
                 + verdict_html(site, pool, home=True)
                 + f'<h2 id="all">All {len(pool)} {esc(site["phrase"].replace("batteries", "battery"))} prices, ranked by $/Wh</h2>'
@@ -3287,11 +3313,11 @@ def build():
             same_html, same_faqs = same_size_listings(site, c, sub, pool)
             cbody = (f'<h1>{esc(c["h1"])}</h1>'
                      f'<p class="lede">{esc(c["blurb"])}</p>'
-                     + DISCLOSURE.format(ts=fetched, date=date_str)
+                     + disclosure(sub, fetched, date_str)
                      + stats_html(sub)
                      + spread_html(sub)
                      + pool_buys(sub)
-                     + verdict_html(site, sub)
+                     + verdict_html(site, sub, slug=c["slug"])
                      + f'<h2>Prices, ranked by $/Wh</h2>' + table_html(sub, show_buy_destination=show_buy_destination)
                      + content_compare.extra(site["domain"], c["slug"])
                      + capacity_spread_passage(site, c, sub, date_str)
@@ -3323,7 +3349,7 @@ def build():
             parts = [f'<h1>{esc(g["h1"])}</h1>',
                      f'<p class="lede">{fmt(g["lede"], ctx)}</p>']
             if not editorial_only:
-                parts.append(DISCLOSURE.format(ts=fetched, date=date_str))
+                parts.append(disclosure(rows, fetched, date_str))
             updated_iso = g.get("updated", "2026-11-21")
             reviewed = "" if editorial_only else (" The advice is reviewed when it changes; the prices and rankings "
                                                      "on this page refresh several times a day.")
@@ -3342,7 +3368,7 @@ def build():
                 parts.append(runtime_model_table(g["runtime"], rows))
             if rows:
                 if not editorial_only:
-                    parts.append(verdict_html(site, rows))
+                    parts.append(verdict_html(site, rows, slug=g["slug"], min_ah=g.get("pick_min_ah", 0)))
                 parts.append(f'<h2>{esc(g.get("table_heading") or "Prices, ranked by $/Wh")}</h2>')
                 if site["domain"] == "24vlifepo4battery.com" and g["slug"] == "eco-worthy-alternatives":
                     parts.append(SHOPPING_DISCLOSURE)
@@ -3429,7 +3455,7 @@ def build():
                                  f'<p>{esc(ao["blurb"])}</p></li>')
             hbody = (f'<h1>{esc(h["h1"])}</h1>'
                      f'<p class="lede">{lede_h}</p>'
-                     + DISCLOSURE.format(ts=fetched, date=date_str)
+                     + disclosure(rows, fetched, date_str)
                      + stats_html(rows)
                      + spread_html(rows)
                      + content_compare.extra(site["domain"], h["slug"], lead=True)
@@ -3558,7 +3584,7 @@ def build():
                          + f'<p class="ctas"><a class="buy" href="{esc(out_href)}" rel="nofollow sponsored noopener" target="_blank">{esc(buy_label)}</a>'
                          + (f' <a class="buy alt" href="{esc(go_url(p, amazon=True))}" rel="nofollow sponsored noopener" target="_blank">{amazon_label}</a>' if amz_href and not on_amazon else '')
                          + f'</p><p class="fine">{esc(buy_note)} We may earn a commission.</p></div><!--/side-->'
-                         + DISCLOSURE.format(ts=fetched, date=date_str)
+                         + disclosure([], fetched, date_str)
                          + product_verdict_html(site, p, cc, cap_slug, by_slug_all)
                          + '<h2>Specs and price</h2>' + spec_table(p, rank, cc, avail_txt, note, store_host)
                          + trend_html(p, site)

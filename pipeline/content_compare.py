@@ -155,8 +155,8 @@ def feats_txt(p):
     return ", ".join(x for x in (("Bluetooth" if "bt" in f else ""), ("heater" if "heat" in f else "")) if x) or "Neither named"
 
 
-RULE = ("<p class='muted'>Picks come from the live catalog: open for orders at the maker's store, one battery per listing, no kits "
-        "or multi-packs. Bluetooth and heaters count only when the maker names them in the listing title. We haven't "
+RULE = ("<p class='muted'>Picks come from the live catalog: open for orders at the maker's store, one battery per listing. "
+        "Kits, multi-packs and anything marked Check stock are left out, even when they look cheaper in a full price list. Bluetooth and heaters count only when the maker names them in the listing title. We haven't "
         "tested these batteries, and nobody pays for a spot.</p>")
 
 
@@ -305,9 +305,9 @@ def _lr_wins():
     w = _pair("12v", "LiTime", "Redodo", _LR_JOBS)[1]
     a, b = w["Redodo"], w["LiTime"]
     if a > b:
-        return f"<b>Redodo is cheaper in {a} of the {a + b} sizes both have in stock today</b>"
+        return f"<b>Redodo is cheaper in {a} of the {a + b} match-ups below where both have stock today</b>"
     if b > a:
-        return f"<b>LiTime is cheaper in {b} of the {a + b} sizes both have in stock today</b>"
+        return f"<b>LiTime is cheaper in {b} of the {a + b} match-ups below where both have stock today</b>"
     return "<b>the two split the sizes evenly on price today</b>"
 
 
@@ -388,8 +388,12 @@ def thrust_12v():
     for n, a in _KAYAK_M:
         fit = _rated(50) if a < 50 else _rated(100)
         body.append([f"{n} thrust", f"{a}A"] + [_hrs(ah(p) * .85 / a) if p else "" for p in (p50, p100, p200)] + [cell(fit)])
+    pick, note = _rated(50), ""
+    if p50 and pick and p50["price"] < pick["price"] and p50["brand"] not in _RATED[50]:
+        note = (f"<p>The {name(p50)} costs less, but its maker's page didn't state a nonstop amp rating when we read it on December 28, 2026. "
+                "So we don't pick it for a motor. It's fine for sonar.</p>")
     return table(["Motor", "Most it draws", "50Ah at full speed", "100Ah at full speed", "200Ah at full speed", "Cheapest one rated for it"],
-                 body, (1, 2, 3, 4))
+                 body, (1, 2, 3, 4)) + note
 
 
 def _marine_by_motor():
@@ -461,7 +465,11 @@ def _vs_volt():
     add("36V, one 50Ah", b36s, 1, 52, "112 lb")
     add("36V, one 100Ah", b36b, 1, 52, "112 lb")
     add("36V, three 12V in series", a12, 3, 52, "112 lb")
-    return table(["Setup", "Cheapest in stock", "Price", "Stores", "Full-speed run time"], body, (2, 3))
+    tm, note = cheapest("24v", 95, 105, title=r"trolling"), ""
+    if tm and a24 and tm["price"] > a24["price"]:
+        note = (f"<p>The first row is the cheapest 24V 100Ah of any kind. The cheapest one its maker lists for trolling motors is the {name(tm)} "
+                f'at <span class="pricedata">{m(tm["price"])}</span>. Before you save the difference, check that the cheaper one stops itself charging in the cold.</p>')
+    return table(["Setup", "Cheapest in stock", "Price", "Stores", "Full-speed run time"], body, (2, 3)) + note
 
 
 def _golf_volt():
@@ -548,7 +556,7 @@ GUIDES[D12] += [
         "desc": "Battle Born vs LiTime, SOK and Redodo 12V 100Ah: price per watt-hour, warranty, low-temperature charging, certifications and what independent testing found. Makers' pages checked December 18, 2026.",
         "h1": "Is Battle Born Worth It? Battle Born vs LiTime vs SOK vs Redodo",
         "blurb": "The four 12V 100Ah batteries people compare most: price, warranty, cold-charging protection and listings side by side.",
-        "lede": "Battle Born is worth it if you'll use what the extra money buys: a 10-year warranty, assembly in Reno, Nevada, built-in cold-charging protection and UL safety listings for the whole pack. If you won't, LiTime, SOK and Redodo store the same 1,280Wh for roughly a third to a half of the price. On December 18, 2026 the Battle Born 100Ah was $799 on its maker's site, against $242.99 to $369 for the LiTime, SOK and Redodo 100Ah models we checked, so one Battle Born cost about the same as two or three of them. The live table below ranks the {n} LiTime and Redodo 100Ah-class listings we track, from ${minppw}/Wh.",
+        "lede": "Battle Born is worth it if you'll use what the extra money buys: a 10-year warranty, assembly in Reno, Nevada, built-in cold-charging protection and UL safety listings for the whole pack. If you won't, LiTime, SOK and Redodo store the same 1,280Wh for roughly a third to a half of the price. On December 18, 2026 the Battle Born 100Ah was $799 on its maker's site, against $242.99 to $369 for the LiTime, SOK and Redodo 100Ah models we checked, so one Battle Born cost about the same as two or three of them. The live table below ranks the {n} LiTime and Redodo 100Ah-class listings we track, from ${minppw}/Wh in stock.",
         "filter": "brand:LiTime+Redodo@ah90_115",
         "table_heading": "LiTime and Redodo 12V 100Ah-class batteries, live from the makers' stores, ranked by $/Wh",
         "sections": [
@@ -593,7 +601,7 @@ GUIDES[D12] += [
             ("Is SOK as good as Battle Born?",
              "On paper they're closer than the price suggests: SOK's SK12V100H has a 100A rating, a built-in heater for cold charging, a 7-year limited warranty and a serviceable case, and it was $369 on December 18, 2026. Battle Born still has the longer warranty and names pack-level UL listings."),
             ("What is the cheapest of the four?",
-             "Redodo's 12V 100Ah was the cheapest we checked, at $242.99 ($0.190/Wh). The live table on this page ranks the LiTime and Redodo 100Ah-class listings we track: the cheapest today is the {cheap_title} at {cheap_price}."),
+             "Redodo's 12V 100Ah was the cheapest we checked, at $242.99 ($0.190/Wh). The live table on this page ranks the LiTime and Redodo 100Ah-class listings we track: the best price per watt-hour in stock today is the {cheap_title} at {cheap_price}."),
         ],
         "related": ["battle-born-alternatives", "are-cheap-lifepo4-batteries-safe", "12v-100ah-lifepo4-battery"],
     },
@@ -625,8 +633,8 @@ GUIDES[D24] += [
         "desc": "Which 24V lithium battery can run an 80 lb thrust trolling motor: Minn Kota and MotorGuide's 56A maximum draw against each battery's continuous discharge rating, with runtimes and live $/Wh prices.",
         "h1": "Which 24V Battery Can Run an 80 lb Thrust Trolling Motor?",
         "blurb": "The motor makers' 56A draw figure against each battery's continuous rating, then runtime and $/Wh.",
-        "lede": "An 80 lb thrust 24V trolling motor draws up to <b>56A</b>, according to both Minn Kota and MotorGuide, so the battery's continuous discharge rating needs to be at least 56A. That rules out the 24V 50Ah packs we checked, which are rated 50A continuous even though their makers list them for 70-100 lb motors. A 60Ah pack rated 60A clears it by 4A, and the 24V 100Ah packs, rated 100A, clear it easily and run about twice as long. The live table below ranks the trolling and marine listings we track ({n} today) by price per watt-hour, from ${minppw}/Wh.",
-        "filter": "marine",
+        "lede": "An 80 lb thrust 24V trolling motor draws up to <b>56A</b>, according to both Minn Kota and MotorGuide, so the battery's continuous discharge rating needs to be at least 56A. That rules out the 24V 50Ah packs we checked, which are rated 50A continuous even though their makers list them for 70-100 lb motors. A 60Ah pack rated 60A clears it by 4A, and the 24V 100Ah packs, rated 100A, clear it easily and run about twice as long. The live table below ranks the trolling and marine listings we track ({n} today) by price per watt-hour, from ${minppw}/Wh in stock.",
+        "filter": "marine", "pick_min_ah": 60,
         "table_heading": "24V trolling motor and marine batteries, live from the makers' stores, ranked by $/Wh",
         "sections": [
             ("The motor side: 56A at full throttle", [
@@ -675,7 +683,7 @@ GUIDES[D24] += [
             ("Is a 24V 60Ah battery enough for an 80 lb trolling motor?",
              "LiTime's 24V 60Ah is rated 60A continuous, which covers the 56A maximum draw with 4A to spare. It runs about 3 hours of slow trolling or under 1 hour wide open. A 100Ah pack gives about 5 hours of slow trolling."),
             ("What size battery do I need for a full day with an 80 lb motor?",
-             "About 158Ah for 8 hours of slow trolling at roughly 16.8A, using 85% of the rated capacity. That's a 24V 200Ah-class battery or two 24V 100Ah packs in parallel. The cheapest 24V trolling or marine listing in our table today is the {cheap_title} at {cheap_price}."),
+             "About 158Ah for 8 hours of slow trolling at roughly 16.8A, using 85% of the rated capacity. That's a 24V 200Ah-class battery or two 24V 100Ah packs in parallel. The best price per watt-hour among the trolling and marine listings in stock today is the {cheap_title} at {cheap_price}."),
         ],
         "related": ["24v-trolling-motor-battery-runtime-calculator", "trolling-motor-batteries", "24v-200ah-lifepo4-battery"],
     },
@@ -707,7 +715,7 @@ GUIDES[RACK] += [
         "desc": "EG4 LifePower4 V2 and LL-S vs SOK SK48V100N vs Ruixu RX-LFP48100 vs Eco-Worthy Cubix100: price per kWh, warranty, discharge, heating, inverter communication and UL listings, from each maker's page on December 18, 2026.",
         "h1": "EG4 vs SOK vs Ruixu vs Eco-Worthy Server Rack Batteries",
         "blurb": "Four 48V 100Ah rack modules side by side: $/kWh, warranty, heating, comms and UL status, checked December 2026.",
-        "lede": "All four make the same thing, a 51.2V 100Ah (5.12kWh) rack module rated 100A, so the choice comes down to price, warranty, heating and paperwork. On December 18, 2026, <b>Eco-Worthy's Cubix100 was the cheapest at $860 ($168/kWh) with a 10-year warranty and UL 1973 and 9540A</b>; SOK's heated SK48V100N was $899 but sold in fours with a 5-year warranty; Ruixu's RX-LFP48100 was $1,059 on pre-order with a 10-year warranty and a long list of named inverter protocols; and EG4's LifePower4 V2 and LL-S showed no price on EG4's site and \"Currently unavailable\" at Signature Solar. The live table below ranks the {n} rack battery listings we track from the makers' stores, from ${minppw}/Wh.",
+        "lede": "All four make the same thing, a 51.2V 100Ah (5.12kWh) rack module rated 100A, so the choice comes down to price, warranty, heating and paperwork. On December 18, 2026, <b>Eco-Worthy's Cubix100 was the cheapest at $860 ($168/kWh) with a 10-year warranty and UL 1973 and 9540A</b>; SOK's heated SK48V100N was $899 but sold in fours with a 5-year warranty; Ruixu's RX-LFP48100 was $1,059 on pre-order with a 10-year warranty and a long list of named inverter protocols; and EG4's LifePower4 V2 and LL-S showed no price on EG4's site and \"Currently unavailable\" at Signature Solar. The live table below ranks the {n} rack battery listings we track from the makers' stores, from ${minppw}/Wh in stock.",
         "filter": "all",
         "table_heading": "Server rack batteries we track live from the makers' stores, ranked by $/Wh",
         "sections": [
@@ -743,7 +751,7 @@ GUIDES[RACK] += [
             ("Is EG4 better than SOK?",
              "They trade strengths. EG4's rack modules have a 10-year warranty, UL 1973 and 9540A, and a UL 9540 system listing with EG4's own inverter, but showed no price on EG4's site and were unavailable at Signature Solar on December 18, 2026. SOK's SK48V100N has built-in heating and was $899 each in fours, with a 5-year warranty."),
             ("Which server rack battery is cheapest per kWh?",
-             "Of these four on December 18, 2026, Eco-Worthy's Cubix100 at $860 ($168/kWh), then SOK at $176/kWh and Ruixu at $207/kWh. Across every rack module we track live, the cheapest today is the {cheap_title} at {cheap_price}."),
+             "Of these four on December 18, 2026, Eco-Worthy's Cubix100 at $860 ($168/kWh), then SOK at $176/kWh and Ruixu at $207/kWh. Across every rack module we track live, the best price per watt-hour in stock today is the {cheap_title} at {cheap_price}."),
             ("Do Ruixu batteries work with Sol-Ark and Victron inverters?",
              "Ruixu lists Sol-Ark, Victron, SMA, Growatt, Deye, Luxpower, Schneider and others among its CAN protocols for the RX-LFP48100, set with DIP switches. Check your inverter's own battery list too."),
             ("Are these batteries UL 9540 listed?",
@@ -790,10 +798,10 @@ GUIDES[D12] += [
                 "<p>The case, output, cold cutoff and warranty line up almost exactly. So when both have the size in stock, price is the honest tiebreaker.</p>",
             ]),
             ("The cheap models leave something out", [
-                "<p>Both brands sell a basic 12V 100Ah Group 31, and it's usually the lowest price on the shelf. Neither basic model has low-temperature charge "
+                "<p>Both brands sell a basic 12V 100Ah Group 31, and it's often one of their lowest prices. Neither basic model has low-temperature charge "
                 "protection. Charge one below freezing and it won't stop you, and that damages the cells for good.</p>",
                 "<ul><li><b>It charges somewhere warm:</b> the basic one is fine.</li>"
-                "<li><b>It might see a freezing morning on solar or an alternator:</b> pay a little more for the version with a low-temperature cutoff.</li>"
+                "<li><b>It might see a freezing morning on solar or an alternator:</b> get the version with a low-temperature cutoff. Check its price first, because it's sometimes no more than the basic one.</li>"
                 "<li><b>It has to charge while it's freezing:</b> get a self-heating one. Redodo's warms itself below 32°F and wants a charger of at least 15A to do it.</li></ul>",
                 "<p>The <a href=\"/lifepo4-cold-weather-charging/\">cold weather charging guide</a> has the limits maker by maker.</p>",
             ]),
@@ -880,7 +888,7 @@ GUIDES[D12] += [
                 "For a small trolling motor, step up to <b>50Ah</b>, and for a 55 lb motor get <b>100Ah</b>. Don't run the motor and the sonar off the same small battery, "
                 "because the motor will drain it and leave you without both.",
         "filter": "ah5_60",
-        "table_heading": "Small 12V lithium batteries (5Ah to 60Ah), ranked by $/Wh",
+        "table_heading": "Small 12V lithium batteries up to 60Ah, ranked by $/Wh",
         "sections": [
             ("Fish finder run time by battery size", [
                 "<p>Hours of run time using 85% of the battery. Your unit's draw is printed in its manual, usually as watts or amps. Multiply amps by 12.8 to get watts.</p>",
@@ -935,7 +943,7 @@ GUIDES[D24] += [
         "blurb": "What each voltage costs in batteries today, how long it runs, and whether three 12V batteries beat one 36V.",
         "lede": "Let the motor decide. Motors up to about 80 lb of thrust run on <b>24V</b>, and the 100 lb and 112 lb class needs <b>36V</b>. The voltages don't mix, so a 36V battery won't work on a 24V motor. "
                 "If you're still choosing the motor, 24V is the cheaper system to feed, and 36V is for big boats, heavy current and wind.",
-        "filter": "marine",
+        "filter": "marine", "pick_min_ah": 60,
         "table_heading": "24V trolling motor batteries, ranked by $/Wh",
         "sections": [
             ("The two systems side by side", [
@@ -1048,7 +1056,7 @@ GUIDES[D48] += [
                 "<tr><td>Usual lead-acid set</td><td>Six 6V</td><td>Six 8V or four 12V</td></tr>"
                 "<tr><td>Energy in a 100Ah lithium battery</td><td class='num'>3,840Wh</td><td class='num'>5,120Wh</td></tr>"
                 "<tr><td>Amps to make 10kW on a hill</td><td class='num'>About 278A</td><td class='num'>About 208A</td></tr>"
-                "<tr><td>LiTime's range figures, lead-acid set</td><td class='num'>20 to 25 miles</td><td class='num'>25 to 35 miles</td></tr>"
+                "<tr><td>Range on a lead-acid set, per LiTime</td><td class='num'>20 to 25 miles</td><td class='num'>25 to 35 miles</td></tr>"
                 "<tr><td>Lithium choice</td><td>Fewer batteries to pick from</td><td>Most of the market</td></tr></tbody></table>",
                 "<p>At the same amp-hours, 48V stores a third more energy, and it needs less current for the same climb. Less current means less heat in the cables, motor and controller.</p>",
             ]),
@@ -1085,7 +1093,7 @@ GUIDES[D48] += [
             ("Is a 48V golf cart faster than a 36V?",
              "Usually, because the motor gets a third more voltage. How much faster depends on the motor, the gearing and what the controller allows."),
             ("How far will a 36V 100Ah lithium battery go?",
-             "LiTime claims up to 35 miles for its 36V 100Ah golf cart battery. Hills, passengers and bigger tires all cut that."),
+             "LiTime claims up to 35 miles for its 36V 100Ah lithium battery. That's more than the 20 to 25 miles in the table above, because those figures are for a lead-acid set. Hills, passengers and bigger tires all cut that."),
         ],
         "related": ["golf-cart-batteries", "golf-cart-battery-cost", "golf-cart-lithium-conversion-mistakes", "golf-cart-lithium-battery-calculator"],
     },

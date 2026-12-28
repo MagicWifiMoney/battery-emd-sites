@@ -25,6 +25,31 @@ def bat(title, price, ah, volts=12.8, **k):
             "url": "https://example.com/" + re.sub(r"\W+", "-", title.lower()), "compare_at": None, **k}
 
 
+class InStock(unittest.TestCase):
+    """What a page calls the cheapest has to be something a reader can order."""
+    ROWS = [bat("Acme 24V 100Ah Sold Out", 100, 100, 25.6, available=False), bat("Acme 24V 50Ah", 200, 50, 25.6),
+            bat("Acme 24V 60Ah", 300, 60, 25.6), bat("Acme 24V 100Ah", 450, 100, 25.6), bat("Acme 24V 200Ah", 950, 200, 25.6)]
+    SITE = {"domain": c.D24}
+
+    def test_copy_and_stats_never_call_a_sold_out_battery_cheapest(self):
+        ctx = b.guide_ctx(self.ROWS, self.ROWS, "today")
+        self.assertNotIn("Sold Out", ctx["cheap_title"] + ctx["acme_cheap_title"])
+        self.assertEqual(ctx["minprice"], b.money(200))
+        self.assertNotIn("$100 to", b.stats_html(self.ROWS))
+
+    def test_picks_say_when_a_cheaper_one_is_sold_out(self):
+        self.assertIn("Check stock", b.verdict_html(self.SITE, self.ROWS))
+        self.assertNotIn("Check stock", b.verdict_html(self.SITE, self.ROWS[1:]))
+
+    def test_trolling_guides_do_not_pick_a_battery_under_the_motor_draw(self):
+        self.assertIn("24V 50Ah", b.verdict_html(self.SITE, self.ROWS))
+        self.assertNotIn("24V 50Ah", b.verdict_html(self.SITE, self.ROWS, min_ah=60))
+
+    def test_golf_pages_do_not_warn_about_inverters(self):
+        for slug in ("golf-cart-batteries", "36v-vs-48v-golf-cart-battery", "golf-cart-battery-cost"):
+            self.assertNotIn("your inverter needs", b.verdict_html({"domain": c.D48}, self.ROWS, slug=slug))
+
+
 class Picks(unittest.TestCase):
     def setUp(self):
         self.saved = dict(c.POOLS), c.H
