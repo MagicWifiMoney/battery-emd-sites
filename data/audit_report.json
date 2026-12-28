@@ -7,10 +7,10 @@
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2",
    "https://www.jackery.com/products/jackery-solar-generator-homepower-3600-plus"
   ],
-  "fetched_at": "2026-12-27T19:50:32Z",
+  "fetched_at": "2026-12-28T00:40:29Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [],
-  "moves_24h_since": "2026-12-26T18:20:48Z",
+  "moves_24h_since": "2026-12-27T00:39:15Z",
   "moves_7d": [
    {
     "new": 409.0,
@@ -118,7 +118,7 @@
     "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-grey"
    }
   ],
-  "moves_7d_since": "2026-12-20T18:22:05Z",
+  "moves_7d_since": "2026-12-20T19:50:47Z",
   "products": 411,
   "unavailable": [
    {
