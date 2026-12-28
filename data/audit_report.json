@@ -5,7 +5,7 @@
    "https://ecoflow.com/products/delta-2-max-portable-power-station",
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator"
   ],
-  "fetched_at": "2026-12-28T16:25:20Z",
+  "fetched_at": "2026-12-28T18:23:00Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -16,7 +16,7 @@
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
    }
   ],
-  "moves_24h_since": "2026-12-27T13:50:29Z",
+  "moves_24h_since": "2026-12-27T18:21:18Z",
   "moves_7d": [
    {
     "new": 1219.99,
@@ -82,13 +82,6 @@
     "url": "https://www.litime.com/products/36v-100ah-electric-outboard-motors-lithium-battery"
    },
    {
-    "new": 389.0,
-    "old": 369.0,
-    "pct": 5.4,
-    "title": "EcoFlow RIVER 2 Pro Portable Power Station",
-    "url": "https://ecoflow.com/products/river-2-pro-portable-power-station"
-   },
-   {
     "new": 1097.99,
     "old": 999.99,
     "pct": 9.8,
@@ -122,9 +115,16 @@
     "pct": 11.1,
     "title": "LiTime 16V 70Ah Deep Cycle Bluetooth LiFePO4 Lithium Battery For Fish Finder, Fishing Electronics \u2014 1 Pack 16V 70A Bluetooth",
     "url": "https://www.litime.com/products/16v-70ah-lithium-fish-finder-battery"
+   },
+   {
+    "new": 219.99,
+    "old": 197.98,
+    "pct": 11.1,
+    "title": "LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing Electronics \u2014 1 Pack 16V 30Ah Bluetooth",
+    "url": "https://www.litime.com/products/16v-30ah-lifepo4-lithium-fish-finder-battery"
    }
   ],
-  "moves_7d_since": "2026-12-21T13:51:14Z",
+  "moves_7d_since": "2026-12-21T18:22:14Z",
   "products": 412,
   "unavailable": [
    {
@@ -871,6 +871,11 @@
     "brand": "EcoFlow",
     "title": "EcoFlow RIVER 2 Max 500 Portable Power Station",
     "url": "https://ecoflow.com/products/river-2-max-500-portable-power-station"
+   },
+   {
+    "brand": "EcoFlow",
+    "title": "EcoFlow RIVER 2 Pro Portable Power Station \u2014 RIVER 2 Pro + Bag",
+    "url": "https://ecoflow.com/products/river-2-pro-portable-power-station"
    },
    {
     "brand": "BLUETTI",
