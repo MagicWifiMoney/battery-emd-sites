@@ -108,7 +108,7 @@
       "template": "https://www.awin1.com/cread.php?awinmid=52765&awinaffid=3113529&ued={url}",
       "status": "joined",
       "joined": "2026-12-24",
-      "note": "Accepted per Awin Activity Stream ('Bougerv accepted MN Cannabis Hub on to the BougeRV programme', grouped '4 days ago' at the 2026-12-28 weekly check = 2026-12-24); verified in the dashboard Joined list with Link Status Online (green) + test deep link 302s to bougerv.com with awc on 2026-12-28. NOT in the catalog yet (no bougerv.com products in config/manual_products.json or store feeds), so no live product pages serve its links yet; the flip takes effect automatically for any BougeRV product added later. 6-10% / 30-day cookie, product feed = Yes."
+      "note": "Accepted per Awin Activity Stream ('Bougerv accepted MN Cannabis Hub on to the BougeRV programme', grouped '4 days ago' at the 2026-12-28 weekly check = 2026-12-24); verified in the dashboard Joined list with Link Status Online (green) + test deep link 302s to bougerv.com with awc on 2026-12-28. In the catalog since 2026-12-28: 3 products in config/manual_products.json (the full bare-LiFePO4 lineup at bougerv.com is three 12V 100Ah models; the Group 24 is in stock, the two older models are sold out at the store and recorded available=false), all on the 12V site, serving awinmid=52765 deep links. 6-10% / 30-day cookie, product feed = Yes."
     },
     {
       "brand": "SunGoldPower",
