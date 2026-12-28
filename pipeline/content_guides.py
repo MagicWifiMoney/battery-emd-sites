@@ -2130,7 +2130,7 @@ GUIDES["12vlifepo4battery.com"] += [
                 "<ul><li><b>Full-time RV and marine users</b> who will genuinely use a decade of US-based warranty support.</li>"
                 "<li><b>Anyone matching an existing Battle Born bank</b> - parallel batteries should be the same brand and model.</li>"
                 "<li><b>Buyers who value a dealer/installer network</b> over a maker-store purchase.</li></ul>",
-                "<p>Everyone else should start from the $/Wh floor and spend the difference on capacity: at today's prices, the budget of one premium 100Ah battery buys roughly two to three times the stored energy from the alternatives in the table. The full floor ranking is the <a href=\"/cheapest-12v-lifepo4-battery/\">cheapest 12V page</a>; the lead-acid comparison most switchers run first is <a href=\"/lifepo4-vs-lead-acid-cost/\">LiFePO4 vs lead-acid cost</a>.</p>",
+                "<p>For a spec-by-spec look at the benchmark against LiTime, SOK and Redodo, including cold-charging protection and UL listings, see <a href=\"/is-battle-born-worth-it/\">is Battle Born worth it?</a> Everyone else should start from the $/Wh floor and spend the difference on capacity: at today's prices, the budget of one premium 100Ah battery buys roughly two to three times the stored energy from the alternatives in the table. The full floor ranking is the <a href=\"/cheapest-12v-lifepo4-battery/\">cheapest 12V page</a>; the lead-acid comparison most switchers run first is <a href=\"/lifepo4-vs-lead-acid-cost/\">LiFePO4 vs lead-acid cost</a>.</p>",
             ]),
         ],
         "faqs": [
@@ -2295,7 +2295,7 @@ GUIDES["serverrackbatteries.com"] += [
                 "<ul><li><b>EG4 inverter owners</b> who want the documented, listed pairing and one support throat for the system.</li>"
                 "<li><b>Permitted grid-tied installs</b> where the inspector's comfort with the listed combination matters - check the alternatives' listings on the <a href=\"/server-rack-battery-ul-listing/\">UL listing guide</a> before assuming equivalence.</li>"
                 "<li><b>Existing LL-S banks</b> - never mix brands in a parallel bank.</li></ul>",
-                "<p>For off-grid, backup and price-led builds, the table is the shortlist: pick by $/Wh, then verify heating and protocol against your inverter and your room. How a rack bank's cost stacks against an installed wall battery is worked out on the <a href=\"/server-rack-battery-vs-powerwall-cost/\">rack vs Powerwall cost</a> page, and the same comparison for EG4's other rack line is on our sister site: <a href=\"https://48vlifepo4battery.com/eg4-lifepower4-alternatives/\">LifePower4 alternatives</a>.</p>",
+                "<p>For EG4 against SOK, Ruixu and Eco-Worthy on warranty, heating, comms and UL status, see <a href=\"/eg4-vs-sok-vs-ruixu-vs-eco-worthy/\">EG4 vs SOK vs Ruixu vs Eco-Worthy</a>. For off-grid, backup and price-led builds, the table is the shortlist: pick by $/Wh, then verify heating and protocol against your inverter and your room. How a rack bank's cost stacks against an installed wall battery is worked out on the <a href=\"/server-rack-battery-vs-powerwall-cost/\">rack vs Powerwall cost</a> page, and the same comparison for EG4's other rack line is on our sister site: <a href=\"https://48vlifepo4battery.com/eg4-lifepower4-alternatives/\">LifePower4 alternatives</a>.</p>",
             ]),
         ],
         "faqs": [
@@ -3347,7 +3347,7 @@ GUIDES["24vlifepo4battery.com"] += [
                 _TM80_SRC,
             ]),
             ("Before you buy for a trolling motor", [
-                "<ul><li><b>Continuous discharge rating.</b> Minn Kota's guidance is that a lithium battery's continuous discharge rating must cover the motor's maximum draw; a BMS that trips at full throttle shows up as a motor that cuts out or a Spot-Lock that wanders. Check each listing's rating against the 42A, 56A or 60A figure for your motor.</li>"
+                "<ul><li><b>Continuous discharge rating.</b> Minn Kota's guidance is that a lithium battery's continuous discharge rating must cover the motor's maximum draw; a BMS that trips at full throttle shows up as a motor that cuts out or a Spot-Lock that wanders. Check each listing's rating against the 42A, 56A or 60A figure for your motor. For 80 lb motors, the <a href=\"/24v-battery-for-80-lb-trolling-motor/\">80 lb trolling motor battery guide</a> does that pack by pack.</li>"
                 "<li><b>Brushed motors on lithium.</b> Minn Kota advises keeping brushed motors at speed 8.5 (85%) or lower on lithium, because LiFePO4 holds a higher voltage than the lead-acid those motors were built around. QUEST motors are built for lithium.</li>"
                 "<li><b>Charging.</b> A 24V bank needs a 24V lithium profile on the charger or a 24V bank output on an onboard charger; the <a href=\"/charging-24v-lifepo4-battery/\">24V charging guide</a> has the voltages.</li>"
                 "<li><b>One 24V pack or two 12V in series.</b> Both work; the <a href=\"/series-vs-native-24v/\">series vs native 24V guide</a> covers matching and balancing.</li></ul>",

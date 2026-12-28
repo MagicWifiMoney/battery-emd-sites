@@ -91,7 +91,7 @@ Every entry cost real time once. Dated, with the evidence.
   linked from the header nav and footer of every page.
 
 ## Playbook (2026-12-20)
-- **Publishing gate:** no new pages while Search Console coverage is
+- **Publishing gate (superseded 2026-12-28, see below):** no new pages while Search Console coverage is
   unchecked or under ~70% of the sitemap; stop lines per site are in
   `playbook-2027.md`. 12V went 136 to 187 URLs in 12 days with only 12
   tracked rankings (positions 46-78) - more pages was not the fix.
@@ -129,3 +129,17 @@ Every entry cost real time once. Dated, with the evidence.
 - **`price_history.json` keeps one price per store URL.** Three LiTime URLs
   list both a 12V and a 24V battery, so the 24V pages once showed a false
   $0.036/Wh record low. `load_snapshots` now drops URLs that span voltages.
+
+## Comparison pages and sitemaps (2026-12-28)
+- **Picks and comparison tables are computed at build time** in
+  `content_compare.py` from listings that are open for orders, one battery
+  each. Text fields in a guide may be callables. Never type a live price or
+  a pick into the copy.
+- **A page leaves the sitemap through `sitemap_reason()`, not by hand.** Rules
+  read brand, size and page type, never price or stock, so a refresh can't
+  put a page back. Any page with Google impressions goes in `SITEMAP_KEEP`.
+- **Vatrer and Redodo prices are read by hand** (`config/manual_products.json`).
+  Each row has a `checked` date that the tables print. Nine of 17 had moved
+  between December 5 and 28, so re-read them at least every two weeks.
+- **A feed can say "available" for a battery on backorder** (Renogy does), so
+  the copy says "open for orders", not "in stock and shipping".
