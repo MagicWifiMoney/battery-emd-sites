@@ -6,7 +6,7 @@
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator",
    "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-28T06:38:12Z",
+  "fetched_at": "2026-12-28T07:51:05Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -17,7 +17,7 @@
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
    }
   ],
-  "moves_24h_since": "2026-12-27T06:27:29Z",
+  "moves_24h_since": "2026-12-27T07:50:29Z",
   "moves_7d": [
    {
     "new": 1199.0,
@@ -125,7 +125,7 @@
     "url": "https://www.litime.com/products/48v-lithium-lawn-mower-battery"
    }
   ],
-  "moves_7d_since": "2026-12-21T06:36:19Z",
+  "moves_7d_since": "2026-12-21T07:50:33Z",
   "products": 412,
   "unavailable": [
    {
@@ -707,6 +707,11 @@
     "brand": "BLUETTI",
     "title": "BLUETTI Elite 10 Mini Power Station | 200W 128Wh \u2014 Gray",
     "url": "https://www.bluettipower.com/products/elite-10-mini-portable-power-station"
+   },
+   {
+    "brand": "BLUETTI",
+    "title": "BLUETTI Elite 30 V2 Portable Power Station | 600W 288Wh  (Meadow Green) \u2014 Elite 30 V2 Meadow Green",
+    "url": "https://www.bluettipower.com/products/bluetti-elite-30-v2-portable-power-station-600w-288wh-meadow-green"
    },
    {
     "brand": "BLUETTI",

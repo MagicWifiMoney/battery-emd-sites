@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-28T06:38:12Z",
+  "fetched_at": "2026-12-28T07:51:05Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -7367,7 +7367,7 @@
       "ah": null,
       "price": 299.99,
       "compare_at": 299.99,
-      "available": true,
+      "available": false,
       "price_per_wh": 1.042,
       "url": "https://www.bluettipower.com/products/bluetti-elite-30-v2-portable-power-station-600w-288wh-meadow-green",
       "variant_id": 47844900372699,
