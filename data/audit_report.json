@@ -4,10 +4,9 @@
   "dropped_from_feed_7d": [
    "https://ecoflow.com/products/delta-2-max-portable-power-station",
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator",
-   "https://www.jackery.com/products/jackery-homepower-2000-plus-v2",
-   "https://www.jackery.com/products/jackery-solar-generator-homepower-3600-plus"
+   "https://www.jackery.com/products/jackery-homepower-2000-plus-v2"
   ],
-  "fetched_at": "2026-12-28T06:04:18Z",
+  "fetched_at": "2026-12-28T06:38:12Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -18,7 +17,7 @@
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
    }
   ],
-  "moves_24h_since": "2026-12-27T01:50:34Z",
+  "moves_24h_since": "2026-12-27T06:27:29Z",
   "moves_7d": [
    {
     "new": 1199.0,
@@ -70,13 +69,6 @@
     "url": "https://www.litime.com/products/12v-460ah-smart-self-heating-lithium-battery"
    },
    {
-    "new": 1499.0,
-    "old": 1769.0,
-    "pct": -15.3,
-    "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh)",
-    "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh"
-   },
-   {
     "new": 450.0,
     "old": 500.0,
     "pct": -10.0,
@@ -124,9 +116,16 @@
     "pct": 8.8,
     "title": "Elite 10 +60W \u2014 Gray",
     "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-grey"
+   },
+   {
+    "new": 1097.99,
+    "old": 999.99,
+    "pct": 9.8,
+    "title": "LiTime 48V 100Ah LiFePO4 Lithium Battery \u2013 Golf Cart / Lawn Mower / Off-Grid Energy Storage | Smart Bluetooth BMS \u2014 48V 100Ah Bluetooth Battery(Metal Case)",
+    "url": "https://www.litime.com/products/48v-lithium-lawn-mower-battery"
    }
   ],
-  "moves_7d_since": "2026-12-21T01:54:14Z",
+  "moves_7d_since": "2026-12-21T06:36:19Z",
   "products": 412,
   "unavailable": [
    {
