@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-28T07:51:05Z",
+  "fetched_at": "2026-12-28T12:26:48Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3814,7 +3814,7 @@
       "ah": null,
       "price": 1899.0,
       "compare_at": 2199.0,
-      "available": true,
+      "available": false,
       "price_per_wh": 0.475,
       "url": "https://ecoflow.com/products/ecoflow-delta-3800-gen4-solar-generator",
       "variant_id": 67651083501641,
