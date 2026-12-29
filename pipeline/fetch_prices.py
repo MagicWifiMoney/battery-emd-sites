@@ -57,7 +57,7 @@ OVERRIDES_PATH = ROOT / "config" / "capacity_overrides.json"
 OUT_PRODUCTS = ROOT / "data" / "products.json"
 OUT_LOG = ROOT / "data" / "fetch_log.json"
 OUT_HISTORY = ROOT / "data" / "price_history.json"
-HISTORY_KEEP_DAYS = 35
+HISTORY_KEEP_DAYS = 365  # one year of price snapshots; the price index and product history tables can only go back this far
 
 
 def _load_overrides():

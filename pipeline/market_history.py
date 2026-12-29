@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stock and sale behaviour per model, read from the committed refresh snapshots.
 
-data/price_history.json keeps prices only, and only for 35 days. Stock status
+data/price_history.json keeps prices only, and only for 365 days. Stock status
 and the maker's struck-through (compare-at) price are recorded nowhere else,
 but every refresh commits the full data/products.json, so git history holds
 each snapshot exactly as the fetcher wrote it. This script reads those commits

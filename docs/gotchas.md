@@ -167,11 +167,13 @@ Every entry cost real time once. Dated, with the evidence.
   `editorial_only` (Dec 14 decision): no picks, no buy links.
 
 ## Tier 3 data products (2026-12-29)
-- **The price record keeps 35 days, nothing more** (`HISTORY_KEEP_DAYS` in
-  `fetch_prices.py`). The price index on 12vlifepo4battery.com/lifepo4-price-index/
-  and the product-page history tables can never show more than that, and the
-  "first recorded week" moves forward every refresh. Lengthening it is a change
-  to collection, so it is Jay's call; the page says what the window is.
+- **The price record keeps 365 days** (`HISTORY_KEEP_DAYS` in
+  `fetch_prices.py`, raised from 35 on December 29, 2026). The price index on
+  12vlifepo4battery.com/lifepo4-price-index/ and the product-page history
+  tables are only as deep as this window: at 35 days the index deleted its own
+  oldest week every refresh. At about 9 MB per 35 days the compact
+  `data/price_history.json` nears GitHub's 100 MB file limit around a full
+  year, so watch its size.
 - **Stock and compare-at prices are recorded only in git history** (every
   refresh commits `data/products.json`). `pipeline/market_history.py` reads
   that history into `data/market_behaviour.json`. The refresh workflow checks
