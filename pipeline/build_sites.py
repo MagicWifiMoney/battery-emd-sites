@@ -2677,7 +2677,7 @@ def price_history_table(p, pts):
     return (f'<div class="tw"><table><thead><tr><th>Recorded price</th><th class="num">Price</th><th class="num">$/Wh</th>'
             f'<th>Date</th></tr></thead><tbody>{trs}</tbody></table></div>'
             f'<p class="muted">{changes} price change{"" if changes == 1 else "s"} across {len(pts)} snapshots. '
-            'Our price record keeps the last 35 days, so "earliest" means the earliest still on record, not the day the battery launched. '
+            'Our price record keeps the last 365 days, so "earliest" means the earliest still on record, not the day the battery launched. '
             'Prices are the maker\'s own store price as read by each refresh.</p>')
 
 # Deals gate. The 7-day span is the real requirement (a 6-day-old
