@@ -1,4 +1,17 @@
 {
+ "redirects": [
+  {
+   "source": "/(.*)",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.serverrackbatteries.com"
+    }
+   ],
+   "destination": "https://serverrackbatteries.com/$1",
+   "permanent": true
+  }
+ ],
  "headers": [
   {
    "source": "/fonts/(.*)",

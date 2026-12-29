@@ -50,6 +50,15 @@ Actions ID 425610157):
   (verified 2026-11-29). The key value itself lives in the pipeline
   script — do not copy it into docs.
 
+- `indexnow-changed.json` keeps every URL that changed in the last 36
+  hours (it used to hold only the latest refresh, so one daily ping
+  missed the others). `changed_at` says when each one changed.
+
+## Domains
+- Each generated `vercel.json` sends www to the apex (308, same path).
+  That is the only redirect allowed on these domains. Dead addresses get
+  the site's own `404.html`, never a redirect.
+
 ## Affiliate link configuration
 - Single swap point: `config/affiliate_links.json`.
   `pipeline/build_sites.py` applies it at build time; only entries
