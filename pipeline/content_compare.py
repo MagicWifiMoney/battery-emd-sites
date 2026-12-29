@@ -693,7 +693,7 @@ _RACK4_SRC = ("<p class='note'>Sources, checked December 29, 2026: EG4 Electroni
               "<a href=\"https://eg4electronics.com/categories/batteries/lifepower4-48v-v2/\" rel=\"nofollow noopener\">LifePower4 48V v2</a> "
               "(UL 1973, UL 9540A; its summary still says UL 9540 pending, but the page links a UL 9540 certificate for the module with the EG4 18kPV; 10-year warranty; 100A BMS; CAN and RS485; 64 in parallel; 6.1 × 19 × 17.4 in; 99.6 lb; no price listed) and "
               "<a href=\"https://eg4electronics.com/categories/batteries/eg4-ll-s-48v-100ah-lithium-iron-phosphate-battery/\" rel=\"nofollow noopener\">LL-S 48V 100Ah</a> "
-              "(UL 1973, UL 9540A, and a UL 9540 certificate with the EG4 18kPV; same size and weight; no price listed), with the LL-S user manual (100A maximum continuous, 50A recommended; UL1973, UL9540A); "
+              "(UL 1973, UL 9540A, and a UL 9540 certificate with the EG4 18kPV; same size and weight; no price listed), with the LL-S user manual (read December 18, 2026: 100A maximum continuous, 50A recommended; UL1973, UL9540A); "
               "Signature Solar's <a href=\"https://signaturesolar.com/eg4-lifepower4-v2-lithium-battery-48v-100ah-server-rack-battery-ul1973-ul9540a-10-year-warranty\" rel=\"nofollow noopener\">LifePower4 V2</a> and "
               "<a href=\"https://signaturesolar.com/eg4-ll-s-lithium-battery-48v-100ah-server-rack-battery-ul1973-ul9540a-10-year-warranty\" rel=\"nofollow noopener\">LL-S</a> pages (both \"Currently unavailable\"; LifePower4 V2: UL 9540 listed with the EG4 18kPV-12LV); "
               "SOK, <a href=\"https://sokbattery.com/sk48v100n-48v100ah-server-rack-lifepo4-battery.html\" rel=\"nofollow noopener\">SK48V100N</a> "
