@@ -155,3 +155,25 @@ Every entry cost real time once. Dated, with the evidence.
   battery list (XW Pro guide 990-6359) was not reachable on se.com at all.
 - **A feed can say "available" for a battery on backorder** (Renogy does), so
   the copy says "open for orders", not "in stock and shipping".
+
+## Tier 3 data products (2026-12-29)
+- **The price record keeps 35 days, nothing more** (`HISTORY_KEEP_DAYS` in
+  `fetch_prices.py`). The price index on 12vlifepo4battery.com/lifepo4-price-index/
+  and the product-page history tables can never show more than that, and the
+  "first recorded week" moves forward every refresh. Lengthening it is a change
+  to collection, so it is Jay's call; the page says what the window is.
+- **Stock and compare-at prices are recorded only in git history** (every
+  refresh commits `data/products.json`). `pipeline/market_history.py` reads
+  that history into `data/market_behaviour.json`. The refresh workflow checks
+  out one commit with no history, so it can't run in the build: re-run it by
+  hand on the two-week round. The page prints its window and computed date.
+- **Cold and BMS figures are read by hand** (`COLD_SPECS` in
+  `content_data.py`, checked December 29, 2026), keyed by catalog URL like
+  `SERIES_SPECS`. A field the maker doesn't publish is None and prints a dash.
+  Vatrer: vatrerpower.com product data is readable through `/products/<handle>.js`
+  even though its pages return 403; the vatrerpower.ca spec tables are used only
+  where the .ca SKU is the .com SKU plus "-CA". LiTime, Vatrer and some
+  SunGoldPower data sheets are image-only PDFs, so their figures are missing,
+  not unknown to the maker.
+- **`prices.csv` columns are append-only.** The first ten have been there since
+  launch; new columns go on the end so old readers keep working.

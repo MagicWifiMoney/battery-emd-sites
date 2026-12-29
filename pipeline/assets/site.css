@@ -242,6 +242,10 @@ tr.me td{background:var(--accsoft)}
 .bar i{transform-origin:0 0;display:block;height:100%;width:calc(var(--w)*1%);background:var(--accs);opacity:.55;border-radius:0 4px 4px 0}
 .best .bar i{opacity:1}
 .ppw{font-weight:700}
+.rank th.sp,.rank td.sp{text-align:left;font-size:13.5px;line-height:1.35;min-width:180px;padding-left:12px}
+.sp span{display:block}
+.sp i{font-style:normal;color:var(--mut);margin-right:4px}
+.sp.none{color:var(--mut)}
 .rank td .buy{background:none;color:var(--accs);padding:9px 0;font-size:14.5px;font-weight:650;text-decoration:underline;text-decoration-color:var(--line)}
 .rank td .buy:hover{color:var(--ink);text-decoration-color:currentColor}
 .rank tr.best td{background:var(--accsoft)}
@@ -454,6 +458,9 @@ h2{margin-top:46px}
 .rank tr.best{background:var(--accsoft);margin:0 -16px;padding-left:16px;padding-right:16px}
 .rank tr.best td{box-shadow:none!important;background:none}
 .rank[data-cap] tbody tr:nth-child(n+13){display:none}
+.rank td.sp{grid-column:1/-1;grid-row:3;min-width:0;padding:0;color:var(--mut)}
+.rank td.sp span{display:inline-block;margin-right:12px}
+.rank td.sp.none{display:none}
 .showall button{width:100%;padding:14px}
 .prose{font-size:16.5px}
 .prose table{display:block;overflow-x:auto;font-size:14.5px}
