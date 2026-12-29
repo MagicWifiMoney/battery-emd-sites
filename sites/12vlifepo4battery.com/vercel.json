@@ -1,4 +1,17 @@
 {
+ "redirects": [
+  {
+   "source": "/(.*)",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.12vlifepo4battery.com"
+    }
+   ],
+   "destination": "https://12vlifepo4battery.com/$1",
+   "permanent": true
+  }
+ ],
  "headers": [
   {
    "source": "/fonts/(.*)",
