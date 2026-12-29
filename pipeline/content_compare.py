@@ -2952,7 +2952,7 @@ def wv_sources():
 
 
 WV_SECTION = ("Warranty-adjusted value: $/Wh per warranty year and cost per rated lifetime kWh", [
-    "<p>Sticker $/Wh ignores how long the maker stands behind the battery and how many cycles it is rated for. Two more columns fix that, "
+    "<p id='warranty-adjusted'>Sticker $/Wh ignores how long the maker stands behind the battery and how many cycles it is rated for. Two more columns fix that, "
     "computed for every battery we track at its maker's store, with the inputs shown:</p>"
     "<ul><li><b>Warranty-adjusted $/Wh</b> = price per Wh ÷ warranty years. Lower is better: it is what each watt-hour costs per year of cover.</li>"
     "<li><b>Cost per rated lifetime kWh</b> = price ÷ (rated cycles × nominal kWh × the depth of discharge the maker states). Where the maker gives "

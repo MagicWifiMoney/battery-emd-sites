@@ -131,6 +131,15 @@ class History(unittest.TestCase):
         self.assertIn("2 price changes across 3 snapshots", html)
 
 
+class CrossLinks(unittest.TestCase):
+    def test_index_method_links_to_the_warranty_adjusted_anchor(self):
+        g = {x["slug"]: x for x in c.GUIDES[c.D12]}
+        method = dict(g["lifepo4-price-index"]["sections"])["Method"]
+        self.assertTrue(any("/lifepo4-battery-warranty/#warranty-adjusted" in x for x in method if isinstance(x, str)))
+        self.assertIn("id='warranty-adjusted'", c.WV_SECTION[1][0])
+        self.assertIn(c.WV_SECTION[0], [h for h, _ in g["lifepo4-battery-warranty"]["sections"]])
+
+
 class Copy(unittest.TestCase):
     def test_no_em_dashes_in_new_copy(self):
         for f in ("content_data.py", "market_history.py"):
