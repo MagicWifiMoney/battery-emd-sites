@@ -333,6 +333,61 @@ def weekly_series():
             + table(["Week"] + labels, body, tuple(range(1, len(labels) + 1))))
 
 
+# The chart's styles travel with it: only this page draws it.
+IX_CSS = '.ixc{margin:20px 0 26px}.ixc figcaption{font-size:14.5px;line-height:1.5;color:var(--ink2);max-width:76ch;margin-bottom:18px}.ixc figcaption b{color:var(--ink)}.key{white-space:nowrap}.key i{display:inline-block;width:20px;height:0;vertical-align:middle;margin:0 5px 0 2px;border-top:2.5px solid var(--accs)}.key .kfl{border-top:2px dashed var(--mut)}.ixg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 40px}.ixp{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.ixc p.ixh{margin:0 0 10px;font-size:14.5px;line-height:1.35;align-self:end}.ixh b{display:block}.ixh span{color:var(--mut);font-size:13.5px}.ixp .plot{position:relative;height:104px;margin-right:46px;border-bottom:1.5px solid var(--ink)}.ixp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.ixp .md{fill:none;stroke:var(--accs);stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}.ixp .fl{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}.ixp .hit rect{fill:transparent}.ixp .hit rect:hover{fill:var(--accs);fill-opacity:.08}.ixp .g{position:absolute;left:0;right:0;border-top:1px solid var(--line2)}.ixp .y{position:absolute;left:100%;padding-left:8px;font-size:12.5px;color:var(--mut);transform:translateY(-50%);font-variant-numeric:tabular-nums}.ixp .end{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--accs);box-shadow:0 0 0 2px var(--surf)}.ixc p.x{display:flex;justify-content:space-between;margin:4px 46px 0 0;font-size:12.5px;color:var(--mut)}@media(max-width:760px){.ixg{grid-template-columns:1fr 1fr;gap:22px 20px}.ixp .plot,.ixc p.x{margin-right:40px}}'
+
+
+def weekly_chart():
+    """The weekly table drawn as small multiples: one panel per class on one
+    shared $/Wh scale, median solid and floor dashed. Built from the same
+    weeks() and _stat() as weekly_series(), inline SVG, no script. Inside a
+    <figure>, so content_hash leaves it out like every other chart."""
+    w = weeks()
+    mem = class_members()
+    labels = [l for l, *_ in INDEX_CLASSES if mem[l]]
+    if len(w) < 2 or not labels:
+        return ""
+    series = {l: [_stat(mem[l], wk[4]) for wk in w] for l in labels}
+    vals = [v for sts in series.values() for st in sts if st for v in st[:2]]
+    lo, hi = math.floor(min(vals) * 20) / 20, math.ceil(max(vals) * 20) / 20
+    if hi - lo < .1:
+        hi = lo + .1
+    n = len(w)
+    step = .1 if hi - lo >= .2 else .05
+    ticks = [round(t * step, 2) for t in range(math.ceil(lo / step - 1e-9), math.floor(hi / step + 1e-9) + 1)]
+
+    def xy(i, v):
+        return i / (n - 1) * 100, (hi - v) / (hi - lo) * 100
+
+    def line(sts, k):
+        return " ".join("%.2f,%.2f" % xy(i, st[k]) for i, st in enumerate(sts) if st)
+
+    def span(wk):
+        return f"{_short(wk[1])} to {_short(wk[2])}" if wk[1] != wk[2] else _short(wk[1])
+    panels = []
+    for l in labels:
+        sts = series[l]
+        last = next((i, st) for i, st in reversed(list(enumerate(sts))) if st)
+        ex, ey = xy(last[0], last[1][0])
+        hits = "".join(
+            f'<rect x="{max(0, (i - .5) / (n - 1) * 100):.2f}" y="0" width="{100 / (n - 1):.2f}" height="100">'
+            f'<title>{span(wk)}: median ${st[0]:.3f}/Wh, floor ${st[1]:.3f}/Wh, {st[2]} models</title></rect>'
+            for i, (wk, st) in enumerate(zip(w, sts)) if st)
+        grid = "".join(f'<i class="g" style="top:{(hi - t) / (hi - lo) * 100:.1f}%"></i>'
+                       f'<span class="y" style="top:{(hi - t) / (hi - lo) * 100:.1f}%">${t:.2f}</span>' for t in ticks)
+        panels.append(
+            f'<div class="ixp"><p class="ixh"><b>{l}</b><span>${last[1][0]:.3f} median, ${last[1][1]:.3f} floor</span></p>'
+            f'<div class="plot">{grid}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+            f'<polyline class="fl" points="{line(sts, 1)}"/><polyline class="md" points="{line(sts, 0)}"/>'
+            f'<g class="hit">{hits}</g></svg><i class="end" style="left:{ex:.2f}%;top:{ey:.2f}%"></i></div>'
+            f'<p class="x"><span>{_short(w[0][1])}</span><span>{_short(w[-1][2])}</span></p></div>')
+    return (f'<figure class="ixc pricedata"><style>{IX_CSS}</style><figcaption><b>Weekly median $/Wh by class, {n} recorded weeks.</b> '
+            'All five panels share one scale, so a higher line is a dearer class. '
+            '<span class="key"><i class="kmd"></i>median</span> <span class="key"><i class="kfl"></i>floor (the cheapest battery)</span>. '
+            'Every figure is in the table below.</figcaption>'
+            f'<div class="ixg">{"".join(panels)}</div></figure>')
+
+
 def index_lede():
     per = _periods()
     mem = class_members()
@@ -559,8 +614,9 @@ def kwh_table(kwh):
     if not tot:
         return ""
     win = min(tot.items(), key=lambda kv: kv[1][0])
+    win_row = next(k for k, r in enumerate(body) if r[0] == f"<b>{win[0]}</b>")
     return (table(["Route", "Cheapest way in", "Energy you get", "Batteries", "Parallel cables", "Total",
-                   f"Current at {PARALLEL_LOAD_W:,}W", "BMS and wiring (maker's figures)"], body, (2, 3, 4, 5, 6))
+                   f"Current at {PARALLEL_LOAD_W:,}W", "BMS and wiring (maker's figures)"], body, (2, 3, 4, 5, 6), win=win_row)
             + f'<p><b>Cheapest route to {kwh:g} kWh today:</b> {_lc(win[0])}, '
               f'<span class="pricedata">{m(win[1][0])} for {win[1][1] / 1000:.2f} kWh</span>.'
             + (f" Its BMS is rated below a {PARALLEL_LOAD_W:,}W load, so it suits smaller loads or a second battery."
@@ -625,7 +681,7 @@ GUIDES[D12] += [
                 "<p>Median and floor (lowest) price per watt-hour in each class, this week against four weeks earlier and the first week on record. "
                 "Every figure is a recorded maker-store price; a period with no snapshots is not shown.</p>", index_table]),
             ("By brand", ["<p>Brands with three or more batteries in a class.</p>", brand_table]),
-            ("Every recorded week", [weekly_series]),
+            ("Every recorded week", [weekly_chart, weekly_series]),
             ("Market behaviour: stock and sales", [behaviour_intro, behaviour_brands]),
             ("Stock and sales, battery by battery", [behaviour_models]),
             ("Method", [method_note,

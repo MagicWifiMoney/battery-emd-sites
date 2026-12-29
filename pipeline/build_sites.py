@@ -363,8 +363,10 @@ def filter_chips(rows, specs=False):
         feats.append(f'<button type="button" class="fchip" data-g="bms" data-f="1" aria-pressed="false">BMS 200A+ <i>{c}</i></button>')
     if not cap and not feats:
         return "", use_wh
-    return ('<div class="fchips" role="group" aria-label="Quick filters">' + "".join(feats + cap)
-            + f'<span class="fcount" id="fcount" aria-live="polite"></span></div>'), use_wh
+    # a thin rule between the feature chips and the size chips
+    sep = '<span class="fsep" aria-hidden="true"></span>' if feats and cap else ""
+    return ('<div class="fchips" role="group" aria-label="Quick filters">' + "".join(feats) + sep + "".join(cap)
+            + '</div><div class="fstate"><span class="fcount" id="fcount" aria-live="polite"></span></div>'), use_wh
 
 def name_html(p):
     """Short product name with the brand in bold, as plain text otherwise."""
@@ -975,11 +977,124 @@ def meta_desc(text, cap=165):
     return (cut[:at] if at >= 70 else cut[:cut.rfind(" ")]).rstrip(" ,:;-") + "."
 
 
+# ---------- presentation polish (UX batch 6, Dec 29, 2026) ----------
+# Markup only: classes and wrappers, never words, so content_hash (which
+# strips tags) and sitemap lastmod do not move. Every table gets a .tw
+# scroll box; columns whose cells are all figures are right-aligned with
+# their header; tables of 5+ columns are marked .wide (sticky first column
+# on phones); verdict cells get a status class; "(checked <date>)" in a
+# heading and "Sources, checked" notes get their own quieter style.
+_NUM_CELL = re.compile(
+    r"[~<>≈]?\s?[-+]?\$?\d[\d,]*(?:\.\d+)?\s?(?:%|Wh|kWh|Ah|mAh|V|A|W|kW|h|hours?|nights?|days?|years?|cycles?|°[CF]|/Wh|/kWh)?"
+    r"(?:\s?(?:to|-|/|\u2013)\s?\$?\d[\d,]*(?:\.\d+)?\s?(?:%|Wh|kWh|Ah|V|A|W|h|°[CF])?)?")
+_BLANK_CELL = {"", "\u2013", "-", "\u2014", "n/a", "not recorded"}
+# Lead phrases the matrices open a cell with, in bold, mapped to a status.
+_VERDICT_LEADS = (
+    ("Both makers confirm", "v-yes"), ("Allowed", "v-yes"),
+    ("Battery maker claims only", "v-part"), ("Inverter maker lists it only", "v-part"),
+    ("Open-loop only", "v-part"), ("Not recommended", "v-no"), ("Not allowed", "v-no"),
+)
+
+
+def _cell_text(c):
+    return html.unescape(re.sub(r"<[^>]+>", " ", c)).replace("\xa0", " ").strip()
+
+
+def _polish_table(t):
+    rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", t, re.S)
+    if not rows or "colspan" in t or "rowspan" in t:
+        return t, 0
+    grid = [re.findall(r"<(t[hd])\b([^>]*)>(.*?)</t[hd]>", r, re.S) for r in rows]
+    ncols = max(len(r) for r in grid)
+    head_n = 1 if "<thead" in t else 0
+    body = [r for r in grid[head_n:] if len(r) == ncols]
+    numcols, short = set(), set()
+    for j in range(ncols):
+        vals = [(a, _cell_text(c)) for _tag, a, c in (r[j] for r in body)]
+        vals = [(a, v) for a, v in vals if v.lower() not in _BLANK_CELL]
+        if j and vals and all("num" in a or _NUM_CELL.fullmatch(v) for a, v in vals):
+            numcols.add(j)
+        # short labels ("Warning 00", "Dec 28 to Dec 29") never split over two lines
+        if vals and all(len(v) <= 18 for _a, v in vals):
+            short.add(j)
+    if not numcols and not short:
+        return t, ncols
+
+    def fix_row(m):
+        k = [-1]
+        def fix_cell(c):
+            k[0] += 1
+            tag, attrs = c.group(1), c.group(2)
+            isnum = k[0] in numcols or re.search(r"class=[\"'][^\"']*\bnum\b", attrs)
+            add = ("num " if k[0] in numcols else "") + ("nw " if tag == "td" and k[0] in short and not isnum else "")
+            if re.search(r"class=[\"'][^\"']*\bnum\b", attrs):
+                add = add.replace("num ", "")
+            if not add:
+                return c.group(0)
+            if "class=" in attrs:
+                attrs = re.sub(r"class=([\"'])", lambda q: f"class={q.group(1)}{add}", attrs, count=1)
+            else:
+                attrs += f' class="{add.strip()}"'
+            return f"<{tag}{attrs}>"
+        return re.sub(r"<(t[hd])\b([^>]*)>", fix_cell, m.group(0))
+    return re.sub(r"<tr\b[^>]*>.*?</tr>", fix_row, t, flags=re.S), ncols
+
+
+def _polish_tables(s):
+    out, i = [], 0
+    for m in re.finditer(r"<table\b.*?</table>", s, re.S):
+        t, n = _polish_table(m.group(0))
+        pre = s[i:m.start()]
+        wrapped = re.search(r"<div class=[\"']tw[^\"']*[\"'][^>]*>\s*$", pre)
+        if wrapped:
+            if n >= 5 and " wide" not in wrapped.group(0) and "rank" not in wrapped.group(0):
+                pre = pre[:wrapped.start()] + re.sub(r"class=([\"'])tw", r"class=\1tw wide", wrapped.group(0), count=1)
+            out += [pre, t]
+        else:
+            out += [pre, f'<div class="tw{" wide" if n >= 5 else ""}">', t, "</div>"]
+        i = m.end()
+    out.append(s[i:])
+    return "".join(out)
+
+
+# Paragraphs that open with one of these bold leads read as a callout:
+# warn = a safety or damage rule, verdict = the conclusion a table computes.
+_CALLOUTS = (
+    ("<b>Never charge below freezing without protection.", "warn"),
+    ("<b>Never tap 12V or 24V from the middle of the pack.", "warn"),
+    ("<b>Restart at least 1V above shutdown.", "warn"),
+    ("Some troubleshooting advice online, including one maker's page, suggests opening the case", "warn"),
+    ("<b>Resting voltage is not charging voltage.", "note"),
+    ("<b>Parallel is not series.", "note"),
+    ("<b>What the table says today.", "verdict"),
+    ("<b>Cheapest route to ", "verdict"),
+)
+
+
+def polish(body):
+    def part(x):
+        x = _polish_tables(x)
+        for lead, cls in _CALLOUTS:
+            x = re.sub(r"<p>(" + re.escape(lead) + r".*?</p>)", rf'<div class="callout {cls}"><p>\1</div>', x, flags=re.S)
+        for lead, cls in _VERDICT_LEADS:
+            x = x.replace(f"<td><b>{lead}", f'<td class="{cls}"><b>{lead}')
+        x = re.sub(r"<td>(Not stated in (?:either|the battery) maker)", r'<td class="v-none">\1', x)
+        x = re.sub(r"(<h[23][^>]*>[^<]*?)\s(\(checked [A-Z][a-z]{2} \d{1,2}, \d{4}\))(</h[23]>)",
+                   r'\1 <span class="chk">\2</span>\3', x)
+        x = re.sub(r"<p class=([\"'])note\1>((?:Numbered s|S)ources)", r"<p class=\1note srcs\1>\2", x)
+        x = x.replace("<p><b>Sources, checked", '<p class="note srcs"><b>Sources, checked')
+        x = x.replace("<ol class='note'>", "<ol class='note srcs'>")
+        return x
+    parts = re.split(r"(<script\b.*?</script>)", body, flags=re.S)
+    return "".join(x if x.startswith("<script") else part(x) for x in parts)
+
+
 def page(site, path, title, desc, body, extra_head="", toc=False):
     title = content_compare.TITLE_META.get((site["domain"], path.strip("/")), title)
     desc = meta_desc(content_compare.DESC_META.get((site["domain"], path.strip("/")), desc))
     body = apply_internal_links(site["domain"], path, body)
     body, heads = anchor_headings(body)
+    body = polish(body)
     if site["domain"] in OG_DOMAINS:
         LLMS_REGISTRY.setdefault(site["domain"], []).append((path, title, desc))
     _h1 = re.search(r"<h1>(.*?)</h1>", body, re.S)
@@ -1012,6 +1127,7 @@ def page(site, path, title, desc, body, extra_head="", toc=False):
     # Breadcrumbs (Dec 18, 2026): Home > [brand hub for product pages] >
     # this page, as a visible trail in the page header plus BreadcrumbList
     # JSON-LD. The trail shows the parents; the current page is its H1.
+    has_toc = False
     if path != "/":
         parent = CRUMB_PARENT.get((site["domain"], path))
         h1s = PAGE_H1.get(site["domain"], {})
@@ -1034,8 +1150,10 @@ def page(site, path, title, desc, body, extra_head="", toc=False):
         if m:
             rest = body[m.end():]
             if toc and len(heads) > 3:
-                lis = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in heads if t not in TOC_SKIP)
-                rest = (f'<div class="read"><details class="toc" id="toc"><summary>On this page</summary><ol>{lis}</ol></details>'
+                items = [(i, t) for i, t in heads if t not in TOC_SKIP]
+                lis = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in items)
+                has_toc = True
+                rest = (f'<div class="read"><details class="toc" id="toc"><summary data-n="{len(items)} sections">On this page</summary><ol>{lis}</ol></details>'
                         '<script>if(innerWidth>1080)document.getElementById("toc").open=true</script>'
                         f'<div class="body">{rest}</div></div>')
             head = f'{crumbs}{m.group(1)}{m.group(2)}'
@@ -1070,6 +1188,7 @@ def page(site, path, title, desc, body, extra_head="", toc=False):
 <main id="main">
 {body}
 </main>
+{'<a class="totoc" href="#toc" hidden>On this page</a>' if has_toc else ""}
 <footer><div class="fin">
 <div><h4>{esc(site['name'])}</h4>
 <p><b>How prices are gathered:</b> automatically from the manufacturers' own online stores, refreshed several times a day. We compute price per watt-hour from each battery's rated capacity. We never invent ratings or discounts - a struck-through price appears only when the maker's own store lists one. Full method on the <a href="/about/">about page</a>. Every page on this site is listed in the <a href="/{SITE_INDEX_SLUG}/">site index</a>.</p></div>

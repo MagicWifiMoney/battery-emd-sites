@@ -142,11 +142,12 @@ def cell(p, none="None in stock"):
     return f'{name(p)}<br>{pr(p)}' if p else none
 
 
-def table(head, body, num=()):
+def table(head, body, num=(), win=None):
+    """win: index of the body row a table's own verdict names (highlighted)."""
     ths = "".join(f"<th>{h}</th>" for h in head)
-    trs = "".join("<tr>" + "".join(
+    trs = "".join(("<tr class='win'>" if k == win else "<tr>") + "".join(
         f"<td class='num'>{c}</td>" if i in num else f"<td>{c}</td>" for i, c in enumerate(r)) + "</tr>"
-        for r in body)
+        for k, r in enumerate(body))
     return f"<table><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table>"
 
 
@@ -1366,7 +1367,7 @@ def series_true_cost():
     return ("<p>The cheapest 12V 100Ah battery whose maker states a discharge rating and allows four in series, "
             "against the cheapest native 48V packs with a published rating, at today's prices:</p>"
             + table(["Setup", "Battery", "Batteries alone", "Extra parts (cables, balancer)", "58.4V LiFePO4 charger",
-                     "True cost", "Continuous discharge limit"], body, (2, 3, 4, 5))
+                     "True cost", "Continuous discharge limit"], body, (2, 3, 4, 5), win=list(totals).index(nat_label))
             + src
             + f"<p><b>What the table says today.</b> {sticker_line}{true_line} "
             "The string also has to be looked after (see the usable capacity section below), and if its batteries drift apart the way some owners report, "
