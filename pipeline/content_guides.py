@@ -1105,125 +1105,139 @@ GUIDES = {
 "serverrackbatteries.com": [
     {
         "slug": "eco-worthy-cubix100-vs-litime-comflex",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "Eco-Worthy Cubix100 vs LiTime ComFlex vs SunGoldPower: Rack Prices by $/Wh",
-        "desc": "The three value rack modules compared on live maker prices: Cubix100, SunGoldPower SG48100P and LiTime ComFlex, by price per kWh.",
-        "h1": "Cubix100 vs ComFlex - with SunGoldPower Spoiling the Fight",
-        "blurb": "The two named value modules, plus the third brand priced between them. Live $/Wh decides it.",
-        "lede": "Every 48V 100Ah rack module stores the same 5.12kWh, so this comparison is pure price and packaging. The live table below tracks {n} modules; the three value contenders are the Eco-Worthy Cubix100 at <b>{eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh)</b>, the SunGoldPower SG48100P at <b>{sungoldpower_min_price} (${sungoldpower_min_ppw}/Wh)</b>, and the LiTime ComFlex at <b>{litime_min_price} (${litime_min_ppw}/Wh)</b>. Ranked by $/Wh - the method stated up front - the order is the table's order.",
-        "filter": "brand:Eco-Worthy+LiTime+SunGoldPower",
-        "table_heading": "Eco-Worthy, SunGoldPower and LiTime rack modules, ranked by $/Wh",
+        "desc": "Eco-Worthy Cubix100, SunGoldPower SG48100P and LiTime ComFlex side by side: today's price, warranty, rated cycles, UL paperwork, cold charging and inverter brands.",
+        "h1": "Eco-Worthy Cubix100 vs LiTime ComFlex vs SunGoldPower SG48100P",
+        "blurb": "Three 48V 100Ah rack batteries side by side: price, warranty, cycles, UL paperwork and inverter brands.",
+        # The lede, the side-by-side table and the first FAQ are computed: see
+        # "server rack guides" in content_compare.py.
+        "lede": "All three store 5.12kWh, so the choice comes down to price, warranty and paperwork.",
+        "filter": "brand:Eco-Worthy+LiTime+SunGoldPower@wh4800_5600",
+        "table_heading": "Every single rack battery from these three makers, ranked by $/Wh",
         "sections": [
-            ("What separates three identical-capacity modules?", [
-                "<ul><li><b>Price per Wh:</b> the headline. On today's numbers the spread between the cheapest and priciest of the three is roughly $240 for identical stored energy - money that buys a second module's worth of progress every fourth purchase.</li><li><b>Heating:</b> SunGoldPower's self-heating variant (the SGH48100T row in the table) suits unheated garages and sheds; the Cubix100 and base SG48100P assume a conditioned space or a warm climate.</li><li><b>Communications:</b> all three brands publish inverter compatibility lists (CAN/RS485). The deciding check is your exact inverter model on the maker's list - see our <a href=\"/inverter-compatibility/\">inverter compatibility guide</a>.</li><li><b>Multi-pack rows:</b> SunGoldPower sells 2- and 4-module bundles in the same feed; their per-unit math differs from the single-module rows, so compare singles to singles.</li></ul>",
+            ("The three side by side", []),
+            ("Which one to buy", [
+                "<ul><li><b>You need a permit:</b> the Cubix100. It names UL 1973, UL 9540A and the CEC list, and Eco-Worthy says the system went through UL 9540 testing. SunGoldPower names the first two. LiTime's listing names none of them, so ask LiTime for a certificate before you plan around it. The <a href=\"/server-rack-battery-ul-listing/\">UL guide</a> says which one inspectors ask for.</li>"
+                "<li><b>You'll build a big bank:</b> the SG48100P. SunGoldPower's manual allows up to 63 in parallel, and it sells packs of two and four. LiTime stops at 16.</li>"
+                "<li><b>Your inverter is a Schneider:</b> the SG48100P is the only one of the three whose maker names it. All the pairings are on the <a href=\"/inverter-compatibility/\">inverter compatibility</a> page.</li>"
+                "<li><b>The battery will live somewhere that freezes:</b> none of these three. Buy the heated version from Eco-Worthy or SunGoldPower instead. LiTime doesn't list one for a rack.</li></ul>",
+                "<p>That leaves the ComFlex with a shorter warranty than the other two. It makes sense when it's on sale for clearly less, or when you already own ComFlex batteries and are adding to them.</p>",
             ]),
-            ("The verdict, by the stated method", [
-                "<p>Sorted by $/Wh, the cheapest stored energy in this comparison today is the <b>{cheap_title}</b> at {cheap_price} (${cheap_ppw}/Wh). That is the whole verdict - this site does not hands-on test, and it does not crown a 'best' module. If your inverter's closed-loop list favors one brand, or you need self-heating, the table prices that preference precisely: you can see exactly what the feature costs per watt-hour instead of guessing.</p>",
-                "<p>Building a bank? The <a href=\"/10kwh-battery-bank/\">10kWh bank page</a> prices the two-module build, and <a href=\"/how-many-server-rack-batteries/\">the sizing guide</a> works out how many modules your loads actually need.</p>",
+            ("What two testers measured on the Cubix100", [
+                "<p>The Cubix100 is the only one of the three with published capacity results we could match to the listing. <a href=\"https://chargedreviews.com/leaderboard\" rel=\"nofollow noopener\">Charged Reviews</a> measured 98.6Ah at a 20A draw. <a href=\"https://willapproved.com/batteries/48v-ul-certified/\" rel=\"nofollow noopener\">Will Prowse</a> measured 105.99Ah at 100A on the first cycle and about 108Ah after that. Each tested one battery, and they used different methods, so read it as \"about what the label says\", not as a ranking.</p>",
+                "<p>Building a bank? The <a href=\"/10kwh-battery-bank/\">10kWh bank page</a> prices two from each brand, and the <a href=\"/how-many-server-rack-batteries/\">calculator</a> works out how many you need.</p>",
+                "<p class='note'>Specs were read on the makers' product pages and manuals on December 28 and 29, 2026: "
+                "<a href=\"https://www.eco-worthy.com/products/eco-worthy-51-2v-100ah-lifepo4-lithium-battery-5-12kwh-capacity-server-rack-battery\" rel=\"nofollow noopener\">Cubix100</a>, "
+                "<a href=\"https://sungoldpower.com/products/48v-100ah-server-rack-lifepo4-lithium-battery-sg48100p\" rel=\"nofollow noopener\">SG48100P</a> and its "
+                "<a href=\"https://cdn.shopify.com/s/files/1/0323/4090/2025/files/SG48100P_48V100Ah_Lithium_Battery_User_Manual.pdf\" rel=\"nofollow noopener\">manual</a>, and "
+                "<a href=\"https://www.litime.com/products/48v-100ah-lithium-home-storage-battery\" rel=\"nofollow noopener\">ComFlex</a>. Prices are live. We haven't tested any of them.</p>",
             ]),
         ],
         "faqs": [
             ("Which is cheaper, the Eco-Worthy Cubix100 or the LiTime ComFlex?",
-             "On live prices today: the Cubix100 is {eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh) and the ComFlex is {litime_min_price} (${litime_min_ppw}/Wh), with SunGoldPower's SG48100P between them at {sungoldpower_min_price}. All three store 5.12kWh, so $/Wh is the complete price story; features and inverter lists are the tiebreakers."),
+             "The table at the top of this page has today's price for both, straight from the makers' stores."),
             ("Can I parallel a Cubix100 with a ComFlex in one bank?",
-             "Makers advise matching brand, model and age in a parallel bank - different BMS units share current unevenly and closed-loop communication needs one protocol master. Build the bank from one module type; the table's per-module saving compounds with every module you add."),
+             "No. Keep a bank to one brand and model. Different batteries share the load unevenly, and they can't report to the inverter as one."),
             ("Do these rack batteries include the rack cabinet?",
-             "Typically not - the module price is the battery in its rack-mount case; cabinets, busbars and cables are separate line items. Factor them into a bank build (the 10kWh bank page on this site lists what else a build needs)."),
+             "Usually not. The price is for the battery in its rack-mount case. The cabinet, bus bars and cables are extra."),
         ],
         "related": ["48v-100ah-server-rack-battery", "10kwh-battery-bank", "inverter-compatibility"],
     },
     {
         "slug": "server-rack-battery-price-per-kwh",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "Server Rack Battery Price per kWh - From ${minppw}/Wh ({year})",
-        "desc": "What a kWh of server rack storage costs right now, brand by brand - the $/kWh ranking the editorial listicles don't publish, refreshed {date}.",
+        "desc": "What a kWh of server rack battery costs today from each maker: one battery, one with a heater, and the maker's own packs of two or four. Refreshed {date}.",
         "h1": "Server Rack Battery Price per kWh, Ranked Live",
-        "blurb": "The league table for rack storage: every module's true $/kWh, refreshed several times a day.",
-        "lede": "Ranked lists of rack batteries sort by an editor's judgment. This page sorts by the only reproducible metric: <b>price per kWh</b>. Across the {n} modules tracked below, rack storage currently runs from <b>${minppw}/Wh</b> at the low end to a <b>${medppw}/Wh median</b> - multiply by 1,000 for $/kWh. When a listicle tells you a module is 'best value' without showing this column, it is asking you to trust it. Here, the column is the page.",
+        "blurb": "Price per kWh by maker, with what a heater or a pack of two or four does to it.",
+        # The lede, the maker table and two FAQs are computed: see "server rack
+        # guides" in content_compare.py.
+        "lede": "What a kWh of server rack battery costs today at each maker's own store, for one battery, one with a heater, and a pack.",
         "filter": "all",
-        "table_heading": "Every tracked rack module, ranked by $/Wh (=$/kWh ÷ 1,000)",
+        "table_heading": "Every rack battery listing we track, ranked by $/Wh",
         "sections": [
-            ("How to read the spread", [
-                "<ul><li><b>The floor (~$0.17/Wh):</b> value-brand 100Ah modules with standard features. This is close to the commodity price of the format.</li><li><b>The middle (~$0.20–0.23/Wh):</b> self-heating variants, stronger warranty brands, and newer models - features priced visibly.</li><li><b>The tail:</b> multi-pack bundle rows (2× and 4× listings carry bundle prices in the feed, so their per-unit math reads differently) and any premium or low-volume listings. Compare single modules to single modules.</li></ul>",
-                "<p>Per-kWh is also the only honest way to compare a rack module against the alternatives: a packaged wall battery or an installed system quotes storage at several times this page's median per kWh (see the cost breakdown on our sister site's <a href=\"https://48vlifepo4battery.com/home-battery-system/\">home battery system page</a>) - the difference is integration and labor, not stored energy.</p>",
-            ]),
-            ("What moves a module's $/kWh", [
-                "<ul><li><b>Cell format:</b> the industry-standard 100Ah module is the cheapest unit of storage; odd sizes pay a novelty premium.</li><li><b>Heating:</b> a self-heating BMS adds cost per module - worth it only where the bank actually gets cold.</li><li><b>Brand tier:</b> warranty length, US support presence and UL listings are real costs that show up in $/kWh. The metric prices them; it doesn't dismiss them.</li><li><b>Sales:</b> maker-store promotions move individual rows weekly - which is why this table refreshes several times a day instead of freezing a 'checked on' date.</li></ul>",
-                "<p>Ready to act on the numbers? The <a href=\"/eco-worthy-cubix100-vs-litime-comflex/\">three-way value comparison</a> works the cheapest end of this table in detail, and the <a href=\"/how-many-server-rack-batteries/\">sizing guide</a> turns your loads into a module count.</p>",
+            ("Price per kWh by maker", []),
+            ("What the price per kWh leaves out", [
+                "<ul><li><b>Warranty.</b> Eco-Worthy and SunGoldPower's two SG models are covered for 10 years, LiTime and Vatrer for 5. A battery that costs a little more per kWh and is covered twice as long can be the cheaper one. Our 12V site divides price by warranty years in its <a href=\"https://12vlifepo4battery.com/lifepo4-battery-warranty/#warranty-adjusted\">warranty value tables</a>, rack batteries included.</li>"
+                "<li><b>The part you can use.</b> These prices divide by the full 5.12kWh on the label. If you plan on 80% of it and lose 15% in the inverter, you get about 3.5kWh out of each battery, so each kWh you use costs about 1.5 times the figure here.</li>"
+                "<li><b>Everything around the battery.</b> The inverter, rack and electrician can cost more than the batteries do. <a href=\"/server-rack-battery-vs-powerwall-cost/\">Rack bank vs Powerwall</a> adds up the whole bill.</li></ul>",
+                "<p>Down to two or three names? <a href=\"/eco-worthy-cubix100-vs-litime-comflex/\">Cubix100 vs ComFlex vs SG48100P</a> and <a href=\"/vatrer-vs-eco-worthy-server-rack-battery/\">Vatrer vs Eco-Worthy</a> compare the specs behind the price.</p>",
             ]),
         ],
         "faqs": [
             ("What is a good price per kWh for a server rack battery?",
-             "On live maker prices, value-brand 100Ah modules cluster near the bottom of this table (currently from ${minppw}/Wh - the $/kWh column shows the same figure × 1,000), with a tracked median of ${medppw}/Wh. Anything at or below the median is competitively priced for the format; the table shows where each module sits today."),
-            ("Why do some rack batteries cost twice as much per kWh?",
-             "Features (self-heating, premium BMS), brand and warranty tier, certifications, and bundle pricing in store feeds. The $/kWh column separates the energy price from the feature price so you can decide what the extras are worth to you."),
+             "Anything at or below today's median of ${medppw} per watt-hour, which is the middle of the {n} listings we track. The cheapest in stock is ${minppw}. Multiply either by 1,000 for the price per kWh."),
+            ("Is a pack of two or four cheaper per kWh?",
+             "Check the maker table on this page, which shows today's price per kWh for one battery and for the maker's own packs."),
             ("Is $/kWh the same as $/Wh?",
-             "Yes - $/kWh is $/Wh × 1,000. A module at $0.192/Wh costs $192 per kWh. This site shows both columns in every table because home-storage shoppers think in kWh and battery shoppers think in Wh."),
+             "Yes. The price per kWh is the price per watt-hour times 1,000, so $0.200 per watt-hour is $200 per kWh."),
         ],
         "related": ["eco-worthy-cubix100-vs-litime-comflex", "48v-100ah-server-rack-battery", "10kwh-battery-bank"],
     },
     {
         "slug": "server-rack-battery-vs-powerwall-cost",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "Server Rack Bank vs Powerwall: A Line-by-Line Cost Breakdown",
-        "desc": "What 15kWh of storage costs as a DIY rack bank vs an installed wall battery - every line item, with the rack side priced live from maker stores.",
-        "h1": "Rack Bank vs Installed Wall Battery: Where the Money Actually Goes",
-        "blurb": "Same 15kWh, two very different invoices - batteries, gateway, labor and permits, itemized.",
-        "lede": "Compare like with like: about <b>15kWh of storage</b>. As an installed wall battery (Powerwall-class), that capacity is commonly quoted at <b>$11,000–$16,000 installed</b> in 2026 market coverage - a figure we cite as context, not a tracked price. As a rack bank, the batteries are three modules from the live table below (the cheapest is <b>{cheap_title}</b> at {cheap_price}), and the rest of the invoice is hardware and labor you can price line by line. This page itemizes both.",
-        "filter": "all",
-        "table_heading": "The rack modules this breakdown prices",
+        "desc": "Three server rack batteries against one installed Powerwall 3: today's parts bill line by line, two published install prices, and what the rack price leaves out.",
+        "h1": "Server Rack Batteries vs a Powerwall: What Each Really Costs",
+        "blurb": "Three rack batteries plus an inverter against one installed Powerwall 3, line by line.",
+        # The lede, the bill and the first FAQ are computed: see "server rack
+        # guides" in content_compare.py.
+        "lede": "A Powerwall 3 stores 13.5kWh and comes installed. Three server rack batteries store 15.36kWh, and you supply the inverter, the rack and the electrician.",
+        "filter": "wh4800_5600",
+        "stats": False,
+        "table_heading": "Single rack batteries you could build it from, ranked by $/Wh",
         "sections": [
-            ("The two invoices, side by side", [
-                "<table><thead><tr><th>Line item</th><th>DIY rack bank (~15.36kWh)</th><th>Installed wall battery (~13.5–15kWh)</th></tr></thead><tbody>"
-                "<tr><td>Batteries</td><td>3 modules at the table's live prices</td><td>Included in the unit price</td></tr>"
-                "<tr><td>Inverter / gateway</td><td>Hybrid inverter, est. $900–$2,500</td><td>Included (integrated)</td></tr>"
-                "<tr><td>Rack / mounting</td><td>Cabinet or wall brackets, est. $150–$600</td><td>Included</td></tr>"
-                "<tr><td>Electrical work</td><td>Your time, or an electrician for the transfer panel</td><td>Included in install labor</td></tr>"
-                "<tr><td>Permits & inspection</td><td>Your paperwork (still required grid-tied)</td><td>Handled by installer</td></tr>"
-                "<tr><td>Warranty</td><td>Per-component (battery, inverter separate)</td><td>Single 10-year system warranty</td></tr>"
-                "</tbody></table>",
-                "<p>Estimates are planning figures, labeled as such; the only live-tracked numbers on this page are the module prices in the table. Even taking the high end of every estimate, the rack path lands at roughly half the installed quote - the gap is integration, labor and warranty structure, exactly the lines the table makes visible.</p>",
+            ("The two bills, line by line", []),
+            ("What the rack price leaves out", [
+                "<ul><li><b>An electrician.</b> The parts total has no labor in it. SolarReviews puts the labor in a Powerwall install at about $6,100. A rack bank needs much of the same work: a transfer switch or backup panel, breakers and an inspection. Get that quote before you count the savings.</li>"
+                "<li><b>Inverter power.</b> A cheap inverter may run a few circuits where a Powerwall runs most of a house. Compare the continuous watts, not just the price.</li>"
+                "<li><b>One company to call.</b> A Powerwall has one 10-year warranty that promises 70% of its capacity at the end. With a rack bank, the battery and the inverter each have their own.</li></ul>",
             ]),
-            ("The honest middle path", [
-                "<p>Most rack-bank owners don't DIY the whole invoice: they buy modules and inverter themselves, then hire an electrician for the grid-side work (transfer panel, permits, inspection). That keeps the battery savings - the largest line - while the regulated work stays professional. What you give up versus the installed route is the single warranty and the app-polished whole-home automation; what you gain, beyond price, is expansion: a fourth module next year costs one module, not a second system.</p>",
-                "<p>Decide with your actual constraint. Cash-constrained and handy: rack. Time-constrained or selling the house soon (a permitted, warrantied system appraises cleaner): installed. Either way, price the storage itself first - the <a href=\"/server-rack-battery-price-per-kwh/\">$/kWh league table</a> is the number both invoices are built on.</p>",
+            ("Who should pick which", [
+                "<p><b>Pick the rack</b> if you can do some of the work or already have an electrician, and you want to add storage later. A fourth battery costs the price of one battery.</p>",
+                "<p><b>Pick the installed battery</b> if you want one quote, one app and someone else to pull the permit.</p>",
+                "<p>Plenty of people land in between: they buy the batteries and inverter themselves and pay an electrician for the house side. Before you do, check <a href=\"/where-to-install-server-rack-battery/\">where a rack battery is allowed to go</a> and <a href=\"/server-rack-battery-ul-listing/\">which UL listing your inspector wants</a>. Want a tidier box without the installed price? See <a href=\"/server-rack-vs-wall-mount-battery/\">rack vs wall mount</a>.</p>",
+                "<p class='note'>Sources, read December 29, 2026: <a href=\"https://www.energysage.com/energy-storage/best-home-batteries/tesla-powerwall-battery-complete-review/\" rel=\"nofollow noopener\">EnergySage's Powerwall 3 review</a>, updated May 15, 2026 ($13,473 typical installed cost before incentives, 13.5kWh, 10 years with 70% capacity), and <a href=\"https://www.solarreviews.com/blog/is-the-tesla-powerwall-the-best-solar-battery-available\" rel=\"nofollow noopener\">SolarReviews</a> ($15,300 to $16,200 before taxes and incentives, about $6,100 of it labor). Rack battery prices are live. The inverter and rack ranges are our own planning figures.</p>",
             ]),
         ],
         "faqs": [
             ("How much cheaper is a rack bank than a Powerwall?",
-             "On the batteries alone, dramatically: three rack modules (15.36kWh) at live prices cost a fraction of an installed wall battery's $11,000–$16,000 typical installed range. After adding an inverter, rack and electrical work, a DIY or hybrid install usually lands around half the installed quote - with separate warranties instead of one system warranty."),
+             "The bill at the top of this page adds it up from today's battery prices. The parts cost well under half of an installed Powerwall 3, but an electrician and a permit are extra."),
             ("Does a rack bank work with solar like a Powerwall does?",
-             "Yes - paired with a hybrid inverter, a rack bank charges from solar, backs up loads on outage, and time-shifts energy the same way. The differences are packaging, software polish and warranty structure, not the underlying function."),
+             "Yes, with a hybrid inverter. It charges from solar, keeps your chosen circuits on in an outage and saves daytime power for the evening."),
             ("Can a rack bank be permitted and inspected?",
-             "Yes, when built from listed equipment and installed to code - the permit path is the same as any energy storage system; the difference is who shepherds the paperwork (you or your electrician, instead of an installer's office)."),
+             "Often, yes. Most inspectors look for a UL 9540 listing that covers the battery and the inverter together, so ask your building department which listing it accepts before you buy."),
         ],
         "related": ["server-rack-battery-price-per-kwh", "home-energy-storage", "eco-worthy-cubix100-vs-litime-comflex"],
     },
     {
         "slug": "server-rack-battery-for-off-grid-solar",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "Server Rack Batteries for Off-Grid Solar: Sizing from Winter Sun, Priced Live",
         "desc": "Off-grid rack banks are sized from daily use, autonomy days and the worst month's sun - not outage hours. Module counts and live battery costs, refreshed {date}.",
-        "h1": "Server Rack Batteries for Off-Grid Solar: The Bank Is Only Half the System",
-        "blurb": "Daily-cycle sizing for cabins and homesteads: autonomy math, the winter-array rule, and what the modules cost live.",
-        "lede": "A rack bank on an off-grid solar system has a harder job than a backup bank: it is cycled <b>every day</b>, refilled only by whatever sun the worst month offers, and expected to bridge multi-day storms. The sizing therefore starts from daily consumption and autonomy days, not outage loads. The hardware is the easy part - the {n} modules in the live table below all store the same 5.12kWh, run from <b>${minppw}/Wh</b>, and parallel into banks of any size. What follows is the math that decides how many of them an off-grid life actually needs.",
-        "filter": "all",
-        "table_heading": "Every tracked rack module - the off-grid building block, ranked by $/Wh",
+        "h1": "Server Rack Batteries for Off-Grid Solar: Counts, Cost and Winter Sun",
+        "blurb": "Battery counts, winter solar and today's cost for a cabin, a full-time home and a homestead.",
+        "lede": "A small cabin needs about <b>three</b> 48V 100Ah rack batteries, an efficient full-time home about <b>five</b>, and a homestead with a workshop about <b>eight</b>. That covers two days without sun. The count comes from what you use in a day, and the solar array has to refill that day's use in your darkest month. Below: what each size costs today, with and without heaters, and the panels that go with it.",
+        "filter": "wh4800_5600",
+        "stats": False,
+        "table_heading": "Single rack batteries for an off-grid bank, ranked by $/Wh",
         "sections": [
-            ("Sizing: daily use × autonomy ÷ usable share", [
-                "<table><thead><tr><th>Off-grid lifestyle</th><th>Daily use</th><th>2 days autonomy (usable)</th><th>Modules to buy*</th><th>Batteries at live floor–median $/Wh</th></tr></thead><tbody>"
-                "<tr><td>Frugal cabin (fridge, lights, devices, no electric heat)</td><td>~5kWh</td><td>10kWh</td><td>3 (15.36kWh nameplate)</td><td class='num'>3 × {low5k}–{med5k}</td></tr>"
-                "<tr><td>Full-time efficient home (gas cooking/heat, well pump)</td><td>~10kWh</td><td>20kWh</td><td>5 (25.6kWh nameplate)</td><td class='num'>5 × {low5k}–{med5k}</td></tr>"
-                "<tr><td>Homestead (workshop, laundry, freezer, pump)</td><td>~15kWh</td><td>30kWh</td><td>8 (40.96kWh nameplate)</td><td class='num'>8 × {low5k}–{med5k}</td></tr>"
-                "</tbody></table>",
-                "<p>*Module counts round nameplate up so the bank cycles around 80% depth on a normal day - LiFePO4 allows deeper, but daily 100% cycling spends the cycle life you bought the bank for. Battery costs are computed per module from the live table's floor and median $/Wh (one module = 5.12kWh); inverter, array and rack are separate lines. For the grid-tied version of this math - sizing against outages instead of seasons - see <a href=\"/home-energy-storage/\">rack batteries for home storage</a>.</p>",
+            # the priced bank table is computed: _offgrid_banks in content_compare.py
+            ("What each size costs today", [
+                "<p>The count is your daily use times two days, divided by 0.8 so a normal day never empties the bank, then by 5.12kWh and rounded up. The inverter, panels and rack are extra. On the grid and only planning for outages? <a href=\"/home-energy-storage/\">Rack batteries for home storage</a> covers that.</p>",
             ]),
             ("The winter rule: the array must refill a day, in the worst month", [
-                "<p>A bank sized perfectly still fails in December if the array cannot replace a day's use in a short winter day. The planning rule: <b>array kW ≈ daily kWh ÷ worst-month peak sun hours</b>. A 10kWh/day home under 2.5 winter sun-hours needs roughly a 4kW array just to break even on an average December day - before storm reserves. That is why off-grid systems are designed array-first and bank-second, and why the autonomy column above stops at two days: beyond that, a small generator run a few hours per storm is almost always cheaper than the extra modules and panels that would replace it. Size the bank for weather, the array for the season, and let the generator cover the tail. The <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> runs this check for you: set it to 48V, list your loads and enter your panel watts and winter sun hours.</p>",
-                "<ul><li><b>Daily cycling is the economic case for this format:</b> at one cycle a day, a module rated in the thousands of cycles is a decade-plus asset, and its $/Wh - the table's sort - is the price of every one of those days.</li><li><b>Closed-loop communications matter more off-grid:</b> with no grid to fall back on, the inverter must charge exactly as the BMS directs; every module class in the table offers CAN/RS485 pairing - verify your inverter on the maker's list via our <a href=\"/inverter-compatibility/\">compatibility guide</a>.</li><li><b>Cold sheds need heat:</b> a bank in an unheated outbuilding cannot charge below freezing, and two of the tracked module lines are self-heating variants (SunGoldPower's SGH48100T and Vatrer's heated rows in the table). In a heated space, that premium buys nothing - the $/Wh column prices the choice either way.</li></ul>",
+                "<p>A bank sized perfectly still fails in December if the array cannot replace a day's use in a short winter day. The planning rule: <b>array kW ≈ daily kWh ÷ worst-month peak sun hours</b>. A 10kWh/day home under 2.5 winter sun-hours needs roughly a 4kW array just to break even on an average December day - before storm reserves. That is why off-grid systems are designed array-first and bank-second, and why the table above stops at two days: beyond that, a small generator run a few hours per storm is almost always cheaper than the extra modules and panels that would replace it. Size the bank for weather, the array for the season, and let the generator cover the tail. The <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> runs this check for you: set it to 48V, list your loads and enter your panel watts and winter sun hours.</p>",
+                "<ul><li><b>Daily cycling is the economic case for this format:</b> at one cycle a day, a module rated in the thousands of cycles is a decade-plus asset, and its $/Wh - the table's sort - is the price of every one of those days.</li><li><b>Closed-loop communications matter more off-grid:</b> with no grid to fall back on, the inverter must charge exactly as the BMS directs; check your inverter on our <a href=\"/inverter-compatibility/\">compatibility guide</a> before you order.</li><li><b>Cold sheds need heat:</b> a bank in an unheated outbuilding cannot charge below freezing. Eco-Worthy, SunGoldPower and Vatrer each sell a self-heating version, and every battery in the bank needs it. In a heated space you'd be paying for nothing.</li></ul>",
             ]),
-            ("Reading the table like an off-grid buyer", [
-                "<p>Two cautions before you multiply a row by eight. First, the SunGoldPower 2-pack and 4-pack bundle rows carry bundle prices against single-module watt-hours in the feed, so their $/Wh reads artificially high - price a bank from the <b>single-module rows</b>. Second, a bank is one model repeated: pick the module whose inverter list, heating and parallel limit fit, then hold that choice for every expansion - mixing models in a parallel bank is the classic off-grid own-goal. The <a href=\"/how-many-server-rack-batteries/\">module-count guide</a> cross-checks the sizing table against specific loads, and the <a href=\"/server-rack-battery-price-per-kwh/\">$/kWh league table</a> tracks how the module prices themselves move.</p>",
+            ("Before you buy five or eight of anything", [
+                "<ul><li><b>Check the parallel limit.</b> LiTime allows 16 ComFlex batteries in one bank. SunGoldPower's manuals allow 63 of the SG48100P and 32 of the heated SGH48100T. Vatrer allows 10 of its WiFi models. We don't have a figure for Eco-Worthy's or for Vatrer's models without WiFi, so ask first.</li>"
+                "<li><b>Price the packs.</b> SunGoldPower sells the same two models in twos and fours. The <a href=\"/server-rack-battery-price-per-kwh/\">price per kWh</a> page shows whether a pack saves you anything today.</li>"
+                "<li><b>Buy one model, all at once.</b> A bank should be the same battery repeated. A different brand added later won't share the load evenly.</li>"
+                "<li><b>Check the room.</b> Eight batteries hold 40.96kWh, just over the 40kWh the model building code allows in a basement or utility room. A garage or outbuilding gets 80kWh. See <a href=\"/where-to-install-server-rack-battery/\">where a rack battery can go</a>.</li></ul>",
+                "<p>Know your loads in watts instead of kWh a day? The <a href=\"/how-many-server-rack-batteries/\">rack battery calculator</a> starts from those.</p>",
             ]),
         ],
         "faqs": [
@@ -2398,8 +2412,8 @@ GUIDES["serverrackbatteries.com"] += [
         "h1": "What Is a Server Rack Battery?",
         "blurb": "The 48V LiFePO4 module in a 19-inch rack case: what it is, what it powers, how it differs from wall batteries and golf cart packs, and how to size a bank.",
         "lede": "A server rack battery is a <b>48V (51.2V nominal) LiFePO4 battery module built into a 19-inch rack-mount case</b>, usually 3U or 4U tall, with a battery management system (BMS) that can talk to a solar inverter over CAN or RS485. The standard module is 100Ah, or <b>5.12kWh</b>, and modules stack in a rack and connect in parallel to build bigger banks. They are used for home solar storage, backup power and off-grid systems, and they are often the cheapest way to buy lithium storage: the {n} modules we track start at ${minppw}/Wh today, with a median of ${medppw}/Wh.",
-        "filter": "all",
-        "table_heading": "Every server rack battery we track, ranked by $/Wh",
+        # No ranked table: this page used to repeat the homepage's. A short one,
+        # each maker's cheapest, is computed in content_compare.py.
         "sections": [
             ("What a server rack battery is", [
                 "<p>The name comes from the case, not the use. The module is built to the same 19-inch width as networking and server equipment, so it slides into a standard equipment rack or a purpose-built battery cabinet. Inside are 16 LiFePO4 cells in series (16 × 3.2V = 51.2V) and a BMS that protects the cells from over-charge, over-discharge, over-current and, on many models, charging in the cold.</p>",
@@ -2464,14 +2478,16 @@ GUIDES["serverrackbatteries.com"] += [
     },
     {
         "slug": "used-server-rack-batteries",
-        "updated": "2026-12-22",
+        "updated": "2026-12-29",
         "title": "Used Server Rack Batteries: Risks, Pre-Buy Checklist and the Price Rule vs New",
         "desc": "Buying a used server rack battery: the risks (unknown cycles, no warranty, BMS mismatch, swollen cells), a pre-buy test checklist, and our price rule against the cheapest new module - today {cheap_title} at {cheap_price} (${cheap_ppw}/Wh), {date}.",
         "h1": "Used Server Rack Batteries: When They Are Worth It, and When New Wins",
         "blurb": "Unknown cycle history, no warranty, comms mismatches: the risks, the tests to run before paying, and a price rule anchored to the cheapest new module.",
         "lede": "A used server rack battery can be a bargain or a dead module with a nice case, and from the outside they look the same. The risks are unknown cycle history, no transferable warranty, a BMS that does not talk to your inverter, and cells that have swollen. The price has to cover those risks, and the comparison is live: the cheapest <b>new</b> rack module today is the <b>{cheap_title}</b> at <b>{cheap_price} (${cheap_ppw}/Wh)</b>, with a floor of ${minppw}/Wh across the {n} new modules we track. Our rule of thumb follows, after the checklist.",
-        "filter": "all",
-        "table_heading": "New server rack batteries - the price a used module has to beat",
+        "filter": "wh4800_5600",
+        "ctx_filter": "all",
+        "stats": False,
+        "table_heading": "The new batteries a used one has to beat",
         "sections": [
             ("The risks of buying used", [
                 "<ul><li><b>Unknown cycle history.</b> A LiFePO4 module's life is counted in cycles, and a used one may have spent years cycling daily in a hot garage. Without the BMS's logs, you are buying unknown remaining capacity.</li>"
@@ -2491,7 +2507,8 @@ GUIDES["serverrackbatteries.com"] += [
                 "</tbody></table>",
             ]),
             ("The price rule: well below the new floor, or buy new", [
-                "<p>Our stated rule of thumb, not a market statistic: <b>a used rack module priced above about 70% of the cheapest new module's $/Wh is rarely worth it.</b> Today the cheapest new module is ${cheap_ppw}/Wh ({cheap_title} at {cheap_price}), so work out 70% of that figure and compare a used module's price per watt-hour against it, using its tested capacity rather than the nameplate.</p>",
+                "<p>Our stated rule of thumb, not a market statistic: <b>a used rack module priced above about 70% of the cheapest new module's $/Wh is rarely worth it.</b> Use the capacity it tested at, not the number on the label. The table does the sum from today's cheapest new battery.</p>",
+                # the ceiling table goes here: _used_ceiling in content_compare.py
                 "<p>The reasoning: a new module comes with a multi-year warranty, full cycle life, current firmware and a seller who will take it back. A used one has none of those. The discount has to pay for that missing warranty and the capacity already used up, and at prices close to new it does not. New-module prices move with sales, so recheck the table below on the day you buy. The full price spread is on the <a href=\"/server-rack-battery-price-per-kwh/\">server rack battery price per kWh</a> page and the current floor on the <a href=\"/cheapest-server-rack-battery/\">cheapest server rack battery</a> page.</p>",
             ]),
             ("When used makes sense", [
@@ -2982,9 +2999,8 @@ GUIDES["serverrackbatteries.com"] += [
         "desc": "Where US residential code lets a server rack battery bank go: garages and outdoors up to 80kWh, basements and utility rooms up to 40kWh, never a bedroom. The 3-foot rules, the heat alarm and what to ask your inspector. Live rack prices refreshed {date}.",
         "h1": "Where to Put a Server Rack Battery: The Room-by-Room Code Rules",
         "blurb": "Garage, basement, utility room, outside wall or shed: what the model residential code allows, the kWh caps per location, and the 3-foot rules.",
-        "lede": "Under the model US residential rules (the 2021 International Residential Code, section R328, and NFPA 855 chapter 15), a home battery bank can go in <b>a garage, an accessory building, on an exterior wall or outdoors (up to 80kWh in aggregate), or in a basement, utility room or storage space (up to 40kWh)</b>. It <b>cannot</b> go in a bedroom, in a closet or space that opens into a bedroom, or in ordinary living space. Each unit is capped at 20kWh and units sit 3 feet apart unless the maker's UL 9540A test shows they can be closer. A typical 48V 100Ah rack module stores 5.12kWh, so the 40kWh indoor cap is about seven modules and the 80kWh garage cap about fifteen. Your city may have adopted a different edition or amended it, so treat this as the question list for your inspector, not the final answer. The table below prices the {n} rack listings we track from ${minppw}/Wh.",
-        "filter": "all",
-        "table_heading": "Every server rack battery we track, ranked by $/Wh",
+        "lede": "Under the model US residential rules (the 2021 International Residential Code, section R328, and NFPA 855 chapter 15), a home battery bank can go in <b>a garage, an accessory building, on an exterior wall or outdoors (up to 80kWh in aggregate), or in a basement, utility room or storage space (up to 40kWh)</b>. It <b>cannot</b> go in a bedroom, in a closet or space that opens into a bedroom, or in ordinary living space. Each unit is capped at 20kWh and units sit 3 feet apart unless the maker's UL 9540A test shows they can be closer. A typical 48V 100Ah rack module stores 5.12kWh, so the 40kWh indoor cap is about seven modules and the 80kWh garage cap about fifteen. Your city may have adopted a different edition or amended it, so treat this as the question list for your inspector, not the final answer.",
+        # No ranked table, same reason as the guide above on what these are.
         "sections": [
             ("Location by location: what the model code allows", [
                 "<table><thead><tr><th>Location</th><th>Allowed?</th><th>Aggregate cap (model code)</th><th>What else applies</th></tr></thead><tbody>"
