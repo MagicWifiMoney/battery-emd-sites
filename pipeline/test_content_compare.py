@@ -97,6 +97,49 @@ class Picks(unittest.TestCase):
             self.assertIsInstance(c.render(f), str)
 
 
+class SeriesTrueCost(unittest.TestCase):
+    """The 4 x 12V vs 48V table (golf cart calculator page)."""
+    ECO = next(u for u, s in c.SERIES_SPECS.items() if s[2])
+    LT_GOLF = "https://www.litime.com/products/48v-100ah-lithium-golf-cart-bluetooth-battery"
+    RENOGY = "https://www.renogy.com/products/48v-105ah-golf-cart-lithium-iron-phosphate-battery"
+
+    def setUp(self):
+        self.saved = dict(c.POOLS), c.H
+        c.setup(vars(b), {
+            "12v": [bat("Acme 12V 100Ah Unrated", 150, 100), bat("Eco 12V 100Ah", 200, 100, url=self.ECO)],
+            "48v": [bat("Acme 48V 100Ah Unrated", 500, 100, 51.2), bat("LiTime 48V 100Ah Golf Cart", 1000, 100, 51.2, url=self.LT_GOLF),
+                    bat("Renogy Golf Cart 48V 105Ah", 1500, 105, 51.2, url=self.RENOGY)]})
+
+    def tearDown(self):
+        c.POOLS.clear()
+        c.POOLS.update(self.saved[0])
+        c.H = self.saved[1]
+
+    def test_only_batteries_with_a_rating_on_record_are_compared(self):
+        html = c.series_true_cost()
+        self.assertNotIn("Unrated", html)
+        self.assertIn("210A", html)
+
+    def test_true_cost_adds_the_parts_and_the_charger(self):
+        html = c.series_true_cost()
+        string = 4 * 200 + c._parts_cost() + c.SERIES_PARTS["charger"][1]
+        self.assertIn(b.money(string), html)
+        self.assertIn(b.money(1500), html)  # Renogy ships with a charger
+        self.assertIn("Comes with one", html)
+
+    def test_prices_hide_when_stale_and_no_em_dash(self):
+        html = c.series_true_cost() + c.series_bms_note()
+        stripped = re.sub(r'<span class="pricedata">.*?</span>', "", html, flags=re.S)
+        stripped = re.sub(r"\$\d+\.\d\d\b", "", stripped)  # the dated parts prices in the source note
+        stripped = stripped.replace("$40 to $90", "")  # the thread's estimate range, labelled as one
+        self.assertNotRegex(stripped, r"\$\d")
+        self.assertNotIn("\u2014", html)
+
+    def test_no_rated_string_means_no_table(self):
+        c.POOLS["12v"] = [bat("Acme 12V 100Ah Unrated", 150, 100)]
+        self.assertEqual(c.series_true_cost(), "")
+
+
 class SitemapRules(unittest.TestCase):
     def test_pages_with_impressions_always_stay(self):
         for dom, paths in c.SITEMAP_KEEP.items():

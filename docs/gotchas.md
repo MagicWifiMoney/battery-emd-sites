@@ -141,5 +141,9 @@ Every entry cost real time once. Dated, with the evidence.
 - **Vatrer and Redodo prices are read by hand** (`config/manual_products.json`).
   Each row has a `checked` date that the tables print. Nine of 17 had moved
   between December 5 and 28, so re-read them at least every two weeks.
+- **The series-string parts are read by hand too** (`SERIES_PARTS` and
+  `SERIES_SPECS` in `content_compare.py`, checked December 28, 2026). Re-read
+  them on the same two-week round. A 12V battery joins that table only when
+  its maker states both a discharge rating and four in series.
 - **A feed can say "available" for a battery on backorder** (Renogy does), so
   the copy says "open for orders", not "in stock and shipping".
