@@ -189,3 +189,13 @@ Every entry cost real time once. Dated, with the evidence.
   not unknown to the maker.
 - **`prices.csv` columns are append-only.** The first ten have been there since
   launch; new columns go on the end so old readers keep working.
+- **`polish()` in `build_sites.py` adds markup, never words (UX batch 6,
+  2026-12-29).** It wraps every table in `.tw`, right-aligns all-figure
+  columns, marks 5+ column tables `.wide`, tags matrix verdict cells
+  (`v-yes`, `v-part`, `v-no`, `v-none`), and turns a few listed paragraphs
+  into callouts (`_CALLOUTS`). Because `content_hash` strips tags, none of
+  this moves sitemap lastmod. Keep it that way: new text belongs in the
+  content modules, inside a `<figure>` (charts), or outside `<main>`.
+- **Page-specific CSS travels with its markup.** The price index chart
+  carries its own `<style>` (`content_data.IX_CSS`) so the shared CSS that
+  every page inlines does not grow for one page.

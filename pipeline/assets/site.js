@@ -18,9 +18,17 @@ function filt(){var s=(q?q.value:'').toLowerCase(),b=brand?brand.value:'',on={},
   chips.forEach(function(c){if(c.getAttribute('aria-pressed')==='true'){on[c.dataset.g]=c.dataset.f;act=true;}});
   rows.forEach(function(r){var ok=(!s||((r.dataset.s||'')+' '+r.textContent).toLowerCase().indexOf(s)>=0)&&(!b||r.dataset.brand===b);
     for(var g in on)if((r.dataset[g]||'')!==on[g])ok=false;
-    r.style.display=ok?'':'none';if(ok)n++;});
+    r.hidden=!ok;if(ok)n++;});
   if(tw&&sa){if(act||opened)tw.removeAttribute('data-cap');else tw.setAttribute('data-cap','1');sa.parentNode.style.display=(act||opened)?'none':'';}
-  if(fc)fc.textContent=act?(n?'Showing '+n+' of '+rows.length:'No match. Clear a filter or try another word.'):'';}
+  if(fc){fc.textContent='';if(clr)clr.hidden=!act;if(!act)return;
+    /* say what is filtered, not just how many rows are left */
+    var what=chips.filter(function(c){return c.getAttribute('aria-pressed')==='true';}).map(function(c){return c.firstChild.textContent.trim();});
+    if(b)what.push(b);if(s)what.push('\u201c'+q.value.trim()+'\u201d');
+    if(n){fc.appendChild(D.createTextNode('Showing '));var k=D.createElement('b');k.textContent=n;fc.appendChild(k);
+      fc.appendChild(D.createTextNode(' of '+rows.length+': '+what.join(', ')));}
+    else fc.textContent='No match for '+what.join(', ')+'. Clear a filter or try another word.';}}
+var clr=null;if(fc){clr=D.createElement('button');clr.type='button';clr.className='fclear';clr.textContent='Clear filters';clr.hidden=true;fc.parentNode.insertBefore(clr,fc.nextSibling);
+  clr.addEventListener('click',function(){if(q)q.value='';if(brand)brand.value='';chips.forEach(function(c){c.setAttribute('aria-pressed','false');});glide(tw,filt);(q||chips[0]).focus();});}
 if(q)q.addEventListener('input',filt);if(brand)brand.addEventListener('change',function(){glide(tw,filt);});
 chips.forEach(function(c){c.addEventListener('click',function(){var was=c.getAttribute('aria-pressed')==='true';
   chips.forEach(function(o){if(o.dataset.g===c.dataset.g)o.setAttribute('aria-pressed','false');});
@@ -76,6 +84,27 @@ if(!calm&&window.IntersectionObserver){var io=new IntersectionObserver(function(
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="/product/"]'),h=D.querySelector('.phead.split h1');if(!a)return;
   if(h)h.style.viewTransitionName='none';$('a[data-vt]').forEach(function(o){o.removeAttribute('data-vt');o.style.viewTransitionName='';});
   a.dataset.vt=1;a.style.viewTransitionName='item';});
+/* wide tables and the phone chip row: a fade marks the side that scrolls;
+   a table that fits gets a header row that sticks under the site header */
+var hd=D.querySelector('header.site'),boxes=$('.tw:not(.rank),.fchips');
+function edge(el){var t=el.tBodies?null:el.querySelector('table'),m=el.scrollWidth-el.clientWidth;
+  if(t){if(m<=2&&t.tBodies[0]&&t.tBodies[0].rows.length>=8)el.setAttribute('data-fit','');else el.removeAttribute('data-fit');}
+  if(m<=2){el.removeAttribute('data-ov');return;}
+  el.setAttribute('data-ov',(el.scrollLeft>2?'l ':'')+(el.scrollLeft<m-2?'r':''));}
+function sizes(){if(hd)D.documentElement.style.setProperty('--hd',hd.offsetHeight+'px');boxes.forEach(edge);}
+boxes.forEach(function(el){el.addEventListener('scroll',function(){edge(el);},{passive:true});});
+sizes();var rz;addEventListener('resize',function(){cancelAnimationFrame(rz);rz=requestAnimationFrame(sizes);});
+/* long guides: the contents list marks the section on screen; on phones an
+   "On this page" link appears once the list has scrolled away */
+var toc=id('toc'),tt=D.querySelector('.totoc');
+if(toc){var links={},cur=null,tick=false;$('a',toc).forEach(function(a){links[a.hash.slice(1)]=a;});
+  var heads=$('.read .body h2[id]').filter(function(h){return links[h.id];});
+  function spy(){tick=false;var on=null,y=innerHeight*.3;heads.forEach(function(h){if(h.getBoundingClientRect().top<y)on=h;});
+    if(on===cur)return;if(cur)links[cur.id].removeAttribute('aria-current');cur=on;if(on)links[on.id].setAttribute('aria-current','location');}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});spy();
+  if(tt&&window.IntersectionObserver){tt.hidden=false;
+    new IntersectionObserver(function(e){tt.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0);}).observe(toc);
+    tt.addEventListener('click',function(){toc.open=true;});}}
 /* phone buy bar */
 var bb=id('buybar'),an=D.querySelector('.buybox .ctas');
 if(bb&&an&&window.IntersectionObserver)new IntersectionObserver(function(e){var s=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;
