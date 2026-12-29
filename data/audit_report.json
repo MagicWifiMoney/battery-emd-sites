@@ -5,10 +5,10 @@
    "https://ecoflow.com/products/delta-2-max-portable-power-station",
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator"
   ],
-  "fetched_at": "2026-12-29T06:00:23Z",
+  "fetched_at": "2026-12-29T06:36:11Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [],
-  "moves_24h_since": "2026-12-28T06:00:01Z",
+  "moves_24h_since": "2026-12-28T06:04:18Z",
   "moves_7d": [
    {
     "new": 1219.99,
@@ -116,7 +116,7 @@
     "url": "https://www.litime.com/products/16v-70ah-lithium-fish-finder-battery"
    }
   ],
-  "moves_7d_since": "2026-12-22T01:51:06Z",
+  "moves_7d_since": "2026-12-22T06:28:55Z",
   "products": 412,
   "unavailable": [
    {
@@ -1026,7 +1026,7 @@
    }
   ]
  },
- "internal_links_checked": 22916,
+ "internal_links_checked": 22934,
  "outbound_check": {
   "awin_links_checked": 101,
   "flagged": [],

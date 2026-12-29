@@ -343,6 +343,8 @@ header.site{view-transition-name:head}
 .nextstep h2,.alertbox h2{font-size:21px;margin:0 0 6px}
 .nextstep p{margin:0;max-width:80ch}
 .alertbox{background:var(--accsoft);border-radius:var(--r);padding:22px 24px;margin:48px 0 0}
+.caveat{background:var(--accsoft);border-left:4px solid var(--accs);border-radius:var(--r);padding:14px 18px;margin:16px 0}
+.caveat p{margin:0}
 .alertbox p{margin:0;color:var(--ink2);max-width:72ch}
 .alertbox+.prose{margin-top:44px}
 .alertform{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px;max-width:620px}

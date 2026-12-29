@@ -155,6 +155,16 @@ Every entry cost real time once. Dated, with the evidence.
   battery list (XW Pro guide 990-6359) was not reachable on se.com at all.
 - **A feed can say "available" for a battery on backorder** (Renogy does), so
   the copy says "open for orders", not "in stock and shipping".
+- **The Tier 2 tables are read by hand too** (the Tier 2 block in
+  `content_compare.py`, sources read December 29, 2026): ResMed CPAP amps, Minn
+  Kota and MotorGuide motor draws, Trojan lead-acid Ah, eight makers' voltage
+  charts and five makers' BMS protection steps. ResMed prints amps, not Wh per
+  night, so the CPAP Wh figures are labelled as our arithmetic. Minn Kota's help
+  center and motorguide.com return 403 to scripted fetches: read Minn Kota
+  through its help-center API (`/api/v2/help_center/en-us/articles/<id>.json`)
+  and MotorGuide through the Internet Archive. The LiTime and Redodo manuals
+  are image-only PDFs, so render the pages to read them. The CPAP page stays
+  `editorial_only` (Dec 14 decision): no picks, no buy links.
 
 ## Tier 3 data products (2026-12-29)
 - **The price record keeps 35 days, nothing more** (`HISTORY_KEEP_DAYS` in
