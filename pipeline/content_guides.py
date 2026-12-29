@@ -2058,7 +2058,7 @@ GUIDES["48vlifepo4battery.com"] += [
     },
 ]
 
-_BB_SRC = ("<p class='note'>Sources, read December 18 to 22, 2026: Battle Born, "
+_BB_SRC = ("<p class='note'>Sources, read December 18 to 29, 2026: Battle Born, "
            "<a href=\"https://battlebornbatteries.com/products/100ah-12v-lifepo4-deep-cycle-battery\" rel=\"nofollow noopener\">100Ah 12V battery</a> and "
            "<a href=\"https://battlebornbatteries.com/cdn/shop/files/BB10012_Data_Sheet.pdf\" rel=\"nofollow noopener\">BB10012 data sheet</a>; "
            "<a href=\"https://sokbattery.com/sk12v100h-12v-100ah-self-heating-lifepo4-battery.html\" rel=\"nofollow noopener\">SOK SK12V100H</a>; "
@@ -2106,7 +2106,7 @@ GUIDES["12vlifepo4battery.com"] += [
     },
     {
         "slug": "battle-born-alternatives",
-        "updated": "2026-12-22",
+        "updated": "2026-12-29",
         "title": "Battle Born Alternatives: 12V LiFePO4 Batteries That Cost Less per Watt-Hour",
         "desc": "Battle Born is the premium 12V benchmark. These maker-direct alternatives deliver the same chemistry for a fraction of the $/Wh - {n} models priced live from the makers' stores, refreshed {date}.",
         "h1": "Battle Born Alternatives, Priced Live per Watt-Hour",
@@ -2125,8 +2125,8 @@ GUIDES["12vlifepo4battery.com"] += [
                 "<tr><td>$/Wh at that price</td><td class='num'>$0.624</td><td class='num'>$0.288</td><td class='num'>$0.262</td><td class='num'>$0.190</td></tr>"
                 "<tr><td>Warranty</td><td>10 years</td><td>7-year limited</td><td>5 years</td><td>5 years</td></tr>"
                 "<tr><td>Charging in the cold</td><td>BMS blocks it; rated from 25°F</td><td>Built-in heater</td><td>No protection; keep above 32°F</td><td>No protection; keep above 32°F</td></tr>"
-                "<tr><td>Safety marks the maker names</td><td>Pack ETL listed to UL 2054 and UL 62133-2</td><td>UL 1973 document for its cells</td><td>FCC, CE, RoHS, UN38.3</td><td>FCC, CE, RoHS, UN38.3</td></tr>"
-                "<tr><td>Weight</td><td class='num'>31 lb</td><td class='num'>27 lb</td><td class='num'>24.25 lb</td><td class='num'>22.05 lb</td></tr>"
+                "<tr><td>Safety marks the maker names</td><td>Pack ETL listed to UL 2054 and UL 62133-2</td><td>Cells certified to UL 1973, not the complete battery</td><td>FCC, CE, RoHS, UN38.3</td><td>FCC, CE, RoHS, UN38.3</td></tr>"
+                "<tr><td>Weight</td><td class='num'>31 lb</td><td class='num'>~30 lb</td><td class='num'>24.25 lb</td><td class='num'>22.05 lb</td></tr>"
                 "</tbody></table>",
                 "<p>The cold row covers the basic LiTime and Redodo models only; both brands also sell versions with low-temperature protection or heating, and those are in the live table below. If you charge below freezing, start with <a href=\"/lifepo4-cold-weather-charging/\">cold weather charging</a>.</p>",
                 "<p>We don't bench-test batteries. Mortons on the Move did, in a teardown published July 2024 and updated May 2025: every brand came close to its rated capacity, Battle Born shut down safely in the overcurrent and short-circuit tests, and the one LiTime unit they tested failed the overcurrent test and smoked in the short-circuit test. It was one sample per brand, the LiTime model isn't named, SOK and Redodo weren't included, and the article carries a Battle Born discount code. <a href=\"/are-cheap-lifepo4-batteries-safe/\">Are cheap LiFePO4 batteries safe?</a> collects more teardowns and a checklist for any listing.</p>",
@@ -2227,7 +2227,7 @@ GUIDES["24vlifepo4battery.com"] += [
     },
 ]
 
-_RACK4_SRC = ("<p class='note'>Sources, read December 18 to 22, 2026: EG4, "
+_RACK4_SRC = ("<p class='note'>Sources, read December 18 to 29, 2026: EG4, "
               "<a href=\"https://eg4electronics.com/categories/batteries/lifepower4-48v-v2/\" rel=\"nofollow noopener\">LifePower4 48V v2</a> and "
               "<a href=\"https://eg4electronics.com/categories/batteries/eg4-ll-s-48v-100ah-lithium-iron-phosphate-battery/\" rel=\"nofollow noopener\">LL-S 48V 100Ah</a>; "
               "<a href=\"https://sokbattery.com/sk48v100n-48v100ah-server-rack-lifepo4-battery.html\" rel=\"nofollow noopener\">SOK SK48V100N</a>; "
@@ -2272,7 +2272,7 @@ GUIDES["serverrackbatteries.com"] += [
     },
     {
         "slug": "eg4-ll-s-alternatives",
-        "updated": "2026-12-22",
+        "updated": "2026-12-29",
         "title": "EG4 LL-S Alternatives: Maker-Direct Server Rack Batteries Priced Live by $/Wh",
         "desc": "The EG4 LL-S is the rack benchmark and sells through dealers. The maker-direct alternatives, priced live by $/Wh from the brands' own stores ({n} models, refreshed {date}).",
         "h1": "EG4 LL-S Alternatives, Priced Live per Watt-Hour",
@@ -2290,14 +2290,14 @@ GUIDES["serverrackbatteries.com"] += [
             ("EG4 vs SOK vs RUiXU, the names not in the table", [
                 "<p>Three rack modules buyers compare most don't sell through a store feed this site reads. All three are 51.2V 100Ah (5.12kWh) and rated 100A, so <b>warranty, heating and paperwork separate them</b>:</p>",
                 "<table><thead><tr><th></th><th>EG4 LL-S / LifePower4 v2</th><th>SOK SK48V100N</th><th>RUiXU RX-LFP48100</th></tr></thead><tbody>"
-                "<tr><td>Price on December 22, 2026</td><td>None on EG4's site</td><td class='num'>$899 each, minimum 4 (pre-order)</td><td class='num'>$1,059 (pre-order)</td></tr>"
+                "<tr><td>Price on December 29, 2026</td><td>None on EG4's site</td><td class='num'>$899 each, minimum 4 (pre-order)</td><td class='num'>$1,059 (pre-order)</td></tr>"
                 "<tr><td>$/kWh at that price</td><td>n/a</td><td class='num'>$176</td><td class='num'>$207</td></tr>"
                 "<tr><td>Warranty</td><td>10 years (LifePower4 v2)</td><td>5-year limited</td><td>10 years</td></tr>"
                 "<tr><td>Self-heating</td><td>Not mentioned</td><td>Built in</td><td>Separate -H model</td></tr>"
                 "<tr><td>Inverter communication</td><td>CAN and RS485 (LifePower4 v2)</td><td>CAN and RS485</td><td>CAN and RS485; page names Victron, Sol-Ark, SMA, Growatt, Deye, Luxpower, Schneider and others</td></tr>"
-                "<tr><td>UL status the maker states</td><td>UL 1973 on both; v2 page adds UL 9540A, with UL 9540 pending</td><td>None on the product page</td><td>UL 1973, UL 9540A</td></tr>"
+                "<tr><td>UL status the maker states</td><td>UL 1973 and UL 9540A on both, each with a UL 9540 certificate for use with the EG4 18kPV</td><td>No UL 1973, by SOK's own statement; IEC 62619 instead</td><td>UL 1973, UL 9540A</td></tr>"
                 "</tbody></table>",
-                "<p>SOK is the one to look at for an unheated garage if you need at least four modules; the <a href=\"/rack-battery-winter-heating-guide/\">winter heating guide</a> covers the heated models in our table. RUiXU publishes the longest named inverter list, which matters if you want closed-loop communication with something other than EG4; check it against the <a href=\"/inverter-compatibility/\">inverter compatibility guide</a>.</p>",
+                "<p>SOK is the one to look at for an unheated garage if you need at least four modules and your install doesn't call for a UL 1973 battery; the <a href=\"/rack-battery-winter-heating-guide/\">winter heating guide</a> covers the heated models in our table. RUiXU publishes the longest named inverter list, which matters if you want closed-loop communication with something other than EG4; check it against the <a href=\"/inverter-compatibility/\">inverter compatibility guide</a>.</p>",
                 _RACK4_SRC,
             ]),
             ("Who should stay with the benchmark", [
@@ -2311,7 +2311,7 @@ GUIDES["serverrackbatteries.com"] += [
             ("Why isn't the EG4 LL-S in the table?",
              "This tracker prices maker-store listings. EG4 sells through dealers, so there is no live maker-store price to read; rather than scrape a dealer price that varies by seller, the LL-S is the benchmark in the text and the table prices the maker-direct alternatives."),
             ("Is EG4 better than SOK?",
-             "They trade strengths. EG4's LifePower4 v2 has a 10-year warranty and names UL 1973 and UL 9540A, but EG4 lists no price of its own. SOK's SK48V100N has heating built in and was $899 each in fours on December 22, 2026, with a 5-year warranty and no UL listing named on its product page."),
+             "They trade strengths. EG4's LifePower4 v2 has a 10-year warranty and names UL 1973 and UL 9540A, but EG4 lists no price of its own. SOK's SK48V100N has heating built in and was $899 each in fours on December 29, 2026, with a 5-year warranty. SOK's own page says it does not have UL 1973 certification."),
             ("What is the cheapest LL-S alternative?",
              "By $/Wh today, the {cheap_title} at {cheap_price} (${cheap_ppw}/Wh). Feature-for-feature matching depends on heating, protocol and listings - the cheapest page and the UL guide break those down."),
             ("Can an alternative rack battery work with an EG4 inverter?",
@@ -3347,12 +3347,12 @@ GUIDES["24vlifepo4battery.com"] += [
             ("80 lb motors: check the battery's amp rating, not just its Ah", [
                 "<p>Minn Kota's 80 lb motor can draw 56A, and so can MotorGuide's Xi5-80. <b>The 24V 50Ah packs we checked are rated 50A continuous, 6A short of that</b>, even though their makers sell them for motors up to 100 lb. Against each maker's own rating:</p>",
                 "<table><thead><tr><th>24V battery</th><th>Continuous discharge</th><th>Against 56A</th></tr></thead><tbody>"
-                "<tr><td>LiTime 50Ah TM (Group 24)</td><td class='num'>50A</td><td>6A short</td></tr>"
+                "<tr><td>LiTime 50Ah TM (Group 24)</td><td class='num'>50A (60A for 30 minutes)</td><td>6A short, covered for 30 minutes</td></tr>"
                 "<tr><td>Redodo 50Ah (Group 24)</td><td class='num'>50A (60A for 30 minutes)</td><td>6A short, covered for 30 minutes</td></tr>"
                 "<tr><td>LiTime 60Ah (Group 24)</td><td class='num'>60A</td><td>4A spare</td></tr>"
                 "<tr><td>LiTime 100Ah, Redodo 100Ah, Eco-Worthy 100Ah</td><td class='num'>100A</td><td>44A spare</td></tr>"
                 "</tbody></table>",
-                "<p>Minn Kota says maximum draw happens only intermittently, so a 50Ah pack can still run an 80 lb motor at lower speeds. The risk is a cut-out at full power, in wind or current, when you need it most. Minn Kota also specifies a 60A breaker for its 80 lb motor, and heavier cable as the run gets longer: 8 AWG at 5 ft, 6 AWG at 10 to 15 ft, 4 AWG at 20 ft and 2 AWG at 25 ft.</p>",
+                "<p>Minn Kota says maximum draw happens only intermittently, so a 50Ah pack can still run an 80 lb motor at lower speeds. The risk is a cut-out after a long stretch at full power, in wind or current, when you need it most. Minn Kota also specifies a 60A breaker for its 80 lb motor, and heavier cable as the run gets longer: 8 AWG at 5 ft, 6 AWG at 10 to 15 ft, 4 AWG at 20 ft and 2 AWG at 25 ft.</p>",
                 _TM80_SRC,
             ]),
             ("Before you buy for a trolling motor", [

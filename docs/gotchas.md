@@ -178,3 +178,37 @@ Every entry cost real time once. Dated, with the evidence.
   are "Not read*". Re-read them with one paginated `/products.json` request per
   store, spaced out, never a per-product crawl. Renogy's FAQ still links the
   older A7 warranty PDF; A9 (May 2026) is the current one.
+
+## Tier 3 data products (2026-12-29)
+- **The price record keeps 365 days** (`HISTORY_KEEP_DAYS` in
+  `fetch_prices.py`, raised from 35 on December 29, 2026). The price index on
+  12vlifepo4battery.com/lifepo4-price-index/ and the product-page history
+  tables are only as deep as this window: at 35 days the index deleted its own
+  oldest week every refresh. At about 9 MB per 35 days the compact
+  `data/price_history.json` nears GitHub's 100 MB file limit around a full
+  year, so watch its size.
+- **Stock and compare-at prices are recorded only in git history** (every
+  refresh commits `data/products.json`). `pipeline/market_history.py` reads
+  that history into `data/market_behaviour.json`. The refresh workflow checks
+  out one commit with no history, so it can't run in the build: re-run it by
+  hand on the two-week round. The page prints its window and computed date.
+- **Cold and BMS figures are read by hand** (`COLD_SPECS` in
+  `content_data.py`, checked December 29, 2026), keyed by catalog URL like
+  `SERIES_SPECS`. A field the maker doesn't publish is None and prints a dash.
+  Vatrer: vatrerpower.com product data is readable through `/products/<handle>.js`
+  even though its pages return 403; the vatrerpower.ca spec tables are used only
+  where the .ca SKU is the .com SKU plus "-CA". LiTime, Vatrer and some
+  SunGoldPower data sheets are image-only PDFs, so their figures are missing,
+  not unknown to the maker.
+- **`prices.csv` columns are append-only.** The first ten have been there since
+  launch; new columns go on the end so old readers keep working.
+- **`polish()` in `build_sites.py` adds markup, never words (UX batch 6,
+  2026-12-29).** It wraps every table in `.tw`, right-aligns all-figure
+  columns, marks 5+ column tables `.wide`, tags matrix verdict cells
+  (`v-yes`, `v-part`, `v-no`, `v-none`), and turns a few listed paragraphs
+  into callouts (`_CALLOUTS`). Because `content_hash` strips tags, none of
+  this moves sitemap lastmod. Keep it that way: new text belongs in the
+  content modules, inside a `<figure>` (charts), or outside `<main>`.
+- **Page-specific CSS travels with its markup.** The price index chart
+  carries its own `<style>` (`content_data.IX_CSS`) so the shared CSS that
+  every page inlines does not grow for one page.
