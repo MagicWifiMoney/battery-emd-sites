@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-28T19:50:40Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-29T00:45:27Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -8,7 +8,7 @@ Snapshot: 2026-12-28T19:50:40Z. Written by `pipeline/site_audit.py` after each r
 
 ## Internal links
 
-22665 links checked, 0 broken targets.
+22902 links checked, 0 broken targets.
 
 ## Catalog
 
@@ -36,7 +36,7 @@ Snapshot: 2026-12-28T19:50:40Z. Written by `pipeline/site_audit.py` after each r
 ## Outbound routing (/go/ redirects)
 
 - 48vlifepo4battery.com: Awin 17, Impact 0, Amazon 25, plain maker 1
-- 12vlifepo4battery.com: Awin 61, Impact 0, Amazon 101, plain maker 0
+- 12vlifepo4battery.com: Awin 64, Impact 0, Amazon 104, plain maker 0
 - 24vlifepo4battery.com: Awin 18, Impact 0, Amazon 22, plain maker 0
 - serverrackbatteries.com: Awin 5, Impact 0, Amazon 14, plain maker 0
 
