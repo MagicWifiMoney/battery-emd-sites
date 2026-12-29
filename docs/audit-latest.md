@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-29T05:04:17Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-29T06:00:23Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -8,7 +8,7 @@ Snapshot: 2026-12-29T05:04:17Z. Written by `pipeline/site_audit.py` after each r
 
 ## Internal links
 
-22911 links checked, 0 broken targets.
+22916 links checked, 0 broken targets.
 
 ## Catalog
 
@@ -31,7 +31,7 @@ Snapshot: 2026-12-29T05:04:17Z. Written by `pipeline/site_audit.py` after each r
 
 ## Biggest price moves, last 24 hours (5% or more)
 
-- +151.6%: EcoFlow DELTA 3 Series Smart Extra Battery — DELTA 3+DELTA 3 Series Smart Extra  ($409 to $1,029)
+- None.
 
 ## Outbound routing (/go/ redirects)
 
