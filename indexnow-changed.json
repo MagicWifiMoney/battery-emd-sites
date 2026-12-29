@@ -1,9 +1,14 @@
 {
  "key": "bc6f8735fbff4ded8c2d59d70508943f",
- "generated_at": "2026-12-29T01:57:35Z",
+ "generated_at": "2026-12-29T05:04:17Z",
  "sites": {
-  "48vlifepo4battery.com": [],
-  "12vlifepo4battery.com": [],
+  "48vlifepo4battery.com": [
+   "https://48vlifepo4battery.com/golf-cart-lithium-battery-calculator/"
+  ],
+  "12vlifepo4battery.com": [
+   "https://12vlifepo4battery.com/add-different-capacity-lifepo4-battery/",
+   "https://12vlifepo4battery.com/how-to-fuse-parallel-lifepo4-batteries/"
+  ],
   "24vlifepo4battery.com": [],
   "serverrackbatteries.com": []
  }

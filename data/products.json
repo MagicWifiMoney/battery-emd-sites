@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-29T01:57:35Z",
+  "fetched_at": "2026-12-29T05:04:17Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -4010,23 +4010,6 @@
       "wh_method": "variant-ah-x-title-v"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow RIVER 2 Pro Portable Power Station \u2014 RIVER 2 Pro + Bag",
-      "type": "station",
-      "wh": 768,
-      "voltage": null,
-      "ah": null,
-      "price": 379.0,
-      "compare_at": null,
-      "available": false,
-      "price_per_wh": 0.493,
-      "url": "https://ecoflow.com/products/river-2-pro-portable-power-station",
-      "variant_id": 40563653378121,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
-    },
-    {
       "brand": "BLUETTI",
       "title": "BLUETTI AC300+4*B300K | Home Battery Backup \u2014 AC300+4*B300K | 3000W, 11059.2Wh",
       "type": "station",
@@ -4076,6 +4059,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "body-mode-wh"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow RIVER 2 Pro Portable Power Station",
+      "type": "station",
+      "wh": 768,
+      "voltage": null,
+      "ah": null,
+      "price": 389.0,
+      "compare_at": 529.0,
+      "available": true,
+      "price_per_wh": 0.507,
+      "url": "https://ecoflow.com/products/river-2-pro-portable-power-station",
+      "variant_id": 54320636198985,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "body-wh-before-capacity-label"
     },
     {
       "brand": "BLUETTI",
@@ -4528,7 +4528,7 @@
       "ah": null,
       "price": 1699.0,
       "compare_at": 2199.0,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.553,
       "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-plus-portable-power-station-3072wh",
       "variant_id": 55612118532169,

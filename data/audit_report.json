@@ -5,7 +5,7 @@
    "https://ecoflow.com/products/delta-2-max-portable-power-station",
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator"
   ],
-  "fetched_at": "2026-12-29T01:57:35Z",
+  "fetched_at": "2026-12-29T05:04:17Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -82,6 +82,13 @@
     "url": "https://www.litime.com/products/36v-100ah-electric-outboard-motors-lithium-battery"
    },
    {
+    "new": 389.0,
+    "old": 369.0,
+    "pct": 5.4,
+    "title": "EcoFlow RIVER 2 Pro Portable Power Station",
+    "url": "https://ecoflow.com/products/river-2-pro-portable-power-station"
+   },
+   {
     "new": 1097.99,
     "old": 999.99,
     "pct": 9.8,
@@ -115,13 +122,6 @@
     "pct": 11.1,
     "title": "LiTime 16V 70Ah Deep Cycle Bluetooth LiFePO4 Lithium Battery For Fish Finder, Fishing Electronics \u2014 1 Pack 16V 70A Bluetooth",
     "url": "https://www.litime.com/products/16v-70ah-lithium-fish-finder-battery"
-   },
-   {
-    "new": 219.99,
-    "old": 197.98,
-    "pct": 11.1,
-    "title": "LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing Electronics \u2014 1 Pack 16V 30Ah Bluetooth",
-    "url": "https://www.litime.com/products/16v-30ah-lifepo4-lithium-fish-finder-battery"
    }
   ],
   "moves_7d_since": "2026-12-22T01:51:06Z",
@@ -794,11 +794,6 @@
    },
    {
     "brand": "EcoFlow",
-    "title": "EcoFlow DELTA 3 Ultra Plus Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra Plus (3072Wh)",
-    "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-plus-portable-power-station-3072wh"
-   },
-   {
-    "brand": "EcoFlow",
     "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh)",
     "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh"
    },
@@ -871,11 +866,6 @@
     "brand": "EcoFlow",
     "title": "EcoFlow RIVER 2 Max 500 Portable Power Station",
     "url": "https://ecoflow.com/products/river-2-max-500-portable-power-station"
-   },
-   {
-    "brand": "EcoFlow",
-    "title": "EcoFlow RIVER 2 Pro Portable Power Station \u2014 RIVER 2 Pro + Bag",
-    "url": "https://ecoflow.com/products/river-2-pro-portable-power-station"
    },
    {
     "brand": "BLUETTI",
@@ -1044,7 +1034,7 @@
    }
   ]
  },
- "internal_links_checked": 22902,
+ "internal_links_checked": 22911,
  "outbound_check": {
   "awin_links_checked": 101,
   "flagged": [],

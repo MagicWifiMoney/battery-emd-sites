@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-29T01:57:35Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-29T05:04:17Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -8,12 +8,12 @@ Snapshot: 2026-12-29T01:57:35Z. Written by `pipeline/site_audit.py` after each r
 
 ## Internal links
 
-22902 links checked, 0 broken targets.
+22911 links checked, 0 broken targets.
 
 ## Catalog
 
 - Products in feed: 412
-- Listed as unavailable at the maker: 183
+- Listed as unavailable at the maker: 181
 - Dropped out of the feed in the last 7 days: 2
 
 ## Biggest price moves, last 7 days (5% or more)
@@ -27,7 +27,7 @@ Snapshot: 2026-12-29T01:57:35Z. Written by `pipeline/site_audit.py` after each r
 - -10.0%: ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetoot ($500 to $450)
 - -5.2%: LiTime 36V 50Ah Marine Trolling Motor Lithium Bluetooth Battery — 1 Pack ($496 to $470)
 - +5.3%: LiTime 36V 100Ah Compact Bluetooth Lithium Battery for Trolling Motors & Electri ($883 to $930)
-- +9.8%: LiTime 48V 100Ah LiFePO4 Lithium Battery – Golf Cart / Lawn Mower / Off-Grid Ene ($1,000 to $1,098)
+- +5.4%: EcoFlow RIVER 2 Pro Portable Power Station ($369 to $389)
 
 ## Biggest price moves, last 24 hours (5% or more)
 
