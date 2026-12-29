@@ -4923,7 +4923,7 @@ GUIDES["48vlifepo4battery.com"] += [
             ]),
             ("Price range by pack size", [
                 "{golf_class_table}",
-                "<p>The small 30Ah GC2-format packs are modules, not a whole cart battery on their own: LiTime's page for its 30Ah GC2 says it connects in parallel only, up to 8 batteries. For what a full conversion costs against a new lead-acid set, per usable kWh, see <a href=\"/golf-cart-battery-cost/\">golf cart battery cost: 48V lithium vs lead-acid</a>.</p>",
+                "<p>The small 30Ah GC2-format packs are modules, not a whole cart battery on their own: LiTime's page for its 30Ah GC2 says it connects in parallel only, up to 8 batteries. Most of the packs in this table are LiTime's, and <a href=\"/brand/litime/\">every LiTime 48V battery we track</a> is ranked on one page, marine and off-grid models included. For what a full conversion costs against a new lead-acid set, per usable kWh, see <a href=\"/golf-cart-battery-cost/\">golf cart battery cost: 48V lithium vs lead-acid</a>.</p>",
             ]),
             ("Which size fits your cart: voltage first, then amp-hours", [
                 "<p>Start with the cart's voltage: count the batteries in the tray and multiply by the volts printed on one. LiTime's golf cart battery guide lists these common sets:</p>",

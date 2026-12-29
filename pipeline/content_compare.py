@@ -3154,6 +3154,9 @@ def _formats():
             "<li><b>Golf cart:</b> only a battery sold for carts. The <a href=\"/golf-cart-batteries/\">golf cart table</a> ranks them, and "
             "<a href=\"/36v-vs-48v-golf-cart-battery/\">36V vs 48V</a> helps if you aren't sure what your cart runs on.</li>"
             "<li><b>One battery for a cabin or boat:</b> a sealed case is simplest. You can still <a href=\"/48v-lifepo4-series-parallel-guide/\">add a second one in parallel</a>.</li></ul>"
+            "<p>Shopping by maker instead? <a href=\"/brand/sungoldpower/\">SunGoldPower's 48V batteries</a> come as rack, wall mount and 16kWh units. "
+            "<a href=\"/brand/eco-worthy/\">Eco-Worthy's 48V range</a> has 100Ah rack batteries and a 16kWh unit. "
+            "<a href=\"/brand/litime/\">LiTime's 48V range</a> is mostly golf cart and marine batteries.</p>"
             "<p>Leaning toward a rack? Our server rack site explains <a href=\"https://serverrackbatteries.com/what-is-a-server-rack-battery/\">what a server rack battery is</a>, "
             "compares <a href=\"https://serverrackbatteries.com/server-rack-vs-wall-mount-battery/\">rack against wall mount</a>, and ranks every rack model we track.</p></div>")
 
@@ -3190,7 +3193,10 @@ def _backup_hours():
             + _AC_NOTE.format("/48v-battery-bank-calculator/", "battery bank calculator")
             + "<p>Not sure what your house pulls? 300W is about a fridge, lights and internet. A furnace fan adds roughly 400W while it runs. "
             "The <a href=\"/whole-home-battery-backup/\">whole-home guide</a> adds up bigger loads, and "
-            "<a href=\"/home-battery-system/\">DIY vs installed</a> prices the rest of the system.</p>" + RULE + "</div>")
+            "<a href=\"/home-battery-system/\">DIY vs installed</a> prices the rest of the system.</p>"
+            "<p>Rather stay with one maker? <a href=\"/brand/eco-worthy/\">Eco-Worthy</a> and <a href=\"/brand/sungoldpower/\">SunGoldPower</a> "
+            "each sell both 100Ah rack batteries and a 16kWh unit, and those pages rank every 48V model we track from them by price per watt-hour.</p>"
+            + RULE + "</div>")
 
 
 def _solar_fill(seg, sizes, volts_, links):
