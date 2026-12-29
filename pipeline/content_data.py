@@ -689,6 +689,9 @@ GUIDES[D12] += [
                         "<a href=\"/prices.csv\">12V</a>, <a href=\"https://24vlifepo4battery.com/prices.csv\">24V</a>, "
                         "<a href=\"https://48vlifepo4battery.com/prices.csv\">48V</a> and "
                         "<a href=\"https://serverrackbatteries.com/prices.csv\">server rack</a>. Free to use with attribution.</p>",
+                        "<p>The index tracks sticker $/Wh. The same prices weighed against each maker's warranty length and rated cycles are in "
+                        "<a href=\"/lifepo4-battery-warranty/#warranty-adjusted\">warranty-adjusted value</a>: $/Wh per warranty year and "
+                        "cost per rated lifetime kWh, for 12V, 24V, 48V and server rack batteries.</p>",
                         lambda: cold_sources()]),
         ],
         "faqs": [

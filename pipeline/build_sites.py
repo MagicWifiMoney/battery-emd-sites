@@ -3540,6 +3540,7 @@ def build():
                   f'and the date, {date_str}. <a href="/prices.csv" download>Download all {len(pool)} models (CSV)</a>: price, $/Wh, capacity, brand, stock, '
                   f'cold and BMS figures and the update time. Free to use with attribution to {esc(site["name"])}.</p>'
                 + DATA_LINKS.get(site["domain"], "")
+                + content_compare.home_links(site["domain"])
                 + alert_capture_html(site, pool, "/")
                 + snapshot_passage(site, pool, date_str)
                 + price_record_html(pool, date_str)
