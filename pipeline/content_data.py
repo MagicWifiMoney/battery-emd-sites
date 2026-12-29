@@ -1,0 +1,679 @@
+"""Tier 3 data products (added 2026-12-29).
+
+Four things live here, all computed at build time:
+
+1. COLD_SPECS: low-temperature charge cutoff, resume temperature, heater and
+   discharge ratings per model, read by hand on each maker's own page on the
+   date below (the SERIES_SPECS / GOLF_SPECS pattern). A field the maker
+   doesn't publish is None and prints as a dash; nothing is filled in.
+2. The LiFePO4 price index (12V site): weekly median and floor $/Wh by class
+   and brand, from data/price_history.json. Only weeks the snapshots cover are
+   printed, each with the dates it actually covers.
+3. Market behaviour (same page): days open for orders, price changes and the
+   whole-window sale flag, from data/market_behaviour.json, which
+   market_history.py derives from the committed refresh snapshots.
+4. The cross-voltage ranking (12V site): the cheapest way to buy 2.5, 5 and
+   10 kWh in each voltage class, priced from the live catalog with the
+   parallel cables and the makers' wiring limits.
+"""
+import json
+import math
+import statistics
+from datetime import timedelta
+from pathlib import Path
+
+import content_compare as C
+from content_compare import D12, D24, D48, RACK, GUIDES, _Y, table, name, m
+
+ROOT = Path(__file__).resolve().parent.parent
+BEHAVIOUR_PATH = ROOT / "data" / "market_behaviour.json"
+
+
+def _h(k):
+    return C.H[k]
+
+
+# ---------- 1. cold and BMS specs, read by hand ----------
+# url (as in the catalog) -> dict(cutoff, resume, heater, cont, peak, wiring,
+# src, src_url). Read on the maker's own product page, its store's product
+# JSON (the same text as the page) or a manual linked from it, on
+# COLD_CHECKED. Re-read on the two-week round with the other hand-read specs.
+COLD_CHECKED = "December 29, 2026"
+COLD_SPECS = {
+    'https://www.litime.com/products/48v-100ah-8d-lithium-battery':
+        {"model": "LiTime 48V 100Ah 8D", "cutoff": None, "resume": None, "heater": "None listed", "cont": "100A", "peak": "280A for 5s", "wiring": "4P", "par": 4, "src": "LiTime product page", "src_url": "https://www.litime.com/products/48v-100ah-8d-lithium-battery"},
+    'https://www.litime.com/products/48v-100ah-lithium-marine-bluetooth-battery':
+        {"model": "LiTime 48V 100Ah Bluetooth marine", "cutoff": "0°C (32°F)", "resume": "5°C (41°F)", "heater": "None listed", "cont": "100A", "peak": "600A for 1s", "wiring": "4P", "par": 4, "src": "LiTime product page", "src_url": "https://www.litime.com/products/48v-100ah-lithium-marine-bluetooth-battery"},
+    'https://www.litime.com/products/48v-100ah-lithium-golf-cart-bluetooth-battery':
+        {"model": "LiTime 48V 100Ah Bluetooth golf cart", "cutoff": "0°C (32°F)", "resume": "5°C (41°F)", "heater": "None listed", "cont": "100A", "peak": "600A for 1s", "wiring": "4P", "par": 4, "src": "LiTime product page", "src_url": "https://www.litime.com/products/48v-100ah-lithium-golf-cart-bluetooth-battery"},
+    'https://www.litime.com/products/litime-12v-300ah-lifepo4-lithium-battery':
+        {"model": "LiTime 12V 300Ah", "cutoff": None, "resume": None, "heater": "None listed", "cont": "200A", "peak": "800A for 1s", "wiring": "4P4S", "par": 4, "src": "LiTime product page", "src_url": "https://www.litime.com/products/litime-12v-300ah-lifepo4-lithium-battery"},
+    'https://www.litime.com/products/12v-460ah-truck-lithium-battery':
+        {"model": "LiTime 12V 460Ah (truck)", "cutoff": "0°C (32°F) in the spec table, but its FAQ says no low-temp cutoff", "resume": "5°C (41°F) (spec table)", "heater": "None listed", "cont": "250A", "peak": "page states both 800A and 1000A for 1s", "wiring": "4P4S", "par": 4, "src": "LiTime product page", "src_url": "https://www.litime.com/products/12v-460ah-truck-lithium-battery"},
+    'https://www.litime.com/products/12v-460ah-lithium-battery':
+        {"model": "LiTime 12V 460Ah (RV)", "cutoff": "0°C (32°F) in the spec table, but its FAQ says no low-temp cutoff", "resume": "5°C (41°F) (spec table)", "heater": "None listed", "cont": "250A", "peak": "page states both 800A and 1000A for 1s", "wiring": "4P4S", "par": 4, "src": "LiTime product page", "src_url": "https://www.litime.com/products/12v-460ah-lithium-battery"},
+    'https://www.litime.com/products/24v-230ah-truck-lithium-battery':
+        {"model": "LiTime 24V 230Ah (truck)", "cutoff": None, "resume": None, "heater": "None listed", "cont": "200A", "peak": "800A for 1s", "wiring": "4P2S", "par": 4, "src": "LiTime product page", "src_url": "https://www.litime.com/products/24v-230ah-truck-lithium-battery"},
+    'https://www.litime.com/products/24v-230ah-lithium-battery':
+        {"model": "LiTime 24V 230Ah (RV)", "cutoff": None, "resume": None, "heater": "None listed", "cont": "200A", "peak": "800A for 1s", "wiring": "4P2S", "par": 4, "src": "LiTime product page", "src_url": "https://www.litime.com/products/24v-230ah-lithium-battery"},
+    'https://www.litime.com/products/24v-230ah-self-heating-truck-lithium-battery':
+        {"model": "LiTime LiHeat 24V 230Ah (truck)", "cutoff": "0°C (32°F)", "resume": "5°C (41°F)", "heater": "Yes, watts not published", "cont": "200A", "peak": "1000A for 1s", "wiring": "4P2S", "par": 4, "src": "LiTime product page", "src_url": "https://www.litime.com/products/24v-230ah-self-heating-truck-lithium-battery"},
+    'https://www.litime.com/products/24v-230ah-smart-self-heating-lithium-battery':
+        {"model": "LiTime LiHeat 24V 230Ah (RV)", "cutoff": "0°C (32°F)", "resume": "5°C (41°F)", "heater": "Yes, watts not published", "cont": "200A", "peak": "1000A for 1s", "wiring": "page states both 4P2S and 4P4S", "par": 4, "src": "LiTime product page", "src_url": "https://www.litime.com/products/24v-230ah-smart-self-heating-lithium-battery"},
+    'https://www.litime.com/products/litime-smart-self-heating-lithium-battery-for-winter':
+        {"model": "LiTime LiHeat self-heating (winter page)", "cutoff": "0°C (32°F)", "resume": "5°C (41°F)", "heater": "Yes, watts not published", "cont": None, "peak": None, "wiring": None, "par": None, "src": "LiTime product page", "src_url": "https://www.litime.com/products/litime-smart-self-heating-lithium-battery-for-winter"},
+    'https://www.litime.com/products/litime-24v-100ah-lifepo4-lithium-battery':
+        {"model": "LiTime 24V 100Ah", "cutoff": None, "resume": None, "heater": "None listed", "cont": "100A", "peak": "280A for 5s", "wiring": "4P2S", "par": 4, "src": "LiTime product page", "src_url": "https://www.litime.com/products/litime-24v-100ah-lifepo4-lithium-battery"},
+    'https://www.litime.com/products/litime-24v-100ah-lifepo4-rv-marine-battery-with-bluetooth':
+        {"model": "LiTime 24V 100Ah Bluetooth", "cutoff": "0°C (32°F)", "resume": "5°C (41°F)", "heater": "None listed", "cont": "100A", "peak": "500A for 1s", "wiring": "4P2S", "par": 4, "src": "LiTime product page", "src_url": "https://www.litime.com/products/litime-24v-100ah-lifepo4-rv-marine-battery-with-bluetooth"},
+    'https://www.litime.com/products/24v-100ah-smart-lifepo4-battery-victron-compatible':
+        {"model": "LiTime 24V 100Ah ComFlex", "cutoff": "0°C (32°F)", "resume": "5°C (41°F)", "heater": "None listed", "cont": "100A", "peak": "500A for 1s", "wiring": "16P with communication, 4P2S without", "par": 4, "src": "LiTime product page", "src_url": "https://www.litime.com/products/24v-100ah-smart-lifepo4-battery-victron-compatible"},
+    'https://www.litime.com/products/48v-100ah-lithium-home-storage-battery':
+        {"model": "LiTime 48V 100Ah ComFlex rack", "cutoff": None, "resume": None, "heater": "None listed", "cont": "100A", "peak": "500A for 1s", "wiring": "up to 16 in parallel, no series", "par": 16, "src": "LiTime product page", "src_url": "https://www.litime.com/products/48v-100ah-lithium-home-storage-battery"},
+    'https://www.redodopower.com/products/redodo-51-2v-100ah-lithium-solar-battery':
+        {"model": "Redodo 48V 100Ah", "cutoff": "below 0°C (32°F)", "resume": "5°C (41°F)", "heater": "None listed", "cont": "100A", "peak": "600A, window not published", "wiring": "4P", "par": 4, "src": "Redodo product page", "src_url": "https://www.redodopower.com/products/redodo-51-2v-100ah-lithium-solar-battery"},
+    'https://www.redodopower.com/products/12v-300ah-lithium-battery':
+        {"model": "Redodo 12V 300Ah", "cutoff": None, "resume": None, "heater": "None listed", "cont": "200A", "peak": None, "wiring": "4P4S", "par": 4, "src": "Redodo product page", "src_url": "https://www.redodopower.com/products/12v-300ah-lithium-battery"},
+    'https://www.redodopower.com/products/12v-400ah-lithium-battery':
+        {"model": "Redodo 12V 410Ah", "cutoff": None, "resume": None, "heater": "None listed", "cont": "250A", "peak": "1000A for 1s", "wiring": "4P4S", "par": 4, "src": "Redodo product page", "src_url": "https://www.redodopower.com/products/12v-400ah-lithium-battery"},
+    'https://www.redodopower.com/products/12v-100ah-lithium-battery':
+        {"model": "Redodo 12V 100Ah Group 31", "cutoff": "none (spec table: low-temperature protection NO)", "resume": None, "heater": "None listed", "cont": "100A", "peak": "300A for 5s", "wiring": "4P4S", "par": 4, "src": "Redodo product page", "src_url": "https://www.redodopower.com/products/12v-100ah-lithium-battery"},
+    'https://www.redodopower.com/products/redodo-12v-100ah-lithium-marine-batteries':
+        {"model": "Redodo 12V 100Ah low-temp", "cutoff": "below 0°C (32°F)", "resume": "5°C (41°F)", "heater": "None listed", "cont": "100A", "peak": "300A for 5s; 1s surge stated as both 400A and 500A", "wiring": "4P4S", "par": 4, "src": "Redodo product page", "src_url": "https://www.redodopower.com/products/redodo-12v-100ah-lithium-marine-batteries"},
+    'https://www.redodopower.com/products/24v-100ah-lifepo4-battery':
+        {"model": "Redodo 24V 100Ah", "cutoff": None, "resume": None, "heater": "None listed", "cont": "100A", "peak": "400A for 1s", "wiring": "4P2S", "par": 4, "src": "Redodo product page", "src_url": "https://www.redodopower.com/products/24v-100ah-lifepo4-battery"},
+    'https://www.redodopower.com/products/redodo-24v-200ah-lifepo4-battery-5-12kwh-5-12kw':
+        {"model": "Redodo 24V 200Ah", "cutoff": None, "resume": None, "heater": "None listed", "cont": "200A", "peak": "800A for 1s", "wiring": "4P2S", "par": 4, "src": "Redodo product page", "src_url": "https://www.redodopower.com/products/redodo-24v-200ah-lifepo4-battery-5-12kwh-5-12kw"},
+    'https://www.redodopower.com/products/redodo-24v-50ah-trolling-motor-battery-with-bluetooth':
+        {"model": "Redodo 24V 50Ah Bluetooth", "cutoff": "cutoff stated, temperature not published", "resume": "5°C (41°F)", "heater": "None listed", "cont": "50A (60A for 30 min)", "peak": "250A for 1s", "wiring": "4P2S", "par": 4, "src": "Redodo product page", "src_url": "https://www.redodopower.com/products/redodo-24v-50ah-trolling-motor-battery-with-bluetooth"},
+    'https://www.redodopower.com/products/redodo-24v-100ah-group-31-bluetooth-lithium-battery':
+        {"model": "Redodo 24V 100Ah Group 31 Bluetooth", "cutoff": "cutoff stated, temperature not published", "resume": "5°C (41°F)", "heater": "None listed", "cont": "100A", "peak": None, "wiring": "4P2S", "par": 4, "src": "Redodo product page", "src_url": "https://www.redodopower.com/products/redodo-24v-100ah-group-31-bluetooth-lithium-battery"},
+    'https://www.sungoldpower.com/products/48v-100ah-server-rack-lifepo4-lithium-battery-sg48100p':
+        {"model": "SunGoldPower SG48100P", "cutoff": "stops -5°C (23°F) by BMS default, though the manual's charging range starts at 0°C", "resume": "0°C (32°F)", "heater": "None listed", "cont": "100A", "peak": None, "wiring": "up to 63 in parallel", "par": 63, "src": "SunGoldPower SG48100P user manual (linked on the product page)", "src_url": "https://cdn.shopify.com/s/files/1/0323/4090/2025/files/SG48100P_48V100Ah_Lithium_Battery_User_Manual.pdf"},
+    'https://www.sungoldpower.com/products/2-x-48v-100ah-server-rack-lifepo4-lithium-battery-sg48100p':
+        {"model": "SunGoldPower SG48100P (2-pack)", "cutoff": "stops -5°C (23°F) by BMS default, though the manual's charging range starts at 0°C", "resume": "0°C (32°F)", "heater": "None listed", "cont": "100A", "peak": None, "wiring": "up to 63 in parallel", "par": 63, "src": "SunGoldPower SG48100P user manual (linked on the product page)", "src_url": "https://cdn.shopify.com/s/files/1/0323/4090/2025/files/SG48100P_48V100Ah_Lithium_Battery_User_Manual.pdf"},
+    'https://www.sungoldpower.com/products/4-x-48v-100ah-server-rack-lifepo4-lithium-battery-sg48100p':
+        {"model": "SunGoldPower SG48100P (4-pack)", "cutoff": "stops -5°C (23°F) by BMS default, though the manual's charging range starts at 0°C", "resume": "0°C (32°F)", "heater": "None listed", "cont": "100A", "peak": None, "wiring": "up to 63 in parallel", "par": 63, "src": "SunGoldPower SG48100P user manual (linked on the product page)", "src_url": "https://cdn.shopify.com/s/files/1/0323/4090/2025/files/SG48100P_48V100Ah_Lithium_Battery_User_Manual.pdf"},
+    'https://www.sungoldpower.com/products/sgh48100t-sever-rack-48v-100ah-lithium-battery-self-heating':
+        {"model": "SunGoldPower SGH48100T", "cutoff": "heater only below -10°C (14°F)", "resume": "charges at low current above -10°C and normally above 12°C (54°F)", "heater": "Yes, watts not published", "cont": None, "peak": "120 to 200A for 15s", "wiring": "up to 32 in parallel", "par": 32, "src": "SunGoldPower SGH48100T user manual (linked on the product page)", "src_url": "https://cdn.shopify.com/s/files/1/0323/4090/2025/files/SG_48100T_1_-20240730.pdf"},
+    'https://www.sungoldpower.com/products/2x-sgh48100t-sever-rack-48v-100ah-lithium-battery-self-heating':
+        {"model": "SunGoldPower SGH48100T (2-pack)", "cutoff": "heater only below -10°C (14°F)", "resume": "charges at low current above -10°C and normally above 12°C (54°F)", "heater": "Yes, watts not published", "cont": None, "peak": "120 to 200A for 15s", "wiring": "up to 32 in parallel", "par": 32, "src": "SunGoldPower SGH48100T user manual (linked on the product page)", "src_url": "https://cdn.shopify.com/s/files/1/0323/4090/2025/files/SG_48100T_1_-20240730.pdf"},
+    'https://www.sungoldpower.com/products/4x-sgh48100t-sever-rack-48v-100ah-lithium-battery-self-heating':
+        {"model": "SunGoldPower SGH48100T (4-pack)", "cutoff": "heater only below -10°C (14°F)", "resume": "charges at low current above -10°C and normally above 12°C (54°F)", "heater": "Yes, watts not published", "cont": None, "peak": "120 to 200A for 15s", "wiring": "up to 32 in parallel", "par": 32, "src": "SunGoldPower SGH48100T user manual (linked on the product page)", "src_url": "https://cdn.shopify.com/s/files/1/0323/4090/2025/files/SG_48100T_1_-20240730.pdf"},
+    'https://www.sungoldpower.com/products/2-x-24v-100ah-lifepo4-deep-cycle-lithium-battery-bluetooth-self-heating-ip65':
+        {"model": "SunGoldPower 24V 100Ah self-heating (2-pack)", "cutoff": None, "resume": "above 5°C (41°F)", "heater": "Yes, watts not published", "cont": None, "peak": "200A for 10s", "wiring": "parallel allowed, no count published", "par": None, "src": "SunGoldPower 12V/24V LiFePO4 user manual (linked on the product page)", "src_url": "https://cdn.shopify.com/s/files/1/0323/4090/2025/files/12V24V_LiFePO4_BatteryInstruction-20260717.pdf"},
+    'https://www.sungoldpower.com/products/4-x-24v-100ah-lifepo4-deep-cycle-lithium-battery-bluetooth-self-heating-ip65':
+        {"model": "SunGoldPower 24V 100Ah self-heating (4-pack)", "cutoff": None, "resume": "above 5°C (41°F)", "heater": "Yes, watts not published", "cont": None, "peak": "200A for 10s", "wiring": "parallel allowed, no count published", "par": None, "src": "SunGoldPower 12V/24V LiFePO4 user manual (linked on the product page)", "src_url": "https://cdn.shopify.com/s/files/1/0323/4090/2025/files/12V24V_LiFePO4_BatteryInstruction-20260717.pdf"},
+    'https://www.sungoldpower.com/products/powermax-51-2v-314ah-outdoor-energy-storage-battery-ul1973-ul9540a':
+        {"model": "SunGoldPower PowerMax 314", "cutoff": None, "resume": None, "heater": "None listed", "cont": None, "peak": "220A for 3s", "wiring": "up to 16 in parallel, no series", "par": 16, "src": "SunGoldPower PowerMax 314 user manual V3.0 (linked on the product page)", "src_url": "https://cdn.shopify.com/s/files/1/0323/4090/2025/files/PowerMax_314_Outdoor_20260714.pdf"},
+    'https://www.sungoldpower.com/products/corex-5-pro-server-rack-48v-100ah-residential-energy-storage-battery-pack':
+        {"model": "SunGoldPower CoreX 5 Pro", "cutoff": None, "resume": None, "heater": "None listed", "cont": None, "peak": None, "wiring": "up to 15 in parallel, no series", "par": 15, "src": "SunGoldPower CoreX 5 Pro user manual v1.0 (linked on the product page)", "src_url": "https://cdn.shopify.com/s/files/1/0323/4090/2025/files/CoreX_5_Pro_User_Manual.pdf"},
+    'https://www.vatrerpower.com/products/vatrer-48v-100ah-wifi-bluetooth-server-rack-lithium-solar-battery':
+        {"model": "Vatrer 48V 100Ah WiFi rack", "cutoff": "0°C ±4°C (32°F)", "resume": None, "heater": "None listed", "cont": "100A", "peak": None, "wiring": "up to 10 in parallel", "par": 10, "src": "Vatrer's own stores: vatrerpower.com listing text and the matching vatrerpower.ca spec table (same SKU)", "src_url": "https://vatrerpower.ca/products/vatrer-48v-100ah-server-rack-lifepo4-battery-with-wifi"},
+    'https://www.vatrerpower.com/products/vatrer-48v-51-2v-100ah-wifi-heated-server-rack-lithium-solar-battery':
+        {"model": "Vatrer 48V 100Ah WiFi heated rack", "cutoff": "heats instead of charging below 0°C (32°F)", "resume": "above 5°C (41°F)", "heater": "Yes, watts not published", "cont": "100A", "peak": None, "wiring": "up to 10 in parallel", "par": 10, "src": "Vatrer's own stores: vatrerpower.com listing text and the matching vatrerpower.ca spec table (same SKU)", "src_url": "https://vatrerpower.ca/products/vatrer-48v-100ah-heated-lifepo4-server-rack-battery-with-wifi"},
+    'https://www.vatrerpower.com/products/vatrer-51-2v-100ah-lifepo4-lithium-solar-battery-built-in-100a-bms-max-5120w-load-power':
+        {"model": "Vatrer 48V 100Ah Bluetooth rack", "cutoff": "below 0°C (32°F)", "resume": None, "heater": "None listed", "cont": "100A BMS", "peak": None, "wiring": None, "par": None, "src": "vatrerpower.com listing text (its page blocks scripted reads, so read through the store's product data)", "src_url": "https://www.vatrerpower.com/products/vatrer-51-2v-100ah-lifepo4-lithium-solar-battery-built-in-100a-bms-max-5120w-load-power"},
+    'https://www.vatrerpower.com/products/vatrer-48v-100ah-self-heating-lifepo4-lithium-solar-battery':
+        {"model": "Vatrer 48V 100Ah heated rack", "cutoff": "heats instead of charging below 0°C (32°F)", "resume": "above 5°C (41°F)", "heater": "Yes, watts not published", "cont": None, "peak": None, "wiring": None, "par": None, "src": "vatrerpower.com listing text (its page blocks scripted reads, so read through the store's product data)", "src_url": "https://www.vatrerpower.com/products/vatrer-48v-100ah-self-heating-lifepo4-lithium-solar-battery"},
+    'https://www.eco-worthy.com/products/eco-worthy-48v-314ah-lifepo4-battery-solar-battery-backup-for-home-wall-mount':
+        {"model": "Eco-Worthy PowerMega 314", "cutoff": "0°C (32°F)", "resume": "5°C (41°F)", "heater": "None listed", "cont": "150A (200A max)", "peak": None, "wiring": "up to 15 in parallel", "par": 15, "src": "Eco-Worthy product page and the PowerMega 314 manual it links", "src_url": "https://www.eco-worthy.com/products/eco-worthy-48v-314ah-lifepo4-battery-solar-battery-backup-for-home-wall-mount"},
+    'https://www.eco-worthy.com/products/eco-worthy-cubix100-pro-v3-48v-100ah-self-heating-server-rack-battery-active-balancing-low-temp-charge-10-years-warranty-ul1973':
+        {"model": "Eco-Worthy Cubix100 Pro V3", "cutoff": None, "resume": None, "heater": "Yes, watts not published", "cont": None, "peak": None, "wiring": None, "par": None, "src": "Eco-Worthy product listing (title)", "src_url": "https://www.eco-worthy.com/products/eco-worthy-cubix100-pro-v3-48v-100ah-self-heating-server-rack-battery-active-balancing-low-temp-charge-10-years-warranty-ul1973"},
+    'https://www.eco-worthy.com/products/lifepo4-12v-100ah-lithium-battery-with-battery-status-display-100a-bms-with-low-temperature-protection':
+        {"model": "Eco-Worthy 12V 100Ah SOC display", "cutoff": None, "resume": None, "heater": None, "cont": "100A max. charge/discharge", "peak": None, "wiring": None, "par": None, "src": "Eco-Worthy product page (spec table)", "src_url": "https://www.eco-worthy.com/products/lifepo4-12v-100ah-lithium-battery-with-battery-status-display-100a-bms-with-low-temperature-protection"},
+    'https://www.eco-worthy.com/products/lifepo4-12v-100ah-lithium-iron-phosphate-battery-with-bluetooth-and-low-temperature-protection':
+        {"model": "Eco-Worthy 12V 100Ah Bluetooth", "cutoff": None, "resume": None, "heater": None, "cont": "100A max. charge/discharge", "peak": None, "wiring": "4S4P", "par": 4, "src": "Eco-Worthy product page (spec table; 4S4P read Dec 28 for the series-string table)", "src_url": "https://www.eco-worthy.com/products/lifepo4-12v-100ah-lithium-iron-phosphate-battery-with-bluetooth-and-low-temperature-protection"},
+    'https://www.eco-worthy.com/products/eco-worthy-24v-100ah-bluetooth-lithium-battery-with-soc-led-display-built-in-bms-with-low-temperature-protection':
+        {"model": "Eco-Worthy 24V 100Ah Bluetooth", "cutoff": None, "resume": None, "heater": None, "cont": "100A max. charge/discharge", "peak": None, "wiring": None, "par": None, "src": "Eco-Worthy product page (spec table)", "src_url": "https://www.eco-worthy.com/products/eco-worthy-24v-100ah-bluetooth-lithium-battery-with-soc-led-display-built-in-bms-with-low-temperature-protection"},
+    'https://www.bluettipower.com/products/bluetti-b1232-lifepo-battery-12-8-v-314-ah':
+        {"model": "BLUETTI B1232", "cutoff": "-1°C (30°F) cell temperature", "resume": "2°C (36°F)", "heater": "Yes, watts not published", "cont": "140A max.", "peak": "300A for 8s (page); the manual says 310A", "wiring": "4S24P", "par": 24, "src": "BLUETTI product page (B1232 specs) and the B1232 user manual it links", "src_url": "https://cdn.shopify.com/s/files/1/0536/3390/8911/files/B1232_User_Manual_EN.pdf"},
+}
+_FIELDS = ("cutoff", "resume", "heater", "cont", "peak")
+
+
+def cold_spec(p):
+    return COLD_SPECS.get(p["url"])
+
+
+def cold_cell(p):
+    """Table cell for the main price table: three short labelled lines."""
+    s = cold_spec(p)
+    if not s:
+        return '<td class="sp none" data-v="">&ndash;</td>'
+    dash = "&ndash;"
+    cut = s.get("cutoff") or ""
+    cold = ((f"stops {cut}" if cut[:1].isdigit() or cut[:1] in "-b" else cut) if cut else dash) \
+        + ((f', resumes {s["resume"]}' if s["resume"][:1].isdigit() or s["resume"].startswith("above")
+            else f'; {s["resume"]}') if s.get("resume") else "")
+    import re
+    cont, peak = s.get("cont"), s.get("peak")
+    bms = "; ".join(x for x in ((f"{cont} continuous" if cont and re.fullmatch(r"\d+A", cont) else cont),
+                                ((f"peak {peak}" if peak[:1].isdigit() else f"peak: {peak}") if peak else None)) if x) or dash
+    return (f'<td class="sp" data-v="{_amp(s) or 0}"><span><i>Cold</i> {cold}</span>'
+            f'<span><i>Heater</i> {s.get("heater") or dash}</span><span><i>BMS</i> {bms}</span></td>')
+
+
+def _amp(s):
+    import re
+    mt = re.match(r"(\d+)\s*A", s.get("cont") or "")
+    return int(mt.group(1)) if mt else None
+
+
+def bms_200(p):
+    s = cold_spec(p)
+    return bool(s and (_amp(s) or 0) >= 200)
+
+
+def cold_note(rows):
+    read = [p for p in rows if cold_spec(p)]
+    if not read:
+        return ""
+    return (f'<p class="muted">Cold and BMS figures are read by hand on each maker\'s own product page or manual, '
+            f'{COLD_CHECKED}, for {len(read)} of the {len(rows)} models here, starting from the top of the table. '
+            "A dash means the maker doesn't publish that figure, or we haven't read that model yet. "
+            "Peak ratings are shown with the time window the maker gives; \"window not published\" means the maker gave none. "
+            '<a href="https://12vlifepo4battery.com/lifepo4-price-index/#cold-sources">Sources per model</a>.</p>')
+
+
+def cold_csv(p):
+    s = cold_spec(p) or {}
+    return [s.get(f) or "" for f in _FIELDS] + [s.get("src_url") or ""]
+
+
+COLD_CSV_HEAD = ["low_temp_charge_cutoff", "charge_resume_temp", "self_heating", "continuous_discharge",
+                 "peak_discharge", "cold_bms_source"]
+
+
+# ---------- 2. weekly price index ----------
+INDEX_CLASSES = [
+    ("12V 100Ah", "12v", 95, 105),
+    ("12V big block, 280 to 314Ah", "12v", 275, 320),
+    ("24V, every size", "24v", 0, 1e9),
+    ("48V 100Ah (not rack)", "48v", 95, 110),
+    ("Server rack 100Ah", "rack", 95, 110),
+]
+_SNAPS = None
+
+
+def _snaps():
+    global _SNAPS
+    if _SNAPS is None:
+        _SNAPS = _h("load_snapshots")()
+    return _SNAPS
+
+
+def _d(ts):
+    return _h("_parse_ts")(ts).date()
+
+
+def _long(d):
+    return f"{d:%B} {d.day}, {d.year}"
+
+
+def _short(d):
+    return f"{d:%b} {d.day}"
+
+
+def class_members():
+    """{class label: [catalog rows]} for single batteries the price record can
+    follow. Hand-read rows (Vatrer, Redodo) have no recorded history."""
+    out = {}
+    for label, seg, lo, hi in INDEX_CLASSES:
+        out[label] = [p for p in {q["url"]: q for q in C.POOLS.get(seg, [])}.values()
+                      if C.is_single(p) and not p.get("checked") and lo <= C.ah(p) <= hi]
+    return out
+
+
+def weeks():
+    """[(monday, first snapshot date, last snapshot date, n snapshots,
+    {url: closing price})], oldest first. A week's price for a model is the
+    last price recorded for it that week."""
+    by = {}
+    for s in _snaps():
+        d = _d(s["ts"])
+        mon = d - timedelta(days=d.weekday())
+        w = by.setdefault(mon, {"first": d, "last": d, "n": 0, "prices": {}})
+        w["last"] = d
+        w["n"] += 1
+        w["prices"].update(s["prices"])
+    return [(k, v["first"], v["last"], v["n"], v["prices"]) for k, v in sorted(by.items())]
+
+
+def _stat(rows, prices):
+    vals = [prices[p["url"]] / p["wh"] for p in rows if prices.get(p["url"])]
+    if not vals:
+        return None
+    return statistics.median(vals), min(vals), len(vals)
+
+
+def _periods():
+    w = weeks()
+    if not w:
+        return []
+    picks = [("This week", w[-1])]
+    if len(w) >= 5:
+        picks.append(("4 weeks earlier", w[-5]))
+    if w[0] is not w[-1] and all(w[0] is not x for _, x in picks):
+        picks.append(("First recorded week", w[0]))
+    return picks
+
+
+def _plabel(lab, wk):
+    _, a, b, n, _ = wk
+    span = _short(a) if a == b else f"{_short(a)} to {_short(b)}"
+    return f"{lab}<br><small>{span}, {n} snapshot{'' if n == 1 else 's'}</small>"
+
+
+def _scell(st):
+    if not st:
+        return "Not recorded"
+    med, lo, n = st
+    return f'<span class="pricedata">${med:.3f} median<br>${lo:.3f} floor</span><br><small>{n} models</small>'
+
+
+def _chg(a, b):
+    if not a or not b:
+        return "&ndash;"
+    pct = (a[0] - b[0]) / b[0] * 100
+    return "No change" if abs(pct) < 0.5 else f'{"Down" if pct < 0 else "Up"} {abs(pct):.1f}%'
+
+
+def index_table():
+    per = _periods()
+    if not per:
+        return "<p>No price snapshots are on record yet, so there is no index to show.</p>"
+    mem = class_members()
+    head = ["Class"] + [_plabel(lab, wk) for lab, wk in per] + (["Median, this week vs 4 weeks earlier"] if len(per) > 1 and per[1][0].startswith("4") else [])
+    body = []
+    for label, *_ in INDEX_CLASSES:
+        rows = mem[label]
+        if not rows:
+            continue
+        sts = [_stat(rows, wk[4]) for _, wk in per]
+        r = [f"<b>{label}</b>"] + [_scell(s) for s in sts]
+        if len(head) > len(per) + 1:
+            r.append(_chg(sts[0], sts[1]))
+        body.append(r)
+    return table(head, body, tuple(range(1, len(head))))
+
+
+def brand_table():
+    per = _periods()
+    if not per:
+        return ""
+    body = []
+    for label, rows in class_members().items():
+        brands = {}
+        for p in rows:
+            brands.setdefault(p["brand"], []).append(p)
+        for b, br in sorted(brands.items()):
+            if len(br) < 3:
+                continue
+            sts = [_stat(br, wk[4]) for _, wk in per]
+            body.append([f"<b>{b}</b>, {label}"] + [_scell(s) for s in sts])
+    if not body:
+        return "<p>No brand has three or more models in one class yet, so there is no brand index.</p>"
+    head = ["Brand and class"] + [_plabel(lab, wk) for lab, wk in per]
+    return table(head, body, tuple(range(1, len(head))))
+
+
+def weekly_series():
+    w = weeks()
+    mem = class_members()
+    labels = [l for l, *_ in INDEX_CLASSES if mem[l]]
+    body = []
+    for mon, a, b, n, prices in reversed(w):
+        r = [f"{_short(a)} to {_short(b)}" if a != b else _short(a)]
+        for l in labels:
+            st = _stat(mem[l], prices)
+            r.append(f'<span class="pricedata">${st[0]:.3f} / ${st[1]:.3f}</span>' if st else "&ndash;")
+        body.append(r)
+    return ("<p>Median / floor $/Wh, week by week, newest first. Each week shows the days it actually has snapshots for.</p>"
+            + table(["Week"] + labels, body, tuple(range(1, len(labels) + 1))))
+
+
+def index_lede():
+    per = _periods()
+    mem = class_members()
+    if not per:
+        return "This page will show a weekly LiFePO4 price index once the tracker has recorded prices."
+    st = _stat(mem["12V 100Ah"], per[0][1][4])
+    s = _snaps()
+    a, z = _d(s[0]["ts"]), _d(s[-1]["ts"])
+    lead = (f"This week the median 12V 100Ah LiFePO4 battery costs <b>${st[0]:.3f} per watt-hour</b> at the makers' own stores, "
+            f"and the cheapest costs ${st[1]:.3f}/Wh. " if st else "")
+    return (lead + f"The index covers {sum(len(v) for v in mem.values())} batteries in five classes, from {len(s)} price snapshots "
+            f"recorded between {_long(a)} and {_long(z)}. Our price record keeps 35 days, so that is all the history there is; "
+            "nothing earlier is estimated.")
+
+
+def method_note():
+    s = _snaps()
+    mem = class_members()
+    a, z = (_d(s[0]["ts"]), _d(s[-1]["ts"])) if s else (None, None)
+    n = sum(len(v) for v in mem.values())
+    stores = sorted({p["brand"] for v in mem.values() for p in v})
+    return ("<ul>"
+            f"<li><b>Pool:</b> {n} batteries from {', '.join(stores)}, priced from each maker's own store feed. "
+            "One battery per listing: multi-packs, kits and inverter bundles are left out. Vatrer and Redodo prices are read by hand "
+            "and have no automatic record, so they are not in the index (they are in the live tables).</li>"
+            f"<li><b>Snapshots:</b> {len(s)} price snapshots, {_long(a)} to {_long(z)}. The refresh runs up to eight times a day; "
+            "GitHub skips some runs, which is why weeks show their own snapshot counts.</li>"
+            "<li><b>Weekly price:</b> each model's last recorded price that week. Median and floor are taken over the models priced that week, "
+            "so the model count is printed with every figure.</li>"
+            "<li><b>Stock:</b> the price record stores prices only, so the index uses the listed price whether or not the battery was open for orders that day.</li>"
+            "<li><b>Classes</b> use the capacity the maker lists. A store page that lists a 12V and a 24V battery under one address is left out, "
+            "because its recorded price can belong to either.</li>"
+            "<li><b>History limit:</b> the price record keeps 35 days and drops older snapshots, so the first recorded week moves forward as time passes. "
+            "The weekly table shows exactly the weeks on record today.</li>"
+            "<li><b>Use:</b> free to use with attribution to 12vlifepo4battery.com, with a link and the date.</li></ul>")
+
+
+# ---------- 3. market behaviour from the committed snapshots ----------
+def _behaviour():
+    try:
+        return json.loads(BEHAVIOUR_PATH.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def _times(n):
+    return {0: "never", 1: "once", 2: "twice"}.get(n, f"{n} times")
+
+
+def _days(x):
+    return "under 1" if 0 < x < 0.5 else f"{x:.0f}"
+
+
+def behaviour_rows():
+    b = _behaviour()
+    if not b:
+        return None, []
+    out = []
+    for label, rows in class_members().items():
+        for p in rows:
+            mb = b["models"].get(p["url"])
+            if mb:
+                out.append((label, p, mb))
+    return b, out
+
+
+def _perpetual(mb):
+    return mb["in_every_snapshot"] and mb["compare_at_every_snapshot"] and mb["price_changes"] == 0
+
+
+def behaviour_window():
+    b = _behaviour()
+    if not b:
+        return ""
+    w = b["window"]
+    a, z = _d(w["first"]), _d(w["last"])
+    days = (_h("_parse_ts")(w["last"]) - _h("_parse_ts")(w["first"])).total_seconds() / 86400
+    return a, z, days, w["snapshots"], _d(b["computed_at"])
+
+
+def behaviour_intro():
+    b, rows = behaviour_rows()
+    if not b or not rows:
+        return ("<p>The stock and sale summary isn't available in this build, so this section shows nothing rather than a guess.</p>")
+    a, z, days, n, comp = behaviour_window()
+    perp = [r for r in rows if _perpetual(r[2])]
+    full = [r for r in rows if r[2]["in_every_snapshot"]]
+    oos = [r for r in rows if r[2]["days_unavailable"] > 0]
+    chg = [r[2]["price_changes"] for r in rows]
+    return (f"<p>Window: <b>{_long(a)} to {_long(z)}</b>, {days:.0f} days and {n} snapshots, read from the full catalog file every "
+            f"refresh commits to this site's public repository. Figures computed {_long(comp)}; this section is recomputed by hand, "
+            "not on every refresh, so it can trail the live tables by up to two weeks.</p>"
+            f"<p>Of the {len(rows)} batteries in the index classes, {len(oos)} spent some of the window not open for orders, "
+            f"the median battery changed price {_times(round(statistics.median(chg)))}, and <b>{len(perp)} of the {len(full)} tracked the whole window "
+            "showed a struck-through \"was\" price on every snapshot while the price you pay never moved</b>. "
+            f"For those, the \"sale\" is simply the price. {days:.0f} days is short, so read the flag as \"the whole time we have watched\", not forever.</p>")
+
+
+def behaviour_brands():
+    b, rows = behaviour_rows()
+    if not rows:
+        return ""
+    by = {}
+    for label, p, mb in rows:
+        by.setdefault(p["brand"], []).append(mb)
+    body = []
+    for br, ms in sorted(by.items(), key=lambda kv: -len(kv[1])):
+        full = [x for x in ms if x["in_every_snapshot"]]
+        perp = sum(1 for x in ms if _perpetual(x))
+        body.append([f"<b>{br}</b>", str(len(ms)), str(sum(1 for x in ms if x["days_unavailable"] > 0)),
+                     f'{statistics.median(x["price_changes"] for x in ms):.0f}',
+                     f"{perp} of {len(full)}" if full else "&ndash;"])
+    return table(["Brand", "Batteries", "Not open for orders at some point", "Median price changes",
+                  "Whole-window \"sale\", price never moved"], body, (1, 2, 3, 4))
+
+
+def behaviour_models():
+    b, rows = behaviour_rows()
+    if not rows:
+        return ""
+    body = []
+    for label, p, mb in sorted(rows, key=lambda r: ([l for l, *_ in INDEX_CLASSES].index(r[0]), r[1]["brand"], _h("ppw")(r[1]))):
+        tracked = mb["days_available"] + mb["days_unavailable"]
+        if _perpetual(mb):
+            flag = "Yes" if mb["days_available"] > 0 else "Yes, though never open for orders in the window"
+        elif not mb["in_every_snapshot"]:
+            flag = "Not tracked the whole window"
+        elif mb["compare_at_every_snapshot"]:
+            flag = f'No: "was" price every time, but the price moved {_times(mb["price_changes"])}'
+        else:
+            flag = "No"
+        rng = (m(mb["price_min"]) if mb["price_min"] == mb["price_max"] else f'{m(mb["price_min"])} to {m(mb["price_max"])}')
+        body.append([f"{name(p)}<br><small>{label}</small>", _days(tracked), _days(mb["days_available"]),
+                     _days(mb["days_unavailable"]), str(mb["price_changes"]), f'<span class="pricedata">{rng}</span>', flag])
+    return ('<div class="tw">' + table(["Battery", "Days tracked", "Days open for orders", "Days not open for orders",
+                                        "Price changes", "Price range in the window", "Whole-window \"sale\""], body, (1, 2, 3, 4, 5))
+            + "</div><p class='note'>\"Open for orders\" is the maker's own availability flag. Some stores keep it on during a backorder, "
+              "so it is not a promise the battery ships today. A battery shows fewer days tracked when it joined the catalog during the window "
+              "or a refresh couldn't read it.</p>")
+
+
+# ---------- 4. cheapest way to buy X kWh, by voltage class ----------
+TARGETS_KWH = (2.5, 5, 10)
+ROUTES = [("12V batteries in parallel", "12v", 12.8), ("24V batteries in parallel", "24v", 25.6),
+          ("Native 48V batteries", "48v", 51.2), ("Server rack batteries", "rack", 51.2)]
+# Brand-level parallel limits from the Dec 28 mixing matrix (each maker's own
+# manual or wiring guide). A per-model figure in COLD_SPECS["wiring"] wins.
+BRAND_PARALLEL = {"Redodo": (4, "Redodo's wiring guide: up to 4P4S")}
+PARALLEL_LOAD_W = 3000
+
+
+def _par_limit(p):
+    s = cold_spec(p) or {}
+    if s.get("par"):
+        return s["par"], f'maker: {s["wiring"]}'
+    if p["brand"] in BRAND_PARALLEL:
+        return BRAND_PARALLEL[p["brand"]]
+    return None, "no published parallel limit on record"
+
+
+def _cable():
+    return C.SERIES_PARTS["cables"]
+
+
+def best_route(seg, target_wh):
+    """Cheapest (total, n, battery, cables, limit note) for at least target_wh
+    in one class, open for orders, single batteries, the same model repeated."""
+    best = None
+    cab = _cable()[1]
+    for p in C.rows(seg):
+        n = math.ceil(target_wh / p["wh"] - 1e-9)
+        lim, note = _par_limit(p)
+        if lim and n > lim:
+            continue
+        cables = (n - 1) * cab if seg != "rack" else 0
+        total = n * p["price"] + cables
+        key = (total, -p["wh"] * n)
+        if best is None or key < best[0]:
+            best = (key, total, n, p, cables, lim, note)
+    return best[1:] if best else None
+
+
+def _lc(label):
+    return label[0].lower() + label[1:]
+
+
+def _bms_line(p, n, amps):
+    s = cold_spec(p) or {}
+    a = _amp(s)
+    if not a:
+        return "BMS rating not on record", False
+    if n * a < amps:
+        return f"<b>{n * a}A BMS in all: below this load</b>", True
+    return f"{n * a}A BMS in all ({a}A each)", False
+
+
+def kwh_table(kwh):
+    target = kwh * 1000
+    body, tot, low = [], {}, set()
+    for label, seg, v in ROUTES:
+        r = best_route(seg, target)
+        if not r:
+            body.append([f"<b>{label}</b>", "None open for orders today", "", "", "", "", "", ""])
+            continue
+        total, n, p, cables, lim, note = r
+        tot[label] = (total, n * p["wh"])
+        if seg == "rack" and n > 1:
+            extra = "Not priced"
+        else:
+            extra = f'<span class="pricedata">{m(cables)}</span>' if cables else "None needed"
+        if n == 1:
+            wiring = "One battery"
+        elif lim:
+            wiring = f"{n} in parallel, within the {lim}P limit ({note})"
+        else:
+            wiring = f"{n} in parallel; {note}"
+        bl, under = _bms_line(p, n, PARALLEL_LOAD_W / v)
+        if under:
+            low.add(label)
+        body.append([f"<b>{label}</b>", f"{name(p)}" + (f" &times; {n}" if n > 1 else ""),
+                     f'{n * p["wh"] / 1000:.2f} kWh', f'<span class="pricedata">{m(n * p["price"])}</span>', extra,
+                     f'<span class="pricedata"><b>{m(total)}</b><br>${total / (n * p["wh"]):.3f}/Wh</span>',
+                     f"{PARALLEL_LOAD_W / v:.0f}A", f"<small>{bl}. {wiring}</small>"])
+    if not tot:
+        return ""
+    win = min(tot.items(), key=lambda kv: kv[1][0])
+    return (table(["Route", "Cheapest way in", "Energy you get", "Batteries", "Parallel cables", "Total",
+                   f"Current at {PARALLEL_LOAD_W:,}W", "BMS and wiring (maker's figures)"], body, (2, 3, 4, 5, 6))
+            + f'<p><b>Cheapest route to {kwh:g} kWh today:</b> {_lc(win[0])}, '
+              f'<span class="pricedata">{m(win[1][0])} for {win[1][1] / 1000:.2f} kWh</span>.'
+            + (f" Its BMS is rated below a {PARALLEL_LOAD_W:,}W load, so it suits smaller loads or a second battery."
+               if win[0] in low else "") + "</p>")
+
+
+def kwh_lede():
+    parts = []
+    for kwh in TARGETS_KWH:
+        rs = [(label, best_route(seg, kwh * 1000)) for label, seg, _ in ROUTES]
+        rs = [(l, r) for l, r in rs if r]
+        if rs:
+            l, r = min(rs, key=lambda x: x[1][0])
+            parts.append(f'{kwh:g} kWh: {_lc(l)}, <span class="pricedata">{m(r[0])}</span>')
+    return ("The cheapest way to buy a given amount of LiFePO4 storage, at any voltage, priced from the makers' own stores today. "
+            + ("Today's cheapest route by size: " + "; ".join(parts) + ". " if parts else "")
+            + "Pick the voltage your inverter or system needs first; the table shows what that choice costs.")
+
+
+def kwh_method():
+    c = _cable()
+    return (f"<p class='note'>Batteries and prices: the live catalog, makers' stores only, open for orders, one battery per listing, "
+            "the same model repeated (makers say not to mix models in a bank). Redodo and Vatrer prices are read by hand on their own stores; "
+            "the date is in each site's main table. Each route takes the cheapest total that reaches at least the target, "
+            "so a route can overshoot it when one bigger battery is cheaper than two small ones. "
+            f"Parallel cables: one <a href=\"{c[3]}\" rel=\"nofollow noopener\">{c[0]}</a> (${c[1]:.2f}, LiTime's store, read {C.SERIES_CHECKED}) "
+            "per battery added (rack units are linked with the maker's own cables, which may ship in the box, so they are not priced). That is a short jumper pair; a bank of three or more is better built on busbars, which cost more and aren't priced here. "
+            "Parallel limits: the maker's own product page where we read it this week, or the brand rule in our "
+            "<a href=\"https://12vlifepo4battery.com/add-different-capacity-lifepo4-battery/\">mixing matrix</a>. "
+            f"Current at {PARALLEL_LOAD_W:,}W is the load divided by the nominal voltage (12.8V, 25.6V, 51.2V), before inverter losses. "
+            "Inverter, fuses, main cables and a shunt are left out of every row, because every route needs them.</p>")
+
+
+KWH_SECTIONS = [
+    (f"{k:g} kWh: the cheapest route in each class", [lambda k=k: kwh_table(k)]) for k in TARGETS_KWH
+] + [
+    ("How the table is priced", [kwh_method]),
+    ("What the cheapest route leaves out", [
+        "<p><b>Current.</b> The same 3,000W load pulls about four times the current from a 12V bank as from a 48V one. "
+        "That is why big 12V banks need heavy cable, big fuses and busbars, and why most homes and large solar systems run at 48V even when 12V energy looks cheaper.</p>",
+        "<p><b>Parallel is not series.</b> Batteries in parallel share the load, so two 100A batteries can carry close to 200A between them "
+        "(never a perfectly even split). Batteries in series don't add up that way: a string is limited to one battery's rating. That is the trap in building 48V from four 12V batteries, "
+        "priced out on our sister site's <a href=\"https://48vlifepo4battery.com/golf-cart-lithium-battery-calculator/\">golf cart true-cost table</a>.</p>",
+        "<p><b>Matching.</b> Buy all the batteries for a bank at once, from one maker, in one model. "
+        "Most makers set a limit on how far apart in age they may be; the limits are in the "
+        "<a href=\"https://12vlifepo4battery.com/add-different-capacity-lifepo4-battery/\">mixing matrix</a>.</p>",
+    ]),
+]
+
+
+GUIDES[D12] += [
+    {
+        "slug": "lifepo4-price-index",
+        "updated": "2026-12-29",
+        "title": f"LiFePO4 Battery Price Index ({_Y}): Weekly $/Wh by Class and Brand",
+        "desc": "A weekly retail LiFePO4 price index: median and floor $/Wh for 12V 100Ah, 12V 280-314Ah, 24V, 48V and server rack batteries, from maker-store price snapshots. Plus stock and sale behaviour per model.",
+        "h1": "LiFePO4 Battery Price Index",
+        "blurb": "Weekly median and floor $/Wh by battery class and brand, from recorded maker-store prices, plus which sales never end.",
+        "lede": index_lede,
+        "sections": [
+            ("The index this week", [
+                "<p>Median and floor (lowest) price per watt-hour in each class, this week against four weeks earlier and the first week on record. "
+                "Every figure is a recorded maker-store price; a period with no snapshots is not shown.</p>", index_table]),
+            ("By brand", ["<p>Brands with three or more batteries in a class.</p>", brand_table]),
+            ("Every recorded week", [weekly_series]),
+            ("Market behaviour: stock and sales", [behaviour_intro, behaviour_brands]),
+            ("Stock and sales, battery by battery", [behaviour_models]),
+            ("Method", [method_note,
+                        "<p>The full current table for each class is a CSV download on each site's homepage: "
+                        "<a href=\"/prices.csv\">12V</a>, <a href=\"https://24vlifepo4battery.com/prices.csv\">24V</a>, "
+                        "<a href=\"https://48vlifepo4battery.com/prices.csv\">48V</a> and "
+                        "<a href=\"https://serverrackbatteries.com/prices.csv\">server rack</a>. Free to use with attribution.</p>",
+                        lambda: cold_sources()]),
+        ],
+        "faqs": [
+            ("How much does LiFePO4 cost per kWh right now?",
+             lambda: (lambda st: f"At the makers' own stores this week, the median 12V 100Ah battery is ${st[0] * 1000:,.0f} per kWh and the cheapest is ${st[1] * 1000:,.0f} per kWh. "
+                      "The index on this page has the other classes." if st else "See the index table on this page.")(
+                 _stat(class_members()["12V 100Ah"], _periods()[0][1][4]) if _periods() else None)),
+            ("Are LiFePO4 battery sales real?",
+             "Some are and some aren't. The market behaviour section lists every battery that showed a struck-through price on every snapshot we recorded while its actual price never changed. For those, the sale price is the normal price."),
+            ("Can I use this data?",
+             "Yes. The index and the CSV downloads are free to use with attribution to the site, a link and the date."),
+        ],
+        "related": ["cheapest-way-to-buy-kwh", "cheapest-12v-lifepo4-battery", "12v-100ah-lifepo4-battery"],
+    },
+    {
+        "slug": "cheapest-way-to-buy-kwh",
+        "updated": "2026-12-29",
+        "title": f"Cheapest Way to Buy 5 kWh of LiFePO4: 12V vs 24V vs 48V vs Rack ({_Y})",
+        "desc": "The cheapest way to buy 2.5, 5 or 10 kWh of LiFePO4 storage at 12V, 24V, 48V or in server rack batteries, priced live with parallel cables and the makers' wiring limits.",
+        "h1": "The Cheapest Way to Buy 2.5, 5 or 10 kWh of LiFePO4",
+        "blurb": "Every voltage class priced side by side for the same energy, with cables and wiring limits counted.",
+        "lede": kwh_lede,
+        "sections": KWH_SECTIONS,
+        "faqs": [
+            ("Is it cheaper to buy 12V or 48V LiFePO4 for the same kWh?",
+             "Often 12V on sticker price, because big 12V batteries sell at the lowest $/Wh in the market. The tables on this page add the parallel cables and show the current each route has to carry, which is what usually decides it."),
+            ("How many 12V batteries can I put in parallel?",
+             "It depends on the maker. Several allow four (4P); some publish no limit at all. The table only builds a bank within a limit the maker states, and says so when no limit is on record."),
+        ],
+        "related": ["lifepo4-price-index", "12v-lifepo4-series-parallel-guide", "add-different-capacity-lifepo4-battery"],
+    },
+]
+
+
+def cold_sources():
+    """Per-model source list for the cold and BMS columns."""
+    if not COLD_SPECS:
+        return ""
+    items = []
+    for url, s in sorted(COLD_SPECS.items(), key=lambda kv: kv[1]["model"]):
+        items.append(f'<li>{s["model"]}: <a href="{s["src_url"]}" rel="nofollow noopener">{s["src"]}</a></li>')
+    return (f"<h3 id=\"cold-sources\">Cold and BMS columns: sources</h3><p>The cold-charging, heater and BMS figures in the main price tables "
+            f"were read on these maker pages on {COLD_CHECKED}. Models not listed haven't been read yet and show a dash.</p>"
+            f"<ul>{''.join(items)}</ul>")

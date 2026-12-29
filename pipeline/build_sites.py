@@ -37,6 +37,7 @@ except ImportError:
         return body
 
 import content_compare  # noqa: E402  comparison pages, tables and sitemap rules (Dec 28, 2026)
+import content_data  # noqa: E402  price index, market behaviour, kWh ranking, cold/BMS specs (Dec 29, 2026)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "products.json"
@@ -331,7 +332,7 @@ def _band(p, bands, use_wh):
             return key
     return ""
 
-def filter_chips(rows):
+def filter_chips(rows, specs=False):
     """(chips html, use_wh). Bands by Ah; by kWh when Ah gives fewer than
     two useful bands (server racks are nearly all 48V 100Ah)."""
     n = len(rows)
@@ -357,6 +358,9 @@ def filter_chips(rows):
         c = sum(1 for p in rows if key in _row_feats(p))
         if 2 <= c < n:
             feats.append(f'<button type="button" class="fchip" data-g="{key}" data-f="1" aria-pressed="false">{lab} <i>{c}</i></button>')
+    c = sum(1 for p in rows if content_data.bms_200(p)) if specs else 0
+    if 2 <= c < n:
+        feats.append(f'<button type="button" class="fchip" data-g="bms" data-f="1" aria-pressed="false">BMS 200A+ <i>{c}</i></button>')
     if not cap and not feats:
         return "", use_wh
     return ('<div class="fchips" role="group" aria-label="Quick filters">' + "".join(feats + cap)
@@ -385,13 +389,13 @@ def hand_checked_note(rows):
     return (f'<p class="muted">{esc(names)} prices are read by hand on the maker\'s own product pages, last {when}. '
             'Every other price refreshes several times a day.</p>')
 
-def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=False):
+def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=False, specs=False):
     brands = sorted({p["brand"] for p in rows})
     ctrl = ""
     use_wh = False
     if show_brand_filter:
         opts = "".join(f'<option value="{esc(b)}">{esc(b)}</option>' for b in brands)
-        chips, use_wh = filter_chips(rows)
+        chips, use_wh = filter_chips(rows, specs)
         ctrl = (f'<div class="controls"><input id="q" type="search" aria-label="Search products" placeholder="Search: 100Ah, Bluetooth, golf cart">'
                 f'<select id="brandf" aria-label="Filter by brand"><option value="">All brands</option>{opts}</select></div>'
                 + chips)
@@ -419,7 +423,8 @@ def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=Fals
         if show_brand_filter:
             fattr = (f' data-cap="{_band(p, bands, use_wh)}"'
                      + (' data-stock="1"' if p.get("available", True) else "")
-                     + "".join(f' data-{k}="1"' for k in _row_feats(p)))
+                     + "".join(f' data-{k}="1"' for k in _row_feats(p))
+                     + (' data-bms="1"' if specs and content_data.bms_200(p) else ""))
         label = buy_button_label(p, "View deal", show_buy_destination)
         alt = buy_button_label(p, "Check price", show_buy_destination)
         best_cls = ' class="best"' if is_best else ""
@@ -431,7 +436,8 @@ def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=Fals
             f'<td class="num pc pricedata" data-v="{p["price"]}">{money(p["price"])}{was}</td>'
             f'<td class="num pw pricedata" data-v="{ppw(p)}">{ppw_bar(p, top)}</td>'
             f'<td class="num kw pricedata" data-v="{ppw(p)*1000}">${ppw(p)*1000:,.0f}</td>'
-            f'<td class="num by"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank"'
+            + (content_data.cold_cell(p) if specs else "")
+            + f'<td class="num by"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank"'
             + (f' data-alt="{esc(alt)}"' if alt != label else "") + f'>{esc(label)}</a></td></tr>')
     # Long tables show 25 rows (12 on phones) until "Show all" is pressed.
     # Every row is in the HTML; without JavaScript nothing is hidden.
@@ -445,8 +451,10 @@ def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=Fals
             '<caption class="sr">Batteries ranked by price per watt-hour, cheapest first</caption><thead><tr>'
             '<th scope="col" class="rk">#</th>' + th("Battery", "t") + th("Capacity", "num cp") + th("Price", "num pc")
             + th("$/Wh", "num pw", ' aria-sort="ascending"') + th("$/kWh", "num kw")
+            + (th("Cold and BMS (maker's figures)", "num sp") if specs else "")
             + '<th scope="col" class="by"><span class="sr">Store link</span></th></tr></thead>'
-            f'<tbody>{"".join(trs)}</tbody></table></div>' + more + hand_checked_note(rows))
+            f'<tbody>{"".join(trs)}</tbody></table></div>' + more + hand_checked_note(rows)
+            + (content_data.cold_note(rows) if specs else ""))
 
 def spread_html(rows, me=None, note="", sizes=False):
     """One dot per tracked model on a $/Wh scale, stacked where prices match.
@@ -1080,6 +1088,21 @@ def page(site, path, title, desc, body, extra_head="", toc=False):
 {JS}{SPECULATION}
 </body>
 </html>"""
+
+# Tier 3 data pages (Dec 29, 2026) live on the 12V site; every homepage
+# links them next to its CSV download.
+_IDX = "https://12vlifepo4battery.com/lifepo4-price-index/"
+_KWH = "https://12vlifepo4battery.com/cheapest-way-to-buy-kwh/"
+DATA_LINKS = {
+    "12vlifepo4battery.com": ('<p class="cite">More data: the weekly <a href="/lifepo4-price-index/">LiFePO4 price index</a> by class and brand, '
+                              'and the <a href="/cheapest-way-to-buy-kwh/">cheapest way to buy 2.5, 5 or 10 kWh</a> at any voltage.</p>'),
+    "24vlifepo4battery.com": (f'<p class="cite">More data: the weekly <a href="{_IDX}">LiFePO4 price index</a> (24V included), '
+                              f'and the <a href="{_KWH}">cheapest way to buy 2.5, 5 or 10 kWh</a>, 24V against 12V, 48V and rack.</p>'),
+    "48vlifepo4battery.com": (f'<p class="cite">More data: the weekly <a href="{_IDX}">LiFePO4 price index</a> (48V included), '
+                              f'and the <a href="{_KWH}">cheapest way to buy 2.5, 5 or 10 kWh</a>, 48V against 12V, 24V and rack.</p>'),
+    "serverrackbatteries.com": (f'<p class="cite">More data: the weekly <a href="{_IDX}">LiFePO4 price index</a>, '
+                                'server rack batteries included, on our 12V sister site.</p>'),
+}
 
 SISTER_LINKS = [
     ("48vlifepo4battery.com", "48V LiFePO4 Battery prices"),
@@ -1826,17 +1849,25 @@ def hero_card(p, site):
             f'{esc(buy_button_label(p, "View deal", True))}</a></p></div>')
 
 
-def prices_csv(pool):
-    """The homepage table as a plain file for analysts and AI tools."""
+def prices_csv(pool, fetched=""):
+    """The homepage table as a plain file for analysts and AI tools. The first
+    ten columns are unchanged since launch; later ones are appended so old
+    readers keep working. last_updated is the feed refresh time, or the date a
+    hand-read price was last checked (price_source says which)."""
     import csv, io
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["rank", "brand", "model", "capacity_ah", "energy_wh", "price_usd", "usd_per_wh", "usd_per_kwh", "in_stock", "page"])
+    w.writerow(["rank", "brand", "model", "capacity_ah", "energy_wh", "price_usd", "usd_per_wh", "usd_per_kwh", "in_stock", "page",
+                "nominal_volts", "compare_at_usd", "price_source", "last_updated"] + content_data.COLD_CSV_HEAD)
     for i, p in enumerate(pool, 1):
         a = p.get("display_ah") or ah_of(p)
+        v = volts(p)
         w.writerow([i, p["brand"], short_name(p["title"], p["brand"]), f"{a:g}" if a else "", f'{p["wh"]:g}', p["price"],
                     f"{ppw(p):.3f}", f"{ppw(p) * 1000:.0f}", "yes" if p.get("available", True) else "check",
-                    PROD_URL.get((segment(p), p["url"]), "")])
+                    PROD_URL.get((segment(p), p["url"]), ""),
+                    f"{v:g}" if v else "", p["compare_at"] if p.get("compare_at") and p["compare_at"] > p["price"] else "",
+                    "read by hand on the maker's page" if p.get("checked") else "maker store feed",
+                    p.get("checked") or fetched] + content_data.cold_csv(p))
     return buf.getvalue()
 
 
@@ -2628,7 +2659,26 @@ def trend_html(p, site):
         word = "Down" if pct < 0 else "Up"
         txt = (f'<span class="{cls}">{word} {abs(pct):.1f}%</span> since tracking began {d0}: '
                f'{money(v0)} then, {money(v1)} as of {d1} - {len(pts)} recorded snapshots.')
-    return f'<h2>Price history</h2>{svg}<p>{txt}</p>'
+    return f'<h2>Price history</h2>{svg}<p>{txt}</p>' + price_history_table(p, pts)
+
+
+def price_history_table(p, pts):
+    """First, lowest, highest and latest recorded price, each with its date
+    (Tier 3 item 11, Dec 29, 2026). Every row is a recorded snapshot."""
+    day = lambda ts: f"{_parse_ts(ts):%B} {_parse_ts(ts).day}, {_parse_ts(ts).year}"
+    lo = min(pts, key=lambda x: (x[1], x[0]))
+    hi = min(pts, key=lambda x: (-x[1], x[0]))
+    changes = sum(1 for a, b in zip(pts, pts[1:]) if a[1] != b[1])
+    seen = lambda v: " (first seen)" if sum(1 for _, x in pts if x == v) > 1 else ""
+    rows = [("Earliest price on record", pts[0]), (f"Lowest recorded{seen(lo[1])}", lo),
+            (f"Highest recorded{seen(hi[1])}", hi), ("Latest recorded", pts[-1])]
+    trs = "".join(f'<tr><td>{k}</td><td class="num pricedata">{money(v)}</td>'
+                  f'<td class="num pricedata">${v / p["wh"]:.3f}</td><td>{day(t)}</td></tr>' for k, (t, v) in rows)
+    return (f'<div class="tw"><table><thead><tr><th>Recorded price</th><th class="num">Price</th><th class="num">$/Wh</th>'
+            f'<th>Date</th></tr></thead><tbody>{trs}</tbody></table></div>'
+            f'<p class="muted">{changes} price change{"" if changes == 1 else "s"} across {len(pts)} snapshots. '
+            'Our price record keeps the last 35 days, so "earliest" means the earliest still on record, not the day the battery launched. '
+            'Prices are the maker\'s own store price as read by each refresh.</p>')
 
 # Deals gate. The 7-day span is the real requirement (a 6-day-old
 # baseline must exist). The snapshot minimum is only a density check: it
@@ -2878,19 +2928,6 @@ def product_runtime_html(p):
             f'<th class="num">Runtime</th></tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
 
 
-def price_range_html(p):
-    """Lowest and highest maker price in the recorded snapshots (real history
-    only; needs at least three snapshots and some movement)."""
-    pts = price_series(p["url"])
-    if len(pts) < 3:
-        return ""
-    lo = min(pts, key=lambda t: t[1]); hi = max(pts, key=lambda t: t[1])
-    if lo[1] == hi[1]:
-        return ""
-    d = lambda ts: _parse_ts(ts).strftime("%B %d, %Y")
-    return (f'<p class="pricedata">Recorded range: lowest {money(lo[1])} (first seen {d(lo[0])}), '
-            f'highest {money(hi[1])} (first seen {d(hi[0])}), across {len(pts)} snapshots of the '
-            f'maker\'s store.</p>')
 _HEAT_WORDS = ("heated", "self-heating", "self heating", "liheat")
 
 def _feat_n(rows, words):
@@ -3271,9 +3308,11 @@ def build():
                 + verdict_html(site, pool, home=True)
                 + f'<h2 id="all">All {len(pool)} {esc(site["phrase"].replace("batteries", "battery"))} prices, ranked by $/Wh</h2>'
                 + destination_note
-                + table_html(pool, show_brand_filter=True, show_buy_destination=show_buy_destination)
+                + table_html(pool, show_brand_filter=True, show_buy_destination=show_buy_destination, specs=True)
                 + f'<p class="cite">Quoting these numbers? Credit {esc(site["name"])} with a link to https://{site["domain"]}/ '
-                  f'and the date, {date_str}. <a href="/prices.csv">Download the table (CSV)</a></p>'
+                  f'and the date, {date_str}. <a href="/prices.csv" download>Download all {len(pool)} models (CSV)</a>: price, $/Wh, capacity, brand, stock, '
+                  f'cold and BMS figures and the update time. Free to use with attribution to {esc(site["name"])}.</p>'
+                + DATA_LINKS.get(site["domain"], "")
                 + alert_capture_html(site, pool, "/")
                 + snapshot_passage(site, pool, date_str)
                 + price_record_html(pool, date_str)
@@ -3289,7 +3328,7 @@ def build():
             site, "/", f'{site["display"].replace("Batteries", "Battery")} Prices - Live from ${min(ppws):.3f}/Wh ({dt.year})',
             f'Compare {len(pool)} {site["phrase"]} models by price per watt-hour. Prices from the makers\' own stores, refreshed {date_str}.',
             body, extra_head=itemlist_ld(pool, site) + home_ld(site, pool, fetched)))
-        (root / "prices.csv").write_text(prices_csv(pool))
+        (root / "prices.csv").write_text(prices_csv(pool, fetched))
         # cluster pages
         guide_owned = {g["slug"] for g in GUIDES.get(site["domain"], [])}
         for c in site["clusters"]:
@@ -3384,7 +3423,7 @@ def build():
                 o = by_slug.get(slug)
                 if o:
                     rel.append(f'<li><a href="/{slug}/">{esc(o["h1"])}</a><p>{esc(o["blurb"])}</p></li>')
-            if g["slug"].startswith("cheapest-"):
+            if g["slug"].startswith("cheapest-") and g.get("filter"):
                 alt_links = ", ".join(
                     (f'<a href="/{o["slug"]}/">{esc(o["_brand"])} alternatives</a>'
                      if o.get("_brand") else
@@ -3588,7 +3627,6 @@ def build():
                          + product_verdict_html(site, p, cc, cap_slug, by_slug_all)
                          + '<h2>Specs and price</h2>' + spec_table(p, rank, cc, avail_txt, note, store_host)
                          + trend_html(p, site)
-                         + price_range_html(p)
                          + f'<h2>Where it ranks in its class</h2>{rankline}'
                          + spread_html(rows_c, me=p, note=f'<b>The dark dot is this battery</b>, among all {cc["n"]} in the {esc(cc["label"])} class.')
                          + (buys_html([("This battery", myppw)]
