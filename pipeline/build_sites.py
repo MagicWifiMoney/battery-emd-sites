@@ -3360,7 +3360,7 @@ def build():
             for head, blocks in g.get("sections", []):
                 parts.append(f'<h2>{esc(head)}</h2>')
                 for b in blocks:
-                    if g["slug"].endswith("-voltage-chart") and "<th>State of charge</th>" in b:
+                    if g["slug"].endswith("-voltage-chart") and isinstance(b, str) and "<th>State of charge</th>" in b:
                         parts.append(voltage_curve(b))
                     parts.append(fmt(b, ctx))
             parts.append('</div>')
