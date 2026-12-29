@@ -145,5 +145,13 @@ Every entry cost real time once. Dated, with the evidence.
   `SERIES_SPECS` in `content_compare.py`, checked December 28, 2026). Re-read
   them on the same two-week round. A 12V battery joins that table only when
   its maker states both a discharge rating and four in series.
+- **The charging cards and the compatibility matrix are read by hand**
+  (`CHARGE_*` in `content_compare.py`, `MX_*` in `content_guides.py`, checked
+  December 28, 2026). Inverter makers reissue battery lists often (Growatt
+  LV48-0028 and Deye LV48-0135 were both issued the week before), so re-read
+  the matrix on the two-week round. wfcotech.com and vatrerpower.com refuse
+  scripted fetches (403 / Cloudflare): read WFCO through the Internet
+  Archive copy of its own URLs and Vatrer through vatrerpower.ca. Schneider's
+  battery list (XW Pro guide 990-6359) was not reachable on se.com at all.
 - **A feed can say "available" for a battery on backorder** (Renogy does), so
   the copy says "open for orders", not "in stock and shipping".

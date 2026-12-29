@@ -1437,6 +1437,374 @@ for _g in GUIDES[D48]:
         _g["sections"] = _g["sections"][:_i] + SERIES_SECTIONS + _g["sections"][_i:]
         _g["faqs"] = list(_g["faqs"]) + SERIES_FAQS
 
+# ---------- Charging-settings cards by device brand (Dec 28, 2026) ----------
+# Tier 1 item 3 of the Dec 28 community deep dive: what to type into THIS
+# controller, charger, converter or inverter. Every value is quoted from the
+# device maker's own manual, datasheet or support page, read on the date
+# below; a value the maker doesn't publish says so instead of borrowing the
+# generic profile. Values scaled to 24V/48V appear only where the manual
+# itself gives them or states the multiply rule. Re-read when a manual
+# revision changes (the version is printed in each source line).
+CHARGE_CHECKED = "Dec 28, 2026"
+NS = f"Not stated in the maker's published guidance (checked {CHARGE_CHECKED})"
+
+
+def _src(*docs):
+    return ("<p class='note'>Source" + ("s" if len(docs) > 1 else "") + f", read {CHARGE_CHECKED}: "
+            + "; ".join(f'<a href="{u}" rel="nofollow noopener">{t}</a>' for t, u in docs) + ".</p>")
+
+
+def card(title, cols, rows, sources, note=""):
+    """One device card: a settings table, one column per nominal voltage.
+    A row value that is a str spans every column."""
+    head = "".join(f"<th>{c}</th>" for c in cols)
+    body = "".join(f"<tr><td>{label}</td>" + (f"<td colspan='{len(cols)}'>{v}</td>" if isinstance(v, str) else "".join(f"<td>{x}</td>" for x in v)) + "</tr>"
+                   for label, v in rows)
+    return (f"<h3>{title}</h3><table><thead><tr><th>Setting</th>{head}</tr></thead><tbody>{body}</tbody></table>"
+            + (f"<p>{note}</p>" if note else "") + _src(*sources))
+
+
+def model_card(title, cols, rows, sources, note=""):
+    """Inverter-chargers: one row per model, one column per setting."""
+    head = "".join(f"<th>{c}</th>" for c in cols)
+    body = "".join("<tr>" + "".join(f"<td>{x}</td>" for x in r) + "</tr>" for r in rows)
+    return (f"<h3>{title}</h3><table><thead><tr><th>Model</th>{head}</tr></thead><tbody>{body}</tbody></table>"
+            + (f"<p>{note}</p>" if note else "") + _src(*sources))
+
+
+_VIC_MPPT = [("Victron SmartSolar MPPT 100/30 and 100/50 manual, configuration and operation",
+              "https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_100-30__100-50/en/configuration-and-settings.html"),
+             ("Victron SmartSolar MPPT 150/35 and 150/45 manual, configuration",
+              "https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_150-35__150-45/en/configuration-and-settings.html"),
+             ("150/35 and 150/45 manual, operation (lithium batteries section)",
+              "https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_150-35__150-45/en/operation.html")]
+VICTRON_MPPT_CARD = card(
+    "Victron SmartSolar MPPT (100/30, 100/50, 150/35, 150/45)",
+    ["12V", "24V", "48V (150/35 and 150/45 only)"],
+    [("LiFePO4 profile", "Rotary switch position 7, &quot;Lithium Iron Phosphate (LiFePo4) batteries&quot;. The VictronConnect preset name: " + NS + "."),
+     ("Absorption", ["14.2V", "28.4V", "56.8V"]),
+     ("Float", ["13.5V in the battery table; 13.2V in the manual's lithium section", "27.0V in the table; 26.4V in the lithium section",
+                "54V in the table; 52.8V in the lithium section"]),
+     ("Equalization", "Off. &quot;For the lithium battery preset, equalization is not available.&quot;"),
+     ("Temperature compensation", "Off: 0 mV/&deg;C on the lithium preset."),
+     ("36V banks", "The 150/35 and 150/45 can be set to 36V by hand; lithium values for 36V: " + NS + ".")],
+    _VIC_MPPT,
+    "Victron's manual gives two float figures for the same preset, so both are shown: the battery-type table says 13.5V, and the lithium section's "
+    "&quot;default lithium (and recommended) settings&quot; say 14.2V absorption for 2 hours and 13.2V float, adding &quot;These settings are adjustable.&quot; "
+    "Either is a float well under the absorption; if your battery maker states a float, use theirs. "
+    "The low-temperature charge cut-off (default 5&deg;C) works only with a Smart Battery Sense or battery monitor on a VE.Smart network, and is off by default.")
+
+VICTRON_BSC_CARD = card(
+    "Victron Blue Smart IP65 and IP22 chargers",
+    ["12V models", "24V models"],
+    [("LiFePO4 profile", "&quot;Li-ion&quot; charge mode"),
+     ("Absorption", ["14.2V", "28.4V"]),
+     ("Float", "Disabled in Li-ion mode"),
+     ("Storage", ["13.5V", "27.0V"]),
+     ("Equalization", "Off. The Recondition stage is &quot;Disabled&quot; in Li-ion mode."),
+     ("Temperature compensation", "Off: &quot;N/A for Li-ion&quot;.")],
+    [("Victron Blue Smart IP65 Charger 120V manual, operation",
+      "https://www.victronenergy.com/media/pg/Blue_Smart_IP65_Charger_120V_manual/en/operation---bsc---psc.html"),
+     ("Blue Smart IP22 Charger 120V manual, operation",
+      "https://www.victronenergy.com/media/pg/Blue_Smart_IP22_Charger_120V_manual/en/operation---bsc---psc.html")],
+    "The 230V manuals give the same Li-ion row. Victron's manuals also say the LiFePO4 charge current should not exceed about 0.5C, and to follow the battery maker's recommendations.")
+
+_RENOGY_ROVER = [("Renogy Rover Li 20A/30A/40A manual, revision B3 (January 2026)",
+                  "https://au.renogy.com/cdn/shop/files/RNG-CTRL-RVR20_30_40_Rover_Li_Series__UM_B3.pdf"),
+                 ("Rover 60A manual, version A5 (April 15, 2025)", "https://cdn.shopify.com/s/files/1/0631/0137/0483/files/RVR60-Manual.pdf"),
+                 ("Rover 100A manual, version A5 (April 15, 2025)",
+                  "https://cdn.shopify.com/s/files/1/0631/0137/0483/files/RNG-CTRL-RVR100-Manual_482f1ac8-befb-4e9c-b2ef-2ebad086477c.pdf"),
+                 ("Rover Elite 20A/40A manual, version 1.1",
+                  "https://cdn.shopify.com/s/files/1/0631/0137/0483/files/RVRE2040-Manual_bcc72d96-e008-4030-b3ea-deb256302b8b.pdf")]
+RENOGY_ROVER_CARD = card(
+    "Renogy Rover MPPT (Rover Li 20 to 40A, Rover 60A and 100A, Rover Elite 20A and 40A)",
+    ["12V", "24V", "36V (60A, 100A)", "48V (60A, 100A)"],
+    [("LiFePO4 profile", "Battery type &quot;Li&quot; (LFP). Set the nominal voltage by hand: lithium mode has no auto-detect."),
+     ("Boost (absorption)", ["14.4V", "28.8V (Rover Li, 60A, 100A: the manuals say double). Rover Elite 20A and 40A: " + NS,
+                             "43.2V (triple, per the 60A and 100A manuals)", "57.6V (quadruple, per the 60A and 100A manuals)"]),
+     ("Float", "None in Li mode (the manuals print a dash)"),
+     ("Equalization", "None in Li mode (dash). In User mode, Renogy says: &quot;If no equalization is required, set it to the same voltage as Boost.&quot;"),
+     ("Temperature compensation", "Off on the Rover Li, 60A and Elite (&quot;Lithium: 0mV / &deg;C / 2V; no compensation&quot;; &quot;Lithium batteries do not have temperature compensation&quot;). Rover 100A: " + NS + ".")],
+    _RENOGY_ROVER,
+    "Boost return is 13.2V on the 12V setting. Renogy's Rover Li manual also says not to fit the temperature sensor to a LiFePO4 battery that has its own BMS. "
+    "The Rover Elite 60A (12 to 48V) is different again: boost 14.4V and boost return 14.0V, times 1, 2, 3 or 4 for 12, 24, 36 or 48V, by its June 2024 manual.")
+
+RENOGY_WANDERER_CARD = card(
+    "Renogy Wanderer PWM (Wanderer Li 30A, Wanderer 10A)",
+    ["12V", "24V (Wanderer 10A only)"],
+    [("LiFePO4 profile", "Battery type &quot;LI&quot; (LFP), programmed for a 12.8V battery"),
+     ("Boost (absorption)", ["14.2V", NS + "; the 10A can be set to a 24V lithium bank, but its manual gives no 24V value or multiply rule"]),
+     ("Float", "None in LI mode (dash)"),
+     ("Equalization", "None in LI mode (dash)"),
+     ("Temperature compensation", NS + ". The Wanderer Li 30A spec table lists -3mV/&deg;C/2V without saying whether it applies in LI mode.")],
+    [("Renogy Wanderer Li 30A manual, version 1.1",
+      "https://cdn.shopify.com/s/files/1/0631/0137/0483/files/WND30-LI-Manual_e7a63040-f7ab-425e-a3e7-9d1e9b1f3f3c.pdf"),
+     ("Wanderer 10A manual, version A4 (March 17, 2025)", "https://cdn.shopify.com/s/files/1/0631/0137/0483/files/WND10-Manual.pdf")],
+    "Both manuals say to set the parameters to the battery maker's suggestions if the defaults don't match your battery.")
+
+_EG4 = [("EG4 3000EHV-48 manual v1.3.6", "https://eg4electronics.com/wp-content/uploads/2024/04/EG4-3000EHV-48-V2-Manual.pdf"),
+        ("EG4 6000XP manual v1.7.3", "https://eg4electronics.com/wp-content/uploads/2024/04/EG4-6000XP-Manual.pdf"),
+        ("EG4 12000XP manual v1.2.3", "https://eg4electronics.com/wp-content/uploads/2024/09/EG4-12000XP-Manual.pdf"),
+        ("EG4 18kPV manual v2.7.6", "https://eg4electronics.com/wp-content/uploads/2024/04/EG4-18KPV-12LV-Manual-1.pdf"),
+        ("EG4 12kPV and 18kPV menu map v1.0", "https://eg4electronics.com/wp-content/uploads/2024/09/EG4-12kPV-and-18kPV-Menu-Map.pdf")]
+EG4_CARD = model_card(
+    "EG4 inverter-chargers (48V)",
+    ["LiFePO4 setting", "Absorption (bulk)", "Float", "Equalization", "Temperature compensation"],
+    [["3000EHV-48", "Program 05: &quot;Li4&quot; (EG4 protocol) with comms; &quot;USE&quot; (user-defined) for lithium without comms",
+      "Program 26. Without comms, EG4 says: &quot;Set Charging Voltage (CV) to Max charging voltage of BMS-0.5V&quot;. Default 56.4V, range 48.0 to 62.0V",
+      "Program 27. Without comms: &quot;Set floating charging voltage as C.V voltage.&quot; Default 54.0V", "Program 33: disabled by default; leave it disabled", NS],
+     ["6000XP", "Setting 3: lithium, then the battery brand code (0 EG4, 2 Pylon, 6 LuxPower, 8 Dyness). No user-defined lithium type",
+      "Setting 7 is labelled lead-acid only: default 56.4V, range 50.0 to 59.0V. Lithium without comms: " + NS,
+      "Setting 8, lead-acid only: default 54.0V", NS, NS],
+     ["12000XP", "Lithium with comms; without the comms cable the inverter runs on voltage (&quot;lithium battery in lead-acid mode&quot;)",
+      "Lead-acid charge voltage: default 57.4V, range 50 to 59V", "Lead-acid float: default 54.0V, range 50 to 58V",
+      "&quot;When using lithium batteries in lead acid mode, set to 0&quot; (voltage, period and time)", NS],
+     ["18kPV", "Lithium with comms; &quot;Select the 'Lead-Acid' setting if the lithium battery cannot communicate with the inverter&quot;",
+      "Absorb voltage: &quot;Follow the battery manufacturer's recommendation.&quot; Default: " + NS, "Float voltage: same instruction. Default: " + NS,
+      NS, NS + " (an optional lead-acid temperature sensor exists)"]],
+    _EG4,
+    "No EG4 inverter manual we read gives a LiFePO4 voltage for running without comms; they point you to the battery maker's figures. "
+    "For EG4's own batteries those are on the battery side: the LL-S 48V 100Ah manual recommends 56.2V (&plusmn;0.2V) bulk/absorb and 54V (&plusmn;0.2V) float "
+    "(<a href=\"https://eg4electronics.com/wp-content/uploads/2024/04/EG4%C2%AE-LL-S-100AH-User-Manual.pdf\" rel=\"nofollow noopener\">LL-S user manual v2.3.5</a>).")
+
+_GW = [("Growatt SPF 3500/5000 ES manual v4.0", "https://en.growatt.com/upload/file/SPF_3500-5000_ES_User_Manual_EN_202109.pdf"),
+       ("Growatt SPF 3000TL LVM manual v4.0", "https://en.growatt.com/upload/file/SPF_3000TL_LVM_User_Manual_EN_202109.pdf"),
+       ("Growatt SPF 4000 to 12000T DVM(-MPV) manual v1.1", "https://us.growatt.com/upload/file/SPF_4000-12000_DVM-MPV_User_Manual_EN_202212.pdf")]
+GROWATT_CARD = model_card(
+    "Growatt off-grid inverter-chargers (24V and 48V)",
+    ["LiFePO4 setting", "Absorption (C.V., program 19)", "Float (program 20)", "Equalization", "Temperature compensation"],
+    [["SPF 3500 ES, SPF 5000 ES (48V)", "Program 05: &quot;LI&quot; only with BMS comms; &quot;US2&quot; (User-Defined 2) for lithium without comms",
+      "Default 56.4V, settable 48.0 to 58.4V. For US2, Growatt recommends programs 19 and 20 at the same value, the battery's full-charge voltage",
+      "Default 54.0V, settable 48.0 to 58.4V; set equal to program 19 on US2", "Program 43: disabled by default; leave it disabled", NS],
+     ["SPF 3000TL LVM-24P (24V)", "Same as above", "Default 28.2V, settable 24.0 to 29.2V; same US2 advice",
+      "Default 27.0V, settable 24.0 to 29.2V; set equal to program 19 on US2", "Program 43: disabled by default", NS],
+     ["SPF 3000TL LVM-48P (48V)", "Same as above", "Default 56.4V, settable 48.0 to 58.4V; same US2 advice",
+      "Default 54.0V, settable 48.0 to 58.4V", "Program 43: disabled by default", NS],
+     ["SPF 4000 to 12000T DVM and DVM-MPV (48V)", "Program 05: Lithium only with BMS comms; US2 for lithium without comms",
+      "Default 56.4V, settable 48.0 to 58.4V (this manual does not repeat the set-19-equal-to-20 advice)", "Default 54.0V, settable 48.0 to 58.4V",
+      "Program 23: disabled by default", NS]],
+    _GW,
+    "Growatt's manuals give settable ranges and defaults, not a LiFePO4 voltage: on US2, enter the battery maker's full-charge voltage. "
+    "Growatt says the inverter stops charging when the battery reaches that setting. We found no Growatt 12V off-grid model in its English manuals.")
+
+# RV converters. WFCO's site refused our fetches, so its FAQ and auto-detect
+# pages were read in the Internet Archive's copy of WFCO's own URLs, and two
+# manuals in the copies Forest River hosts; each source line says which.
+_W_FAQ = ("WFCO FAQ (wfcotech.com, read in the Internet Archive copy of February 13, 2026)", "https://web.archive.org/web/20260213/https://www.wfcotech.com/support/faq/")
+_W_AD = ("WFCO Auto-Detect Lithium Solutions page (Internet Archive copy, 2026)", "https://web.archive.org/web/2026/https://www.wfcotech.com/auto-detect/")
+_W_8900 = ("WFCO WF-8900-MBA-AD Series manual, rev 7/24", "https://www.wfcotech.com/wp-content/uploads/2024/08/NEW_8900_MBA_AD_SERIES_Manual_7-24.pdf")
+_W_9800 = ("WFCO WF-9800-AD manual, rev 7/24 (Forest River's copy)",
+           "https://forestriverinc.com/files/Component-Manuals/Electrical/WFCO%20-%20Power%20Converter%20Model%20WF-9800-AD%20Series%20Operators%20Manual.pdf")
+_W_8900AD = ("WFCO WF-8900-AD-MBA operator's manual (Forest River's copy)",
+             "https://forestriverinc.com/files/Component-Manuals/Electrical/WFCO%20-%20Power%20Converter%20Model%20WF-8900%20-AD%20Series%20Operator%20Manual.pdf")
+_W_LIS = ("WFCO WF-9800LiS manual", "https://www.wfcotech.com/wp-content/uploads/2022/11/WF-9800LiS-Converter-Series-Manual.pdf")
+_P_9300 = ("Progressive Dynamics PD9300 manual (last modified 10/27/26)", "https://www.progressivedyn.com/wp-content/uploads/Support/manuals/PD9300/PD9300-Manual-English.pdf")
+_P_ALV = ("PD91xxALV two-stage lithium converter, rev 01222024", "https://www.progressivedyn.com/wp-content/uploads/Support/manuals/Technical-library/Two-stage-lithium.pdf")
+_P_9200 = ("PD9100/9200 installation and operation guide", "https://www.progressivedyn.com/wp-content/uploads/Support/manuals/PD9100-9200-10953E-owners-manual-english.pdf")
+_P_CW = ("PD Charge Wizard page", "https://www.progressivedyn.com/chargewizard/")
+_P_FAQ = ("PD frequently asked questions", "https://www.progressivedyn.com/frequently-asked-questions/")
+_P_4600 = ("PD4600 additional installation tips", "https://www.progressivedyn.com/wp-content/uploads/Support/manuals/Technical-library/Aditional-Tips-PD4600.pdf")
+_P_4100 = ("PD4100 installation and operation guide", "https://www.progressivedyn.com/wp-content/uploads/Support/manuals/PD4100-English-manual.pdf")
+_P_4045 = ("PD4045/PD4060 setting to lithium", "https://www.progressivedyn.com/wp-content/uploads/Support/manuals/Technical-library/PD4045-4060-Setting-to-Lithium.pdf")
+_P_TS = ("PD power converter troubleshooting guide", "https://www.progressivedyn.com/service/troubleshooting-guides/power-converters/")
+_P_REP = ("PD lithium converter replacement units", "https://www.progressivedyn.com/lithium-converter-replacement-units/")
+
+CONVERTER_COLS = ["Lithium setting", "Charge (absorption)", "After the charge", "Equalization", "Temperature compensation"]
+WFCO_CARD = model_card(
+    "WFCO converters (12V)", CONVERTER_COLS,
+    [["WF-8900-AD, WF-9800-AD, WF-8900-MBA-AD (Auto-Detect)",
+      "&quot;Lithium Two-Stage Smart Charging&quot;, picked automatically: no switch. Blue LED = lithium profile, green = lead-acid",
+      "14.6V, for one to four hours", "13.6V &quot;power mode&quot;, held until AC power is cycled. A separate lithium float: " + NS, NS, NS],
+     ["WF-9800LiS series (discontinued)", "Lithium by a jumper across the two WAGO connectors, or a remote SPST switch (closed = lithium)",
+      "About 14.6V, for one to four hours", "13.6V until power is cycled", NS, NS]],
+    [_W_8900, _W_9800, _W_FAQ, _W_AD, _W_LIS],
+    "WFCO says Auto-Detect is now standard on all its converters and that there is no manual override: asked whether a converter can be forced into bulk, its FAQ answers "
+    "&quot;No, there is no means or need to do so.&quot; It lists its LiS models as discontinued.")
+
+PD_CARD = model_card(
+    "Progressive Dynamics converters (12V)", CONVERTER_COLS,
+    [["PD9300", "Selectable: hold the button 3 seconds or more with the supplied tool until the LED shows blue (lithium). Factory default is green (flooded lead-acid)",
+      "14.4V boost", "13.6V storage once current stays under 3A for an hour or 8 hours pass; back to boost below 13.3V; a 14.4V refresh for 1 hour after 21 days in storage",
+      "No equalize stage in the lithium profile (the AGM profile has one)", NS],
+     ["PD91xxALV (lithium only)", "Fixed lithium model; the optional pendant forces charge mode (press up to 3 seconds) or idle (hold over 3 seconds)",
+      "14.4V, at least 1 hour and up to 8", "13.6V idle; charge re-runs every 3 weeks, or when the battery falls below 90% static charge", NS, NS],
+     ["PD4600 (LI jumper), PD4100 (output mode switch ON), PD4045 and PD4060 (lithium switch)", "Jumper or switch to the lithium position",
+      "Single stage: 14.6V on units built before January 2023, 14.4V after", "Stays at the charge voltage (single stage)", NS, NS],
+     ["PD9200 with Charge Wizard (lead-acid charger)", "No lithium mode. PD: &quot;It is not directly compatible. But can be used manually&quot; with the pendant",
+      "14.4V boost when the battery is low; the pendant gives 14.4V for 4 hours (PD suggests once a month for lithium)", "13.6V normal; 13.2V storage after 30 hours unused",
+      "Automatic in storage mode: 14.4V for 15 minutes every 21 hours. The documents we read give no way to turn it off", NS]],
+    [_P_9300, _P_ALV, _P_4600, _P_4100, _P_4045, _P_9200, _P_CW, _P_FAQ],
+    "PD explains its move to 14.4V in its PD9300 lithium profile note: 14.6V is the optimum for LFP, but many battery makers now specify less, and PD tested at 14.4V. "
+    "If your battery's manual asks for 14.6V, the older single-stage units and WFCO give it; the PD9300 and ALV give 14.4V.")
+
+CONVERTER_DIAG = (
+    "<table><thead><tr><th>Symptom</th><th>Test</th><th>Fix</th></tr></thead><tbody>"
+    "<tr><td><b>WFCO Auto-Detect converter seems stuck on the lead-acid profile:</b> the lithium battery never sees more than about 13.6V. "
+    "<i>Community-reported:</i> RV owners describe it as &quot;13.6V forever&quot; or &quot;charges 10 seconds then standby&quot;.</td>"
+    "<td>Read the LED first: on the WF-9800-AD and WF-8900-MBA-AD, blue means the lithium profile, green lead-acid, red bulk charge. "
+    "A 13.6V reading alone proves nothing: WFCO's FAQ says 13.6V is the lead-acid absorb voltage <i>and</i> the lithium &quot;power mode&quot; voltage, "
+    "and a lithium battery at 13.6V is &quot;usually fully charged&quot;. Then give it a chance to detect: WFCO says to discharge enough capacity for the converter to go into charge mode, "
+    "and that Auto-Detect watches the current at the end of every charge cycle. In charge mode a lithium-profile unit goes to 14.6V.</td>"
+    "<td>Remove what WFCO says disrupts detection: solar charging with no solar disconnect, high-current loads during bulk, long or thin battery wiring, "
+    "and batteries with a higher operating voltage. A misdetection is not permanent; WFCO says the converter detects again on the next charge cycle. "
+    "Auto-Detect units have no lithium switch or override. If it keeps choosing lead-acid: (1) replace the converter section with a lithium one: "
+    "Progressive Dynamics sells lithium replacement sections for PD and WFCO wall-mount units, no higher in DC amps than the unit you have; "
+    "(2) or leave the converter alone and charge the house battery with a separate LiFePO4 charger, such as the Victron Blue Smart Li-ion mode above. "
+    "That second route is a general option, not one WFCO or PD documents. WFCO's support line is 574-294-8997.</td></tr>"
+    "<tr><td><b>Is the converter working at all?</b> Any converter, before blaming the battery.</td>"
+    "<td>Measure the converter output with the battery disconnected and no DC load, with 105 to 130V AC in. "
+    "WFCO: disconnect the battery cables and read the converter's output on them: 13.6 to 14.6V on the WF-8900-AD-MBA, 13.6 to 14.4V (&plusmn;0.2) no-load on the WF-9800-AD and WF-8900-MBA-AD. "
+    "PD: disconnect the negative battery wire at the converter and read its terminals: 13.6V, or 14.6V on lithium models, &plusmn;0.3V (PD lithium units built after January 2023 run at 14.4V).</td>"
+    "<td>Inside the range: the converter is fine, so look at the battery's BMS (for example a cold-weather charge block) and the wiring. "
+    "Outside it: the converter or its fuse is faulty; check the reverse-battery fuses, then contact the maker.</td></tr>"
+    "<tr><td><b>A big lithium bank never seems to finish charging</b> on a WFCO.</td>"
+    "<td>WFCO's lithium bulk stage runs one to four hours, then drops to 13.6V until AC power is cycled.</td>"
+    "<td>WFCO: if your bank needs more than four hours (it names banks over 200Ah), &quot;a simple cycling of power will reset the timers.&quot;</td></tr>"
+    "<tr><td><b>Voltage reads in the high 12V range while charging.</b></td>"
+    "<td>Check what is running. WFCO: &quot;due to the high amperage draw, you may only see voltages in the high 12 VDC range&quot;.</td>"
+    "<td>Normal under heavy load. Read the voltage again with loads off.</td></tr>"
+    "<tr><td><b>PD9200 with a Charge Wizard and a lithium battery</b> rarely charges past 13.6V.</td>"
+    "<td>PD says the PD9200 is not directly compatible with lithium and will not boost it automatically.</td>"
+    "<td>Press the pendant button: 14.4V for 4 hours, about once a month (PD). For hands-off lithium charging PD offers the PD9300 (blue profile) and the lithium-only ALV models.</td></tr>"
+    "<tr><td><b>PD lithium converter sits at 13.6V</b> on shore power.</td>"
+    "<td>PD: a large bank, a high current demand, or another charging source such as an alternator or solar affects the Charge Wizard, and on AC power it stays in idle mode.</td>"
+    "<td>Press the pendant for up to 3 seconds to force charge mode (PD91xxALV).</td></tr>"
+    "<tr><td><b>Older PD4xxx still charges at lead-acid voltage</b> after a lithium swap.</td>"
+    "<td>Look for the lithium jumper or switch (LI position on the PD4600, output mode ON on the PD4100, lithium switch on the PD4045/4060).</td>"
+    "<td>Move it to lithium: 14.4V on units built after January 2023, 14.6V before.</td></tr>"
+    "</tbody></table>"
+    + _src(_W_FAQ, _W_9800, _W_8900, _W_8900AD, _P_TS, _P_FAQ, _P_ALV, _P_4600, _P_4100, _P_4045, _P_REP))
+
+# Alternator / DC-DC. Ratios are the makers' own; bank sizes use Renogy's
+# 0.2C to 0.3C rule, labelled as Renogy's rule of thumb wherever it appears.
+_V_ORION = ("Victron Orion-Tr Smart DC-DC isolated manual, rev 15 (11/2026)",
+            "https://www.victronenergy.com/upload/documents/Orion-Tr_Smart_DC-DC_Charger_-_Isolated/34439-Orion-Tr_Smart_DC-DC_Charger-pdf-en.pdf")
+_V_XS = ("Victron Orion XS 12/12-50A manual, rev 12 (09/2026)",
+         "https://www.victronenergy.com/upload/documents/Orion_XS_12-12-50A_DC-DC_battery_charger/124067-Orion_XS_DC-DC_battery_charger-pdf-en.pdf")
+_R_20 = ("Renogy 12V 20A DC-DC charger FAQ", "https://www.renogy.com/pages/12v-20a-dc-to-dc-on-board-battery-charger-faq")
+_R_60 = ("Renogy REGO 12V 60A DC-DC charger FAQ", "https://www.renogy.com/pages/rego-12v-60a-dc-dc-battery-charger-faq")
+_R_3050 = ("Renogy 30A/50A DC-DC with MPPT manual, revision B1 (February 2023)", "https://cdn.shopify.com/s/files/1/0631/0137/0483/files/RBC3050D1S-Manual.pdf?v=1752037986")
+_R_RULE = ("Renogy, What Is a DC to DC Battery Charger (modified May 27, 2026)", "https://au.renogy.com/blogs/buyers-guide/what-is-dc-to-dc-battery-charger")
+_S_1240 = ("Sterling BB1240 handbook", "http://www.sterling-power-usa.com/library/BB1240_manual.pdf")
+_S_1270 = ("Sterling BB1270 handbook", "http://www.sterling-power-usa.com/library/BB1270_manual.pdf")
+_S_WS = ("Sterling BBWS1225 product page", "https://sterling-power.com/products/bbws1225-25a")
+
+DCDC_TABLE = (
+    "<table><thead><tr><th>DC-DC charger</th><th>What it draws from the alternator</th><th>Alternator the maker asks for</th><th>Lithium bank it suits</th></tr></thead><tbody>"
+    "<tr><td>Renogy 20A</td><td>300W maximum input; amps not stated</td><td>At least 1.5 times the charger: 30A or more (Renogy FAQ)</td><td>Renogy's example: a 100Ah bank (100Ah &times; 0.2 = 20A)</td></tr>"
+    "<tr><td>Renogy 30A with MPPT (RBC30D1S)</td><td>Not stated in amps</td><td>45 to 60A (manual's example, 1.5 to 2 times the charger)</td><td>About 100 to 150Ah by Renogy's 0.2C to 0.3C rule of thumb</td></tr>"
+    "<tr><td>Renogy 50A with MPPT (RBC50D1S)</td><td>Up to 50A from one input; 660W maximum from the alternator</td><td>75 to 100A (manual's example)</td><td>About 170 to 250Ah by the same rule of thumb; Renogy's own example puts a 200Ah bank on a 40A or 50A charger</td></tr>"
+    "<tr><td>Renogy REGO 60A</td><td>Not stated</td><td>At least 1.5 times the charger: 90A or more (Renogy FAQ)</td><td>" + NS + "</td></tr>"
+    "<tr><td>Sterling BB1240</td><td>42A at 13.68V (about 575W)</td><td>50A or more (Sterling)</td><td>" + NS + "</td></tr>"
+    "<tr><td>Sterling BBWS1225 (25A or 40A input)</td><td>Up to 26A or up to 42A</td><td>60A or more (Sterling)</td><td>" + NS + "</td></tr>"
+    "<tr><td>Sterling BB1270</td><td>70A rated input</td><td>90A or more (Sterling)</td><td>" + NS + "</td></tr>"
+    "<tr><td>Victron Orion-Tr Smart 12/12-30</td><td>About 35A at full output (Victron)</td><td>No fixed ratio. Victron: compare the alternator's continuous rating at idle and when hot with the input current of all chargers plus the vehicle's other loads</td><td>" + NS + "</td></tr>"
+    "<tr><td>Victron Orion XS 12/12-50A</td><td>Input current limit adjustable from 1 to 50A</td><td>No fixed ratio; set the input limit &quot;to avoid overloading an alternator&quot; (Victron)</td><td>" + NS + "</td></tr>"
+    "</tbody></table>"
+    + _src(_R_20, _R_3050, _R_60, _R_RULE, _S_1240, _S_WS, _S_1270, _V_ORION, _V_XS))
+
+CHARGE_12V_SECTIONS = [
+    ("Settings by device: what to type into your charger (checked Dec 28, 2026)", [
+        "<p>The profile above is what the battery wants. This section is what to set on the device that delivers it, read from each device maker's own manual on December 28, 2026. "
+        "Where a maker doesn't publish a value, the cell says so; we never fill it from a forum, a retailer listing or another blog. Two rules hold on every device: "
+        "<b>equalization off</b> and <b>temperature compensation off</b> for LiFePO4. If your battery maker publishes its own numbers (the maker table above), they win over the device default.</p>",
+        VICTRON_MPPT_CARD, VICTRON_BSC_CARD, RENOGY_ROVER_CARD, RENOGY_WANDERER_CARD,
+        "<p>Inverter-chargers: EG4 and Growatt are mostly 48V, so their cards are on our sister site's "
+        "<a href=\"https://48vlifepo4battery.com/how-to-charge-48v-lifepo4-battery/\">48V charging guide</a>, including Growatt's 24V SPF 3000TL LVM-24P.</p>",
+    ]),
+    ("RV converters: WFCO and Progressive Dynamics", [
+        "<p>The converter is the charger most RV owners already have, and the one most likely to be wrong for lithium. Here is what each maker says its lithium mode does.</p>",
+        WFCO_CARD, PD_CARD,
+    ]),
+    ("RV converter not charging your lithium battery? Symptom, test, fix", [
+        "<p>Work down the table. Tests and fixes come from WFCO's and Progressive Dynamics' own manuals, FAQs and service pages; the one community report is labelled.</p>",
+        CONVERTER_DIAG,
+    ]),
+    ("Alternator charging: DC-DC charger, alternator and bank size", [
+        "<p>Never wire a lithium bank straight to the alternator. Victron's Orion manual says controlled charging &quot;will also protect the alternator in lithium systems where direct charging can overload the alternator "
+        "due to the low impedance of the lithium battery.&quot; A DC-DC charger draws a fixed current, so the question is how big a charger your alternator can feed. "
+        "Victron adds the number that sizes everything: &quot;At idle speed, alternator output can drop to roughly 50% of the rating, and a hot alternator reduces its output further.&quot; "
+        "Here is what each DC-DC maker publishes.</p>",
+        DCDC_TABLE,
+        "<p><b>How to read it.</b> The alternator column is the makers' own rule: Renogy asks for an alternator at least 1.5 times the charger's rating, Sterling names a minimum per model, "
+        "and Victron gives no ratio but tells you to check the alternator's idle and hot output against everything it feeds. The bank column uses Renogy's rule of thumb that "
+        "&quot;a safe and effective charging rate is usually between 0.2C and 0.3C&quot;, which is a guide, not a limit: your battery's maximum charge current on its spec sheet is the real ceiling. "
+        "The 50% idle figure is why a charger that is fine on the highway can overheat an alternator in traffic. "
+        "Owners' rules of thumb (keep the total load under about 70% of the alternator's rating), the input-current math and fuse sizes are worked through on our "
+        "<a href=\"/what-size-dc-dc-charger/\">DC-DC charger sizing page</a>.</p>",
+    ]),
+]
+
+CHARGE_12V_FAQS = [
+    ("What setting do I use on a Victron charger for a LiFePO4 battery?",
+     "On a SmartSolar MPPT, rotary position 7 (LiFePO4): 14.2V absorption, float 13.5V by the battery table or 13.2V by the manual's lithium section, equalization unavailable, temperature compensation 0. "
+     "On a Blue Smart charger, Li-ion mode: 14.2V (28.4V on 24V models), float disabled, storage 13.5V, recondition off. Read from Victron's manuals on December 28, 2026."),
+    ("Why does my WFCO converter stay at 13.6V with a lithium battery?",
+     "13.6V is the resting voltage of both of WFCO's profiles: lead-acid absorb and the lithium &quot;power mode&quot;. Check the LED (blue is lithium). "
+     "If it shows the lead-acid profile, WFCO says to discharge the battery enough to start a charge mode and to remove solar without a disconnect and heavy loads during bulk; "
+     "it re-detects on the next charge cycle. Auto-Detect units have no manual override, so if it keeps choosing lead-acid, replace the converter section with a lithium one or add a separate LiFePO4 charger."),
+    ("What size alternator do I need for a DC-DC charger?",
+     "Renogy asks for an alternator at least 1.5 times the charger's rating, so 30A or more for a 20A unit and 90A or more for its 60A unit. Sterling asks for 50A or more for its BB1240 and 90A or more for its BB1270. "
+     "Victron gives no ratio and notes alternator output can drop to about 50% of its rating at idle."),
+]
+
+for _g in GUIDES[D12]:
+    if _g["slug"] == "12v-lifepo4-charging-guide":
+        _g["updated"] = "2026-12-28"
+        _g["desc"] = ("How to charge a 12V LiFePO4 battery correctly: 14.2 to 14.6V absorption, no float requirement, no equalization. Device-by-device settings for Victron, Renogy, "
+                      "WFCO and Progressive Dynamics from their manuals, an RV converter fix table, and DC-DC sizing.")
+        _g["blurb"] = "The settings table, what to type into Victron, Renogy, WFCO and PD devices, the RV converter fix table, and DC-DC sizing from the makers."
+        _i = next(i for i, (h, _) in enumerate(_g["sections"]) if h.startswith("Charge times"))
+        _g["sections"] = _g["sections"][:_i] + CHARGE_12V_SECTIONS + _g["sections"][_i:]
+        _g["faqs"] = list(_g["faqs"]) + CHARGE_12V_FAQS
+
+CONTROLLERS_48V = model_card(
+    "Solar charge controllers at 48V", ["LiFePO4 setting", "Absorption", "Float", "Equalization", "Temperature compensation"],
+    [["Victron SmartSolar MPPT 150/35 and 150/45", "Rotary position 7, LiFePO4", "56.8V", "54V in the battery table; 52.8V in the manual's lithium section",
+      "Not available on the lithium preset", "Off (0 mV/&deg;C)"],
+     ["Renogy Rover 60A and 100A", "Battery type Li, 48V set by hand", "57.6V (14.4V times 4, per the manuals)", "None in Li mode", "None in Li mode",
+      "Off on the Rover 60A; Rover 100A: " + NS]],
+    [_VIC_MPPT[1], _VIC_MPPT[2], _RENOGY_ROVER[1], _RENOGY_ROVER[2]],
+    "The 12V and 24V values for the same controllers, plus Victron's Blue Smart chargers and the RV converters, are on our sister site's "
+    "<a href=\"https://12vlifepo4battery.com/12v-lifepo4-charging-guide/\">12V charging guide</a>.")
+
+CHARGE_48V_SECTIONS = [
+    ("Settings by device: EG4, Growatt and solar controllers (checked Dec 28, 2026)", [
+        "<p>The tables above say what the battery wants; these say what to set on the inverter or controller that delivers it, read from each device maker's own manual on December 28, 2026. "
+        "Where a maker publishes no value, the cell says so. If your battery talks to the inverter over CAN or RS485, pick the lithium protocol and the BMS sets the numbers; "
+        "these settings are for running without comms. Keep <b>equalization off</b> either way. Both inverter brands below give lead-acid-style defaults and ranges, not a LiFePO4 number, "
+        "so the value you type in comes from the battery maker's table above.</p>",
+        EG4_CARD, GROWATT_CARD, CONTROLLERS_48V,
+    ]),
+]
+
+CHARGE_48V_FAQS = [
+    ("What settings do I use on an EG4 inverter with a non-EG4 lithium battery?",
+     "With working comms, choose lithium and the battery's protocol. Without comms, the EG4 3000EHV-48 manual says to set battery type USE, charging voltage to the BMS's maximum charging voltage minus 0.5V, "
+     "and float equal to that voltage, with equalization left disabled. The 12000XP and 18kPV run a non-communicating lithium battery in lead-acid mode; the 12000XP manual says to set equalization to 0. "
+     "Read from EG4's manuals on December 28, 2026."),
+    ("Which Growatt battery type do I choose for LiFePO4?",
+     "LI only when the battery communicates with the inverter. Without comms, Growatt's SPF manuals say to choose US2 (User-Defined 2) and set programs 19 and 20 to the battery's full-charge voltage; "
+     "equalization (program 43 on the SPF ES and LVM, 23 on the DVM) is disabled by default."),
+]
+
+for _g in GUIDES[D48]:
+    if _g["slug"] == "how-to-charge-48v-lifepo4-battery":
+        _g["updated"] = "2026-12-28"
+        _i = next(i for i, (h, _) in enumerate(_g["sections"]) if h.startswith("15 cells or 16"))
+        _g["sections"] = _g["sections"][:_i] + CHARGE_48V_SECTIONS + _g["sections"][_i:]
+        _g["faqs"] = list(_g["faqs"]) + CHARGE_48V_FAQS
+
+for _g in GUIDES[D24]:
+    if _g["slug"] == "charging-24v-lifepo4-battery":
+        _g["updated"] = "2026-12-28"
+        _i = next(i for i, (h, _) in enumerate(_g["sections"]) if h == "The series-pair trap")
+        _g["sections"] = _g["sections"][:_i] + [("What to set on your device", [
+            "<p>Device-by-device settings, read from each maker's manual on December 28, 2026, are on our sister sites. The 24V values for Victron's SmartSolar MPPT and Blue Smart chargers "
+            "and Renogy's Rover and Wanderer controllers are in the device cards of the <a href=\"https://12vlifepo4battery.com/12v-lifepo4-charging-guide/\">12V charging guide</a>. "
+            "Growatt's 24V SPF 3000TL LVM-24P and the EG4 inverter-chargers are in the <a href=\"https://48vlifepo4battery.com/how-to-charge-48v-lifepo4-battery/\">48V charging guide</a>. "
+            "Where a maker gives no 24V figure, those cards say so rather than doubling the 12V number for you.</p>"])] + _g["sections"][_i:]
+
 # (domain, slug) -> [callables]. Rendered right after the page's ranked table,
 # or before the picks when the page is itself a budget question.
 EXTRA_TABLES = {

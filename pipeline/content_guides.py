@@ -3542,7 +3542,7 @@ GUIDES["12vlifepo4battery.com"] += [
 # builder skips a cluster whose slug a guide claims). Every code and menu
 # number is quoted from the inverter maker's manual; every pairing claim is
 # what the battery maker's own page names, dated. Unknown stays unknown.
-_COMMS_SRC = ("<p class='note'>Sources, checked December 16, 2026: EG4 6000XP manual v1.7.3 "
+_COMMS_SRC = ("<p class='note'>Sources, checked December 16, 2026; the error codes and menu numbers were re-read on December 28, 2026 in EG4 6000XP manual v1.7.3, EG4 3000EHV-48 manual v1.3.6 and Growatt SPF 3500/5000 ES manual v4.0. EG4 6000XP manual v1.7.3 "
               "(<a href=\"https://eg4electronics.com/wp-content/uploads/2024/04/EG4-6000XP-Manual.pdf\">eg4electronics.com</a>; setting 3, warning codes 00 and 04, comm port pinout), "
               "EG4 3000EHV-48 manual v1.3.5 (<a href=\"https://eg4electronics.com/wp-content/uploads/2024/05/EG4-3000EHV-48-V2-Manual.pdf\">eg4electronics.com</a>; program 05, warning 19, RS485 pinout), "
               "Growatt SPF 3500/5000 ES manual v4.0 (<a href=\"https://us.growatt.com/upload/file/SPF_3500-5000_ES_User_Manual_EN_202109.pdf\">us.growatt.com</a>; programs 05 and 36, warning 20) "
@@ -3558,15 +3558,196 @@ _COMMS_SRC = ("<p class='note'>Sources, checked December 16, 2026: EG4 6000XP ma
               "<a href=\"https://www.vatrerpower.de/blogs/knowledges/wechselrichter-kompatibilitat-victron-deye-growatt-mit-vatrer-batterien-koppeln\">Victron/Deye/Growatt pairing guide</a> (German, August 25, 2026). "
               "Makers change firmware and lists; your two manuals override every line here.</p>")
 
+# ---------- Closed-loop matrix: who lists whom, both sides (Dec 28, 2026) ----------
+# Tier 1 item 4 of the Dec 28 community deep dive. A cell says what BOTH
+# makers publish: the battery maker's listing or manual, and the inverter
+# maker's own approved-battery list. Every cell cites the documents read for
+# it, including the empty ones, so "not stated" means "we looked here".
+# Re-read with the hand prices (every two weeks): lists change monthly.
+MATRIX_CHECKED = "Dec 28, 2026"
+MX_BOTH, MX_BAT, MX_INV, MX_OPEN = ("Both makers confirm", "Battery maker claims only",
+                                    "Inverter maker lists it only", "Open-loop only (no comms)")
+MX_NONE = f"Not stated in either maker's published guidance (checked {MATRIX_CHECKED})"
+MX_NONE_SCHNEIDER = (f"Not stated in the battery maker's published guidance (checked {MATRIX_CHECKED}); "
+                     "Schneider's list could not be reached")
+MX_SRC = {
+    # battery makers
+    "eg4qsg": ("EG4 LifePower4 V2/V3 quick-start guide v1.3.1, compatible inverter list and protocol IDs",
+               "https://eg4electronics.com/wp-content/uploads/2024/06/EG4-LifePower4-Quick-Start-Guide.pdf"),
+    "eg4lls": ("EG4 LL-S 48V 100Ah spec sheet v1.2.5", "https://eg4electronics.com/wp-content/uploads/2024/04/EG4-LL-48V-100A-Spec-Sheet.pdf"),
+    "ewpage": ("Eco-Worthy Cubix100 Pro V3 product page",
+               "https://www.eco-worthy.com/products/eco-worthy-cubix100-pro-v3-48v-100ah-self-heating-server-rack-battery-active-balancing-low-temp-charge-10-years-warranty-ul1973"),
+    "ewman": ("Eco-Worthy Cubix100 Pro V3 manual A-1-V4.01 (October 2026), protocol table",
+              "https://cdn.shopify.com/s/files/1/0253/9752/6580/files/Cubix_100_Pro_V3_User_Manual_online_A-1-V4.01.pdf"),
+    "vca": ("Vatrer 48V 100Ah heated WiFi rack listing (Vatrer's Canada store)",
+            "https://www.vatrerpower.ca/products/vatrer-48v-100ah-heated-lifepo4-server-rack-battery-with-wifi"),
+    "vde": ("Vatrer pairing guide for Victron, Deye and Growatt (German, August 25, 2026)",
+            "https://www.vatrerpower.de/blogs/knowledges/wechselrichter-kompatibilitat-victron-deye-growatt-mit-vatrer-batterien-koppeln"),
+    "ltpage": ("LiTime 48V 100Ah ComFlex product page", "https://www.litime.com/products/48v-100ah-lithium-home-storage-battery"),
+    "sghpage": ("SunGoldPower SGH48100T product page", "https://sungoldpower.com/products/sgh48100t-sever-rack-48v-100ah-lithium-battery-self-heating"),
+    "sghman": ("SunGoldPower SGH48100T manual V-00, protocol table and wiring appendix",
+               "https://cdn.shopify.com/s/files/1/0323/4090/2025/files/SG_48100T_1_-20240730.pdf"),
+    "sgppage": ("SunGoldPower SG48100P product page", "https://sungoldpower.com/products/48v-100ah-server-rack-lifepo4-lithium-battery-sg48100p"),
+    # inverter makers
+    "eg4inv": ("EG4 18kPV battery compatibility list V1.0.1", "https://eg4electronics.com/wp-content/uploads/2024/07/EG4-18kPV-Battery-Compatibility-List.pdf"),
+    "victron": ("Victron battery compatibility page (modified September 23, 2026)", "https://www.victronenergy.com/live/battery_compatibility:start"),
+    "solark": ("Sol-Ark Low Voltage 48V Battery Integration Guide, TB-00012 Rev 7",
+               "https://sol-ark.com/wp-content/uploads/prod-doc/LV_Batt_Integration_Rev7_8May2026.pdf"),
+    "growatt": ("Growatt approved LV battery list, Growatt-LV48-0028 (issued December 21, 2026)",
+                "https://en.growatt.com/upload/file/Growatt_Approved_LV_Battery_List.pdf"),
+    "deye": ("Deye approved battery list DY-LV48-0135 (issued December 18, 2026)",
+             "https://www.deyeinverter.com/deyeinverter/2026/12/22/Deye-Approved-Battery-list-DY-LV48-0135.pdf"),
+    "srne": ("SRNE HESP4865U140-HUS manual V01, BMS protocol list (SRNE publishes no separate approved list)",
+             "https://www.srnesolar.com/userfiles/files/2025/11/28/SRNE_HESP4865U140-HUS(4-6.5kW)_US_120%26240V_Split-Phase_Hybrid_Solar%20Storage%20Inverter_User%20Manual_V01%5B20251101%5D.pdf"),
+    "mpp": ("MPP Solar inverter selection guide, supported BMS brands", "https://www.mppsolar.com/v3/inverter-selection-guide-2/"),
+}
+MX_INVERTERS = ["EG4", "Victron", "Sol-Ark", "Growatt", "Deye", "Schneider", "SRNE", "MPP Solar"]
+_INV_SRC = {"EG4": "eg4inv", "Victron": "victron", "Sol-Ark": "solark", "Growatt": "growatt", "Deye": "deye",
+            "Schneider": None, "SRNE": "srne", "MPP Solar": "mpp"}
+# battery -> (its own sources, {inverter: (class, note, extra battery-side sources)})
+# A missing inverter means: neither side names the pair.
+MX_ROWS = [
+    ("EG4 LifePower4 V2/V3 and LL-S", ["eg4qsg", "eg4lls"], {
+        "EG4": (MX_BOTH, "EG4's inverter lists name EG4 LL and LifePower4.", []),
+        "Victron": (MX_BAT, "EG4: CAN, protocol ID 6. Victron's page does not list EG4.", []),
+        "Sol-Ark": (MX_BAT, "EG4: CAN, protocol ID 3. Sol-Ark's guide does not list EG4 and calls unlisted batteries not certified.", []),
+        "Growatt": (MX_BOTH, "Growatt names EG4-LL and LifePower4 (SR-48-100-LP4-IN-02) over CAN; code L51 on SPF models.", []),
+        "Deye": (MX_BAT, "EG4: CAN, protocol ID 4. Deye's list has no EG4 row.", []),
+        "Schneider": (MX_BAT, "EG4: RS485 only. Schneider's own list could not be reached.", []),
+    }),
+    ("Eco-Worthy Cubix100 Pro V3", ["ewpage", "ewman"], {
+        "EG4": (MX_BAT, "Product page only; the manual's protocol table has no EG4 protocol. EG4's list does not name Eco-Worthy.", []),
+        "Victron": (MX_BAT, "Page and manual (CAN). Victron does not list Eco-Worthy.", []),
+        "Sol-Ark": (MX_BAT, "Product page only; not in the manual's protocol table. Sol-Ark does not list Eco-Worthy.", []),
+        "Growatt": (MX_BAT, "Page and manual (RS485 and CAN). Growatt does not list Eco-Worthy.", []),
+        "Deye": (MX_BAT, "Page and manual (RS485 and CAN). Deye does not list Eco-Worthy.", []),
+        "SRNE": (MX_BAT, "Page and manual (RS485 and CAN). SRNE's protocol list does not include Eco-Worthy.", []),
+    }),
+    ("Vatrer 48V 100Ah heated WiFi rack", ["vca"], {
+        "EG4": (MX_BAT, "Named on the listing. EG4's list does not name Vatrer.", []),
+        "Victron": (MX_BAT, "Listing and pairing guide (CAN, 500 kbps). Victron does not list Vatrer.", ["vde"]),
+        "Growatt": (MX_BAT, "Listing and pairing guide (RS485). Growatt does not list Vatrer.", ["vde"]),
+        "Deye": (MX_BAT, "Listing and pairing guide (CAN). Deye does not list Vatrer.", ["vde"]),
+    }),
+    ("LiTime 48V 100Ah ComFlex", ["ltpage"], {
+        "Victron": (MX_BAT, "Named on the product page. Victron does not list LiTime.", []),
+        "Growatt": (MX_BAT, "Named on the product page. Growatt does not list LiTime.", []),
+        "Deye": (MX_BAT, "Named on the product page. Deye does not list LiTime.", []),
+    }),
+    ("SunGoldPower SGH48100T (self-heating)", ["sghpage", "sghman"], {
+        "EG4": (MX_BAT, "Product page only; not in the manual's protocol table. EG4's list does not name SunGoldPower.", []),
+        "Victron": (MX_BAT, "Page and manual (CAN group 1). Victron does not list SunGoldPower.", []),
+        "Sol-Ark": (MX_BAT, "Page and manual (CAN group 2). Sol-Ark does not list SunGoldPower.", []),
+        "Growatt": (MX_BAT, "Page and manual (CAN group 2). Growatt does not list SunGoldPower.", []),
+        "Deye": (MX_BAT, "Page and manual (CAN group 2). Deye does not list SunGoldPower by name.", []),
+        "Schneider": (MX_BAT, "Page and manual (CAN group 3, custom cable). Schneider's own list could not be reached.", []),
+        "MPP Solar": (MX_BAT, "Manual only (RS485 group 1). MPP Solar names other BMS brands.", []),
+    }),
+    ("SunGoldPower SG48100P", ["sgppage"], {
+        "Victron": (MX_BAT, "Named on the product page. Victron does not list SunGoldPower.", []),
+        "Growatt": (MX_BAT, "Named on the product page. Growatt does not list SunGoldPower.", []),
+        "Deye": (MX_BAT, "Named on the product page. Deye does not list SunGoldPower by name.", []),
+        "Schneider": (MX_BAT, "Named on the product page. Schneider's own list could not be reached.", []),
+    }),
+]
+
+
+def _mx_links(keys):
+    return " ".join(f'<a href="{MX_SRC[k][1]}" rel="nofollow noopener" title="{MX_SRC[k][0]}">[{list(MX_SRC).index(k) + 1}]</a>'
+                    for k in keys)
+
+
+def matrix_cell(bat_src, inverter, cell):
+    inv = [_INV_SRC[inverter]] if _INV_SRC[inverter] else []
+    if cell is None:
+        text = MX_NONE_SCHNEIDER if inverter == "Schneider" else MX_NONE
+        return f"<td>{text}. {_mx_links(bat_src + inv)}</td>"
+    cls, _note, extra = cell
+    return f"<td><b>{cls}</b> {_mx_links(bat_src + extra + inv)}</td>"
+
+
+def matrix_html():
+    """Inverter brands down the side, batteries across: six columns read
+    on a phone, eight did not. The per-pair notes sit in a list below."""
+    head = "".join(f"<th>{name}</th>" for name, _, _ in MX_ROWS)
+    body = "".join(f"<tr><td><b>{i}</b></td>" + "".join(matrix_cell(src, i, cells.get(i)) for _, src, cells in MX_ROWS) + "</tr>"
+                   for i in MX_INVERTERS)
+    notes = "".join(f"<li><b>{name}.</b> " + " ".join(f"<i>{i}:</i> {cells[i][1]}" for i in MX_INVERTERS if i in cells) + "</li>"
+                    for name, _, cells in MX_ROWS)
+    srcs = "".join(f'<li><a href="{u}" rel="nofollow noopener">{label}</a></li>' for label, u in MX_SRC.values())
+    return (f"<table><thead><tr><th>Inverter \u2193 / battery \u2192</th>{head}</tr></thead><tbody>{body}</tbody></table>"
+            f"<p><b>What each claim rests on</b>, battery by battery:</p><ul>{notes}</ul>"
+            f"<p class='note'>Numbered sources, all read on {MATRIX_CHECKED}:</p><ol class='note'>{srcs}</ol>")
+
+
+_MATRIX_SECTION = ("Who lists whom: the two-sided compatibility matrix (checked Dec 28, 2026)", [
+    "<p>A battery maker saying its module works with your inverter is half the answer. The other half is whether the "
+    "<i>inverter</i> maker lists that battery, because that list is what its support desk and warranty go by. "
+    "This matrix reads both sides: each battery maker's own listing or manual, and each inverter maker's own approved-battery list, "
+    f"all on {MATRIX_CHECKED}. The cell labels mean:</p>"
+    f"<ul><li><b>{MX_BOTH}:</b> the battery maker names the inverter brand and the inverter maker's list names the battery.</li>"
+    f"<li><b>{MX_BAT}:</b> the battery maker names the inverter brand; the inverter maker's list does not name the battery.</li>"
+    f"<li><b>{MX_INV}:</b> the reverse. We found no such pair this time.</li>"
+    f"<li><b>{MX_OPEN}:</b> a maker says the pair works only without communication. No maker said this for these pairs, "
+    "but every pair can run open loop on voltage settings (see below).</li>"
+    f"<li><b>{MX_NONE}:</b> we read both documents and neither names the other.</li></ul>",
+    matrix_html(),
+    "<p><b>The asymmetry to know before you buy: EG4 and Sol-Ark.</b> EG4's LifePower4 quick-start guide lists Sol-Ark among its CAN inverters "
+    "(protocol ID 3), and its LL-S spec sheet names Sol-Ark too. Sol-Ark's own Low Voltage Battery Integration Guide (Rev 7, effective March 24, 2026) "
+    "does not list EG4 among its certified or proven batteries, and says: &quot;If not listed, the battery has not been certified to work with Sol-Ark hybrid inverters, "
+    "or tested by Sol-Ark, but Sol-Ark inverters are designed to be battery agnostic and can generally function with most 48V batteries.&quot; "
+    "It adds that it &quot;does not offer technical support for battery communications with battery models not listed&quot; and that its warranty "
+    "&quot;does not cover damage caused by any battery that is not specifically listed.&quot; "
+    "So an EG4 battery on a Sol-Ark may well talk, but Sol-Ark's support and warranty will not stand behind the pairing. Ask Sol-Ark in writing if that matters to you.</p>",
+    "<p><b>What else the matrix shows.</b> Only two pairs are confirmed from both sides, and both involve EG4: with EG4's own inverters, and with Growatt, "
+    "whose December 21, 2026 list names EG4's LL and LifePower4 batteries. None of the four rack brands we price (Eco-Worthy, LiTime, SunGoldPower, Vatrer) "
+    "appears on any inverter maker's list we read. Their compatibility claims are the battery maker's own. "
+    "Victron's page says third-party batteries not on its list &quot;are permitted under warranty&quot; but need support from a local supplier; "
+    "Growatt and Deye both say the buyer should confirm compatibility with the battery supplier and that they are not liable for communication failures.</p>",
+    "<p class='note'>Reading notes. Product pages and manuals from the same maker sometimes disagree: Eco-Worthy's and SunGoldPower's product pages name EG4 "
+    "(and Eco-Worthy's names Sol-Ark) while their manuals' protocol tables do not, and SunGoldPower's SGH48100T manual names MPP Solar while its product page does not. "
+    "Where they differ, the cell says which document names the pair. Deye's list includes a brand written only as &quot;SUG&quot;; the list does not say who that is, "
+    "so we do not count it as SunGoldPower. Vatrer's US store would not load for us, so its row uses the same model's listing on Vatrer's Canada store. "
+    "Schneider points to its XW Pro Li-ion Battery Solution Guide for the list, and no copy was reachable on Schneider's own site, so its side of every cell is unverified. "
+    "SRNE and MPP Solar publish no approved-battery list as such: SRNE's manual has a BMS protocol pick-list, and MPP Solar names Pylontech, WECO, Soltaro and its own LIB protocol. "
+    "Lists change; your exact inverter model, firmware and both manuals override any cell here.</p>",
+])
+
+_PROTOCOL_SECTION = ("Protocol and cable notes the makers publish", [
+    "<p>Only notes printed in a maker's own document are here. Where none is published for a pair, we say nothing rather than guess a pinout.</p>",
+    "<table><thead><tr><th>Maker and document</th><th>Port and protocol</th><th>Master and settings</th><th>Cable and pinout</th></tr></thead><tbody>"
+    "<tr><td>EG4 LifePower4 V2/V3 (quick-start guide v1.3.1)</td><td>CAN for EG4, Growatt, Sol-Ark, Deye, Victron and others; RS485 for EG4, Growatt, Schneider and Voltronic</td>"
+    "<td>&quot;Only the host battery (Address 1) needs the inverter protocol to be set.&quot; CAN protocol IDs: 1 EG4/Lux, 2 Growatt, 3 Sol-Ark, 4 Deye, 5 Megarevo, 6 Victron, 7 Luxpower, 8 SMA</td>"
+    "<td>Battery RJ45: pin 1 RS485-B, 2 RS485-A, 3 CAN ground (optional), 4 CAN-H, 5 CAN-L. 120 ohm terminators in Comm1 of the master and Comm2 of the last battery</td></tr>"
+    "<tr><td>EG4 18kPV (manual and battery list)</td><td>CAN or RS485; the list gives a CAN code and an RS485 code per battery brand</td>"
+    "<td>&quot;The inverter communication cable must be connected to the master battery.&quot; LifePower4 V1 needs a firmware update for closed loop</td>"
+    "<td>Inverter port: pin 1 RS485-B, 2 RS485-A, 4 CAN-H, 5 CAN-L</td></tr>"
+    "<tr><td>Eco-Worthy Cubix100 Pro V3 (manual V4.01)</td><td>RS485-1 and CAN go to the inverter; RS485-2 and RS485-3 link the batteries. Default protocol Pylon</td>"
+    "<td>DIP address 1 is the master. Protocol set on the touchscreen or in the app</td>"
+    "<td>RS485-1: pins 1 and 8 B, pins 2 and 7 A. CAN: pin 4 CAN-H, 5 CAN-L, 3 and 6 ground</td></tr>"
+    "<tr><td>SunGoldPower SGH48100T (manual V-00)</td><td>Three protocol groups: CAN 1 (Victron, SMA and others), CAN 2 (Sol-Ark, Growatt, Deye, Luxpower and others), CAN 3 (Schneider); MPP is on RS485 group 1</td>"
+    "<td>&quot;Only the master battery needs to set the Protocol ID and keep all slave battery default settings&quot;, by DIP switch</td>"
+    "<td>Sol-Ark: battery pins 4 and 5 to inverter pins 4 and 5. Victron: 4 to 7, 5 to 8. Schneider Conext Gateway: a customized cable</td></tr>"
+    "<tr><td>Vatrer (pairing guide, German, Aug 2026)</td><td>CAN at Victron's 500 kbps; Growatt over RS485 (program 05 set to Li, then the protocol, for example L51 or L01/L02)</td>"
+    "<td>Deye: inverter CAN port to the master battery's CAN port, battery DIP switches to the Deye or Pylontech protocol</td>"
+    "<td>Victron BMS-Can side: pin 7 CAN-H, pin 8 CAN-L, pin 3 ground. A standard Ethernet cable does not always fit; use a type-B or custom CAN cable and a terminator on the GX device's free port</td></tr>"
+    "<tr><td>Growatt (approved list LV48-0028)</td><td>EG4 batteries over CAN</td><td>Setup code L51 on SPE/SPF, 01 on SPH/SPM HU. If EG4 batteries give trouble, update the battery firmware first</td><td>Not stated</td></tr>"
+    "<tr><td>Sol-Ark (integration guide Rev 7)</td><td>CAN; the RS-485 Modbus port on outdoor-rated systems and the 18K is not for battery comms (except Storz)</td>"
+    "<td>For reliable CAN, inverter firmware C 1.4.5.2 or later</td><td>The 18K uses one RJ45 &quot;Battery CANBus&quot; port</td></tr>"
+    "</tbody></table>",
+    f"<p class='note'>Sources: the numbered documents under the matrix above, read {MATRIX_CHECKED}. Pin numbers from SunGoldPower's wiring appendix were read from drawings; "
+    "check them against the printed manual before you crimp a cable.</p>",
+])
+
 GUIDES["serverrackbatteries.com"] += [
     {
         "slug": "inverter-compatibility",
-        "updated": "2026-12-16",
+        "updated": "2026-12-28",
         "title": "Server Rack Battery Not Communicating With Inverter? Fixes, Error Codes and a Compatibility Table",
-        "desc": "Why a server rack battery won't talk to an EG4, Growatt, Victron or Deye inverter: wrong RJ45 port, cable pinout, DIP switches, protocol and firmware, in the order to check them. Which inverters Eco-Worthy, LiTime, SunGoldPower and Vatrer name, sourced. Live rack prices refreshed {date}.",
+        "desc": "Why a server rack battery won't talk to an EG4, Growatt, Victron or Deye inverter: wrong RJ45 port, cable pinout, DIP switches, protocol and firmware, in the order to check them. A two-sided matrix of which battery makers and inverter makers list each other, sourced and dated. Live rack prices refreshed {date}.",
         "h1": "Server Rack Battery Not Talking to Your Inverter? Fix It in This Order",
-        "blurb": "Why closed-loop comms fail (port, pinout, DIP switches, protocol, firmware), what EG4 and Growatt error codes mean, and which inverters each rack brand names.",
-        "lede": "When a server rack battery won't communicate with the inverter, it is almost always one of six things: <b>the cable is in the wrong RJ45 port, the cable's pinout doesn't match, the DIP switches were set wrong or after power-on, the inverter is still set to lead-acid, the battery and inverter are speaking different protocols, or one side needs a firmware update</b>. The inverter's error code tells you which side to look at: EG4's 6000XP shows warning 00 (\"communication failure with battery\"), the EG4 3000EHV-48 shows warning 19 (\"lithium battery communication failure\"), and Growatt's SPF 5000 ES shows warning 20 (\"BMS communication error\"). Work the checklist below in order. If nothing fixes it, the bank still runs safely in open loop on voltage settings. The {n} rack modules we track are priced per watt-hour underneath.",
+        "blurb": "Why closed-loop comms fail (port, pinout, DIP switches, protocol, firmware), what EG4 and Growatt error codes mean, and a matrix of which battery and inverter makers actually list each other.",
+        "lede": "When a server rack battery won't communicate with the inverter, it is almost always one of six things: <b>the cable is in the wrong RJ45 port, the cable's pinout doesn't match, the DIP switches were set wrong or after power-on, the inverter is still set to lead-acid, the battery and inverter are speaking different protocols, or one side needs a firmware update</b>. The inverter's error code tells you which side to look at: EG4's 6000XP shows warning 00 (\"communication failure with battery\"), the EG4 3000EHV-48 shows warning 19 (\"lithium battery communication failure\"), and Growatt's SPF 5000 ES shows warning 20 (\"BMS communication error\"). Work the checklist below in order. If nothing fixes it, the bank still runs safely in open loop on voltage settings. Before you buy, check both sides of the pairing: our matrix shows that a battery maker listing an inverter does not mean the inverter maker lists the battery (EG4 names Sol-Ark; Sol-Ark's own list does not name EG4). The {n} rack modules we track are priced per watt-hour underneath.",
         "filter": "all",
         "table_heading": "Every server rack battery we track, ranked by $/Wh",
         "sections": [
@@ -3592,18 +3773,8 @@ GUIDES["serverrackbatteries.com"] += [
                 "</tbody></table>",
                 "<p>On Deye hybrids the screen shows a BMS communication fault until the battery mode is set to lithium with the right protocol; Vatrer's Deye pairing guide walks that menu. On Victron, closed loop runs through a GX device (Cerbo GX or similar) with the VE.Can port set to CAN-bus BMS at 500 kbit/s, a terminator in the free port, and DVCC switched on.</p>",
             ]),
-            ("Which inverters each rack brand names (sourced, dated)", [
-                "<p>This table records only what each battery maker's own listing or manual names, checked December 16, 2026. A blank does not mean it can't work; it means the maker doesn't say so on the page we checked. A name on the list doesn't guarantee your exact inverter model and firmware either: one DIY Solar Forum thread is titled <a href=\"https://diysolarforum.com/threads/eg4-6000xp-communications-not-possible-with-eco-worthy-server-rack-48v-battery.106801/\">EG4 6000XP communications not possible with Eco-Worthy server rack 48v battery</a>. Before ordering, find your exact inverter model on the maker's current list or ask their support in writing.</p>",
-                "<table><thead><tr><th>Battery (maker's page)</th><th>EG4</th><th>Growatt</th><th>Victron</th><th>Sol-Ark</th><th>Deye</th><th>LuxPower</th></tr></thead><tbody>"
-                "<tr><td>Eco-Worthy Cubix100 Pro V3</td><td>Named</td><td>Named</td><td>Named</td><td>Named</td><td>Named</td><td>Named</td></tr>"
-                "<tr><td>Eco-Worthy Cubix 100 (manual protocol table)</td><td>Not listed</td><td>RS485 + CAN</td><td>CAN</td><td>Not listed</td><td>RS485 + CAN</td><td>RS485 + CAN</td></tr>"
-                "<tr><td>LiTime 48V 100Ah ComFlex Edition</td><td>Not listed</td><td>Named</td><td>Named (CAN, native)</td><td>Not listed</td><td>Named</td><td>Not listed</td></tr>"
-                "<tr><td>SunGoldPower SGH48100T (self-heating)</td><td>Named</td><td>Named</td><td>Named</td><td>Named</td><td>Named</td><td>Named</td></tr>"
-                "<tr><td>SunGoldPower SG48100P</td><td>Not listed</td><td>Named</td><td>Named</td><td>Not listed</td><td>Named</td><td>Named</td></tr>"
-                "<tr><td>Vatrer 48V 100Ah heated WiFi rack</td><td>Named</td><td>Named</td><td>Named</td><td>Not listed</td><td>Named</td><td>Not listed</td></tr>"
-                "</tbody></table>",
-                "<p>Other names the makers list: Eco-Worthy adds SRNE, GoodWe, Voltronic and SMA; LiTime adds SMA and GoodWe; SunGoldPower adds its own inverters, Schneider, SMA, Solis and Phocos; Vatrer adds Solis, GoodWe, SMA, SRNE and Sofar. EG4's own rack batteries are not in the table because EG4 publishes no scrapeable price for us to track.</p>",
-            ]),
+            _MATRIX_SECTION,
+            _PROTOCOL_SECTION,
             ("When it still won't talk: run it open loop", [
                 "<p>Closed loop is worth having (the inverter shows the BMS's real state of charge and charges at the current the battery asks for), but it is not required. Every rack module also runs on voltage-based settings: set the inverter to its user-defined lithium type (Growatt calls it US2; EG4 and others call it user-defined) and enter the charge and cut-off voltages from the battery's manual. The battery's own BMS still protects the cells from overcharge, overdischarge and cold. Two limits to know: the inverter's state-of-charge reading becomes a voltage guess, and some makers allow fewer modules in parallel without comms (LiTime: 4 without communication, 16 with).</p>",
                 "<p>Typical 16-cell LiFePO4 charge values are on our sister site's <a href=\"https://48vlifepo4battery.com/how-to-charge-48v-lifepo4-battery/\">48V charging guide</a>. If your modules sit in a cold garage, the inverter also needs to stop charging below freezing on its own in open loop; our <a href=\"/rack-battery-winter-heating-guide/\">heating guide</a> covers when a self-heating module is worth it.</p>",
@@ -3625,6 +3796,10 @@ GUIDES["serverrackbatteries.com"] += [
              "On the Growatt SPF 3500/5000 ES it is a BMS communication error. Growatt says to replace or check the BMS cable and confirm the battery is on its compatibility list; set program 05 to LI and pick the protocol in program 36 (L01 to L50 are RS485, L51 to L99 are CAN). If the battery isn't supported, Growatt says to set US2 and run without communication."),
             ("Can I use a regular Ethernet cable between my battery and inverter?",
              "Only if both ends put CAN or RS485 on the same pins. EG4's 6000XP and Growatt's SPF ES use pins 4 and 5 for CAN and 1 and 2 for RS485, which matches many rack batteries, but Victron's BMS-Can port does not, so a straight patch cable often fails there. Compare both manuals' pin tables."),
+            ("Is an EG4 battery compatible with a Sol-Ark inverter?",
+             "It depends whose list you read. EG4's LifePower4 guide and LL-S spec sheet list Sol-Ark (CAN, protocol ID 3). Sol-Ark's own battery integration guide (Rev 7, 2026) does not list EG4, says unlisted batteries have not been certified or tested by Sol-Ark, offers no communication support for them, and excludes damage caused by an unlisted battery from its warranty. Checked December 28, 2026."),
+            ("Which server rack batteries are on inverter makers' own approved lists?",
+             "Of the brands in our matrix, only EG4: EG4's own inverters and Growatt's approved list (December 21, 2026) name its LL and LifePower4 batteries. Eco-Worthy, LiTime, SunGoldPower and Vatrer name several inverter brands themselves, but none appears on the Victron, Sol-Ark, Growatt, Deye, SRNE, MPP Solar or EG4 lists we read on December 28, 2026."),
             ("Do I need closed-loop communication with a server rack battery?",
              "No. Every rack module runs on voltage-based charge settings with any 48V inverter-charger, and its BMS still protects the cells. Closed loop gives you a true state of charge and BMS-controlled charge current, and some makers allow more modules in parallel with it (LiTime: 16 with, 4 without)."),
         ],

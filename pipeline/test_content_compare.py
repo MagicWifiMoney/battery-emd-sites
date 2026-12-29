@@ -140,6 +140,78 @@ class SeriesTrueCost(unittest.TestCase):
         self.assertEqual(c.series_true_cost(), "")
 
 
+class ChargingCards(unittest.TestCase):
+    """Device settings cards, converter fixes and DC-DC sizing (Dec 28, 2026)."""
+    BLOCKS = [c.VICTRON_MPPT_CARD, c.VICTRON_BSC_CARD, c.RENOGY_ROVER_CARD, c.RENOGY_WANDERER_CARD, c.WFCO_CARD,
+              c.PD_CARD, c.CONVERTER_DIAG, c.DCDC_TABLE, c.EG4_CARD, c.GROWATT_CARD, c.CONTROLLERS_48V]
+
+    def guide(self, dom, slug):
+        return next(g for g in c.GUIDES[dom] if g["slug"] == slug)
+
+    def test_every_table_is_closed_and_cites_a_dated_source(self):
+        for blk in self.BLOCKS:
+            self.assertEqual(blk.count("<table>"), blk.count("</table>"))
+            self.assertIn(f"read {c.CHARGE_CHECKED}", blk)
+            self.assertIn('rel="nofollow noopener"', blk)
+
+    def test_no_em_dash_and_unknowns_use_the_stated_wording(self):
+        for blk in self.BLOCKS:
+            self.assertNotIn("\u2014", blk)
+        self.assertEqual(c.NS, "Not stated in the maker's published guidance (checked Dec 28, 2026)")
+        self.assertIn(c.NS, c.EG4_CARD)
+
+    def test_sections_land_on_the_right_guides(self):
+        heads = [h for h, _ in self.guide(c.D12, "12v-lifepo4-charging-guide")["sections"]]
+        for h, _ in c.CHARGE_12V_SECTIONS:
+            self.assertIn(h, heads)
+        self.assertLess(heads.index(c.CHARGE_12V_SECTIONS[0][0]), next(i for i, h in enumerate(heads) if h.startswith("Charge times")))
+        heads48 = [h for h, _ in self.guide(c.D48, "how-to-charge-48v-lifepo4-battery")["sections"]]
+        self.assertIn(c.CHARGE_48V_SECTIONS[0][0], heads48)
+        self.assertIn("What to set on your device", [h for h, _ in self.guide(c.D24, "charging-24v-lifepo4-battery")["sections"]])
+
+    def test_community_report_is_labelled(self):
+        self.assertIn("<i>Community-reported:</i>", c.CONVERTER_DIAG)
+
+
+class CompatibilityMatrix(unittest.TestCase):
+    """Two-sided closed-loop matrix on the rack site (Dec 28, 2026)."""
+    import content_guides as g
+
+    def test_every_cell_has_a_known_class_and_a_source_link(self):
+        g = self.g
+        classes = {g.MX_BOTH, g.MX_BAT, g.MX_INV, g.MX_OPEN}
+        html = g.matrix_html()
+        rows = re.findall(r"<tr>(.*?)</tr>", html.split("<tbody>")[1].split("</tbody>")[0])
+        self.assertEqual(len(rows), len(g.MX_INVERTERS))
+        for r in rows:
+            cells = re.findall(r"<td>(.*?)</td>", r)[1:]
+            self.assertEqual(len(cells), len(g.MX_ROWS))
+            for cell in cells:
+                self.assertRegex(cell, r'<a href="https?://')
+                self.assertTrue(any(k in cell for k in classes) or cell.startswith("Not stated in"), cell)
+        for _, src, cells in g.MX_ROWS:
+            for inv, (cls, _, extra) in cells.items():
+                self.assertIn(inv, g.MX_INVERTERS)
+                self.assertIn(cls, classes)
+                for k in src + extra:
+                    self.assertIn(k, g.MX_SRC)
+
+    def test_the_eg4_sol_ark_asymmetry_is_shown(self):
+        g = self.g
+        eg4 = dict((n, cells) for n, _, cells in g.MX_ROWS)["EG4 LifePower4 V2/V3 and LL-S"]
+        self.assertEqual(eg4["Sol-Ark"][0], g.MX_BAT)
+        self.assertEqual(eg4["Growatt"][0], g.MX_BOTH)
+        self.assertIn("has not been certified", "".join(g._MATRIX_SECTION[1][2:4]))
+
+    def test_matrix_replaces_the_one_sided_table(self):
+        guide = next(x for x in self.g.GUIDES[c.RACK] if x["slug"] == "inverter-compatibility")
+        heads = [h for h, _ in guide["sections"]]
+        self.assertIn(self.g._MATRIX_SECTION[0], heads)
+        self.assertNotIn("Which inverters each rack brand names (sourced, dated)", heads)
+        self.assertIn("What the error codes mean", heads)
+        self.assertNotIn("\u2014", "".join(str(x) for _, bl in [self.g._MATRIX_SECTION, self.g._PROTOCOL_SECTION] for x in bl))
+
+
 class SitemapRules(unittest.TestCase):
     def test_pages_with_impressions_always_stay(self):
         for dom, paths in c.SITEMAP_KEEP.items():
