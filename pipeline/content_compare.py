@@ -3631,6 +3631,102 @@ def extra(domain, slug, lead=False):
     return "".join(render(f) for f in fns)
 
 
+# ---------- one size, several listings (24V product pages, Dec 29, 2026) ----------
+# Google crawled seven 24V product pages and left them out. Each is one of
+# several near-identical listings from the same maker, and no page said what set
+# it apart. This block does, from the makers' titles and our recorded prices.
+# NOT WIRED IN YET: nothing shows until the product template in build_sites.py
+# calls it, right after product_verdict_html(site, p, cc, cap_slug, by_slug_all):
+#   + content_compare.render(lambda: content_compare.same_battery_listings(site["domain"], p))
+_TITLE_SPECS = [("ComFlex", r"comflex"), ("Victron communication", r"victron"), ("Bluetooth", r"bluetooth"),
+                ("self-heating", r"self[- ]?heat|liheat"), ("low-temperature cut-off", r"low[- ]?temp"), ("IP65", r"\bIP65\b")]
+_TITLE_USES = [("trolling motors", r"trolling|\bTM\b"), ("RV", r"\brvs?\b"), ("truck", r"\btruck"), ("marine", r"\bmarine\b"),
+               ("off-grid", r"\boff[- ]?grid"), ("solar", r"\bsolar\b")]
+
+
+def _title_bits(p):
+    """What the maker's title names: case size, features, uses, pack size."""
+    t = p["title"]
+    group = re.search(r"\bGroup ?(\d+\w*)", t, re.I)
+    return (([f"Group {group.group(1).upper()}"] if group else [])
+            + [n for n, rx in _TITLE_SPECS + _TITLE_USES if re.search(rx, t, re.I)]
+            + ([f"pack of {_pack_n(p)}"] if _pack_n(p) > 1 else []))
+
+
+def _each(p):
+    return p["price"] / _pack_n(p)
+
+
+def _price_record(p, q):
+    """Whether two listings have been priced alike. The text carries dates and
+    a snapshot total only, so a refresh alone never moves a page's lastmod."""
+    a, b = (dict(H["price_series"](x["url"])) for x in (p, q))
+    both = sorted(set(a) & set(b))
+    if len(both) < 2:
+        return ""
+    day = lambda ts: f"{H['_parse_ts'](ts):%B} {H['_parse_ts'](ts).day}, {H['_parse_ts'](ts).year}"
+    gaps = [(t, abs(a[t] / _pack_n(p) - b[t] / _pack_n(q))) for t in both]
+    gaps = [(t, g) for t, g in gaps if g >= 1]
+    each = " per battery" if _pack_n(p) != _pack_n(q) else ""
+    if not gaps:
+        return f" They had the same price{each} in all {len(both)} snapshots since {day(both[0])}."
+    top = f'<span class="pricedata">{d0(max(g for _, g in gaps))}</span>{each}'
+    if len(gaps) == len(both):
+        return f" They have never had the same price{each} in our record, which starts {day(both[0])}. The widest gap was {top}."
+    when = f"on {day(gaps[0][0])}" if day(gaps[0][0]) == day(gaps[-1][0]) else f"at times between {day(gaps[0][0])} and {day(gaps[-1][0])}"
+    return f" Their prices differed {when}, by up to {top}."
+
+
+def same_battery_listings(domain, p):
+    """This listing next to the same maker's other listings of the same size."""
+    if domain != D24:
+        return ""
+    group = [q for q in POOLS.get("24v", []) if q["brand"] == p["brand"] and _size(q) == _size(p)
+             and (is_single(q) or _pack_n(q) > 1) and not re.search(r"\bkits?\b|inverter", q["title"], re.I)]
+    others = [q for q in group if q["url"] != p["url"]]
+    if not others or len(others) == len(group):
+        return ""
+    esc, brand, size = H["esc"], H["esc"](p["brand"]), f"24V {_size(p)}Ah"
+    title = lambda q: esc(H["PROD_TITLE"].get(("24v", q["url"])) or label(q))
+    link = lambda q: f'<a href="{esc(H["_pref"](q))}">{title(q)}</a>'
+    bits = {q["url"]: _title_bits(q) for q in group}
+    mine = bits[p["url"]]
+    packs = any(_pack_n(q) > 1 for q in group)
+    each = " per battery" if packs else ""
+    only = [x for x in mine if not any(x in bits[q["url"]] for q in others)]
+    first = (f"Of the {len(group)}, only this title names {' and '.join([', '.join(only[:-1]), only[-1]] if len(only) > 1 else only)}." if only else
+             "Everything this title names also appears in at least one of the others.")
+    twin = min(others, key=lambda q: (-len(set(mine) & set(bits[q["url"]])), len(set(mine) ^ set(bits[q["url"]])),
+                                      abs(_each(q) - _each(p)), q["title"]))
+    gap = _each(p) - _each(twin)
+    today = (f"The two cost the same{each} today." if abs(gap) < 1 else
+             f'This one costs <span class="pricedata">{d0(gap)}</span> {"more" if gap > 0 else "less"}{each} today.')
+    notes = [f"<b>Closest match:</b> {link(twin)}. {today}{_price_record(p, twin)}"]
+    live = [q for q in group if q.get("available", True)]
+    if live:
+        low = min(live, key=lambda q: (_each(q), _pack_n(q), q["title"]))
+        save = _each(p) - _each(low)
+        if save >= 1:
+            notes.append(f'<b>Cheapest in stock:</b> {link(low)}, <span class="pricedata">{d0(save)}</span> less{each} than this one. '
+                         "Pay the difference only if you need something this title names and that one doesn't.")
+        elif p in live:
+            notes.append(f"<b>Cheapest in stock:</b> none of the others in stock costs less{each} today.")
+    body = []
+    for q in sorted(group, key=lambda q: (_each(q), _pack_n(q), q["title"])):
+        cost = f'<span class="pricedata">{m(q["price"])}</span>'
+        if _pack_n(q) > 1:
+            cost += f'<br><span class="pricedata">{m(_each(q))} each</span>'
+        body.append([f"<b>{title(q)}</b> (this page)" if q["url"] == p["url"] else link(q),
+                     ", ".join(bits[q["url"]]) or "Size only", cost,
+                     f'<span class="pricedata">${H["ppw"](q):.3f}</span>', "In stock" if q.get("available", True) else "Check stock"])
+    return (f"<h2>How this differs from {brand}'s other {size} listings</h2><div class='prose'>"
+            f"<p>{brand} has {len(group)} separate listings at this size. {first}</p>"
+            + table(["Listing", "What its title names", "Price", "$/Wh", "Last stock check"], body, (2, 3))
+            + "<ul>" + "".join(f"<li>{n}</li>" for n in notes) + "</ul>"
+            "<p class='muted'>We compare listings, not hardware. A feature missing from a title may still be on the battery, so check the "
+            "dimensions, terminals and BMS rating on the maker's page before you order.</p></div>")
+
+
 # ---------- sitemaps ----------
 # Dec 28, 2026: thin and near-duplicate pages leave the sitemaps. They keep
 # their address, their links and their place in /guides/; nothing is deleted
