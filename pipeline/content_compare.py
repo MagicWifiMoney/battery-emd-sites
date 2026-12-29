@@ -3579,6 +3579,7 @@ EXTRA_TABLES = {
     (D24, "compact-batteries"): [lambda: size_matrix(D24, 5, 62, "24V battery")],
     (D12, "compact-batteries"): [lambda: size_matrix(D12, 5, 62, "12V battery")],
     (D12, "bluetooth-batteries"): [lambda: bluetooth_cost("12v", "a 12V battery")],
+    (D24, "bluetooth-batteries"): [lambda: bluetooth_cost("24v", "a 24V battery")],
     (D48, "compact-batteries"): [lambda: size_matrix(D48, 5, 62, "48V battery")],
     (D48, "server-rack-batteries"): [_formats],
     (D48, "home-battery-backup"): [_backup_hours],
