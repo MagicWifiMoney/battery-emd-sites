@@ -11,7 +11,8 @@ import content_compare as c
 
 SITES = Path(__file__).resolve().parent.parent / "sites"
 NEW = {
-    c.D12: ["litime-vs-redodo", "is-battle-born-worth-it", "best-12v-lifepo4-battery", "kayak-fish-finder-battery"],
+    c.D12: ["litime-vs-redodo", "is-battle-born-worth-it", "best-12v-lifepo4-battery", "kayak-fish-finder-battery",
+            "lifepo4-tested-vs-rated-capacity"],
     c.D24: ["24v-battery-for-80-lb-trolling-motor", "24v-vs-36v-trolling-motor-battery"],
     c.D48: ["best-48v-lifepo4-battery", "36v-vs-48v-golf-cart-battery"],
     c.RACK: ["eg4-vs-sok-vs-ruixu-vs-eco-worthy", "vatrer-vs-eco-worthy-server-rack-battery", "server-rack-vs-wall-mount-battery"],
@@ -283,6 +284,66 @@ class Tier2Tables(unittest.TestCase):
         self.assertNotIn("\u2014", html)
         self.assertEqual(html.count("<table>"), html.count("</table>"))
         self.assertIn("read Dec 29, 2026", html)
+
+
+class Tier3Tables(unittest.TestCase):
+    """Tested vs rated, warranty-adjusted value and the balancer table (Dec 29, 2026)."""
+    EW = "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-metal-case-lifepo4-lithium-battery-with-bluetooth-and-low-temp-protection"
+
+    def setUp(self):
+        self.saved = dict(c.POOLS), c.H, dict(c.WV_YEARS), dict(c.WV_CYCLES)
+        ew = bat("Eco-Worthy 12V 314Ah Bluetooth", 450, 314, brand="Eco-Worthy", url=self.EW)
+        lt = bat("LiTime 12V 100Ah", 300, 100, brand="LiTime")
+        small = bat("LiTime 12V 12Ah", 70, 12, brand="LiTime")
+        odd = bat("Nobrand 12V 100Ah", 200, 100, brand="Nobrand")
+        c.setup(vars(b), {"12v": [ew, lt, small, odd]})
+        c.WV_CYCLES[lt["url"]] = (4000, 1.0, "4000+ Cycles at 100% DOD")
+        c.WV_CYCLES[odd["url"]] = (4000, None, "4000 cycles")
+        self.lt, self.small, self.odd, self.ew = lt, small, odd, ew
+
+    def tearDown(self):
+        c.POOLS.clear()
+        c.POOLS.update(self.saved[0])
+        c.H = self.saved[1]
+        c.WV_YEARS.clear(); c.WV_YEARS.update(self.saved[2])
+        c.WV_CYCLES.clear(); c.WV_CYCLES.update(self.saved[3])
+
+    def test_tested_wh_is_price_over_measured_energy(self):
+        html = c.cap_table()
+        self.assertIn(f"${450 / (330 * 12.8):.3f}/Wh", html)  # tester gave Ah only
+        self.assertIn("105.1% of rating", html)
+        self.assertEqual(html.count("One unit."), len(c.CAP_TESTS))
+        self.assertIn("Not open for orders today", html)  # the 48V rows are not in this catalog
+        self.assertEqual(c._cap_wh(next(t for t in c.CAP_TESTS if t["tester"] == "Charged Reviews")), 5080)
+
+    def test_warranty_columns_follow_the_printed_formulas(self):
+        r = c._wv_row(self.lt)
+        self.assertEqual(r["y"], 5)
+        self.assertAlmostEqual(r["adj"], b.ppw(self.lt) / 5)
+        self.assertAlmostEqual(r["life"], 300 / (4000 * 1.28 * 1.0))
+        self.assertAlmostEqual(c._wv_row(self.odd)["life"], 200 / (4000 * 1.28))  # no DoD basis: cycles as-is
+        self.assertIsNone(c._wv_row(self.odd)["adj"])  # no warranty found: excluded, never estimated
+        self.assertIsNone(c._wv_row(self.small)["y"])  # LiTime's table starts at 20Ah for 12V
+        self.assertEqual(c._wv_row(self.ew)["y"], 3)
+        html = c.wv_tables()
+        self.assertIn("DoD basis not stated", html)
+        self.assertIn("Excluded", html)
+
+    def test_balancer_rows_are_sourced_and_mostly_not_stated(self):
+        for row in c.BAL_ROWS:
+            self.assertTrue(row[5] and all(k in c._BAL for k in row[5]), row[0])
+        html = c.bal_table()
+        self.assertIn("4 of the 19 rows give a current", html)
+        self.assertIn("checked Dec 29, 2026", html)
+
+    def test_sections_land_link_and_carry_no_em_dash(self):
+        g = {x["slug"]: x for x in c.GUIDES[c.D12]}
+        self.assertIn(c.BAL_SECTION[0], [h for h, _ in g["lifepo4-cell-imbalance"]["sections"]])
+        self.assertIn(c.WV_SECTION[0], [h for h, _ in g["lifepo4-battery-warranty"]["sections"]])
+        self.assertIn("/lifepo4-tested-vs-rated-capacity/", c.home_links(c.D12))
+        self.assertIn("https://12vlifepo4battery.com/lifepo4-battery-warranty/", c.home_links(c.RACK))
+        text = "".join(str(x) for _, bl in [c.BAL_SECTION, c.WV_SECTION, *c.CAP_GUIDE["sections"]] for x in bl) + c.CAP_GUIDE["lede"]
+        self.assertNotIn("\u2014", text + c.cap_table() + c.bal_table() + c.wv_tables())
 
 
 class SitemapRules(unittest.TestCase):

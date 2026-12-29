@@ -165,3 +165,16 @@ Every entry cost real time once. Dated, with the evidence.
   and MotorGuide through the Internet Archive. The LiTime and Redodo manuals
   are image-only PDFs, so render the pages to read them. The CPAP page stays
   `editorial_only` (Dec 14 decision): no picks, no buy links.
+- **The Tier 3 tables are read by hand** (the Tier 3 block in
+  `content_compare.py`, sources read December 29, 2026). `CAP_TESTS` lists a
+  capacity result only when the measured figure is in the tester's text or a
+  published table and the unit maps to one listing we price; `CAP_UNUSED` says
+  why every other tester source was left out. Most testers state the figure
+  only in the video. `WV_YEARS`, `WV_CYCLES` and `WV_READ` hold the warranty
+  and cycle figures read on the makers' pages; brand-level warranty rules live
+  in `_wv_years()`. On Dec 29 every maker store we price (Shopify) started
+  returning 403/429 to this machine after a per-product crawl, so most cycle
+  ratings and all Renogy SKUs (Renogy's warranty is per SKU, version A9 table)
+  are "Not read*". Re-read them with one paginated `/products.json` request per
+  store, spaced out, never a per-product crawl. Renogy's FAQ still links the
+  older A7 warranty PDF; A9 (May 2026) is the current one.

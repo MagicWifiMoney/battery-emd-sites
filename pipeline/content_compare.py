@@ -2511,6 +2511,495 @@ for _g in GUIDES[D12]:
         _g["updated"] = "2026-12-29"
         _insert_after(_g, "Making the swap", [LEAD_SECTION])
 
+# ---------- Tier 3 data products, batch 5 (Dec 29, 2026) ----------
+# Items 14, 15 and 17 of the Dec 28 community deep dive. Nothing here is
+# measured by us. Test results are other people's published tests, each with
+# its tester, date and link; warranty terms, cycle ratings and balancer specs
+# are the makers' own words. Every source below was read on T3_CHECKED. Prices
+# and $/Wh come from the live catalog at build time, as on every table.
+T3_CHECKED = "Dec 29, 2026"
+T3_NS = f"Not stated in the maker's published guidance (checked {T3_CHECKED})"
+
+
+def _t3_src(docs, label="Sources"):
+    return (f"<p class='note'>{label}, read {T3_CHECKED}: "
+            + "; ".join(f'<a href="{u}" rel="nofollow noopener">{t}</a>' for t, u in docs) + ".</p>")
+
+
+def _by_url(url):
+    """The live catalog row for a maker URL, from whichever voltage pool holds it."""
+    for seg in ("12v", "24v", "48v", "rack"):
+        for p in POOLS.get(seg, []):
+            if p["url"].split("?")[0] == url:
+                return p
+    return None
+
+
+# Item 14: tested vs rated. A result is listed only when its measured figure
+# can be read in text or a published table, and the tested unit maps to one
+# listing we track. "wh" is the tester's own Wh figure; when a tester gives
+# only Ah, measured Wh is Ah x the pack's nominal voltage (printed on the page).
+CAP_TESTS = [
+    {"url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-metal-case-lifepo4-lithium-battery-with-bluetooth-and-low-temp-protection",
+     "rated": 314, "volts": 12.8, "ah": 330, "wh": None, "shown": "330 Ah",
+     "tester": "Cleversolarpower (Nick)", "date": "Video published Aug 1, 2026",
+     "how": "Discharge current not stated in the description",
+     "src": ("YouTube description, \"This 12V 314Ah from Eco-Worthy makes big claims\"", "https://www.youtube.com/watch?v=j2h8yLO9bxc"),
+     "quote": "The battery actually delivered 330 amp hours, about 5% more than its rating",
+     "match": "Named as the Eco-Worthy 12V 314Ah at $450; the video's battery link opens Eco-Worthy's Bluetooth 314Ah listing, which is the EnergyRock."},
+    {"url": "https://www.eco-worthy.com/products/eco-worthy-51-2v-100ah-lifepo4-lithium-battery-5-12kwh-capacity-server-rack-battery",
+     "rated": 100, "volts": 51.2, "ah": 98.6, "wh": 5080, "shown": "98.6 Ah (5,080 Wh)",
+     "tester": "Charged Reviews", "date": "Test started Nov 2, 2026",
+     "how": "20A discharge (0.2C) to 40V, room set to 75°F",
+     "src": ("Charged Reviews battery leaderboard", "https://chargedreviews.com/leaderboard"),
+     "quote": "98.6% of 100 Ah ... Measured by Charged Reviews on one unit. Not a certification.",
+     "match": "Model recorded by the tester as the Cubix100 48V 100Ah (ECO-LFP4810002)."},
+    {"url": "https://www.eco-worthy.com/products/eco-worthy-51-2v-100ah-lifepo4-lithium-battery-5-12kwh-capacity-server-rack-battery",
+     "rated": 100, "volts": 51.2, "ah": 105.989, "wh": None, "shown": "105.99 Ah on the first of ten cycles; 107.71 to 108.29 Ah on cycles 2 to 10",
+     "tester": "Will Prowse (willapproved.com)", "date": "Page first published Aug 26, 2026; test date not stated",
+     "how": "100A charge and 100A discharge, ten cycles",
+     "src": ("Will Prowse, 48V UL certified batteries page, capacity table", "https://willapproved.com/batteries/48v-ul-certified/"),
+     "quote": "This test was done at 100A charge and 100A discharge.",
+     "match": "Named as the Ecoworthy Cubix 100. We use the lowest of the ten results for the tested $/Wh."},
+    {"url": "https://www.vatrerpower.com/products/vatrer-51-2v-100ah-lifepo4-lithium-solar-battery-built-in-100a-bms-max-5120w-load-power",
+     "rated": 100, "volts": 51.2, "ah": 104, "wh": None, "shown": "104 Ah",
+     "tester": "Cleversolarpower (Nick)", "date": "Review video published Nov 3, 2026",
+     "how": "Full capacity test after top balancing the cells; current not stated",
+     "src": ("Cleversolarpower, best 48V 100Ah batteries", "https://cleversolarpower.com/best-48v-100ah-batteries/"),
+     "quote": "Tested at 104Ah, with Cornex cells, laser-welded busbars and a JBD BMS with 70mA balancing.",
+     "match": "The reviewer's store link opens this exact Vatrer listing."},
+]
+
+# Every tester source checked for item 14 and why it is not in the table.
+CAP_UNUSED = [
+    ("Will Prowse, YouTube (LiTime 12V 100Ah, Mini, 460Ah, TM and marine; Eco-Worthy rack; Redodo 165Ah; 12V 300Ah buyers guide; Vatrer and Cubix rack test)",
+     "The measured figure is only shown in the video. The descriptions and pinned comments do not state it."),
+    ("Will Prowse, budget 100Ah tournament", "Results are posted on a forum thread that refused our request, and the batteries are not models we track."),
+    ("Will Prowse, Eco-Worthy 12V 280Ah (290.2Ah measured)", "Not a model we track."),
+    ("Charged Reviews, Eco-Worthy Cubix100 Pro (104.5 Ah)", "The tester did not record the version, and the listing we track is the Pro V3, so we cannot say it is the same battery."),
+    ("Charged Reviews, Vatrer Classic (102.8 Ah) and Vatrer New (101.8 Ah)", "The tester lists both as \"No confirmed match yet\", with the model not recorded."),
+    ("Cleversolarpower, LiTime 12V 100Ah Group 24 Smart and TM, Eco-Worthy 12V 100Ah", "No measured figure in the text. Eco-Worthy also told him the 100Ah unit was an older version."),
+    ("Cleversolarpower, Vatrer 12V 300Ah, SOK and others", "Not models we track."),
+    ("HOBOTECH, YouTube (LiTime Mini 100Ah and 230Ah Plus, Redodo 100Ah Smart and 200Ah Plus, SunGoldPower heated 100Ah, Eco-Worthy rack)",
+     "No measured figure in the description or pinned comment."),
+    ("Lithium Solar, YouTube (LiTime 12V 100Ah Smart, SunGoldPower 48V rack)", "No measured figure in the text."),
+    ("Off-Grid Garage, YouTube", "No test of a brand we track was found."),
+    ("Mortons on the Move, July 2024 (LiTime and Renogy 12V 100Ah at 100A)",
+     "The figures are in a chart on a page that now refuses requests, the LiTime model is not named beyond \"12V 100Ah\", and the Renogy tested was an older model we do not track."),
+    ("Minute Man Solar, Renogy 12V 300Ah Core Mini", "The description gives only an approximate first-run figure (\"about 280Ah\") and not the result of the repeat tests."),
+    ("Panbo, LiTime 12V 200Ah basic (202.4Ah, March 2023)", "An older non-Bluetooth version; we track the Bluetooth and Xtra Mini 200Ah."),
+    ("Ruby's Adventures Unplugged, Mikes Solar Garage, Notebookcheck, CleanTechnica and 20 smaller channels (Redodo, BougeRV, BLUETTI B1210/B1232, Renogy Pro, SunGoldPower, LiTime 165Ah and 230Ah)",
+     "No measured figure in any text we could read."),
+]
+
+
+def _cap_wh(t):
+    return t["wh"] or t["ah"] * t["volts"]
+
+
+def cap_table():
+    body, hand = [], []
+    for t in sorted(CAP_TESTS, key=lambda t: (t["volts"], t["url"], t["tester"])):
+        p = _by_url(t["url"])
+        mwh = _cap_wh(t)
+        pct = t["ah"] / t["rated"] * 100
+        if p and p.get("available", True):
+            hand += [p] if p.get("checked") else []
+            price = (f'<span class="pricedata">{m(p["price"])}<br>${H["ppw"](p):.3f}/Wh rated</span>')
+            tested = f'<span class="pricedata"><b>${p["price"] / mwh:.3f}/Wh</b></span>'
+            who = name(p)
+        else:
+            price, tested = "Not open for orders today", "Not computed"
+            who = H["esc"](p["title"]) if p else "Listing not in today's catalog"
+        body.append([who, f'{t["rated"]} Ah', f'{t["shown"]}<br><span class="muted">{pct:.1f}% of rating</span>',
+                     f'{t["tester"]}<br>{t["date"]}<br><span class="muted">{t["how"]}</span><br>'
+                     f'<a href="{t["src"][1]}" rel="nofollow noopener">{t["src"][0]}</a>',
+                     price, tested, "One unit. Your battery may come from a different batch."])
+    return (table(["Battery (live listing)", "Rated", "Measured", "Tester, date, method and source", "Price today", "Tested $/Wh", "Caveat"],
+                  body, (1, 4, 5))
+            + "<p class='note'>Tested $/Wh = today's price ÷ measured watt-hours. Measured watt-hours are the tester's own figure where one is "
+              "published (Charged Reviews); otherwise measured Ah × the pack's nominal voltage (12.8V or 51.2V). Rated $/Wh uses the maker's label, "
+              "as every other table on this site does. Prices come from the makers' stores and refresh with every table.</p>"
+            + H["hand_checked_note"](hand))
+
+
+def cap_quotes():
+    items = "".join(f'<li><b>{t["tester"]}</b>: &quot;{t["quote"]}&quot; {t["match"]}</li>' for t in CAP_TESTS)
+    return "<ul>" + items + "</ul>"
+
+
+def cap_unused():
+    return table(["Tester and what we looked for", "Why it is not in the table"], [[a, b] for a, b in CAP_UNUSED])
+
+
+def _cubix_gap():
+    c = [t for t in CAP_TESTS if "Cubix100 48V" in t["match"] or "Cubix 100" in t["match"]]
+    lo, hi = min(t["ah"] for t in c), max(t["ah"] for t in c)
+    return (f"<p>Two testers measured the same model, Eco-Worthy's Cubix100 48V 100Ah, and got <b>{lo:g} Ah</b> and <b>{hi:.2f} Ah</b> on their first run, "
+            f"about {(hi - lo) / lo * 100:.0f}% apart. They were different units, bought at different times, tested different ways: Charged Reviews "
+            "discharged at 20A to 40V; Will Prowse charged and discharged at 100A for ten cycles. Neither result is wrong. Together they show why one "
+            "sample is one sample, and why a single good or bad test tells you about one battery, not every battery sold under that name.</p>")
+
+
+CAP_GUIDE = {
+    "slug": "lifepo4-tested-vs-rated-capacity",
+    "updated": "2026-12-29",
+    "title": "Tested vs Rated Capacity: LiFePO4 Batteries Priced on Measured Watt-Hours",
+    "desc": "Published capacity tests of LiFePO4 batteries we track: rated Ah, measured Ah, tester, date and link, next to today's price and $/Wh on "
+            "measured capacity. One sample per test; we did not test these batteries ourselves.",
+    "h1": "Tested vs Rated Capacity: $/Wh on What the Battery Actually Delivered",
+    "blurb": "Published capacity tests joined to today's prices, so $/Wh can be read on measured capacity. Every result is one tested unit.",
+    "lede": ("<b>We did not test these batteries ourselves. This page collects published capacity tests by named testers and prices the result.</b> "
+             "One tested sample is one sample: results vary by batch, by the current the tester used, and by when the battery was made. "
+             "Each row below is a battery we track at its maker's store, with the rated amp-hours, what one tester measured, who tested it, when, "
+             "and a link to the test, then today's price per rated watt-hour and per measured watt-hour. The table is short on purpose: a result is "
+             "listed only when the measured figure can be read in the tester's own text or table and the tested unit matches a listing we price. "
+             f"Sources read {T3_CHECKED}."),
+    "filter": None,
+    "sections": [
+        ("Rated vs measured, priced today", [
+            "<div class='caveat'><p><b>Read this before the table.</b> Every row is one battery tested by one person. A battery made in another batch, "
+            "or tested at another current or temperature, can deliver more or less. A result here is evidence about that unit, not a rating for the model, "
+            "and not a promise about the battery you will receive.</p></div>",
+            cap_table,
+        ]),
+        ("Same model, two testers: why one sample is one sample", [_cubix_gap]),
+        ("What each tester wrote", [
+            "<p>The line each figure comes from, so you can check it against the source:</p>", cap_quotes,
+            "<p>Two things to know about the testers. Several earn affiliate commissions on the batteries they review, and Will Prowse's pages link to "
+            "Charged Reviews, so the two are not fully independent. Charged Reviews says of its own figures that it has not stated the tester's "
+            "accuracy, \"so a small difference may not mean much.\"</p>",
+        ]),
+        ("Tests we checked and could not use", [
+            "<p>Most published capacity tests state the measured figure only inside the video. We list a result only when the number can be read in "
+            "text or a published table and the battery matches a listing we track, so these are left out:</p>", cap_unused,
+        ]),
+        ("How to read any capacity test", [
+            "<ul><li><b>The method matters.</b> Note the current, the cutoff voltage and the temperature, and compare tests run the same way. The two Cubix100 results above used 20A and 100A, so they are not a like-for-like pair.</li>"
+            "<li><b>The first cycle is not the last.</b> Will Prowse's Cubix100 gave 105.99 Ah on its first cycle and about 108 Ah after that. Cleversolarpower top-balances a pack before testing so that drift in shipping does not lower the result.</li>"
+            "<li><b>A listing can change under the same name.</b> Cells and BMS boards can be revised without a new model name, so check the test date against when you buy.</li>"
+            "<li><b>Above the label is common here.</b> Three of the four results on this page beat the rating. A result well under the rating on your own battery is worth a warranty question.</li></ul>",
+            "<p>A capacity test also says nothing about safety. For what teardowns found inside budget packs, see <a href=\"/are-cheap-lifepo4-batteries-safe/\">are cheap "
+            "LiFePO4 batteries safe?</a>. For what a maker owes you if a battery comes up short, see the <a href=\"/lifepo4-battery-warranty/\">LiFePO4 battery warranty guide</a>, "
+            "which also prices each battery per warranty year.</p>",
+        ]),
+    ],
+    "faqs": [
+        ("Do LiFePO4 batteries deliver their rated capacity?",
+         "In the published tests on this page, three of the four results came in above the label and one at 98.6% of it. Those are single units: other "
+         "batteries of the same model can test differently, and we did not test any battery ourselves."),
+        ("What is tested $/Wh?",
+         "Today's price divided by the watt-hours one tester measured, instead of the watt-hours on the label. It shows what a battery cost per unit of "
+         "energy that was actually delivered in that test."),
+        ("Why are so few batteries listed?",
+         "Most testers show the measured figure only inside the video. We list a result only when we can read the number in text or a published table and "
+         "the tested battery matches a listing we price; everything else is named in the section on tests we could not use."),
+    ],
+    "related": ["are-cheap-lifepo4-batteries-safe", "lifepo4-battery-warranty", "cheapest-12v-lifepo4-battery"],
+}
+GUIDES[D12].append(CAP_GUIDE)
+
+
+# Item 17: balancer table. The makers' own manuals and product pages only.
+# A reviewer's teardown figure is named in the prose as a reviewer's figure.
+_BAL = {
+    "victron": ("Victron, Lithium Battery Smart manual, appendix: cell balancing", "https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/appendix.html"),
+    "eg4": ("EG4, LL-S 48V 100Ah user manual, version 2.3.5", "https://eg4electronics.com/wp-content/uploads/2024/04/EG4%C2%AE-LL-S-100AH-User-Manual.pdf"),
+    "epoch": ("Epoch, 12V 334Ah MC Essential technical data sheet, Rev 8 (October 1, 2026)", "https://cdn.shopify.com/s/files/1/0251/0484/2798/files/Epoch_12334A-MC_Technical_Data_Sheet_Rev8.pdf"),
+    "ew_pro": ("Eco-Worthy, Cubix100 Pro V3 user manual, A-1-V4.01", "https://cdn.shopify.com/s/files/1/0253/9752/6580/files/Cubix_100_Pro_V3_User_Manual_online_A-1-V4.01.pdf"),
+    "ew_cubix": ("Eco-Worthy, Cubix100 manual", "https://cdn.shopify.com/s/files/1/0593/1096/4906/files/Eco-Worthy_Cubix_100_Manual_online-26.03.17.pdf"),
+    "ew_12": ("Eco-Worthy, 12V 100Ah manual", "https://cdn.shopify.com/s/files/1/0253/9752/6580/files/1100700112_12V_100AH-min.pdf"),
+    "bb": ("Battle Born, BB10012 manual, revision 038 (August 12, 2026)", "https://battlebornbatteries.com/cdn/shop/files/BB10012_BB1002H_Manual.pdf"),
+    "ren_tm": ("Renogy, 12.8V 100Ah trolling battery manual, A1 (April 21, 2025)", "https://www.renogy.com/cdn/shop/files/12.8V_100Ah_TM_Battery_UM.pdf"),
+    "ren_pro": ("Renogy, Pro Series 12.8V 100Ah manual, A1 (October 10, 2024)", "https://www.renogy.com/cdn/shop/files/UM_12V_20100Ah_20Pro_20Series_20Battery_A0_230707.pdf"),
+    "wc": ("WattCycle, 12V series battery user manual V2.8 (December 9, 2026)", "https://cdn.shopify.com/s/files/1/0812/7420/8552/files/WattCycle_12V_Series_Battery_User_Manual_-_V2.8_-_2026.12.09_1.pdf"),
+    "sg48": ("SunGoldPower, SG48100P 48V 100Ah user manual", "https://cdn.shopify.com/s/files/1/0323/4090/2025/files/SG48100P_48V100Ah_Lithium_Battery_User_Manual.pdf"),
+    "sg12": ("SunGoldPower, 12V/24V LiFePO4 battery instructions", "https://cdn.shopify.com/s/files/1/0323/4090/2025/files/12V24V_LiFePO4_BatteryInstruction-20261229.pdf"),
+    "lt": ("LiTime, 12.8V 100Ah user manual", "https://cdn.shopify.com/s/files/1/0667/7220/5788/files/LiTime_12.8V_100Ah_Battery_-_User_Manual.pdf"),
+    "lt_g24": ("LiTime, 12.8V 100Ah Group 24 Smart user manual", "https://cdn.shopify.com/s/files/1/0667/7220/5788/files/LiTime_12.8V_100Ah_Group24_Smart_Battery_-_User_Manual_2504c847-4dae-4d82-b48e-e7f0549cde29.pdf"),
+    "rd": ("Redodo, 12V 100Ah product manual", "https://cdn.shopify.com/s/files/1/0561/7641/0714/files/Redodo_12V_100ah_lithium_battery_Product_Manual.pdf"),
+    "bg": ("BougeRV, ISE212N 12.8V 100Ah manual", "https://cdn.shopify.com/s/files/1/2672/9544/files/ISE212N.pdf"),
+    "bl": ("BLUETTI, B1210 user manual", "https://cdn.shopify.com/s/files/1/0558/1199/7864/files/B1210_User_Manual_EN-FR-ES.pdf"),
+    "bl32": ("BLUETTI, B1232 user manual", "https://cdn.shopify.com/s/files/1/0536/3390/8911/files/B1232_User_Manual_EN.pdf"),
+    "vt12": ("Vatrer, 12V 100Ah self-heating manual", "https://www.vatrerpower.ca/cdn/shop/files/Vatrer_12V_100Ah_Self-Heating_Battery.pdf"),
+    "vt48": ("Vatrer, 48V 100Ah server rack manual", "https://www.vatrerpower.ca/cdn/shop/files/Vatrer_48V_100Ah_Server_Rack_Lithium_Battery.pdf"),
+    "sok": ("SOK, battery manual (SK12V100 and SK12V206)", "https://cdn.shopify.com/s/files/1/0551/8462/1620/files/SOK_BATTERY_MANUAL_2.pdf"),
+    "dk": ("Dakota Lithium, general user manual", "https://dakotalithium.com/cdn/shop/files/Dakota_Lithium_General_User_Manual.pdf"),
+    "ef": ("EcoFlow, LFP battery connection guide for third-party 48V systems", "https://cdn.shopify.com/s/files/1/1996/9707/files/EcoFlow_LFP_Battery_Connection_Guide_for_Third-Party_48V_Power_Systems.pdf"),
+}
+_NS = "Not stated"
+# (brand, model or document, balance current, type, when it balances, source keys)
+BAL_ROWS = [
+    ("Victron", "Lithium Battery Smart 12.8V and 25.6V", "1.8A (the balancing circuits' maximum rating)", "Both: active and passive",
+     "Passive from 3.50V per cell, during absorption only. Active from 3.3V or less, for badly unbalanced packs", ["victron"]),
+    ("Epoch", "12V 334Ah MC Essential (not its 12V 100Ah)", "2A", "Active", "\"Across the full state-of-charge range\"; at rest not stated", ["epoch"]),
+    ("Eco-Worthy", "Cubix100 Pro V3 48V 100Ah rack", "3A maximum", "Active in the spec table; the same manual also describes a passive balancer from 3.40V at a 30mV gap",
+     "Spec table: cell difference of 10mV or more", ["ew_pro"]),
+    ("EG4", "LL-S 48V 100Ah rack", "120mA", "Passive", "When cells differ by more than 40mV; \"always done automatically\"", ["eg4"]),
+    ("Eco-Worthy", "Cubix100 48V 100Ah rack", _NS, _NS, "\"60mV charging equalization\" (while charging, at a 60mV gap)", ["ew_cubix"]),
+    ("SunGoldPower", "SG48100P 48V 100Ah rack", _NS, _NS, "Starts at 3,500mV per cell and a 30mV gap; both adjustable", ["sg48"]),
+    ("Battle Born", "BB10012 12V 100Ah", _NS, "Passive", "Top of each charge, above about 14.2V (14.2V to 14.6V)", ["bb"]),
+    ("Renogy", "12.8V 100Ah trolling and Pro Series 100Ah", _NS, "Passive (bypass resistor, pulsed)", "Only while charging, from 3.4V per cell; the Pro manual says float keeps balancing", ["ren_tm", "ren_pro"]),
+    ("WattCycle", "12V 100Ah models (314Ah and 348Ah are active)", _NS, "Passive on the 100Ah models", _NS, ["wc"]),
+    ("LiTime", "12V 100Ah and Group 24 Smart", _NS, _NS, _NS, ["lt", "lt_g24"]),
+    ("Redodo", "12V 100Ah", _NS, _NS, _NS, ["rd"]),
+    ("Eco-Worthy", "12V 100Ah", _NS, _NS, _NS, ["ew_12"]),
+    ("SunGoldPower", "12V 100Ah", _NS, _NS, _NS, ["sg12"]),
+    ("BougeRV", "12V 100Ah (ISE212N)", _NS, _NS, _NS, ["bg"]),
+    ("BLUETTI", "B1210 and B1232 12V", _NS, _NS, _NS, ["bl", "bl32"]),
+    ("Vatrer", "12V 100Ah self-heating and 48V 100Ah rack", _NS, _NS, "The product page says only \"automatic cell balancing\"", ["vt12", "vt48"]),
+    ("SOK", "SK12V100 and SK12V206", _NS + " in the manual", _NS, _NS + " in the manual (SOK's support article did not load on Dec 29)", ["sok"]),
+    ("Dakota Lithium", "12V batteries", _NS, _NS, _NS, ["dk"]),
+    ("EcoFlow", "LFP battery for 48V systems", _NS, _NS, _NS, ["ef"]),
+]
+BAL_ALSO = ("Also checked, nothing stated: Power Queen's 12V 100Ah product pages and FAQ (it links no manual of its own), and Epoch's 12V 100Ah "
+            "data sheet and manual. Ampere Time, LiTime's old name, no longer hosts documents.")
+
+
+def bal_table():
+    body = [[f"<b>{b}</b>", mdl, cur, typ, when, "<br>".join(f'<a href="{_BAL[k][1]}" rel="nofollow noopener">{_BAL[k][0]}</a>' for k in ks)]
+            for b, mdl, cur, typ, when, ks in BAL_ROWS]
+    stated = sum(1 for r in BAL_ROWS if not r[2].startswith(_NS))
+    return (table(["Brand", "Model or document", "Balance current", "Active or passive", "When it balances", "Maker's source"], body)
+            + f"<p class='note'>\"Not stated\" means not stated in the maker's published guidance (checked {T3_CHECKED}). {BAL_ALSO} "
+              f"{stated} of the {len(BAL_ROWS)} rows give a current.</p>")
+
+
+BAL_SECTION = ("Balance current by brand: what the makers publish (checked Dec 29, 2026)", [
+    "<p><b>The finding is the gap.</b> We read the manuals and product pages of every brand we track, plus the ones owners compare them with, for three "
+    "facts: how much current the balancer moves, whether it is active or passive, and whether it balances at rest or only while charging. "
+    "Most makers publish none of the three. Four rows give a current: Victron's Lithium Battery Smart line, one large Epoch 12V pack and two 48V rack modules. "
+    "None of the brands whose prices we track publishes a balance current for any 12V battery. "
+    "Buyers cannot compare what makers will not publish, so the honest table is mostly blank, and the blanks are the result.</p>",
+    bal_table,
+    "<p>Why the number matters: a passive balancer bleeds the high cell through a resistor, and the published ones work only near full or above a set cell gap. "
+    "At 120mA (EG4's published figure), closing a 1Ah gap between cells takes over eight hours at the top of charge; at Victron's 1.8A it takes "
+    "about half an hour. That is our arithmetic on the makers' figures, and real packs balance only part of each charge, so expect longer. "
+    "A reviewer who opened a Vatrer 48V rack pack reported a JBD BMS with 70mA balancing "
+    "(<a href=\"https://cleversolarpower.com/best-48v-100ah-batteries/\" rel=\"nofollow noopener\">Cleversolarpower</a>); that is a teardown figure, not Vatrer's published spec.</p>",
+    "<p>What to do without a number: assume balancing happens only near full and only while charging, give the battery long absorption time now and then "
+    "(the steps above), and for a series string, which nothing inside the batteries balances, budget for an external balancer. The "
+    "<a href=\"https://48vlifepo4battery.com/golf-cart-lithium-battery-calculator/\">48V golf cart calculator</a> prices one into the true cost of a 4 × 12V string.</p>",
+])
+
+# Item 15: warranty-adjusted value. Warranty years come from each maker's
+# warranty page, or its product page where the warranty page names no length
+# for the model; cycle ratings from the maker's product page, with the depth
+# of discharge the maker states. A model with no published figure is shown as
+# not stated and left out of the computed columns, never estimated.
+WV_SRC = {
+    "litime": ("LiTime, Warranty Policy", "https://www.litime.com/pages/warranty-policy"),
+    "renogy": ("Renogy, Limited Warranty for All, version A9", "https://www.renogy.com/cdn/shop/files/RNG-4-243_Limited_warranty_A9_ALL_1__20260519141306.pdf"),
+    "redodo": ("Redodo, Warranty Policy", "https://www.redodopower.com/pages/warranty-policy"),
+    "ecoworthy": ("Eco-Worthy, Warranty", "https://www.eco-worthy.com/pages/warranty"),
+    "sungold": ("SunGoldPower, Warranty &amp; Return", "https://sungoldpower.com/pages/warranty-return"),
+    "bluetti": ("BLUETTI, Product Warranty Period", "https://www.bluettipower.com/pages/product-warranty-period"),
+}
+_SG = "https://www.sungoldpower.com/products/"
+_LTP = "https://www.litime.com/products/"
+_BRV = "https://www.bougerv.com/products/"
+# url -> (warranty years, the maker's words) where the warranty page leaves the
+# length to the product page (SunGoldPower's says "12/36 months for different
+# Sungoldpower products" without naming which).
+WV_YEARS = {
+    _SG + "12v-100ah-lifepo4-deep-cycle-lithium-battery-bluetooth-self-heating": (5, "\"5 years warranty\" (product page)"),
+    _SG + "12v-200ah-lithium-iron-phosphate-battery-bluetooth-self-heating-ip65": (5, "\"5 years warranty\" (product page)"),
+    _SG + "24v-100ah-lifepo4-deep-cycle-lithium-battery-bluetooth-self-heating-ip65": (5, "\"5 years warranty\" (product page)"),
+    _SG + "48v-100ah-server-rack-lifepo4-lithium-battery-sg48100p": (10, "\"10 years warranty\" (product page)"),
+    _SG + "sgh48100t-sever-rack-48v-100ah-lithium-battery-self-heating": (10, "\"10-year warranty\" (product page)"),
+    _SG + "powerwall-x-lithium-battery-51-2v-200ah-sg48200t": (10, "\"10-year Warranty\" (product page)"),
+}
+# url -> (rated cycles, depth of discharge as a fraction or None, the maker's
+# words). "4000+" is entered as 4000, the figure the maker commits to.
+WV_CYCLES = {
+    _LTP + "litime-12v-100ah-lithium-lifepo4-battery": (4000, 1.0, "4000+ Cycles at 100% DOD"),
+    _LTP + "48v-100ah-lithium-home-storage-battery": (4000, 1.0, "4000+ cycles @100%DOD"),
+    _SG + "12v-100ah-lifepo4-deep-cycle-lithium-battery-bluetooth-self-heating": (4000, None, "4000+deep cycles"),
+    _SG + "12v-200ah-lithium-iron-phosphate-battery-bluetooth-self-heating-ip65": (4000, None, "4000+deep cycles"),
+    _SG + "24v-100ah-lifepo4-deep-cycle-lithium-battery-bluetooth-self-heating-ip65": (4000, None, "4000+deep cycles"),
+    _SG + "48v-100ah-server-rack-lifepo4-lithium-battery-sg48100p": (7000, None, "7000 cycles deep cycle"),
+    _SG + "sgh48100t-sever-rack-48v-100ah-lithium-battery-self-heating": (7000, None, "over 7000 cycles of deep cycling"),
+    _SG + "powermax-51-2v-314ah-outdoor-energy-storage-battery-ul1973-ul9540a": (8000, 0.8, "up to 8,000 cycles at 80% depth of discharge"),
+    _SG + "powerwall-x-lithium-battery-51-2v-200ah-sg48200t": (8000, None, "over 8000 deep cycles"),
+    _BRV + "100ah-lifepo4-battery": (4000, None, "4,000 cycles"),
+    _BRV + "12v-lifepo4-lithium-battery": (4000, None, "4000+ recharge cycles"),
+}
+# Listings whose own text we read on T3_CHECKED. One that is read and gives no
+# cycle figure is "not stated"; one we could not read says so instead.
+WV_READ = set(WV_CYCLES) | set(WV_YEARS) | {
+    "https://www.bluettipower.com/products/bluetti-b1232-lifepo-battery-12-8-v-314-ah",
+    "https://www.bluettipower.com/products/lifepo4-lithium-batteries",
+    "https://www.bluettipower.com/products/bluetti-b4810-lifepo-battery-51-2-v-100-ah",
+    "https://ecoflow.com/products/lfp-battery-for-48v-system",
+    _SG + "corex-5-pro-server-rack-48v-100ah-residential-energy-storage-battery-pack",
+    _SG + "corex-5-elite-wall-mounted-48v-100ah-residential-energy-storage-battery-pack",
+    _BRV + "12v-100ah-lifepo4-battery",
+}
+# Brands whose warranty page refused our requests on T3_CHECKED.
+WV_UNREAD = {b: "Warranty page not read*" for b in ("BougeRV", "Vatrer", "EcoFlow")}
+WV_BLOCKED = "Not read*"
+
+
+def _wv_years(p):
+    """(years, source key, note) or (None, source key or None, why)."""
+    b, seg, a = p["brand"], _seg_of(p), ah(p)
+    u = p["url"].split("?")[0]
+    if u in WV_YEARS:
+        y, words = WV_YEARS[u]
+        return y, ("renogy" if b == "Renogy" else "sungold"), words
+    if b == "LiTime":
+        floor = {"12v": 20, "24v": 25}.get(seg, 0)
+        return (5, "litime", "5 years") if a >= floor else (None, "litime", f"The warranty table starts at {floor}Ah for this voltage")
+    if b == "Redodo":
+        return 5, "redodo", "5 years, prorated"
+    if b == "Eco-Worthy":
+        if seg in ("rack", "48v") and re.search(r"cubix|powermega|wallbank|server rack|314ah", p["title"], re.I):
+            return 10, "ecoworthy", "10 years (home energy storage list)"
+        return 3, "ecoworthy", "3 years (LFP batteries)"
+    if b == "BLUETTI":
+        mt = re.search(r"\bB(1210|1232|4810)\b", p["title"])
+        return (5, "bluetti", f"60 months (B{mt.group(1)})") if mt else (None, "bluetti", "Model not on the warranty list")
+    if b == "Renogy":
+        return None, "renogy", "Set by SKU (3 to 8 years); SKU not read*"
+    if b == "SunGoldPower":
+        return None, "sungold", "The warranty page says 12 or 36 months by product without naming which"
+    return None, None, WV_UNREAD.get(b, "No warranty length found on the maker's pages")
+
+
+def _seg_of(p):
+    for seg in ("12v", "24v", "48v", "rack"):
+        if any(q is p for q in POOLS.get(seg, [])):
+            return seg
+    return H["segment"](p)
+
+
+def _wv_row(p):
+    y, sk, words = _wv_years(p)
+    cyc = WV_CYCLES.get(p["url"].split("?")[0])
+    kwh = p["wh"] / 1000
+    ppw_ = H["ppw"](p)
+    adj = ppw_ / y if y else None
+    life = (p["price"] / (cyc[0] * kwh * (cyc[1] or 1))) if cyc else None
+    return {"p": p, "y": y, "words": words, "sk": sk, "cyc": cyc, "adj": adj, "life": life}
+
+
+def _wv_dedupe(rs):
+    """One row per battery: listings of the same brand, size, price and terms are
+    the same battery sold for different uses (LiTime's truck and RV pages)."""
+    out, seen = [], {}
+    for r in rs:
+        p = r["p"]
+        k = (p["brand"], round(ah(p)), p["price"], r["y"], r["cyc"] and r["cyc"][:2], "heat" in H["_row_feats"](p))
+        if k in seen:
+            seen[k]["dup"] += 1
+            continue
+        r["dup"] = 0
+        seen[k] = r
+        out.append(r)
+    return out
+
+
+def _wv_cells(r):
+    p, cyc = r["p"], r["cyc"]
+    note = "" if r["words"] == f'{r["y"]} years' else f'<br><span class="muted">{r["words"]}</span>'
+    w = f'{r["y"]} years{note}' if r["y"] else f'Not stated<br><span class="muted">{r["words"]}</span>'
+    if cyc:
+        basis = f"{cyc[1] * 100:.0f}% DoD" if cyc[1] else "DoD basis not stated"
+        c = f'{cyc[0]:,}<br><span class="muted">{basis}</span>'
+    else:
+        c = "Not stated in the listing" if p["url"].split("?")[0] in WV_READ else f'<span class="muted">{WV_BLOCKED}</span>'
+    adj = f'<span class="pricedata"><b>${r["adj"]:.4f}</b></span>' if r["adj"] else "Excluded"
+    life = f'<span class="pricedata"><b>${r["life"]:.3f}</b></span>' if r["life"] else "Excluded"
+    more = f'<br><span class="muted">+{r["dup"]} more listing{"s" if r["dup"] > 1 else ""} of the same battery</span>' if r["dup"] else ""
+    return [name(p) + more, pr(p), w, c, adj, life]
+
+
+WV_CLASSES = [("12v", "12V batteries"), ("24v", "24V batteries"), ("48v", "48V batteries"), ("rack", "Server rack batteries")]
+
+
+def wv_tables():
+    out = []
+    for seg, title in WV_CLASSES:
+        rs = _wv_dedupe([_wv_row(p) for p in rows(seg)])
+        if not rs:
+            continue
+        rs.sort(key=lambda r: (r["adj"] is None, r["adj"] or 0, r["life"] is None, r["life"] or 0, H["ppw"](r["p"])))
+        n_adj = sum(1 for r in rs if r["adj"])
+        n_life = sum(1 for r in rs if r["life"])
+        t = table(["Battery", "Price today ($/Wh)", "Warranty", "Rated cycles", "Warranty-adjusted $/Wh", "Cost per rated lifetime kWh"],
+                  [_wv_cells(r) for r in rs], (1, 4, 5))
+        cap = (f"<p class='muted'>{len(rs)} batteries open for orders. We could read a published warranty length for {n_adj} of them and a published "
+               f"cycle rating for {n_life}. The rest are left out of the computed columns, never estimated.</p>")
+        star = ("<p class='muted'>* Not read: the maker's store refused our requests on Dec 29, 2026. Renogy sets each battery's warranty by SKU "
+                "in its warranty table, so a Renogy row needs the listing's SKU. These cells fill in when the pages are read again.</p>")
+        body = t + cap + star + H["hand_checked_note"]([r["p"] for r in rs])
+        out.append(f"<h3>{title}</h3>" + (body if seg == "12v" else f"<details><summary>Show all {len(rs)} {title[0].lower() + title[1:] if seg == 'rack' else title}</summary>{body}</details>"))
+    return "".join(out)
+
+
+def wv_sources():
+    docs = [WV_SRC[k] for k in ("litime", "renogy", "redodo", "ecoworthy", "sungold", "bluetti")]
+    unread = ", ".join(WV_UNREAD)
+    return (_t3_src(docs, "Warranty sources")
+            + "<p class='note'>Cycle ratings: each battery's own product page at its maker's store, read "
+              f"{T3_CHECKED}; the row links to it. SunGoldPower's general warranty page says 12 or 36 months by product, while its product pages state "
+              "5 years (12V and 24V) or 10 years (48V); the table uses the product page, which names the model. "
+              + (f"The {unread} warranty pages refused our requests on Dec 29, so those rows show no warranty length. " if unread else "")
+              + "The LiTime, Renogy, Redodo, Eco-Worthy and Vatrer stores refused our requests for most product pages on Dec 29, so those cycle "
+                "cells say so and stay out of the cost column until they are read. "
+              + "Warranty terms change: the maker's current page and the card in your box govern.</p>")
+
+
+WV_SECTION = ("Warranty-adjusted value: $/Wh per warranty year and cost per rated lifetime kWh", [
+    "<p>Sticker $/Wh ignores how long the maker stands behind the battery and how many cycles it is rated for. Two more columns fix that, "
+    "computed for every battery we track at its maker's store, with the inputs shown:</p>"
+    "<ul><li><b>Warranty-adjusted $/Wh</b> = price per Wh ÷ warranty years. Lower is better: it is what each watt-hour costs per year of cover.</li>"
+    "<li><b>Cost per rated lifetime kWh</b> = price ÷ (rated cycles × nominal kWh × the depth of discharge the maker states). Where the maker gives "
+    "cycles with no depth of discharge, we use its number as-is and mark the basis \"not stated\".</li></ul>",
+    "<div class='caveat'><p><b>These are ratings, not predictions.</b> A cycle rating is the maker's claim under its own test conditions, usually to "
+    "70% or 80% of original capacity, and most owners never use every cycle before the calendar ends the battery's life. Warranty years are a promise "
+    "about defects, and most are prorated after year one (above). Use the columns to compare makers' own claims side by side, not as a cost you will pay.</p></div>",
+    wv_tables,
+    wv_sources,
+])
+
+for _g in GUIDES[D12]:
+    if _g["slug"] == "lifepo4-battery-warranty":
+        _g["updated"] = "2026-12-29"
+        _insert_after(_g, "How the proration math works", [WV_SECTION])
+        _g["faqs"] = list(_g["faqs"]) + [
+            ("What is warranty-adjusted $/Wh?",
+             "The battery's price per watt-hour divided by its warranty years. A $0.20/Wh battery with a 5-year warranty works out to $0.04 per Wh per "
+             "year of cover; the table on this page computes it for every battery whose maker publishes a warranty length."),
+        ]
+        _g["related"] = list(_g["related"]) + ["lifepo4-tested-vs-rated-capacity"]
+
+def home_links(domain):
+    """Under each homepage's main table: the two views of it that go past sticker $/Wh."""
+    pre = "" if domain == D12 else "https://12vlifepo4battery.com"
+    return (f"<p class='muted'>Two more ways to read this table: <a href=\"{pre}/lifepo4-tested-vs-rated-capacity/\">$/Wh on tested capacity</a>, "
+            "from published capacity tests by named testers, and "
+            f"<a href=\"{pre}/lifepo4-battery-warranty/\">warranty-adjusted value</a>, $/Wh per warranty year and per rated lifetime kWh.</p>")
+
+
+for _g in GUIDES[D12]:
+    if _g["slug"] == "battle-born-alternatives":
+        _edit(_g, "collects more teardowns and a checklist for any listing.</p>",
+              "collects more teardowns and a checklist for any listing. Capacity results from other named testers, priced on what each battery "
+              "measured, are on the <a href=\"/lifepo4-tested-vs-rated-capacity/\">tested vs rated capacity</a> page.</p>")
+
+for _g in GUIDES[D12]:
+    if _g["slug"] == "lifepo4-cell-imbalance":
+        _g["updated"] = "2026-12-29"
+        _insert_after(_g, "When each maker's BMS actually balances", [BAL_SECTION])
+    elif _g["slug"] == "are-cheap-lifepo4-batteries-safe":
+        _g["updated"] = "2026-12-29"
+        _edit(_g, "That is why a single good review of a no-name battery tells you little about the one you will receive.</p>",
+              "That is why a single good review of a no-name battery tells you little about the one you will receive. Published capacity tests of "
+              "batteries we track, each priced on what it measured, are collected on the <a href=\"/lifepo4-tested-vs-rated-capacity/\">tested vs rated "
+              "capacity</a> page, with the same one-sample caveat.</p>")
+
+
 # (domain, slug) -> [callables]. Rendered right after the page's ranked table,
 # or before the picks when the page is itself a budget question.
 EXTRA_TABLES = {

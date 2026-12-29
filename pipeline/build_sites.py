@@ -3274,6 +3274,7 @@ def build():
                 + table_html(pool, show_brand_filter=True, show_buy_destination=show_buy_destination)
                 + f'<p class="cite">Quoting these numbers? Credit {esc(site["name"])} with a link to https://{site["domain"]}/ '
                   f'and the date, {date_str}. <a href="/prices.csv">Download the table (CSV)</a></p>'
+                + content_compare.home_links(site["domain"])
                 + alert_capture_html(site, pool, "/")
                 + snapshot_passage(site, pool, date_str)
                 + price_record_html(pool, date_str)
