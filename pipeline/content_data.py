@@ -344,7 +344,7 @@ def index_lede():
     lead = (f"This week the median 12V 100Ah LiFePO4 battery costs <b>${st[0]:.3f} per watt-hour</b> at the makers' own stores, "
             f"and the cheapest costs ${st[1]:.3f}/Wh. " if st else "")
     return (lead + f"The index covers {sum(len(v) for v in mem.values())} batteries in five classes, from {len(s)} price snapshots "
-            f"recorded between {_long(a)} and {_long(z)}. Our price record keeps 35 days, so that is all the history there is; "
+            f"recorded between {_long(a)} and {_long(z)}. Our price record keeps 365 days, so that is all the history there is; "
             "nothing earlier is estimated.")
 
 
@@ -365,7 +365,7 @@ def method_note():
             "<li><b>Stock:</b> the price record stores prices only, so the index uses the listed price whether or not the battery was open for orders that day.</li>"
             "<li><b>Classes</b> use the capacity the maker lists. A store page that lists a 12V and a 24V battery under one address is left out, "
             "because its recorded price can belong to either.</li>"
-            "<li><b>History limit:</b> the price record keeps 35 days and drops older snapshots, so the first recorded week moves forward as time passes. "
+            "<li><b>History limit:</b> the price record keeps 365 days and drops older snapshots, so the first recorded week moves forward as time passes. "
             "The weekly table shows exactly the weeks on record today.</li>"
             "<li><b>Use:</b> free to use with attribution to 12vlifepo4battery.com, with a link and the date.</li></ul>")
 
