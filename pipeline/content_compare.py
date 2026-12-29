@@ -124,7 +124,7 @@ def label(p):
     f = H["_row_feats"](p)
     tags = ([w for w, rx in (("rack", r"rack"), ("wall mount", r"wall"), ("golf cart", r"golf"), ("trolling motor", r"trolling|\bTM\b"))
              if re.search(rx, t, re.I)][:1]
-            + (["Bluetooth"] if "bt" in f else []) + (["self-heating"] if "heat" in f else [])
+            + (["Bluetooth"] if "bt" in f else []) + (["WiFi"] if re.search(r"wi.?fi", t, re.I) else []) + (["self-heating"] if "heat" in f else [])
             + (["low-temp protection"] if re.search(r"low[- ]?temp", t, re.I) and "heat" not in f else []))
     return " ".join([p["brand"], f"{v}V", size] + seen[:2]) + (", " + ", ".join(tags) if tags else "")
 
@@ -155,9 +155,8 @@ def feats_txt(p):
     return ", ".join(x for x in (("Bluetooth" if "bt" in f else ""), ("heater" if "heat" in f else "")) if x) or "Neither named"
 
 
-RULE = ("<p class='muted'>Picks come from the live catalog: open for orders at the maker's store, one battery per listing. "
-        "Kits, multi-packs and anything marked Check stock are left out, even when they look cheaper in a full price list. Bluetooth and heaters count only when the maker names them in the listing title. We haven't "
-        "tested these batteries, and nobody pays for a spot.</p>")
+RULE = ("<p class='muted'>Single batteries in stock at the maker's own store. Kits, multi-packs and anything marked Check stock are left out. "
+        "Bluetooth and heaters count only when the listing's title names them. We haven't tested these, and nobody pays for a spot.</p>")
 
 
 # ---------- reusable tables ----------
@@ -224,7 +223,8 @@ def heater_cost(seg, label):
         return ""
     return (f"<h2>What the heater costs on {label}</h2><div class='prose'>"
             "<p>Same maker, same capacity, with and without self-heating. The heater only earns its price if you have to "
-            "<b>charge</b> below freezing. Running the battery in the cold is fine without one.</p>"
+            "<b>charge</b> below freezing. Running the battery in the cold is fine without one. The two can differ in other ways, like WiFi or "
+            "UL listings, so read both pages before you pay for the heater.</p>"
             + table(["Battery", "Cheapest without a heater", "Cheapest with a heater", "Heater version costs"], body, (3,))
             + RULE + "</div>")
 
@@ -2511,6 +2511,568 @@ for _g in GUIDES[D12]:
         _g["updated"] = "2026-12-29"
         _insert_after(_g, "Making the swap", [LEAD_SECTION])
 
+# ---------- blocks that give look-alike pages their own answer (Dec 29, 2026) ----------
+# Category and brand pages shared three quarters of their words. Each block
+# below answers the question that one page is for, from the live catalog.
+USE_AC = 0.8 * 0.85  # the bank calculators' own rule: 80% of the battery, less 15% in the inverter
+_AC_NOTE = ("<p class='muted'>Hours use 80% of the battery and take off 15% for the inverter, the same rule as our "
+            "<a href=\"{}\">{}</a>. Your loads go up and down, so treat them as a guide.</p>")
+
+
+def _size(p):
+    """The amp-hours the maker prints on the listing."""
+    said = {int(x) for x in re.findall(r"\b(\d{2,3}) ?Ah\b", p["title"], re.I)}
+    return said.pop() if len(said) == 1 else round(ah(p))
+
+
+def _many(segs, **k):
+    out = [p for s in segs for p in rows(s, **k)]
+    return sorted(out, key=lambda p: (H["ppw"](p), p["price"], p["title"]))
+
+
+def _low(ps):
+    return min(ps, key=lambda p: (p["price"], H["ppw"](p), _perks(p), p["title"])) if ps else None
+
+
+def _cost(x):
+    return f'<span class="pricedata">{m(x)}</span>'
+
+
+SITE_SEGS = {D12: ("12v",), D24: ("24v",), D48: ("48v", "rack"), RACK: ("rack",)}
+
+
+def brand_lineup(domain, brand):
+    """One maker by size, next to the cheapest other maker at that size."""
+    segs = SITE_SEGS[domain]
+    mine, every = _many(segs, brand=brand), _many(segs)
+    body, won, met = [], 0, 0
+    kind = format_of if domain == D48 else (lambda p: "")
+    names = {"rack": " rack", "wall": " wall mount", "golf": " golf cart"}
+    for size, k in sorted({(_size(p), kind(p)) for p in mine}):
+        ps = [p for p in mine if (_size(p), kind(p)) == (size, k)]
+        a = _low(ps)
+        bt = _low([p for p in ps if "bt" in H["_row_feats"](p)])
+        ht = _low([p for p in ps if "heat" in H["_row_feats"](p)])
+        rival = _low([p for p in every if p["brand"] != brand and kind(p) == k and abs(p["wh"] / a["wh"] - 1) <= .06])
+        if rival:
+            met += 1
+            won += a["price"] <= rival["price"]
+        gap = ""
+        if rival and abs(rival["price"] - a["price"]) >= 1:
+            gap = f'<br><span class="pricedata">{d0(rival["price"] - a["price"])} {"more" if rival["price"] > a["price"] else "less"}</span>'
+        same = lambda q: "Same battery" if q and q["url"] == a["url"] else cell(q, "None in stock")
+        body.append([f"<b>{size}Ah</b>{names.get(k, '')}", cell(a), same(bt), same(ht), (cell(rival) + gap) if rival else "No one else in stock"])
+    if not body:
+        return ""
+    b = H["esc"](brand)
+    lead = (f"{b} is the cheapest maker in {'both' if met == 2 else f'all {met}'} rows where another maker has something similar in stock." if met > 1 and won == met else
+            f"Another maker is cheaper today in {'both' if met == 2 else f'all {met}'} rows we can compare." if met > 1 and not won else
+            f"{b} is the cheapest maker in {won} of the {met} rows where another maker has something similar in stock." if met > 1 else
+            f"{b} is the cheapest maker at this size today." if won else
+            f"Another maker is cheaper at this size today." if met else "No other maker we track has anything similar in stock today.")
+    return (f"<h2>{b} by size, against the cheapest rival</h2><div class='prose'><p>{lead}</p>"
+            + table(["Size", f"Cheapest {b}", "With Bluetooth", "With a heater", "Cheapest from another maker"], body) + RULE + "</div>")
+
+
+def size_matrix(domain, lo, hi, what):
+    """Small packs: the cheapest at each size, plain and with features."""
+    ps = _many(SITE_SEGS[domain], lo=lo, hi=hi)
+    body = []
+    for size in sorted({_size(p) for p in ps}):
+        r = [p for p in ps if _size(p) == size]
+        a = _low(r)
+        bt, ht = (_low([p for p in r if f in H["_row_feats"](p)]) for f in ("bt", "heat"))
+        same = lambda q: "Same battery" if q and q["url"] == a["url"] else cell(q, "None in stock")
+        body.append([f"<b>{size}Ah</b>", f'{a["wh"]:,.0f}Wh', cell(a), same(bt), same(ht)])
+    if len(body) < 2:
+        return ""
+    return (f"<h2>The cheapest {what} at each size</h2><div class='prose'>"
+            "<p>Small packs cost more per watt-hour, because the case and the electronics cost about the same whatever goes inside. "
+            "Pick the smallest size that does your job, then check the next size up too, because it sometimes costs less.</p>"
+            + table(["Size", "Stores", "Cheapest", "With Bluetooth", "With a heater"], body, (1,)) + RULE + "</div>")
+
+
+def bluetooth_cost(seg, what):
+    """What Bluetooth adds, maker by maker, at the same capacity."""
+    body = []
+    for b, a in sorted({(p["brand"], _size(p)) for p in rows(seg, feats=("bt",))}, key=lambda k: (k[1], k[0])):
+        r = [p for p in rows(seg, brand=b) if _size(p) == a and "heat" not in H["_row_feats"](p)]
+        w, n = (_low([p for p in r if ("bt" in H["_row_feats"](p)) == yes]) for yes in (True, False))
+        if w and n:
+            d = w["price"] - n["price"]
+            body.append([f"<b>{H['esc'](b)}</b> {a}Ah", cell(n), cell(w),
+                         f'<span class="pricedata">{d0(d) + (" more" if d > 0 else " less") if abs(d) >= 1 else "Same price"}</span>'])
+    if not body:
+        return ""
+    return (f"<h2>What Bluetooth costs on {what}</h2><div class='prose'>"
+            "<p>Same maker, same size, with and without. Bluetooth shows charge, voltage and temperature on your phone. "
+            "The Bluetooth version can also have a different case or model name, so it sometimes costs less. "
+            "Without it, a battery monitor with a shunt does the same job for any battery.</p>"
+            + table(["Battery", "Cheapest without", "Cheapest with Bluetooth", "Price difference"], body, (3,)) + RULE + "</div>")
+
+
+# ----- 48V: battery types -----
+def format_of(p):
+    t = p.get("title") or ""
+    if H["segment"](p) == "rack":
+        return "rack"
+    if p["wh"] >= 14000:
+        return "big"
+    if re.search(r"wall", t, re.I):
+        return "wall"
+    if p["wh"] < 4500:
+        return "small"
+    return "golf" if re.search(r"golf", t, re.I) else "box"
+
+
+FORMATS = [
+    ("rack", "Server rack", "Home or cabin solar that you'll add to. Needs a rack cabinet and bus bars."),
+    ("wall", "Wall mount", "One or two batteries with the floor kept clear. The wall has to carry it."),
+    ("big", "One big 16kWh unit", "The most storage with the fewest cables. Too heavy to move by hand, so plan the delivery."),
+    ("box", "Standard sealed case", "A cabin, boat or shed where one battery is enough."),
+    ("golf", "Golf cart", "Carts, UTVs and mowers. Check its amp rating against your controller."),
+    ("small", "Small, under 4.5kWh", "Mowers and light carts, or starting small. One is too little for most golf carts."),
+]
+
+
+def formats_mix(pool):
+    """The three cheapest per Wh of each type, for the page's price table."""
+    out = []
+    for key, _, _ in FORMATS:
+        r = [p for p in pool if p.get("wh") and is_single(p) and format_of(p) == key]
+        out += sorted(r, key=H["ppw"])[:3]
+    hot = [p for p in pool if p.get("available", True) and is_single(p) and "heat" in H["_row_feats"](p)]
+    best = min(hot, key=H["ppw"], default=None)
+    if best and best["url"] not in {p["url"] for p in out}:
+        out.append(best)
+    return sorted(out, key=H["ppw"])
+
+
+def _formats():
+    ps, body = _many(SITE_SEGS[D48]), []
+    for key, label_, job in FORMATS:
+        r = [p for p in ps if format_of(p) == key]
+        if r:
+            a, v = _low(r), min(r, key=H["ppw"])
+            body.append([f"<b>{label_}</b>", cell(a), "Same battery" if v["url"] == a["url"] else cell(v), str(len(r)), job])
+    if len(body) < 3:
+        return ""
+    return ("<h2>Every type of 48V battery, priced today</h2><div class='prose'>"
+            + table(["Type", "Lowest price", "Lowest price per Wh", "In stock", "Buy it for"], body, (3,)) + RULE
+            + "<h3>Which one fits</h3><ul>"
+            "<li><b>Home backup or solar:</b> rack, wall mount or a 16kWh unit. Check that your inverter's maker lists the battery first.</li>"
+            "<li><b>Golf cart:</b> only a battery sold for carts. The <a href=\"/golf-cart-batteries/\">golf cart table</a> ranks them, and "
+            "<a href=\"/36v-vs-48v-golf-cart-battery/\">36V vs 48V</a> helps if you aren't sure what your cart runs on.</li>"
+            "<li><b>One battery for a cabin or boat:</b> a sealed case is simplest. You can still <a href=\"/48v-lifepo4-series-parallel-guide/\">add a second one in parallel</a>.</li></ul>"
+            "<p>Leaning toward a rack? Our server rack site explains <a href=\"https://serverrackbatteries.com/what-is-a-server-rack-battery/\">what a server rack battery is</a>, "
+            "compares <a href=\"https://serverrackbatteries.com/server-rack-vs-wall-mount-battery/\">rack against wall mount</a>, and ranks every rack model we track.</p></div>")
+
+
+def _cheapest_type():
+    ps = _many(SITE_SEGS[D48])
+    best = {k: min(r, key=H["ppw"]) for k, _, _ in FORMATS if (r := [p for p in ps if format_of(p) == k])}
+    order = sorted(best, key=lambda k: H["ppw"](best[k]))
+    names = {k: n for k, n, _ in FORMATS}
+    a, z = order[0], order[-1]
+    return (f"{names[a]}, at ${H['ppw'](best[a]) * 1000:,.0f} per kWh today ({label(best[a])}). "
+            f"The dearest is {names[z][0].lower() + names[z][1:]}, where the best price is ${H['ppw'](best[z]) * 1000:,.0f} per kWh.")
+
+
+# ----- 48V: home backup -----
+def _bank(kwh):
+    """Cheapest way to reach a size with identical home batteries in stock."""
+    ps = [p for p in _many(SITE_SEGS[D48]) if p["wh"] >= 4500 and not re.search(r"golf|marine", p["title"], re.I)]
+    opts = [(-(-int(kwh * 980) // int(p["wh"])), p) for p in ps]
+    return min(opts, key=lambda o: (o[0] * o[1]["price"], o[0]))
+
+
+def _backup_hours():
+    body = []
+    for kwh in (5, 10, 16, 30):
+        n, p = _bank(kwh)
+        wh = n * p["wh"]
+        body.append([f"<b>{wh / 1000:.0f}kWh</b>", (f"{n} × " if n > 1 else "") + name(p), _cost(n * p["price"])]
+                    + [_hrs(wh * USE_AC / w) for w in (300, 700, 1500)])
+    return ("<h2>What a home backup battery costs, and how long it runs</h2><div class='prose'>"
+            "<p>Each row is the cheapest set of matching batteries in stock that reaches that size. The inverter, wiring and installer are extra.</p>"
+            + table(["Bank", "Cheapest set today", "Batteries cost", "Hours at 300W", "Hours at 700W", "Hours at 1,500W"], body, (2, 3, 4, 5))
+            + "<p><b>Before you buy any of these,</b> check that your inverter's maker lists the battery, or that it can run a lithium battery by voltage alone.</p>"
+            + _AC_NOTE.format("/48v-battery-bank-calculator/", "battery bank calculator")
+            + "<p>Not sure what your house pulls? 300W is about a fridge, lights and internet. A furnace fan adds roughly 400W while it runs. "
+            "The <a href=\"/whole-home-battery-backup/\">whole-home guide</a> adds up bigger loads, and "
+            "<a href=\"/home-battery-system/\">DIY vs installed</a> prices the rest of the system.</p>" + RULE + "</div>")
+
+
+def _solar_fill(seg, sizes, volts_, links):
+    """Panels and controller for a one-day refill."""
+    body = []
+    for lo, hi, n in sizes:
+        p = cheapest(seg, lo, hi)
+        if not p:
+            continue
+        wh = p["wh"] * n
+        w = -(-wh / (5 * .85) // 50) * 50
+        amps = w / volts_
+        std = next((s for s in (30, 40, 50, 60, 80, 100, 150, 200) if s >= amps * 1.1), None)
+        body.append([cell(p) if n == 1 else f"{n} × {name(p)}<br>{_cost(n * p['price'])}", f"{wh:,.0f}Wh", f"{w:,.0f}W<br>{-(-w // 400):.0f} × 400W", f"{amps:.0f}A",
+                     f"{std}A" if std else "More than one"])
+    if not body:
+        return ""
+    return ("<h2>How many solar panels it takes</h2><div class='prose'>"
+            "<p>Panels that refill an empty battery in one sunny day, counting 5 hours of full sun and 15% lost along the way. "
+            "Winter sun can be half that, so off-grid systems usually go bigger.</p>"
+            + table(["Cheapest in stock at this size", "Stores", "Solar panels", "Charging current", "Charge controller"], body, (1, 2, 3, 4))
+            + f"<p class='muted'>Watts = battery Wh ÷ 5 hours ÷ 0.85, rounded up to the next 50W. Amps = panel watts ÷ {volts_}V, and the controller has at least 10% to spare. "
+            "Before you buy, check the battery's own charge limit and the controller's highest panel voltage.</p>" + links + "</div>")
+
+
+def _heated48():
+    ps = _many(SITE_SEGS[D48], feats=("heat",))
+    rack = [p for p in ps if format_of(p) == "rack"]
+    other = [p for p in ps if format_of(p) != "rack" and not re.search(r"golf", p["title"], re.I)]
+    golf = [p for p in ps if re.search(r"golf", p["title"], re.I)]
+    sm = _low(other)
+    volt = ("A sealed case. Its label says 48.0V, not 51.2V, so it needs a lower charge voltage. Our <a href=\"/how-to-charge-48v-lifepo4-battery/\">charging guide</a> has the number."
+            if sm and sm["brand"] == "Renogy" and _size(sm) == 50 else "A sealed case.")
+    body = [["<b>Solar bank in a shed, barn or garage</b>", cell(_low(rack)), "Rack batteries. Every one in the bank needs the heater."],
+            ["<b>One small battery in a cold spot</b>", cell(sm), volt],
+            ["<b>Golf cart in a cold garage</b>", cell(_low(golf), "None names a heater"),
+             "Charge it above freezing instead. The <a href=\"/golf-cart-lithium-winter-storage/\">winter storage guide</a> has each maker's advice."]]
+    return ("<h2>Which heated 48V battery fits where</h2><div class='prose'>"
+            "<p>You need a heater only if the battery has to <b>charge</b> below 32°F (0°C). It can power things in the cold without one.</p>"
+            + table(["Where it lives", "Cheapest heated one in stock", "Good to know"], body)
+            + "<p>Not sure your spot is cold enough? Our rack site has a simple "
+            "<a href=\"https://serverrackbatteries.com/rack-battery-winter-heating-guide/\">test by location</a>, and shows what each maker charges for the heater.</p>"
+            + RULE + "</div>")
+
+
+# ----- server rack -----
+def _bank_by_brand():
+    body = []
+    for b in sorted({p["brand"] for p in rows("rack")}):
+        p = cheapest("rack", brand=b)
+        body.append((p["price"], [f"<b>{H['esc'](b)}</b>", cell(p)] + [_cost(n * p["price"]) for n in (2, 4, 6)]
+                     + [f'<span class="pricedata">${H["ppw"](p) * 1000:,.0f}</span>']))
+    body.sort(key=lambda r: r[0])
+    p = cheapest("rack")
+    hrs = [[f"{n * p['wh'] / 1000:.0f}kWh, {n} batteries"] + [_hrs(n * p["wh"] * USE_AC / w) for w in (500, 1000, 2000)] for n in (1, 2, 4, 6)]
+    hrs[0][0] = hrs[0][0].replace("batteries", "battery")
+    return ("<h2>What a home battery bank costs, by brand</h2><div class='prose'>"
+            "<p>Every bank here is one model repeated, because different brands don't share the load evenly. Prices are for the batteries only.</p>"
+            + table(["Brand", "Its cheapest rack battery", "Two, 10kWh", "Four, 20kWh", "Six, 31kWh", "Per kWh"], [r for _, r in body], (2, 3, 4, 5))
+            + "<h3>How long each size lasts</h3>"
+            + table(["Bank", "At 500W", "At 1,000W", "At 2,000W"], hrs, (1, 2, 3))
+            + _AC_NOTE.format("/how-many-server-rack-batteries/", "rack battery calculator")
+            + "<p>You'll also need a rack or cabinet, bus bars, breakers and a 48V hybrid inverter. "
+            "<a href=\"/server-rack-battery-vs-powerwall-cost/\">Rack bank vs Powerwall</a> adds up the whole bill, "
+            "and <a href=\"/where-to-install-server-rack-battery/\">where you can install one</a> covers the code limits.</p>" + RULE + "</div>")
+
+
+def _pack_n(p):
+    x = re.match(r"\s*(\d+) ?[x×]", p["title"], re.I)
+    return int(x.group(1)) if x else 1
+
+
+def _ten_kwh():
+    body = []
+    live = [p for p in POOLS["rack"] if p.get("available", True)]
+    for b in sorted({p["brand"] for p in rows("rack")}):
+        a, h_ = cheapest("rack", brand=b), cheapest("rack", brand=b, feats=("heat",))
+        duo = _low([p for p in live if p["brand"] == b and _pack_n(p) == 2 and "heat" not in H["_row_feats"](p)])
+        body.append((2 * a["price"], [f"<b>{H['esc'](b)}</b>", f'{name(a)} × 2<br>{_cost(2 * a["price"])}',
+                                      f'{name(h_)} × 2<br>{_cost(2 * h_["price"])}' if h_ else "None with a heater",
+                                      _cost(duo["price"]) if duo else "Not sold as a pair"]))
+    body.sort(key=lambda r: r[0])
+    return ("<h2>10kWh from two batteries, brand by brand</h2><div class='prose'>"
+            "<p>Two 5.12kWh batteries make 10.24kWh. Buy the same model twice, on the same order if you can.</p>"
+            + table(["Brand", "Two of its cheapest", "Two with heaters", "Maker's own 2-pack"], [r for _, r in body], (3,))
+            + "<p>Would one big case suit you better? Our 48V site compares <a href=\"https://48vlifepo4battery.com/10kwh-battery/\">three ways to build 10kWh</a>.</p>"
+            + RULE + "</div>")
+
+
+_NAMED = [("UL1973", r"UL ?1973"), ("UL9540", r"UL ?9540(?!A)"), ("UL9540A", r"UL ?9540A")]
+
+
+def _rack_features():
+    body = []
+    for p in sorted(rows("rack"), key=lambda p: (p["price"], p["title"])):
+        t = p["title"]
+        f = H["_row_feats"](p)
+        yes = lambda ok: "Yes" if ok else ""
+        ul = ", ".join(n for n, rx in _NAMED if re.search(rx, t, re.I))
+        w = re.search(r"(\d+) ?-?years? warranty", t, re.I)
+        body.append([name(p), pr(p), yes("heat" in f), yes("bt" in f), yes(re.search(r"wi.?fi", t, re.I)), ul, f"{w.group(1)} years" if w else ""])
+    return ("<h2>48V 100Ah rack batteries, feature by feature</h2><div class='prose'>"
+            "<p>What each maker puts in the name of its own listing, cheapest first. A blank means the listing's name doesn't say, "
+            "so check the maker's page before you count it out.</p>"
+            + table(["Battery", "Price", "Heater", "Bluetooth", "WiFi", "UL standards named", "Warranty named"], body)
+            + "<p>If you need a permit, your inspector may ask for UL 9540, so see <a href=\"/server-rack-battery-ul-listing/\">what each UL number means</a>. "
+            "Then check that <a href=\"/inverter-compatibility/\">your inverter is on the maker's list</a>.</p>" + RULE + "</div>")
+
+
+def _sgp_packs():
+    """SunGoldPower sells the same rack battery singly, in twos and in fours."""
+    live = [p for p in POOLS["rack"] if p["brand"] == "SunGoldPower" and p.get("available", True)]
+    what = {"SG48100P": "Standard", "SGH48100T": "Self-heating", "CoreX 5 Pro": "WiFi and Bluetooth"}
+    body = []
+    for mod, note in what.items():
+        got = {_pack_n(p): p["price"] for p in live if mod.lower() in p["title"].lower()}
+        if 1 not in got:
+            continue
+        cells = [_cost(got[1])]
+        for n in (2, 4):
+            cells.append(f'{_cost(got[n])}<br><span class="pricedata">{m(got[n] / n)} each</span>' if n in got else "Not listed")
+        body.append([f"<b>{mod}</b>", note] + cells)
+    if not body:
+        return ""
+    return ("<h2>SunGoldPower rack models and pack prices</h2><div class='prose'>"
+            "<p>All of these are 48V 100Ah, 5.12kWh each. If you need two or four, compare the price of each battery in the packs.</p>"
+            + table(["Model", "What's different", "One", "Two", "Four"], body, (2, 3, 4)) + "</div>")
+
+
+# ----- 24V -----
+def _solar24():
+    return _solar_fill("24v", [(95, 105, 1), (195, 205, 1), (220, 250, 1)], 28.8,
+                       "<p>Still choosing a voltage? <a href=\"/12v-vs-24v-vs-48v-solar-system/\">12V vs 24V vs 48V for solar</a> works through the cables and controllers. "
+                       "Then <a href=\"/what-size-inverter-for-24v-lifepo4-battery/\">size the inverter</a> to the battery's amp limit.</p>")
+
+
+def _solar48():
+    return _solar_fill("48v", [(95, 110, 1), (95, 110, 2), (300, 320, 1)], 57.6,
+                       "<p>Living off-grid? <a href=\"/off-grid-48v-battery-bank/\">Off-grid bank sizing</a> adds the cloudy days, and "
+                       "<a href=\"/what-size-inverter-for-48v-battery-bank/\">what size inverter</a> covers the other half.</p>")
+
+
+def _panels(seg, lo, hi):
+    wh = cheapest(seg, lo, hi)["wh"]
+    return int(-(-wh / (5 * .85) // 50) * 50), wh
+
+
+def _rv24():
+    body = []
+    def best(seg, wh):
+        """Cheapest way to store at least this much with one battery or a matching pair."""
+        opts = [(n, p) for p in rows(seg) for n in (1, 2) if n * p["wh"] >= wh * .98]
+        return min(opts, key=lambda o: (o[0] * o[1]["price"], o[0])) if opts else None
+
+    def show(o):
+        n, p = o
+        return (f"{n} × " if n > 1 else "") + f'{name(p)}<br><span class="pricedata">{m(n * p["price"])} for {n * p["wh"]:,.0f}Wh</span>'
+    for lab, wh in (("At least 2.5kWh", 2560), ("At least 5kWh", 5120)):
+        x, y = best("12v", wh), best("24v", wh)
+        if x and y:
+            d = x[0] * x[1]["price"] - y[0] * y[1]["price"]
+            body.append([f"<b>{lab}</b>", show(x), show(y),
+                         f'<span class="pricedata">{"24V" if d > 0 else "12V"}, by {d0(d)}</span>' if abs(d) >= 1 else "Same price"])
+    if not body:
+        return ""
+    return ("<h2>Should an RV be 12V or 24V?</h2><div class='prose'>"
+            "<p>Stay on 12V unless you're building new or running a big inverter. The bigger change is everything wired to the battery, listed under the table.</p>"
+            + table(["Storage", "Cheapest 12V", "Cheapest 24V", "Cheaper today"], body)
+            + "<h3>Go 24V if</h3><ul><li>Your inverter is 2,000W or more. At 2,000W a 12V battery has to supply about 156A, and a 24V one about 78A, so the cables can be much thinner.</li>"
+            "<li>You're starting from an empty shell, so nothing has to be swapped out.</li></ul>"
+            "<h3>What else you'd have to buy</h3><ul>"
+            "<li><b>A 24V to 12V converter</b> for the lights, water pump, fans and furnace, which are nearly always 12V in an RV.</li>"
+            "<li><b>A 12V to 24V charger</b> if you want the alternator to charge the house battery while you drive.</li>"
+            "<li><b>A 24V inverter and shore charger</b>, because the 12V ones won't work.</li></ul>"
+            "<p>Staying on 12V? Our 12V site picks an <a href=\"https://12vlifepo4battery.com/rv-batteries/\">RV battery by how you camp</a>.</p>" + RULE + "</div>")
+
+
+def _troll24():
+    body = []
+    for lab, lo, hi, amps in (("50Ah", 48, 52, 50), ("60Ah", 58, 62, 60), ("100Ah", 95, 105, 100), ("200Ah and up", 195, 250, None)):
+        p = cheapest("24v", lo, hi, title=r"trolling|marine|\bTM\b") or cheapest("24v", lo, hi)
+        if not p:
+            continue
+        fit = ("Check the maker's page" if amps is None else "70 lb only" if amps < 56 else "Yes, with little to spare" if amps < 70 else "Yes")
+        body.append([f"<b>{lab}</b>", cell(p)] + [f"{_hrs(tm_hours(ah(p), a))} / {_hrs(tm_hours(ah(p), a / 2))}" for a in (42, 56)] + [fit])
+    return ("<h2>How long each size runs a 70 or 80 lb motor</h2><div class='prose'>"
+            "<p>The first number is flat out, the second is at half power. An 80 lb motor can pull 56A, and most 24V 50Ah batteries are rated for 50A, "
+            "so they can cut out just when you need full power.</p>"
+            + table(["Battery", "Cheapest sold for trolling or marine use", "70 lb motor", "80 lb motor", "Strong enough for 80 lb?"], body, (2, 3))
+            + "<p class='muted'>Motor draws are Minn Kota's maximums: 42A for 70 lb and 56A for 80 lb. Hours use 85% of the battery. Half power is our own planning figure, because makers don't publish a draw for slower speeds. A size with nothing sold for trolling shows the cheapest of any kind. "
+            "Battery ratings were read on the makers' pages for the <a href=\"/24v-battery-for-80-lb-trolling-motor/\">80 lb motor guide</a>, which lists them model by model.</p>"
+            "<p>Got a 112 lb motor? Those run on 36V, so see <a href=\"/24v-vs-36v-trolling-motor-battery/\">24V vs 36V</a>. "
+            "Motors of 55 lb and under are usually 12V, and our 12V site has <a href=\"https://12vlifepo4battery.com/marine-trolling-motor-batteries/\">those picks</a>.</p>" + RULE + "</div>")
+
+
+for _g in GUIDES[RACK]:
+    if _g["slug"] == "rack-battery-winter-heating-guide":
+        # /heated-batteries/ owns the prices; this page answers "do I need one".
+        _g.update({
+            "updated": "2026-12-29",
+            "h1": "Do You Need a Self-Heating Server Rack Battery?",
+            "desc": "You need a heated rack battery only if it has to charge below freezing. A test by location, how the heater works, and what it adds to the price from each maker.",
+            "blurb": "Only if it has to charge below freezing. A test by location, and what the heater adds to the price.",
+            "table_heading": "Every rack battery we track, heated and not",
+            "lede": "You need one only if the battery has to <b>charge</b> below 32°F (0°C). That happens when solar panels start up on a cold, bright morning and the "
+                    "battery sits in a shed, barn or unheated garage. If yours lives in a heated basement or utility room, skip it. Below: a test by location, "
+                    "what the heater does, and what it adds to the price from each maker.",
+        })
+        for _i, (_head, _blks) in enumerate(_g["sections"]):
+            if _head.startswith("What the heater costs"):
+                _g["sections"][_i] = ("What the heater adds to the price", [lambda: re.sub(r"^<h2>.*?</h2><div class='prose'>|</div>$", "", heater_cost("rack", "a server rack battery"))
+                                      + "<p>For every heated model with its price, see the <a href=\"/heated-batteries/\">heated rack battery table</a>.</p>"] + _blks[1:])
+        _g["sections"] = [_s for _s in _g["sections"] if _s[0].startswith("The location test")] + [_s for _s in _g["sections"] if not _s[0].startswith("The location test")]
+        _g["faqs"] = [(q, (lambda: "Models from " + ", ".join(sorted({p["brand"] for p in rows("rack", feats=("heat",))}))
+                           + " name a built-in heater in the listing today. The table on this page shows what each maker charges for it."))
+                      if q.startswith("Which server rack batteries are self-heating") else (q, a) for q, a in _g["faqs"]]
+for _g in GUIDES[D48]:
+    if _g["slug"] == "48v-lifepo4-voltage-chart":
+        _g["updated"] = "2026-12-29"
+        _g["h1"] = "48V LiFePO4 Voltage Chart by State of Charge"
+        _g["desc"] = "What a resting 48V LiFePO4 battery should read at every 10% of charge: about 54.4V full, 52.2V at half and 40V empty, and why 48V means nearly empty."
+    elif _g["slug"] == "how-to-charge-48v-lifepo4-battery":
+        _g["updated"] = "2026-12-29"
+        _g["h1"] = "48V LiFePO4 Charging Voltage: Absorption, Float and Full Charge"
+        _g["desc"] = "48V LiFePO4 charging voltage: 56.8V to 58.4V absorption, 54.0V to 54.4V float, no equalization, and 54V for a 15-cell battery. Five makers' own settings."
+
+# Questions with an answer only that page has. Each answer is computed, so a
+# gap in the catalog drops the question instead of stopping the build.
+def _q_bank(n):
+    p = cheapest("rack")
+    return (f"The batteries cost about {m(n * p['price'])} at today's lowest price: {n} of the {label(p)} at {m(p['price'])} each. "
+            "The inverter, rack, breakers and any installer are on top.")
+
+
+EXTRA_FAQS = {
+    (RACK, "home-energy-storage"): [
+        ("How much does a 20kWh server rack battery bank cost?", lambda: _q_bank(4)),
+        ("Can I start with one rack battery and add more later?",
+         lambda: "Yes. Rack batteries are made to be wired in parallel. Add the same model, charge both to a similar level before you join them, and check the maker's limit on how many can run together."),
+    ],
+    (RACK, "10kwh-battery-bank"): [
+        ("How many server rack batteries make 10kWh?", lambda: "Two. A 48V 100Ah rack battery stores 5.12kWh, so a pair stores 10.24kWh."),
+        ("How long will a 10kWh battery bank run a house?",
+         lambda: f"About {_hrs(10240 * USE_AC / 500)} at 500W, {_hrs(10240 * USE_AC / 1000)} at 1,000W and {_hrs(10240 * USE_AC / 2000)} at 2,000W, using 80% of the bank and allowing 15% for the inverter."),
+    ],
+    (D48, "server-rack-batteries"): [
+        ("Which type of 48V battery is cheapest per kWh?", _cheapest_type),
+        ("Are 48V and 51.2V batteries the same thing?",
+         lambda: "Nearly always. Most batteries sold as 48V have 16 cells at 3.2V each, which is 51.2V. A few have 15 cells and are 48.0V, and they need a lower charge voltage, so read the label."),
+    ],
+    (D48, "home-battery-backup"): [
+        ("How much does a 10kWh home backup battery cost?",
+         lambda: (lambda n, p: f"About {m(n * p['price'])} for the batteries at today's prices: {n} of the {label(p)}. An inverter, wiring and an installer cost extra.")(*_bank(10))),
+    ],
+    (D24, "solar-batteries"): [
+        ("How many watts of solar panels charge a 24V 100Ah battery?",
+         lambda: "About {:,}W to go from empty to full in one sunny day. That's {:,.0f}Wh, divided by 5 hours of full sun and 0.85 for losses.".format(*_panels("24v", 95, 105))),
+    ],
+    (D24, "rv-batteries"): [
+        ("Can I run 12V appliances from a 24V RV battery?",
+         lambda: "Yes, through a 24V to 12V converter. Add up the amps of everything that can run at once and buy a converter rated above that. Don't tap 12V from one half of a 24V battery bank, because it leaves the two halves unevenly charged."),
+    ],
+    (D24, "trolling-motor-batteries"): [
+        ("How long will a 24V 100Ah battery run an 80 lb trolling motor?",
+         lambda: f"About {_hrs(tm_hours(100, 56))} flat out at 56A, or about {_hrs(tm_hours(100, 28))} at half that draw. Slow trolling lasts longer still."),
+        ("Is a 24V 50Ah battery enough for an 80 lb motor?",
+         lambda: "Not at full throttle for long. The motor can pull 56A, and the 24V 50Ah batteries we checked are rated for 50A nonstop. A 60Ah covers it with little to spare, and a 100Ah covers it easily."),
+    ],
+}
+
+
+def extra_faqs(domain, slug):
+    out = []
+    for q, fn in EXTRA_FAQS.get((domain, slug), []):
+        a = render(fn)
+        if a:
+            out.append((q, a))
+    return out
+
+
+# Descriptions that read badly once they're cut to fit a search result.
+DESC_META = {
+    (D12, "kayak-fish-finder-battery"): "What size lithium battery a kayak needs: hours for each kind of sonar, amps for 30, 45 and 55 lb motors, weight, and today's cheapest at each size.",
+    (D12, "starlink-mini-12v-battery"): "Starlink Mini keeps rebooting on a 12V battery? The long cable loses too much voltage. How to check yours, the converter that fixes it, and how long a battery lasts.",
+    (D12, "lifepo4-storage-voltage"): "How full to leave a LiFePO4 battery in storage, whether to float it, and at what voltage, with each battery maker's own advice side by side.",
+    (D12, "12v-lifepo4-charging-guide"): "How to charge a 12V LiFePO4 battery: 14.2V to 14.6V absorption, float optional, no equalization, charge times by charger size, and the cold limits.",
+    (D12, "lifepo4-state-of-charge-wrong"): "Your battery app says 100% and the shunt says 84%? Why they disagree, which one to trust, and how to reset them so the number means something.",
+    (D12, "cheapest-12v-lifepo4-battery"): "The cheapest 12V LiFePO4 battery per watt-hour right now, and the lowest price at each size, read from the makers' own stores several times a day.",
+    (D24, "charging-24v-lifepo4-battery"): "How to charge a 24V LiFePO4 battery: 29.2V absorption, no equalization, how many amps, and which kind of charger does it, from the wall, solar or an alternator.",
+    (D24, "24v-lifepo4-voltage-chart"): "24V LiFePO4 voltage chart: what a resting battery should read at every 10% of charge, from 27.2V full to 20V empty, and how to read two 12V in series.",
+    (D48, "48v-battery-bank-calculator"): "Free 48V battery bank calculator. Enter your daily kWh and the days the bank has to last, and get the size in kWh and how many 48V 100Ah batteries that takes.",
+    (D48, "golf-cart-lithium-conversion-mistakes"): "Seven mistakes that make 48V golf cart lithium conversions fail, from the wrong charger to a controller that pulls more amps than the battery allows.",
+    (D48, "golf-cart-lithium-battery-calculator"): "Free golf cart lithium calculator. Enter your lead-acid set, controller amps and daily miles to get the 48V lithium Ah to buy and the range to expect.",
+    (D48, "48v-200ah-lifepo4-battery"): "48V 200Ah LiFePO4 batteries store about 10kWh in one case. Live prices, and when two 100Ah batteries in parallel cost less.",
+    (D48, "home-battery-system"): "What a home battery system costs: a DIY 48V LiFePO4 build priced live per kWh from the makers' stores, against typical installed quotes.",
+    (D48, "off-grid-48v-battery-bank"): "How big an off-grid 48V battery bank should be: daily use times the cloudy days you need to cover, with battery counts and what each size costs today.",
+    (D48, "48v-vs-12v-for-solar"): "48V or 12V for solar? A 3,000W inverter pulls about 234A at 12V and 59A at 48V. What that means for cables, fuses, controllers and the inverter you can buy.",
+    (RACK, "eg4-ll-s-alternatives"): "The EG4 LL-S sells through dealers. Here are the server rack batteries you can buy straight from the maker instead, with live prices per kWh.",
+    (RACK, "server-rack-battery-for-off-grid-solar"): "How many server rack batteries an off-grid home needs, sized from daily use, cloudy days and the worst month's sun, with today's prices.",
+    (RACK, "how-many-server-rack-batteries"): "Free server rack battery calculator. Tick what you want to keep on and for how long, and get the number of 48V 100Ah batteries and what they cost today.",
+    (RACK, "used-server-rack-batteries"): "Buying a used server rack battery: the risks, like unknown cycles and no warranty, a checklist to run before you pay, and a rule for what a fair price is.",
+}
+
+
+# Titles that were cut off in search results, or that told Google the wrong
+# page was the one for a search. Addresses never change.
+TITLE_META = {
+    # 12V
+    (D12, "12v-lifepo4-series-parallel-guide"): "12V LiFePO4 Series and Parallel Wiring: Limits and Rules",
+    (D12, "add-different-capacity-lifepo4-battery"): "Can You Mix Different Capacity LiFePO4 Batteries in One Bank?",
+    (D12, "ice-fishing-battery-guide"): "Ice Fishing Battery: Lithium Sizes, Cold Rules, Sonar Runtime",
+    (D12, "van-life-battery-sizing"): "Van Life Battery Sizing: A Load Worksheet in Amp-Hours",
+    (D12, "12v-lifepo4-voltage-chart"): "12V LiFePO4 Voltage Chart: Makers' Figures Side by Side",
+    (D12, "inverter-low-voltage-cutoff-lifepo4"): "Inverter Low Voltage Cutoff for 12V LiFePO4: What to Set",
+    (D12, "battle-born-alternatives"): "Battle Born Alternatives: 12V LiFePO4 Batteries for Less",
+    (D12, "battery-runtime-calculator"): "LiFePO4 Battery Runtime Calculator: 12V, 24V and 48V",
+    (D12, "lifepo4-cold-weather-charging"): "Can You Charge a LiFePO4 Battery Below Freezing? Cold Limits",
+    (D12, "how-to-fuse-parallel-lifepo4-batteries"): "How to Fuse Parallel LiFePO4 Batteries: MRBF vs Class T",
+    (D12, "lifepo4-battery-wont-charge-bms"): "LiFePO4 Battery Won't Charge or Reads 0V? Wake the BMS",
+    (D12, "lifepo4-cell-imbalance"): "LiFePO4 Cell Imbalance: Why Charging Stops Early, and the Fix",
+    (D12, "starlink-mini-12v-battery"): "Starlink Mini on a 12V Battery: Why It Drops Out, and the Fix",
+    (D12, "lifepo4-state-of-charge-wrong"): "LiFePO4 Battery Percentage Wrong? App vs Shunt Explained",
+    (D12, "what-size-dc-dc-charger"): "What Size DC-DC Charger for a LiFePO4 Battery? 20A to 50A",
+    (D12, "eco-worthy-vs-litime-12v"): "Eco-Worthy vs LiTime 12V LiFePO4 Batteries: Live Prices",
+    (D12, "12v-lifepo4-battery-for-solar"): "12V LiFePO4 Batteries for Solar: Panel Sizes and Live Prices",
+    (D12, "12v-lifepo4-charging-guide"): "12V LiFePO4 Charging Guide: 14.4V Settings and Charge Times",
+    (D12, "how-to-choose"): "How to Choose a 12V LiFePO4 Battery: Five Checks",
+    # 24V
+    (D24, "price-per-watt-hour"): "24V Battery Price per Watt-Hour: How to Compare Fairly",
+    (D24, "charging-24v-lifepo4-battery"): "24V Lithium Battery Charger Guide: Voltage, Amps and Settings",
+    (D24, "24v-lifepo4-voltage-chart"): "24V LiFePO4 Voltage Chart: 27.2V Full to 20V Empty",
+    (D24, "what-size-inverter-for-24v-lifepo4-battery"): "What Size Inverter for a 24V LiFePO4 Battery? The Amp Rule",
+    (D24, "24v-trolling-motor-battery-runtime-calculator"): "24V Trolling Motor Battery Runtime Calculator",
+    (D24, "24v-battery-for-80-lb-trolling-motor"): "24V Battery for an 80 lb Trolling Motor: Which Can Run It",
+    (D24, "trolling-motor-batteries"): f"24V Lithium Trolling Motor Batteries: Run Time and Prices ({_Y})",
+    (D24, "rv-batteries"): "24V Lithium RV Batteries: Prices, and When 24V Makes Sense",
+    (D24, "solar-batteries"): "24V Lithium Batteries for Solar: Panel Sizes and Live Prices",
+    # 48V
+    (D48, "server-rack-batteries"): "48V Battery Types: Rack, Wall Mount, Golf Cart and 16kWh",
+    (D48, "home-battery-backup"): "48V Home Backup Battery: Cost and Hours of Runtime by Size",
+    (D48, "solar-storage-batteries"): "48V Solar Batteries: Live Prices and Panels Needed by Size",
+    (D48, "how-to-charge-48v-lifepo4-battery"): "48V LiFePO4 Charging Voltage: Absorption, Float, Full Charge",
+    (D48, "48v-lifepo4-voltage-chart"): f"48V LiFePO4 Voltage Chart by State of Charge ({_Y})",
+    (D48, "48v-vs-12v-for-solar"): "48V vs 12V for Solar: Current, Cable and Inverter Size",
+    (D48, "48v-200ah-lifepo4-battery"): "48V 200Ah LiFePO4 Battery Prices: The 10kWh Class",
+    (D48, "5kwh-battery"): "5kWh Battery Cost: Live Prices for the First Step Up",
+    (D48, "off-grid-48v-battery-bank"): "Off-Grid 48V Battery Bank Sizing: Cloudy Days and Live Cost",
+    (D48, "eco-worthy-vs-litime-48v"): "Eco-Worthy vs LiTime 48V LiFePO4 Batteries: Live Prices",
+    (D48, "what-size-inverter-for-48v-battery-bank"): "What Size Inverter for a 48V Battery Bank? kW per Battery",
+    (D48, "eg4-lifepower4-alternatives"): "EG4 LifePower4 Alternatives: 48V Batteries Priced Live",
+    (D48, "48v-battery-bank-calculator"): "How Many 48V Batteries Do I Need? Battery Bank Calculator",
+    (D48, "golf-cart-lithium-battery-calculator"): "Golf Cart Lithium Battery Calculator: How Many Ah You Need",
+    (D48, "repairable-48v-lifepo4-battery"): "Repairable 48V LiFePO4 Batteries: Replaceable Cells and BMS",
+    (D48, "how-to-choose"): "How to Choose a 48V LiFePO4 Battery: Five Checks",
+    # server rack
+    (RACK, "48v-100ah-server-rack-battery"): "48V 100Ah Server Rack Batteries: Features and Prices Compared",
+    (RACK, "home-energy-storage"): "Home Battery Storage with Server Rack Batteries: Cost by Size",
+    (RACK, "10kwh-battery-bank"): "10kWh Battery Bank: Two Rack Batteries, Priced by Brand",
+    (RACK, "eco-worthy-cubix100-vs-litime-comflex"): "Eco-Worthy Cubix100 vs LiTime ComFlex vs SunGoldPower Rack",
+    (RACK, "server-rack-battery-for-off-grid-solar"): "Server Rack Batteries for Off-Grid Solar: Sizing for Winter",
+    (RACK, "rack-battery-winter-heating-guide"): "Do You Need a Self-Heating Server Rack Battery?",
+    (RACK, "server-rack-battery-setup-guide"): "How to Set Up Server Rack Batteries: Addresses and Cables",
+    (RACK, "server-rack-battery-ul-listing"): "UL1973, UL9540 and UL9540A for Server Rack Batteries",
+    (RACK, "eg4-ll-s-alternatives"): "EG4 LL-S Alternatives: Server Rack Batteries Priced Live",
+    (RACK, "what-is-a-server-rack-battery"): "What Is a Server Rack Battery? 48V Rack Modules Explained",
+    (RACK, "used-server-rack-batteries"): "Used Server Rack Batteries: Risks, Checks and a Fair Price",
+    (RACK, "where-to-install-server-rack-battery"): "Where Can You Install a Server Rack Battery? Code Limits",
+    (RACK, "inverter-compatibility"): "Server Rack Battery Not Communicating With Inverter? Fixes",
+    (RACK, "how-many-server-rack-batteries"): "How Many Server Rack Batteries Do I Need? Backup Calculator",
+}
+
+
 # (domain, slug) -> [callables]. Rendered right after the page's ranked table,
 # or before the picks when the page is itself a budget question.
 EXTRA_TABLES = {
@@ -2521,6 +3083,21 @@ EXTRA_TABLES = {
     (D12, "heated-batteries"): [lambda: heater_cost("12v", "a 12V battery")],
     (D24, "24v-100ah-lifepo4-battery"): [lambda: brand_matrix("24v", 90, 115, "24V 100Ah")],
     (D24, "heated-batteries"): [lambda: heater_cost("24v", "a 24V battery")],
+    (D24, "solar-batteries"): [_solar24],
+    (D24, "rv-batteries"): [_rv24],
+    (D24, "trolling-motor-batteries"): [_troll24],
+    (D24, "compact-batteries"): [lambda: size_matrix(D24, 5, 62, "24V battery")],
+    (D12, "compact-batteries"): [lambda: size_matrix(D12, 5, 62, "12V battery")],
+    (D12, "bluetooth-batteries"): [lambda: bluetooth_cost("12v", "a 12V battery")],
+    (D48, "compact-batteries"): [lambda: size_matrix(D48, 5, 62, "48V battery")],
+    (D48, "server-rack-batteries"): [_formats],
+    (D48, "home-battery-backup"): [_backup_hours],
+    (D48, "solar-storage-batteries"): [_solar48],
+    (D48, "heated-batteries"): [_heated48],
+    (RACK, "home-energy-storage"): [_bank_by_brand],
+    (RACK, "10kwh-battery-bank"): [_ten_kwh],
+    (RACK, "48v-100ah-server-rack-battery"): [_rack_features],
+    (RACK, "brand/sungoldpower"): [_sgp_packs],
     (D48, "48v-100ah-lifepo4-battery"): [lambda: brand_matrix("48v", 90, 115, "48V 100Ah")],
     (RACK, "heated-batteries"): [lambda: heater_cost("rack", "a server rack battery")],
     (RACK, "cheapest-server-rack-battery"): [lambda: brand_matrix("rack", 90, 115, "Server rack batteries")],
@@ -2557,7 +3134,11 @@ CLUSTER_META = {
 
 
 def extra(domain, slug, lead=False):
-    return "".join(render(f) for f in (LEAD_TABLES if lead else EXTRA_TABLES).get((domain, slug), []))
+    fns = list((LEAD_TABLES if lead else EXTRA_TABLES).get((domain, slug), []))
+    if slug.startswith("brand/") and not lead:
+        b = next((p["brand"] for s in SITE_SEGS[domain] for p in POOLS[s] if H["brand_slug"](p["brand"]) == slug[6:]), None)
+        fns += [lambda: brand_lineup(domain, b)] if b else []
+    return "".join(render(f) for f in fns)
 
 
 # ---------- sitemaps ----------
