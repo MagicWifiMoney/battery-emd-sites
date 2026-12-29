@@ -1244,6 +1244,199 @@ for _g in GUIDES[D48]:
                                          'A 36V pack, priced in <a href="/36v-vs-48v-golf-cart-battery/">36V vs 48V golf cart batteries</a>')
                                if isinstance(b, str) else b for b in bl]) for h, bl in _g["sections"]]
 
+# ---------- 4 x 12V in series vs one 48V pack: the true cost (Dec 28, 2026) ----------
+# Promised in the r/golfcarts thread (redd.it/1yw0w9v). Battery prices are the
+# live catalog. The parts a string needs and a pack doesn't, and the charger,
+# are LiTime's own store prices read by hand on the date below; they don't
+# refresh, so re-read them with the Vatrer/Redodo hand prices. Discharge
+# ratings come from GOLF_SPECS (build_sites.py) or from SERIES_SPECS, each
+# read on the maker's product page; a battery with no rating on record is
+# never picked, so the table can't print a rating nobody checked.
+SERIES_CHECKED = "December 28, 2026"
+SERIES_PARTS = {
+    "cables": ("LiTime 4AWG 1.5ft battery cable set", 28.99, 2, "https://www.litime.com/products/litime-4awg-battery-cable-set"),
+    "balancer": ("LiTime Battery Balancer (24V, 36V and 48V banks)", 72.99, 1,
+                 "https://www.litime.com/products/litime-48v-battery-balancer-for-24v-36v-48v-battery-bank"),
+    "charger": ("LiTime 48V (58.4V) 18A LiFePO4 charger", 169.99, 1, "https://www.litime.com/products/48v-18a-lifepo4-battery-charger"),
+}
+# url -> (continuous discharge in amps, the maker's wording, allows 4 in series?)
+SERIES_SPECS = {
+    "https://www.eco-worthy.com/products/lifepo4-12v-100ah-lithium-iron-phosphate-battery-with-bluetooth-and-low-temperature-protection":
+        (100, "100A BMS; supports 4S4P", True),
+    "https://www.redodopower.com/products/redodo-51-2v-100ah-lithium-solar-battery":
+        (100, "100A max. continuous discharge", None),
+}
+
+
+def _amps(p):
+    s = SERIES_SPECS.get(p["url"].split("?")[0])
+    if s:
+        return s[0], s[1]
+    g = H["GOLF_SPECS"].get(p["url"].split("?")[0])
+    mt = g and re.match(r"(\d+)A", g[0])
+    return (int(mt.group(1)), g[0]) if mt else (None, None)
+
+
+def _charger_included(p):
+    g = H["GOLF_SPECS"].get(p["url"].split("?")[0])
+    return bool(g and g[1].startswith("Yes"))
+
+
+def _string_pick():
+    """Cheapest in-stock 12V 100Ah whose maker states both a rating and 4S."""
+    ok = [p for p in rows("12v", 95, 105) if (SERIES_SPECS.get(p["url"].split("?")[0]) or (0, 0, False))[2]]
+    return ok[0] if ok else None
+
+
+def _native_picks():
+    """The cheapest native 48V 100Ah, the cheapest golf cart edition, and the
+    cheapest golf pack rated 200A or more, each with a rating on record."""
+    rated = [p for p in rows("48v", 95, 110) if _amps(p)[0]]
+    golf = [p for p in rated if re.search(r"golf", p["title"], re.I)]
+    strong = [p for p in golf if _amps(p)[0] >= 200]
+    out = []
+    for label, pool in (("One native 48V 100Ah pack", rated), ("Native 48V golf cart pack", golf),
+                        ("Golf cart pack rated 200A or more", strong)):
+        p = min(pool, key=lambda p: (p["price"], p["title"])) if pool else None
+        if p and p["url"] not in (q["url"] for _, q in out):
+            out.append((label, p))
+    return out
+
+
+def _parts_cost():
+    c, b = SERIES_PARTS["cables"], SERIES_PARTS["balancer"]
+    return c[1] * c[2] + b[1] * b[2]
+
+
+def series_true_cost():
+    s = _string_pick()
+    natives = _native_picks()
+    if not s or not natives:
+        return ""
+    charger = SERIES_PARTS["charger"][1]
+    parts = _parts_cost()
+    body, totals = [], {}
+
+    def row(label, bat, n, extra, chg, amps):
+        cost = bat["price"] * n
+        wh = bat["wh"] * n
+        total = cost + extra + chg
+        totals[label] = (total, wh, cost)
+        body.append([f"<b>{label}</b>", f"{name(bat)}" + (f" × {n}" if n > 1 else ""),
+                     f'<span class="pricedata">{m(cost)}<br>${cost / wh:.3f}/Wh</span>',
+                     f'<span class="pricedata">{m(extra)}</span>' if extra else "None needed",
+                     "Comes with one" if not chg else f'<span class="pricedata">{m(chg)}</span>',
+                     f'<span class="pricedata"><b>{m(total)}</b><br>${total / wh:.3f}/Wh</span>',
+                     amps])
+
+    sa, sw = _amps(s)
+    row("Four 12V 100Ah in series", s, 4, parts, charger, f"{sa}A, the rating of one battery ({sw}, maker's page)")
+    for label, p in natives:
+        a, w = _amps(p)
+        row(label, p, 1, 0, 0 if _charger_included(p) else charger, f"{a}A ({w}, maker's page)" if w != f"{a}A" else f"{a}A (maker's page)")
+
+    st_total, st_wh, st_cost = totals["Four 12V 100Ah in series"]
+    nat_label, nat = min(((k, v) for k, v in totals.items() if k != "Four 12V 100Ah in series"), key=lambda kv: kv[1][0])
+    nat_p = dict(natives)[nat_label]
+    cheapest_sticker = min(((k, v) for k, v in totals.items() if k != "Four 12V 100Ah in series"), key=lambda kv: kv[1][2] / kv[1][1])
+    sticker_gap = cheapest_sticker[1][2] / cheapest_sticker[1][1] - st_cost / st_wh
+    if sticker_gap > 0:
+        sticker_line = (f"On sticker price per Wh the string wins today: <span class=\"pricedata\">${st_cost / st_wh:.3f}/Wh against "
+                        f"${cheapest_sticker[1][2] / cheapest_sticker[1][1]:.3f}/Wh</span> for the cheapest native pack. ")
+    else:
+        sticker_line = (f"Today the string doesn't even win on sticker price: four batteries cost <span class=\"pricedata\">${st_cost / st_wh:.3f}/Wh "
+                        f"against ${cheapest_sticker[1][2] / cheapest_sticker[1][1]:.3f}/Wh</span> for the cheapest native pack, "
+                        "though a sale on either side can flip that. ")
+    gap = st_total - nat[0]
+    true_line = (f"Counting the parts and the charger, the string comes to <span class=\"pricedata\">{m(st_total)}</span> against "
+                 f"<span class=\"pricedata\">{m(nat[0])}</span> for the {name(nat_p)}, "
+                 + (f'<span class="pricedata">{d0(gap)} more</span>.' if gap > 0 else f'<span class="pricedata">{d0(gap)} less</span>.'))
+    drift = st_total / (st_wh * .85)
+    best = st_cost + SERIES_PARTS["balancer"][1] + charger
+    c_, b_, g_ = SERIES_PARTS["cables"], SERIES_PARTS["balancer"], SERIES_PARTS["charger"]
+    src = (f"<p class='note'>Battery prices and $/Wh: this site's live catalog, maker stores only, refreshed with every table. "
+           f"Parts, read on LiTime's own store on {SERIES_CHECKED} (they don't refresh): <a href=\"{c_[3]}\" rel=\"nofollow noopener\">{c_[0]}</a>, "
+           f"${c_[1]:.2f} a set of one red and one black wire, two sets for the three short links a 4S string needs; "
+           f"<a href=\"{b_[3]}\" rel=\"nofollow noopener\">{b_[0]}</a>, ${b_[1]:.2f}; "
+           f"<a href=\"{g_[3]}\" rel=\"nofollow noopener\">{g_[0]}</a>, ${g_[1]:.2f}. Cheaper generic cables and equalizers exist; "
+           "the range discussed in the thread for cables plus an equalizer was roughly $40 to $90 combined, an estimate range, not a price we checked listing by listing. "
+           f"Discharge ratings: each battery's own product page, read {SERIES_CHECKED} or on the date in the <a href=\"/golf-cart-batteries/\">golf cart batteries</a> table. "
+           "The main cables from the battery to the cart are left out of every row, because every setup needs them. "
+           "The first native row is the cheapest rated 48V 100Ah of any kind and may be sold for solar storage, so check that its maker approves cart use.</p>")
+    return ("<p>The cheapest 12V 100Ah battery whose maker states a discharge rating and allows four in series, "
+            "against the cheapest native 48V packs with a published rating, at today's prices:</p>"
+            + table(["Setup", "Battery", "Batteries alone", "Extra parts (cables, balancer)", "58.4V LiFePO4 charger",
+                     "True cost", "Continuous discharge limit"], body, (2, 3, 4, 5))
+            + src
+            + f"<p><b>What the table says today.</b> {sticker_line}{true_line} "
+            "The string also has to be looked after (see the usable capacity section below), and if its batteries drift apart the way some owners report, "
+            f"so that it gives about 85% of its label, the string's true cost rises from <span class=\"pricedata\">${st_total / st_wh:.3f} to ${drift:.3f}</span> per Wh.</p>"
+            + f"<p class='note'>The string's best case, with cables you already own and the balancer still fitted: <span class=\"pricedata\">{m(best)}</span>"
+            + (f", against <span class=\"pricedata\">{m(totals['Native 48V golf cart pack'][0])}</span> for the cheapest golf cart edition pack with the charger added"
+               if "Native 48V golf cart pack" in totals else "") + ".</p>")
+
+
+def series_bms_note():
+    natives = _native_picks()
+    strong = [p for label, p in natives if label.startswith("Golf cart pack rated")]
+    s = (f"Of the native packs above, only the {name(strong[0])} is rated over 100A continuous; the rest are 100A packs too, so "
+         "\"native\" alone doesn't buy you current. Read the rating, not the format.") if strong else \
+        "None of the native 100Ah-class packs in stock today with a published rating is rated over 100A, so \"native\" alone doesn't buy you current."
+    return ("<p>A series string carries one current through every battery, so the whole string can only deliver what one battery's BMS allows. "
+            "Four 100A batteries make a 100A string at 48V, not a 400A one, and when any one BMS trips, the cart stops. "
+            "A typical 12V 100Ah battery is rated about 100A continuous, as the one in the table is; check your exact model's page. "
+            f"{s} A stock cart can pull about 150 to 160A on a hard start, by the forum figure the calculator above uses, so a 100A pack of either kind "
+            "needs the controller's current limit set to match it.</p>")
+
+
+SERIES_SECTIONS = [
+    ("Four 12V batteries in series vs one 48V pack: the true cost", [series_true_cost]),
+    ("The discharge limit: one battery's BMS sets the whole string", [series_bms_note]),
+    ("Usable capacity: why a string can give less than its label", [
+        "<p>Each 12V battery's BMS balances the cells inside it, but nothing inside the batteries balances one battery against the next. "
+        "Over months they settle at slightly different states of charge. The lowest one reaches empty first and its BMS cuts the string off, "
+        "while the others still hold charge; on the way up, the highest one reaches full first and stops the charge. "
+        "Owners running strings report this costing a noticeable share of capacity in bad cases, around 85% of the label in one report in the thread below. "
+        "That is an owner's report, not a measurement we made, and a well-matched, well-maintained string can do much better.</p>",
+        "<p>The fix is maintenance: an active balancer across the four batteries (LiTime says its unit works until the batteries are within 10mV of each other, "
+        "at up to 10A), plus a full individual charge of each battery with a 12V LiFePO4 charger every few months or whenever range sags. "
+        "A native 48V pack does that balancing inside one case with one BMS, which is the babysitting you are paying to skip. "
+        "The routine is the same one on our sister site's <a href=\"https://12vlifepo4battery.com/12v-lifepo4-series-parallel-guide/\">12V series and parallel guide</a>.</p>",
+    ]),
+    ("The charger: neither setup can keep a lead-acid charger", [
+        "<p>A 48V LiFePO4 bank, four 12V batteries or one pack, charges to <b>58.4V</b> (3.65V per cell, 16 cells), with no equalize or desulfate stage. "
+        "A lead-acid golf cart charger doesn't do that, so budget for a 58.4V LiFePO4 charger either way unless the pack comes with one. "
+        "Your old 12V charger can't charge the string as a unit, though it is useful for the periodic one-battery-at-a-time top-up. "
+        "Settings are in the <a href=\"/how-to-charge-48v-lifepo4-battery/\">48V LiFePO4 charging guide</a>.</p>",
+    ]),
+    ("The verdict: when the string pencils out", [
+        "<p>The owners who answered our post on r/golfcarts reached the same place the table does. The string can look cheaper on sticker $/Wh, "
+        "and for most cart owners it loses once the cables, the balancer, the 100A ceiling and the upkeep are counted. "
+        "One commenter pointed out that battery makers don't recommend series strings for carts and said one golf cart battery brand stopped selling them. "
+        "Check that your 12V model's maker allows four in series <i>and</i> cart use: Redodo's page for its 12V 100Ah Group 31 battery, for example, says it is "
+        "\"not suitable for starter batteries or golf carts\" (<a href=\"https://www.redodopower.com/products/12v-100ah-lithium-battery\" rel=\"nofollow noopener\">Redodo product page</a>, read December 28, 2026).</p>",
+        "<p><b>The string makes sense in a narrow case:</b> a stock or mild controller that never asks for more than one battery's rating, cables you already own, "
+        "a balancer fitted from day one, and an owner who will actually do the individual charges. "
+        "If you want an upgraded controller, hills with a full load, or no upkeep, buy one native pack and check its continuous rating first. "
+        "The discussion: <a href=\"https://redd.it/1yw0w9v\" rel=\"nofollow noopener\" target=\"_blank\">r/golfcarts, December 28, 2026</a>.</p>",
+    ]),
+]
+
+SERIES_FAQS = [
+    ("Is it cheaper to use four 12V batteries instead of one 48V golf cart battery?",
+     "Sometimes on sticker price, rarely on true cost. The string needs three short series cables and a 48V balancer that a single pack doesn't, "
+     "and its continuous current is limited to one 12V battery's rating, often 100A. The live table on this page prices both with the parts included."),
+    ("How many amps can four 12V lithium batteries in series deliver?",
+     "No more than one of them. Series wiring puts the same current through every battery, so four 100A batteries make a 100A string at 48V."),
+]
+
+for _g in GUIDES[D48]:
+    if _g["slug"] == "golf-cart-lithium-battery-calculator":
+        _g["updated"] = "2026-12-28"
+        _i = next(i for i, (h, _) in enumerate(_g["sections"]) if h == "Before you order")
+        _g["sections"] = _g["sections"][:_i] + SERIES_SECTIONS + _g["sections"][_i:]
+        _g["faqs"] = list(_g["faqs"]) + SERIES_FAQS
+
 # (domain, slug) -> [callables]. Rendered right after the page's ranked table,
 # or before the picks when the page is itself a budget question.
 EXTRA_TABLES = {
