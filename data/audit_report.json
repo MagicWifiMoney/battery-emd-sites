@@ -4,7 +4,7 @@
   "dropped_from_feed_7d": [
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator"
   ],
-  "fetched_at": "2026-12-29T07:50:42Z",
+  "fetched_at": "2026-12-29T07:57:13Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -15,7 +15,7 @@
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
    }
   ],
-  "moves_24h_since": "2026-12-28T06:38:12Z",
+  "moves_24h_since": "2026-12-28T07:51:05Z",
   "moves_7d": [
    {
     "new": 1219.99,
@@ -1033,7 +1033,7 @@
    }
   ]
  },
- "internal_links_checked": 22309,
+ "internal_links_checked": 22454,
  "outbound_check": {
   "awin_links_checked": 101,
   "flagged": [],

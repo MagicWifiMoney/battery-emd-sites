@@ -1,6 +1,6 @@
 {
  "key": "bc6f8735fbff4ded8c2d59d70508943f",
- "generated_at": "2026-12-29T07:50:42Z",
+ "generated_at": "2026-12-29T07:57:13Z",
  "sites": {
   "48vlifepo4battery.com": [
    "https://48vlifepo4battery.com/",
@@ -96,8 +96,10 @@
    "https://12vlifepo4battery.com/kayak-fish-finder-battery/",
    "https://12vlifepo4battery.com/lifepo4-battery-charger/",
    "https://12vlifepo4battery.com/lifepo4-battery-warranty/",
+   "https://12vlifepo4battery.com/lifepo4-cell-imbalance/",
    "https://12vlifepo4battery.com/lifepo4-cold-weather-charging/",
    "https://12vlifepo4battery.com/lifepo4-price-index/",
+   "https://12vlifepo4battery.com/lifepo4-tested-vs-rated-capacity/",
    "https://12vlifepo4battery.com/lifepo4-vs-lead-acid-cost/",
    "https://12vlifepo4battery.com/lifepo4-vs-lithium-ion/",
    "https://12vlifepo4battery.com/litime-vs-redodo/",
@@ -228,7 +230,7 @@
  },
  "changed_at": {
   "48vlifepo4battery.com": {
-   "https://48vlifepo4battery.com/": "2026-12-29T07:45:32Z",
+   "https://48vlifepo4battery.com/": "2026-12-29T07:57:13Z",
    "https://48vlifepo4battery.com/10kwh-battery/": "2026-12-29T07:45:32Z",
    "https://48vlifepo4battery.com/36v-vs-48v-golf-cart-battery/": "2026-12-29T07:45:32Z",
    "https://48vlifepo4battery.com/48v-100ah-lifepo4-battery/": "2026-12-29T07:45:32Z",
@@ -284,7 +286,7 @@
    "https://48vlifepo4battery.com/wholesale-48v-lifepo4-batteries/": "2026-12-29T07:45:32Z"
   },
   "12vlifepo4battery.com": {
-   "https://12vlifepo4battery.com/": "2026-12-29T07:45:32Z",
+   "https://12vlifepo4battery.com/": "2026-12-29T07:57:13Z",
    "https://12vlifepo4battery.com/100ah-lifepo4-battery/": "2026-12-29T07:45:32Z",
    "https://12vlifepo4battery.com/12v-100ah-lifepo4-battery/": "2026-12-29T07:45:32Z",
    "https://12vlifepo4battery.com/12v-200ah-lifepo4-battery/": "2026-12-29T07:45:32Z",
@@ -296,9 +298,9 @@
    "https://12vlifepo4battery.com/12v-lifepo4-voltage-chart/": "2026-12-29T07:45:32Z",
    "https://12vlifepo4battery.com/about/": "2026-12-29T07:45:32Z",
    "https://12vlifepo4battery.com/add-different-capacity-lifepo4-battery/": "2026-12-29T07:45:32Z",
-   "https://12vlifepo4battery.com/are-cheap-lifepo4-batteries-safe/": "2026-12-29T07:45:32Z",
+   "https://12vlifepo4battery.com/are-cheap-lifepo4-batteries-safe/": "2026-12-29T07:57:13Z",
    "https://12vlifepo4battery.com/battery-runtime-calculator/": "2026-12-29T07:45:32Z",
-   "https://12vlifepo4battery.com/battle-born-alternatives/": "2026-12-29T07:45:32Z",
+   "https://12vlifepo4battery.com/battle-born-alternatives/": "2026-12-29T07:57:13Z",
    "https://12vlifepo4battery.com/best-12v-lifepo4-battery/": "2026-12-29T07:45:32Z",
    "https://12vlifepo4battery.com/bluetooth-batteries/": "2026-12-29T07:45:32Z",
    "https://12vlifepo4battery.com/brand/bougerv/": "2026-12-29T07:45:32Z",
@@ -312,7 +314,7 @@
    "https://12vlifepo4battery.com/compact-batteries/": "2026-12-29T07:45:32Z",
    "https://12vlifepo4battery.com/eco-worthy-vs-litime-12v/": "2026-12-29T07:45:32Z",
    "https://12vlifepo4battery.com/group-24-27-31-lithium-battery/": "2026-12-29T07:45:32Z",
-   "https://12vlifepo4battery.com/guides/": "2026-12-29T07:45:32Z",
+   "https://12vlifepo4battery.com/guides/": "2026-12-29T07:57:13Z",
    "https://12vlifepo4battery.com/heated-batteries/": "2026-12-29T07:45:32Z",
    "https://12vlifepo4battery.com/how-to-choose/": "2026-12-29T07:45:32Z",
    "https://12vlifepo4battery.com/how-to-fuse-parallel-lifepo4-batteries/": "2026-12-29T07:45:32Z",
@@ -320,9 +322,11 @@
    "https://12vlifepo4battery.com/is-battle-born-worth-it/": "2026-12-29T07:45:32Z",
    "https://12vlifepo4battery.com/kayak-fish-finder-battery/": "2026-12-29T07:45:32Z",
    "https://12vlifepo4battery.com/lifepo4-battery-charger/": "2026-12-29T07:45:32Z",
-   "https://12vlifepo4battery.com/lifepo4-battery-warranty/": "2026-12-29T07:45:32Z",
+   "https://12vlifepo4battery.com/lifepo4-battery-warranty/": "2026-12-29T07:57:13Z",
+   "https://12vlifepo4battery.com/lifepo4-cell-imbalance/": "2026-12-29T07:57:13Z",
    "https://12vlifepo4battery.com/lifepo4-cold-weather-charging/": "2026-12-29T07:45:32Z",
-   "https://12vlifepo4battery.com/lifepo4-price-index/": "2026-12-29T07:45:32Z",
+   "https://12vlifepo4battery.com/lifepo4-price-index/": "2026-12-29T07:57:13Z",
+   "https://12vlifepo4battery.com/lifepo4-tested-vs-rated-capacity/": "2026-12-29T07:57:13Z",
    "https://12vlifepo4battery.com/lifepo4-vs-lead-acid-cost/": "2026-12-29T07:45:32Z",
    "https://12vlifepo4battery.com/lifepo4-vs-lithium-ion/": "2026-12-29T07:45:32Z",
    "https://12vlifepo4battery.com/litime-vs-redodo/": "2026-12-29T07:45:32Z",
@@ -376,7 +380,7 @@
    "https://12vlifepo4battery.com/what-size-inverter-for-12v-lifepo4-battery/": "2026-12-29T07:45:32Z"
   },
   "24vlifepo4battery.com": {
-   "https://24vlifepo4battery.com/": "2026-12-29T07:45:32Z",
+   "https://24vlifepo4battery.com/": "2026-12-29T07:57:13Z",
    "https://24vlifepo4battery.com/24v-100ah-lifepo4-battery/": "2026-12-29T07:45:32Z",
    "https://24vlifepo4battery.com/24v-230ah-lifepo4-battery/": "2026-12-29T07:45:32Z",
    "https://24vlifepo4battery.com/24v-battery-for-80-lb-trolling-motor/": "2026-12-29T07:45:32Z",
@@ -409,7 +413,7 @@
    "https://24vlifepo4battery.com/under-500/": "2026-12-29T07:45:32Z"
   },
   "serverrackbatteries.com": {
-   "https://serverrackbatteries.com/": "2026-12-29T07:45:32Z",
+   "https://serverrackbatteries.com/": "2026-12-29T07:57:13Z",
    "https://serverrackbatteries.com/10kwh-battery-bank/": "2026-12-29T07:45:32Z",
    "https://serverrackbatteries.com/48v-100ah-server-rack-battery/": "2026-12-29T07:45:32Z",
    "https://serverrackbatteries.com/500-to-1000/": "2026-12-29T07:45:32Z",

@@ -1,7 +1,7 @@
 {
 "12vlifepo4battery.com": {
 "/": {
-"hash": "7be8ce07f6556825e83d4d0afa73717f9155621c",
+"hash": "885ab64baaa00fa4a3223e5a8e344fa60b12ee07",
 "lastmod": "2026-12-29",
 "v": 2
 },
@@ -71,7 +71,7 @@
 "v": 2
 },
 "/are-cheap-lifepo4-batteries-safe/": {
-"hash": "a088a20c9c3aee607517580e198ef650892c000a",
+"hash": "2893d09f30155444a024a66bba5dab36414ec7c2",
 "lastmod": "2026-12-29",
 "v": 2
 },
@@ -81,7 +81,7 @@
 "v": 2
 },
 "/battle-born-alternatives/": {
-"hash": "472ab94c4f1b370ad50b749b808fc1d6777227c4",
+"hash": "cdb643568fe83b8635e9f210a77c71e41c31cd5b",
 "lastmod": "2026-12-29",
 "v": 2
 },
@@ -151,7 +151,7 @@
 "v": 2
 },
 "/guides/": {
-"hash": "6a72739c2b786dff3be195b3121e07f7dfce5eb2",
+"hash": "b6aeed6ba602722884394c7451e85be1fdc3d2e3",
 "lastmod": "2026-12-29",
 "v": 2
 },
@@ -196,7 +196,7 @@
 "v": 2
 },
 "/lifepo4-battery-warranty/": {
-"hash": "285f8be08382b8f2cdd825a2e0028efb501f0d2d",
+"hash": "744afc998f9ebe245d74c18279d4631feef90701",
 "lastmod": "2026-12-29",
 "v": 2
 },
@@ -206,7 +206,7 @@
 "v": 2
 },
 "/lifepo4-cell-imbalance/": {
-"hash": "f4dac94af8269bbd431d95599ac295c313eacb72",
+"hash": "03210b229baeb630dd7df8b1d9c04612cb7a2487",
 "lastmod": "2026-12-29",
 "v": 2
 },
@@ -216,7 +216,7 @@
 "v": 2
 },
 "/lifepo4-price-index/": {
-"hash": "f23803eac47819588189e3a126430fcf42baf9da",
+"hash": "70ff97cda4623f20326ebb81967d79aa3e8c0d96",
 "lastmod": "2026-12-29",
 "v": 2
 },
@@ -227,6 +227,11 @@
 },
 "/lifepo4-storage-voltage/": {
 "hash": "59f8a4c190df3ec24fd2727e915e48b3e012df44",
+"lastmod": "2026-12-29",
+"v": 2
+},
+"/lifepo4-tested-vs-rated-capacity/": {
+"hash": "0391700cbc73329612ab621c561e43ac1d406f92",
 "lastmod": "2026-12-29",
 "v": 2
 },
@@ -498,7 +503,7 @@
 },
 "24vlifepo4battery.com": {
 "/": {
-"hash": "10f98e248f205d2164a3acbc618f5900ac7efe63",
+"hash": "0ecaf929346819ef4e9c255a24901d9b8df48fa9",
 "lastmod": "2026-12-29",
 "v": 2
 },
@@ -685,7 +690,7 @@
 },
 "48vlifepo4battery.com": {
 "/": {
-"hash": "f83f2a14877fa64c9f16907b9870d51a7671d2be",
+"hash": "8c1e393cbc8f795a5adad7be946798f8e7d949a7",
 "lastmod": "2026-12-29",
 "v": 2
 },
@@ -967,7 +972,7 @@
 },
 "serverrackbatteries.com": {
 "/": {
-"hash": "98ec71499c31ac82198336f114a899209bdde36f",
+"hash": "7564fbb6d1e3f6b2e44732a08d2a214743216e7d",
 "lastmod": "2026-12-29",
 "v": 2
 },
