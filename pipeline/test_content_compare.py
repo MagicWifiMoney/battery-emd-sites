@@ -212,6 +212,79 @@ class CompatibilityMatrix(unittest.TestCase):
         self.assertNotIn("\u2014", "".join(str(x) for _, bl in [self.g._MATRIX_SECTION, self.g._PROTOCOL_SECTION] for x in bl))
 
 
+class Tier2Tables(unittest.TestCase):
+    """CPAP nights, trolling grid, runtime matrix, lead-acid swap, SoC range and BMS table (Dec 29, 2026)."""
+    SECTIONS = [c.RUNTIME_MATRIX_SECTION, *c.CPAP_SECTIONS, *c.BMS_SECTIONS, *c.SOC_SECTIONS, c.LEAD_SECTION]
+
+    def setUp(self):
+        self.saved = dict(c.POOLS), c.H
+        c.setup(vars(b), {"12v": [bat("Acme 12V 100Ah", 250, 100), bat("Acme 12V 200Ah", 450, 200),
+                                  bat("Acme 12V 300Ah", 600, 300), bat("Acme 12V 314Ah", 500, 314)]})
+
+    def tearDown(self):
+        c.POOLS.clear()
+        c.POOLS.update(self.saved[0])
+        c.H = self.saved[1]
+
+    def html(self):
+        return "".join(c.render(x) if callable(x) else x for _, bl in self.SECTIONS for x in bl) + c.trolling_section()
+
+    def guide(self, slug):
+        return next(g for g in c.GUIDES[c.D12] if g["slug"] == slug)
+
+    def test_runtime_matrix_is_the_stated_arithmetic(self):
+        self.assertAlmostEqual(c._usable(100), 1088)
+        html = c.runtime_matrix()
+        self.assertIn("1,088 Wh", html)
+        self.assertIn("138A", html)  # 1,500W through an inverter at 12.8V
+        self.assertIn(f"{1088 * .85 / 500:.1f} h", html)
+        self.assertIn("None open for orders", html)  # no 400Ah in this catalog
+
+    def test_cpap_nights_come_from_resmed_amps(self):
+        self.assertAlmostEqual(c.cpap_wh(0.93), 89.28)
+        self.assertAlmostEqual(c.cpap_nights(100, c.cpap_wh(3.66), "dc"), 1088 / (3.66 * 96))
+        self.assertAlmostEqual(c.cpap_nights(100, c.cpap_wh(3.66), "ac"), 1088 * .85 / (3.66 * 96))
+        nights = c.cpap_nights_table("dc")
+        self.assertNotIn("DreamStation", nights)  # no maker figure, so no nights
+        self.assertIn("Not stated", c.cpap_wh_table())
+
+    def test_cpap_page_stays_editorial_only(self):
+        g = self.guide("12v-battery-for-cpap")
+        self.assertTrue(g["editorial_only"])
+        self.assertNotIn("filter", g)
+        self.assertIn("Do not change treatment settings", "".join(x for _, bl in g["sections"] for x in bl if isinstance(x, str)))
+
+    def test_trolling_bms_check_flags_the_short_battery(self):
+        grid = c.trolling_grid()
+        self.assertIn("6A short", grid)  # 80 lb at 56A against a 50A battery
+        self.assertIn("no headroom", grid)  # 55 lb at 50A against a 50A battery
+        self.assertIn(f"{100 * .85 / 42:.1f}h", grid)
+
+    def test_lead_acid_energy_match(self):
+        self.assertAlmostEqual(c.lead_energy_match(225), 225 * 12 * .5 / (12.8 * .85))
+        html = c.lead_table()
+        self.assertIn("124Ah", html)
+        self.assertIn("75Ah", html)
+
+    def test_soc_range_is_computed_from_the_cells(self):
+        self.assertEqual(len(c.SOC_ROWS), 11)
+        self.assertEqual(c.soc_spread(c.SOC_ROWS[0]), (13.33, 13.6))
+        self.assertIn("1.00V apart", c.soc_table())  # 20%: 12.0 to 13.0V
+
+    def test_sections_land_and_carry_no_em_dash(self):
+        self.assertIn(c.RUNTIME_MATRIX_SECTION[0], [h for h, _ in self.guide("battery-runtime-calculator")["sections"]])
+        heads = [h for h, _ in self.guide("12v-lifepo4-voltage-chart")["sections"]]
+        self.assertIn(c.SOC_SECTIONS[0][0], heads)
+        self.assertFalse(any(h.startswith("The chart: rested voltage") for h in heads))
+        self.assertIn(c.BMS_SECTIONS[0][0], [h for h, _ in self.guide("lifepo4-battery-wont-charge-bms")["sections"]])
+        self.assertIn(c.LEAD_SECTION[0], [h for h, _ in self.guide("lifepo4-vs-lead-acid-cost")["sections"]])
+        self.assertNotIn("five days</b>", self.guide("lifepo4-battery-wont-charge-bms")["lede"])
+        html = self.html()
+        self.assertNotIn("\u2014", html)
+        self.assertEqual(html.count("<table>"), html.count("</table>"))
+        self.assertIn("read Dec 29, 2026", html)
+
+
 class SitemapRules(unittest.TestCase):
     def test_pages_with_impressions_always_stay(self):
         for dom, paths in c.SITEMAP_KEEP.items():

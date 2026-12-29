@@ -1805,10 +1805,716 @@ for _g in GUIDES[D24]:
             "Growatt's 24V SPF 3000TL LVM-24P and the EG4 inverter-chargers are in the <a href=\"https://48vlifepo4battery.com/how-to-charge-48v-lifepo4-battery/\">48V charging guide</a>. "
             "Where a maker gives no 24V figure, those cards say so rather than doubling the 12V number for you.</p>"])] + _g["sections"][_i:]
 
+# ---------- Tier 2 decision tables, batch 3 (Dec 28, 2026) ----------
+# Items 5 to 10 of the Dec 28 community deep dive, all on the 12V site. Every
+# runtime and nights figure is arithmetic on a sourced input and the site's one
+# method (content_runtime_matrix: 12.8V nominal, 85% usable, 0.9 through a DC
+# converter, 0.85 through an inverter), printed on the page next to the table.
+# Maker figures carry their source and the date they were read; rules of thumb
+# say so. Battery picks come from the live catalog at build time.
+import content_runtime_matrix as RTM
+
+T2_CHECKED = "Dec 29, 2026"
+
+
+def _t2_src(*docs, label="Source"):
+    return (f"<p class='note'>{label}{'s' if len(docs) > 1 else ''}, read {T2_CHECKED}: "
+            + "; ".join(f'<a href="{u}" rel="nofollow noopener">{t}</a>' for t, u in docs) + ".</p>")
+
+
+def _usable(ah_):
+    return RTM.VOLTS * ah_ * RTM.USABLE
+
+
+def _h(x):
+    """Hours for a matrix cell: one decimal under 10, whole hours above."""
+    return f"{x:.1f} h" if x < 10 else f"{x:,.0f} h"
+
+
+# Item 7: the runtime matrix (battery-runtime-calculator)
+RM_BANKS = [(100, 95, 105), (200, 195, 205), (300, 295, 305), (400, 395, 405)]
+RM_LOADS = [  # label, watts, path, how the figure is labelled
+    ("Fridge, 45W average draw, on 12V DC", 45, "dc",
+     "Duty-cycle average over 24 hours, not the compressor's running watts: an estimate, check your fridge"),
+    ("100W load on 12V DC", 100, "dc", "Steady load, wired to the battery"),
+    ("100W load through an inverter", 100, "ac", "Steady AC load"),
+    ("500W load through an inverter", 500, "ac", "Steady AC load"),
+    ("1,500W load through an inverter", 1500, "ac", "Steady AC load"),
+]
+
+
+def _battery_amps(w, path):
+    return w / RTM.EFF[path] / RTM.VOLTS
+
+
+def runtime_matrix():
+    head = ["Load", "What the figure is", "Current from a 12V bank"] + [f"{a}Ah bank" for a, _, _ in RM_BANKS]
+    body = [["<b>Usable energy</b>", f"Ah × 12.8V × {RTM.USABLE:.2f}", ""]
+            + [f"<b>{_usable(a):,.0f} Wh</b>" for a, _, _ in RM_BANKS]]
+    for label, w, path, what in RM_LOADS:
+        amps = _battery_amps(w, path)
+        body.append([label, what, f"{amps:,.0f}A"]
+                    + [_h(_usable(a) * RTM.EFF[path] / w) for a, _, _ in RM_BANKS])
+    picks = [cheapest("12v", lo, hi) for _, lo, hi in RM_BANKS]
+    body.append(["<b>Cheapest single battery open for orders today</b>", "From the live catalog", ""]
+                 + [cell(p, "None open for orders; build it from two batteries in parallel") for p in picks])
+    cpap = ("<tr><td>CPAP</td><td>The maker's own Wh per night; it swings about 4 times with humidifier settings</td><td></td>"
+            f"<td colspan='{len(RM_BANKS)}'><a href=\"/12v-battery-for-cpap/#cpap-nights\">Nights per battery, by machine and setting</a></td></tr>")
+    html = table(head, body, (2, 3, 4, 5, 6))
+    i = html.index("<tr><td><b>Cheapest")
+    return html[:i] + cpap + html[i:]
+
+
+def runtime_matrix_bms():
+    a100 = _battery_amps(1500, "ac")
+    return (f"<p><b>The current column is the BMS check.</b> A 1,500W inverter load pulls about {a100:,.0f}A from a 12V bank "
+            f"(1,500W ÷ {RTM.EFF['ac']} ÷ 12.8V). The 12V 100Ah batteries whose ratings we read on their makers' pages "
+            "(Eco-Worthy, LiTime and Redodo, December 28, 2026) are rated 100A continuous, so a single 100Ah cannot run that row "
+            "whatever the hours column says; two in parallel share it at about "
+            f"{a100 / 2:,.0f}A each. Check the continuous discharge rating of the exact battery you buy against the current column, "
+            "and size the inverter by the <a href=\"/what-size-inverter-for-12v-lifepo4-battery/\">BMS amp rule</a>.</p>")
+
+
+RUNTIME_MATRIX_SECTION = ("Runtime matrix: five loads on 100Ah to 400Ah banks", [
+    "<p>Every cell below is one division, with the same assumptions on every row: <b>usable Wh = Ah × 12.8V × "
+    f"{RTM.USABLE:.2f}</b>, then <b>hours = usable Wh × {RTM.EFF['ac']:.2f} ÷ load watts</b> for a load running through an inverter, "
+    "or usable Wh ÷ load watts for a load wired to 12V DC. The 0.85 usable fraction leaves a reserve above the BMS cutoff; the 0.85 "
+    "inverter figure covers conversion loss and idle draw. Both are this site's planning assumptions, the same ones the calculator "
+    "above and every runtime table on the site use.</p>",
+    runtime_matrix,
+    "<p class='note'>The fridge row is an average-draw estimate, labelled as one: a compressor fridge cycles on and off, so 45W is a "
+    "24-hour average, not the watts on its label. A small 12V fridge in a cool room can average far less (this site's "
+    "<a href=\"/12v-100ah-lifepo4-battery/#fridge-runtime\">fridge guide</a> works 18W), and a hot day pushes any fridge up. "
+    "Cheapest battery prices refresh with the catalog; anything shown as Check stock is left out.</p>",
+    runtime_matrix_bms,
+])
+
+
+# Item 5: CPAP nights (12v-battery-for-cpap). ResMed's battery guide gives the
+# current at 12V DC into its converter, by setting; Wh per night is our
+# arithmetic on it (amps × 12V × 8 hours), labelled as derived. The page stays
+# editorial-only (Dec 14, 2026 decision): no battery picks, no buy links.
+_RM_GUIDE = ("ResMed, Battery guide (Technical Services, document 198103/4, August 2015), Air10 table, \"ResMed devices powered with converter\"",
+             "https://document.resmed.com/en-au/documents/products/serviceandsupport/battery-guide/battery-guide_glo_eng.pdf")
+_RM_AIR10 = ("ResMed, Power consumption of Air10 devices (document 1018673/1, March 2015)",
+             "https://document.resmed.com/documents/products/machine/air10-lumis-series/Power+consumption+Air10+devices.pdf")
+_RM_AS11 = ("ResMed, AirSense 11 user guide (document 398181/1, July 2023), power supply specifications",
+            "https://document.resmed.com/documents/products/machine/airsense-11/user-guide/398181_airsense-11_user-guide_anz_multi.pdf")
+_RM_MINI = ("ResMed, AirMini device fact sheet (document 10110032/2, December 2020)",
+            "https://www.resmed.com.au/hubfs/Resmed-ANZ-2020/AirMini-Device-Fact-Sheet.pdf")
+_RM_CONV = ("ResMed, Air10 DC/DC converter 90W user guide (document 3781073/1, December 2022)",
+            "https://www.resmed.com/de-de/dam/documents/products/accessory/air-10-s9-90w-dc-converter/user-guide/air10-s9-dc-converter-90w_user-guide_glo_mul.pdf")
+_RM_CONV11 = ("ResMed, Air11 DC/DC converter 90W user guide (document 398192/2, January 2024)",
+              "https://document.resmed.com/documents/products/accessory/air11-dc-dc-90w-converter/user-guide/398192_air11-dcdc-converter-90W_user-guide_glo_mul.pdf")
+_RM_FAQ = ("ResMed FAQ, battery recommendation for Air series devices",
+           "https://ap.resmed.com/knowledge/what-is-the-battery-recommendation-do-we-need-to-turn-off-humidification-for-air-series-products")
+_PH_DS1 = ("Philips, DreamStation user manual (1120830 R10)",
+           "https://www.documents.philips.com/doclib/enc/11405972/DreamStation_CPAP_User_Manual.pdf")
+_PH_DS2 = ("Philips, DreamStation 2 user manual (1143583)",
+           "https://www.documents.philips.com/assets/Instruction%20for%20Use/20251030/c9c42c8a0ebf4f4d8fddb3860138cc7d.pdf")
+
+CPAP_NIGHT_H = 8
+CPAP_VOLTS = 12  # ResMed's table is "current draw at 12 V DC"
+# AirSense 10 (CPAP, Elite, AutoSet, AutoSet for Her) at 10 cm H2O, through
+# ResMed's DC converter: (setting, amps at 12V, ResMed's 8-hour battery Ah,
+# which includes its 50% safety margin).
+CPAP_AS10 = [
+    ("humidifier off, SlimLine tube", 0.93, 12),
+    ("humidifier set to 4", 2.30, 28),
+    ("humidifier set to 8 (maximum)", 3.66, 44),
+    ("heated tube only (ClimateLineAir at 30°C), humidifier off", 1.52, 19),
+    ("heated tube (ClimateLineAir) + humidifier on Auto", 3.77, 46),
+    ("heated tube at 30°C + humidifier set to 8", 4.92, 60),
+]
+CPAP_CLASSES = [(100, 95, 105, "/12v-100ah-lifepo4-battery/"), (200, 195, 205, "/12v-200ah-lifepo4-battery/"),
+                (280, 275, 285, None), (314, 310, 320, "/12v-314ah-lifepo4-battery/")]
+
+
+def cpap_wh(amps):
+    return amps * CPAP_VOLTS * CPAP_NIGHT_H
+
+
+def cpap_nights(ah_, wh_night, path):
+    """DC: ResMed's current is measured into its converter, so the converter
+    loss is already inside the figure. Inverter: the same night divided by
+    the site's 0.85 inverter factor (ResMed publishes no inverter figure)."""
+    return _usable(ah_) / (wh_night if path == "dc" else wh_night / RTM.EFF["ac"])
+
+
+def cpap_wh_table():
+    body = [[f"AirSense 10, {s}", f"{a:.2f}A", f"{a:.2f} × 12 × 8 = <b>{cpap_wh(a):,.0f} Wh</b>", f"{ah_}Ah"]
+            for s, a, ah_ in CPAP_AS10]
+    body += [
+        ["AirSense 11, any setting", "Not stated", "Not stated by ResMed per setting. Its user guide gives the power supply's "
+         "&quot;typical power consumption 56.1W&quot; with no settings attached, so we don't turn it into a night.", "Not stated"],
+        ["AirMini (no heated humidifier)", "Not stated", "Not stated per setting. ResMed's fact sheet gives &quot;typical power consumption: 6.3W&quot; "
+         "at the power supply, with no settings attached.", "Not stated"],
+        ["Philips DreamStation 1 and 2", "Not stated", "Philips publishes no figure by setting. The DreamStation 1 manual gives only a rating, "
+         "&quot;DC Power Consumption: 12 VDC, 6.67 A&quot;, which is the most it is built to draw, not a night's use.", "Not stated"],
+    ]
+    return table(["Machine and setting (10 cm H2O)", "ResMed's current at 12V DC", "Wh per 8-hour night (our arithmetic)",
+                  "ResMed's own battery size for 8 hours"], body, (1, 3))
+
+
+def _cpap_class_head():
+    out = []
+    for a, lo, hi, href in CPAP_CLASSES:
+        n = len(rows("12v", lo, hi))
+        lab = f"<a href=\"{href}\">12V {a}Ah</a>" if href else f"12V {a}Ah"
+        out.append(f"{lab}<br><span class='gx'>{_usable(a):,.0f} Wh usable; {n or 'none'} open for orders today</span>")
+    return out
+
+
+def cpap_nights_table(path):
+    body = [[f"AirSense 10, {s}", f"{cpap_wh(a) / (1 if path == 'dc' else RTM.EFF['ac']):,.0f} Wh"]
+            + [f"{cpap_nights(c, cpap_wh(a), path):.1f}" for c, _, _, _ in CPAP_CLASSES] for s, a, _ in CPAP_AS10]
+    return table(["Setting", "From the battery per night"] + _cpap_class_head(), body, (1, 2, 3, 4, 5))
+
+
+def cpap_swing():
+    lo, hi, top = cpap_wh(CPAP_AS10[0][1]), cpap_wh(CPAP_AS10[2][1]), cpap_wh(CPAP_AS10[5][1])
+    return (f"<p><b>The same machine, about {hi / lo:.0f} times the energy.</b> On ResMed's own figures an AirSense 10 at 10 cm H2O uses about "
+            f"<b>{lo:,.0f} Wh</b> a night with the humidifier off and about <b>{hi:,.0f} Wh</b> with the humidifier at 8, and about {top:,.0f} Wh with the "
+            "heated tube on as well. The pump is the small part; heating the water and the tube is most of it. On a 12V 100Ah battery that is "
+            f"about {cpap_nights(100, lo, 'dc'):.0f} nights dry against about {cpap_nights(100, hi, 'dc'):.0f} with the humidifier at maximum. ResMed's own FAQ says &quot;We recommended turning the humidifier off via the Options menu when "
+            "using a battery&quot;. Humidity is still part of your therapy, so ask your clinician or equipment supplier before you change it for a trip; "
+            "don't change it on your own just to stretch a battery.</p>"
+            "<p>A second ResMed sheet measured an AirSense 10 AutoSet on a typical breathing pattern (pressure 8 to 15 cm H2O, humidity 6, tube at 28°C) "
+            "at 7 Wh per hour with the device alone, 22 with the humidifier and 34 with the heated tube as well: about 56, 176 and 272 Wh over 8 hours, "
+            "lower than the battery guide's rows. Different settings and a different test give different numbers, which is why your own machine on "
+            "your own settings is the figure to trust.</p>")
+
+
+CPAP_SECTIONS = [
+    ("How much energy a CPAP uses per night, from the maker's figures (checked Dec 29, 2026)", [
+        "<p>ResMed is the one CPAP maker we found that publishes current draw by setting. Its battery guide lists the AirSense 10's current at 12V DC "
+        "through ResMed's own DC converter, for each humidifier and heated-tube setting. We multiply that by 12V and an 8-hour night. ResMed prints "
+        "the amps; the watt-hours are our arithmetic, shown in each cell. The battery-size column is ResMed's own, and it already includes a 50% "
+        "safety margin, which is why it is larger than our figures.</p>",
+        cpap_wh_table,
+        cpap_swing,
+    ]),
+    ("Nights per battery, worked openly", [
+        "<p id='cpap-nights'><b>Nights = usable Wh ÷ Wh per night.</b> Usable Wh = Ah × 12.8V × 0.85, the reserve this site uses everywhere. "
+        "Through ResMed's DC converter the Wh per night is the figure above as it is, because ResMed measured the current going into the converter, "
+        "so the converter's loss is already counted. Through an inverter we divide the night by 0.85, this site's inverter factor; ResMed publishes "
+        "no inverter figure for the AirSense 10 and says &quot;The converter is more efficient than an inverter.&quot; An inverter's own idle draw "
+        "can cost more than that on a light load, so the inverter figures are a best case. Battery sizes are the classes we track; the count "
+        "under each is the number of models open for orders in the live catalog at the last refresh.</p>",
+        "<h3>Through ResMed's 12V DC converter</h3>",
+        lambda: cpap_nights_table("dc"),
+        "<h3>Through an inverter, on the machine's own AC power supply</h3>",
+        lambda: cpap_nights_table("ac"),
+        f"<p><b>Worked example:</b> humidifier at 8 on a 12V 100Ah battery through the converter. 100Ah × 12.8V × 0.85 = {_usable(100):,.0f} Wh usable; "
+        f"3.66A × 12V × 8 hours = {cpap_wh(3.66):,.0f} Wh a night; {_usable(100):,.0f} ÷ {cpap_wh(3.66):,.0f} = {cpap_nights(100, cpap_wh(3.66), 'dc'):.1f} nights. "
+        "Count only whole nights and keep a reserve: a battery that runs out at 4 a.m. is worse than a smaller plan. Cold batteries, higher pressures "
+        "and an older battery all cut these figures, and ResMed's table stops at 20 cm H2O.</p>",
+        "<p>Not in the table: the AirSense 11 and AirMini, because ResMed gives no figure by setting for them, and the Philips DreamStation 1 and 2, "
+        "because Philips publishes no consumption figure by setting at all. For those machines, the honest number is your own: run the machine for "
+        "a night from a battery with a monitor or shunt at your usual settings and read the watt-hours used. ResMed's converter guides say the "
+        "Air10 and Air11 converters run from a 12V or 24V DC socket, and ResMed recommends a deep-cycle battery behind them.</p>",
+        _t2_src(_RM_GUIDE, _RM_AIR10, _RM_AS11, _RM_MINI, _RM_CONV, _RM_CONV11, _RM_FAQ, _PH_DS1, _PH_DS2),
+    ]),
+]
+
+# Item 10: BMS symptom-to-fix table (lifepo4-battery-wont-charge-bms). Every
+# threshold and step is quoted from a battery maker's manual or support page,
+# read Dec 29, 2026. One maker's advice to open the case or apply over 15V is
+# deliberately not repeated: other makers forbid both.
+_BB_MAN = ("Battle Born, BB10012 and BB10012H manual (PMI_BB10012 revision 038, August 12, 2026)",
+           "https://cdn.shopify.com/s/files/1/0981/3924/2777/files/BB10012_BB1002H_Manual.pdf")
+_REN_MAN = ("Renogy, RBT12100LFP-H 12V 100Ah self-heating battery manual (version A0, November 25, 2024), protection table and troubleshooting",
+            "https://eu.renogy.com/cdn/shop/files/12V_100Ah_Self-Heating_Mini_Battery_UM.pdf")
+_LT_MAN = ("LiTime, 12.8V 100Ah (100A BMS) product manual",
+           "https://cdn.shopify.com/s/files/1/0667/7220/5788/files/LiTime_12.8V_100Ah_Battery_-_User_Manual.pdf")
+_LT_FAQ = ("LiTime, FAQ", "https://www.litime.com/pages/faqs")
+_RDO_MAN = ("Redodo, 12.8V 100Ah Group 24 Smart Bluetooth product manual",
+            "https://cdn.shopify.com/s/files/1/0561/7641/0714/files/Redodo_12V_100Ah_Group24_Bluetooth_battery.pdf")
+_EW_MAN = ("Eco-Worthy, 12V 20Ah battery manual (protection table)", "https://m.media-amazon.com/images/I/81sqPxH1eIL.pdf")
+_VIC_TS = ("Victron, Lithium Battery Smart manual, troubleshooting (batteries switched by an external Victron BMS)",
+           "https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/troubleshooting---support.html")
+_SOK_MAN = ("SOK, battery manual (SK12V100 and SK12V206)", "https://cdn.shopify.com/s/files/1/0551/8462/1620/files/SOK_BATTERY_MANUAL_2.pdf")
+_PQ_TS = ("Power Queen, troubleshooting steps", "https://www.ipowerqueen.com/pages/troubleshooting-steps")
+_EP_PM = ("Epoch, What happens when a LiFePO4 battery goes into protection mode (July 14, 2026)",
+          "https://www.epochbatteries.com/pages/what-happens-when-a-lifepo4-battery-goes-into-protection-mode")
+
+BMS_ROWS = [
+    ("Low-voltage cutoff (over-discharge)",
+     "No output, or 0V to a few volts at the posts; a smart charger, converter or DC-DC charger won't start. LiTime and Redodo list it as "
+     "&quot;Can't work / or Can't be charged / or Voltage &lt; 9V&quot;. Battle Born: 10V cutoff, 10.5V recommended low-voltage disconnect for your equipment.",
+     "Take every wire off and wait 30 minutes, then measure at the posts. LiTime: &quot;Voltage ≥10V: the battery has not triggered the protection. "
+     "Voltage &lt;10V, the battery has triggered the protection and needs to be activated.&quot; If your battery has an app, read the cell voltages: "
+     "Victron treats one cell sitting 0.1 to 0.2V below the others as defective, which no wake-up fixes.",
+     "LiTime and Redodo: disconnect, leave it 30 minutes, then charge with a charger that has a lithium activation function, or a LiFePO4 solar "
+     "controller for 3 to 10 seconds in sun. Renogy: charge at more than 1A as soon as possible; below 10V use a charger or controller with lithium "
+     "activation or force charging. Battle Born: it still accepts charge; if the charger won't see it, jump it with a 12V source. SOK: a few seconds "
+     "on a 12V LiFePO4 charger brings the BMS out.",
+     "Battle Born: jump it &quot;within 24hrs&quot; or risk damage and the warranty. Victron: if any cell's voltage does not rise in the first half hour of "
+     "charging, or the battery gets hot or bulges, consider it unrecoverable. Still under 10V after a proper activation attempt: stop and claim."),
+    ("High-voltage cutoff (over-charge)",
+     "Charging stops early while loads still run. Battle Born: above 14.7V &quot;the BMS will prevent a charge current from continuing. Discharge is "
+     "always allowed.&quot; Renogy: a cell at 3.75V or more; Eco-Worthy (12V): 14.5 to 14.6V. Right after the cutoff the terminals can show a spike "
+     "from the charger.",
+     "Check the charger's absorption setting first: above about 14.6V on a 12V battery, it is the charger, not the battery. LiTime says to disconnect "
+     "everything and re-measure after more than 30 minutes. A battery that trips at normal settings, often, is out of balance (Victron, Battle Born).",
+     "Renogy: disconnect the charger, &quot;Reduce charge voltage by 0.2V to 0.4V for 6 hours&quot;, then charge fully at the correct setting. "
+     "Battle Born: &quot;The batteries will rebalance after several full charges.&quot; Victron: balancing &quot;can take up to 12 hours.&quot;",
+     "Swelling, heat or a smell during charging: disconnect and stop (SOK, Victron). A trip that keeps coming back with correct charger settings "
+     "and full charges is a cell or balancing fault, a warranty question."),
+    ("Over-current (discharge, including start-up surges)",
+     "Output cuts off the moment a big load starts or after it runs a while, then comes back. Battle Born: over 100A (±5%) for more than 30 seconds, "
+     "or anything larger for 0.5 seconds. Renogy: 110A or more. LiTime and Redodo list surge ratings of 400A and 500A for 1 second.",
+     "Compare the load with the battery's continuous rating: amps = watts ÷ 12.8, more through an inverter. If the cutoff only happens with that "
+     "load and the battery reads normal voltage after, it is the BMS doing its job, not a dead cell.",
+     "Battle Born: reconnects by itself after 5 seconds; disconnecting the loads also resets it. Renogy: remove the load, automatic recovery after "
+     "a 32 second delay. SOK: its app has a Recovery control for an over-current shutdown when there is no charger to reset it.",
+     "No dead-battery stop line here: the fix is the load. Use a bigger battery, a second one in parallel or a soft start. If it trips with a load "
+     "well under the rating, contact the maker."),
+    ("Low-temperature charge protection",
+     "Voltage looks normal and loads run, but nothing charges near or below freezing (Epoch: it &quot;will continue to power loads but will not accept "
+     "charge&quot;). Renogy and Redodo: charging stops at 32°F (0°C) and resumes at 41°F (5°C). Battle Born: no charge under 32°F, discharge down to -4°F.",
+     "Measure the battery's own temperature, not the air. Normal voltage and a cold battery point to this protection; a charger that also won't "
+     "charge a warm battery points to the charger.",
+     "Warm the battery. Renogy: it &quot;recovers from high/low temperature protection automatically&quot;. Self-heating models (SOK, for one) "
+     "heat first and re-enable charging above 41°F. Don't try to force a charge past it.",
+     "None for the battery: SOK notes low temperature &quot;would not damage the battery's cells&quot;. Charging below the limit is what does harm, "
+     "and Victron says charging below 5°C voids its warranty."),
+    ("Short circuit",
+     "Instant shutdown and 0V at the posts after a short or a reversed or crossed connection. Renogy trips at 1,300A or more, Eco-Worthy at 500A or more.",
+     "Battle Born's check: disconnect the cables and measure. Over 10V, the battery is fine and the short is in the wiring.",
+     "Find and remove the short first. Battle Born: the battery stays off &quot;until the battery cables are removed&quot;, then reconnect if it reads "
+     "over 10V. Renogy: remove the short, then charge at more than 1A. Epoch: &quot;Do not repeatedly reconnect the battery to a circuit that "
+     "immediately triggers protection.&quot;",
+     "Battle Born: under 10V after a short, &quot;contact our technical support team&quot;. Melted insulation, a burning smell, swelling or a hot "
+     "terminal: shut the system down (Epoch)."),
+]
+
+
+def bms_table():
+    return table(["Protection", "What you see", "How to confirm it's the BMS, not a dead cell or the charger",
+                  "Recovery, in the makers' words", "The stop line: use the warranty instead"],
+                 [[f"<b>{p}</b>", a, b_, c_, d] for p, a, b_, c_, d in BMS_ROWS])
+
+
+BMS_SECTIONS = [
+    ("The five BMS protections: symptom, check, fix and stop line (checked Dec 29, 2026)", [
+        "<p>Every 12V LiFePO4 battery's BMS can switch it off for five reasons, and from the outside they look alike: no charge, no output, or both. "
+        "The table separates them. Thresholds and steps are quoted from the battery makers' own manuals and support pages, read on December 29, 2026; "
+        "your own battery's manual wins where it differs, because the numbers vary by model.</p>",
+        bms_table,
+        "<h3>Brand wake-up notes, only where a maker documents them</h3>"
+        "<ul><li><b>Charger with an activation or 0V mode:</b> documented by LiTime and Redodo (&quot;a charger with lithium battery activation "
+        "function&quot;), Power Queen (&quot;a 0V charging function LiFePO4 charger&quot;) and Renogy (&quot;lithium battery activation or force "
+        "charging&quot;).</li>"
+        "<li><b>Solar controller for a few seconds:</b> LiTime and Redodo say a controller that supports 12V LiFePO4 charging, for 3 to 10 seconds "
+        "in sun; Power Queen says an 18 to 36V panel and controller for 3 to 10 seconds.</li>"
+        "<li><b>Jump from another 12V source:</b> Battle Born's manual, within 24 hours of the cutoff. Its older procedure with a car idling for "
+        "15 minutes is in the wake-up steps above.</li>"
+        "<li><b>Waking from a parallel battery, or by switching on a load or pressing a button:</b> no maker we checked documents either. The jumper "
+        "and app cases earlier on this page are owner reports and are labelled as such.</li>"
+        "<li><b>App controls:</b> SOK's app has a Recovery control for an over-current shutdown.</li></ul>"
+        "<p>Some troubleshooting advice online, including one maker's page, suggests opening the case or applying more than 15V to force a wake-up. "
+        "Renogy says &quot;Do not open, dismantle, repair, tamper with, or modify the battery&quot;, and Battle Born's warranty excludes batteries "
+        "that have been opened, so we don't repeat it.</p>",
+        _t2_src(_BB_MAN, _REN_MAN, _LT_MAN, _LT_FAQ, _RDO_MAN, _EW_MAN, _VIC_TS, _SOK_MAN, _PQ_TS, _EP_PM),
+    ]),
+]
+
+# Item 9: the honest SoC chart (12v-lifepo4-voltage-chart, replaced in place).
+# Each maker's 12V figures exactly as printed on its own chart page; a band is
+# (low, high), a single figure (v, v); None where the maker gives no row. The
+# range column is computed from the cells, so it cannot disagree with them.
+SOC_SRC = {
+    "Renogy": ("Renogy, A Comprehensive LiFePO4 Voltage Chart Guide for Off-Grid Systems (dated November 3, 2026)",
+               "https://www.renogy.com/blogs/general-solar/lifepo4-voltage-chart"),
+    "Jackery": ("Jackery, Ultimate Guide to Lithium LiFePO4 Voltage Chart (dated December 23, 2026)",
+                "https://jackery.com/blogs/knowledge/ultimate-guide-to-lifepo4-voltage-chart"),
+    "EcoFlow": ("EcoFlow, Guide to LiFePO4 Voltage Chart (July 31, 2025)", "https://www.ecoflow.com/us/blog/lifepo4-voltage-chart"),
+    "Anker SOLIX": ("Anker SOLIX, LiFePO4 Voltage Chart: How to Read LFP Battery Voltage (June 26, 2026)",
+                    "https://www.ankersolix.com/blogs/battery/lifepo4-voltage-chart"),
+    "Epoch": ("Epoch, LiFePO4 Battery Voltage vs Percentage: Which Should You Trust? (June 30, 2026)",
+              "https://www.epochbatteries.com/pages/lifepo4-battery-voltage-vs-percentage-which-should-you-trust"),
+    "LiTime": ("LiTime, The Comprehensive Guide to LiFePO4 Voltage Chart (modified February 23, 2026)",
+               "https://www.litime.com/blogs/blogs/lithium-battery-voltage-chart"),
+    "Redodo": ("Redodo, The Definitive Guide to LiFePO4 Lithium Battery Voltage Charts (updated December 27, 2024)",
+               "https://www.redodopower.com/blogs/learn-about-lithium/lifepo4-lithium-battery-voltage-charts"),
+    "Power Queen": ("Power Queen, The Ultimate Guide to LiFePO4 Lithium Battery Voltage Charts (July 10, 2024)",
+                    "https://ipowerqueen.com/blogs/knowledge/guide-to-lithium-battery-voltage-charts"),
+    "Battle Born": ("Battle Born, Battery State of Charge (SOC): What It Really Is and Why It Can Be Misleading (modified May 18, 2026)",
+                    "https://battlebornbatteries.com/blogs/articles/battery-state-of-charge-soc"),
+    "Victron": ("Victron, Lithium Battery Smart manual, section 3.5",
+                "https://www.victronenergy.com/upload/documents/Lithium_Battery_Smart/15958-Manual_Lithium_Smart_Battery-pdf-en.pdf"),
+}
+SOC_MAKERS = ["Renogy", "Jackery", "EcoFlow", "Anker SOLIX", "Epoch", "LiTime, Redodo and Power Queen"]
+# (row label, Renogy, Jackery, EcoFlow, Anker SOLIX, Epoch band, LiTime/Redodo/Power Queen)
+SOC_ROWS = [
+    ("100%", (13.6, 13.6), (13.6, 13.6), (13.6, 13.6), (13.6, 13.6), (13.4, 13.6), (13.33, None)),
+    ("90%", (13.4, 13.4), (13.4, 13.4), (13.4, 13.4), (13.4, 13.4), (13.2, 13.3), None),
+    ("80%", (13.3, 13.3), (13.28, 13.28), (13.3, 13.3), (13.3, 13.3), (13.2, 13.3), None),
+    ("70%", (13.2, 13.2), (13.2, 13.2), (13.2, 13.2), (13.2, 13.2), (13.0, 13.2), None),
+    ("60%", (13.1, 13.1), (13.08, 13.08), (13.1, 13.1), (13.1, 13.1), (13.0, 13.2), None),
+    ("50%", (13.0, 13.0), (13.04, 13.04), (13.0, 13.0), (13.0, 13.0), (13.0, 13.2), (13.15, 13.2)),
+    ("40%", (13.0, 13.0), (13.0, 13.0), (12.9, 12.9), (12.9, 12.9), (12.8, 13.2), None),
+    ("30%", (12.9, 12.9), (12.88, 12.88), (12.8, 12.8), (12.8, 12.8), (12.8, 13.0), None),
+    ("20%", (12.8, 12.8), (12.8, 12.8), (12.5, 12.5), (12.6, 12.6), (12.0, 13.0), None),
+    ("10%", (12.0, 12.0), (12.0, 12.0), (12.0, 12.0), (12.0, 12.0), (12.0, 12.8), None),
+    ("0%", (10.0, 10.0), (10.0, 10.0), (10.0, 10.0), (10.0, 10.0), (None, 10.0), (10.0, 12.0)),
+]
+
+
+def _v(x):
+    """13.0, 13.28, 13.33: two decimals only where the maker printed them."""
+    s = f"{x:.2f}"
+    return s[:-1] if s.endswith("0") else s
+
+
+def _soc_cell(b):
+    if b is None:
+        return "No row"
+    lo, hi = b
+    if hi is None:
+        return f"≥{_v(lo)}V"
+    if lo is None:
+        return f"About {_v(hi)}V or lower"
+    return f"{_v(lo)}V" if lo == hi else f"{_v(lo)} to {_v(hi)}V"
+
+
+def soc_spread(row):
+    vals = [x for b in row[1:] if b for x in b if x is not None]
+    return min(vals), max(vals)
+
+
+def soc_table():
+    body = []
+    for row in SOC_ROWS:
+        lo, hi = soc_spread(row)
+        body.append([f"<b>{row[0]}</b>"] + [_soc_cell(b) for b in row[1:]]
+                    + [f"<b>{_v(lo)} to {_v(hi)}V</b><br><span class='gx'>{hi - lo:.2f}V apart</span>"])
+    return table(["State of charge (resting)"] + SOC_MAKERS + ["Range across makers"], body, tuple(range(1, 8)))
+
+
+SOC_BANNER = ("<div class='caveat'><p><b>Read this before the chart.</b> A voltage reading is a rough estimate of state of charge, and only "
+              "when the battery has rested with no load and no charger connected. Between about 90% and 20% a 12V LiFePO4 moves only a few "
+              "tenths of a volt, and the makers' own charts disagree by about that much. For an accurate percentage, use a shunt-based battery "
+              "monitor, which counts the amp-hours in and out.</p></div>")
+
+
+def soc_section_intro():
+    hundred, twenty = soc_spread(SOC_ROWS[0]), soc_spread(SOC_ROWS[8])
+    return (f"<p>We read the published 12V charts of eight battery and power makers on December 29, 2026 and put every row side by side "
+            "instead of picking one. The makers' figures are copied as printed; a band means the maker printed a band. The last column is "
+            f"the lowest and highest figure in the row. At full, the charts run from {_v(hundred[0])}V to {_v(hundred[1])}V; at 20% they run "
+            f"from {_v(twenty[0])}V to {_v(twenty[1])}V. Eight charts are really three sets of numbers: LiTime, Redodo and Power Queen print the "
+            "same table word for word, and Renogy, Jackery, EcoFlow and Anker SOLIX follow one pattern, within a few hundredths of a volt above 40% "
+            "and apart by up to 0.3V between 20% and 40%.</p>")
+
+
+SOC_SECTIONS = [
+    ("The chart: resting voltage by state of charge, every maker's figures (checked Dec 29, 2026)", [
+        SOC_BANNER,
+        soc_section_intro,
+        soc_table,
+        "<p class='note'>No row: the maker's chart has no row at that percentage. LiTime, Redodo and Power Queen also print 75% as 13.3 to 13.33V "
+        "and 25% as 13.0 to 13.15V. Epoch prints bands (100%, 80 to 90%, 40 to 70%, 20 to 40%, 0 to 20%), so each of its bands is shown on every "
+        "row it covers, and its 0% row reads &quot;Around 10.0V or lower&quot;. Power Queen's separate resting-voltage guide gives 10.8V or lower for "
+        "0%, which differs from its own chart.</p>",
+        "<h3>Charging, resting and under load are three different readings</h3>"
+        "<table><thead><tr><th>Reading</th><th>What it shows</th><th>Makers' figures</th></tr></thead><tbody>"
+        "<tr><td>On the charger</td><td>The charger's setting, not the state of charge</td><td>Renogy and EcoFlow: 14.6V at 100% charging; Jackery: "
+        "14.40 to 14.60V right after charging; EcoFlow: charging voltage 14.2 to 14.6V</td></tr>"
+        "<tr><td>Resting</td><td>The only reading the chart above is for</td><td>Rest time differs: Power Queen says at least 30 minutes, and 2 to 4 hours "
+        "after a high current or fast charge; Jackery says 4 hours or more, and notes some makers ask for up to 24</td></tr>"
+        "<tr><td>Under load</td><td>Lower than resting; how much lower depends on the current and the cables</td><td>None of the eight makers publishes "
+        "an under-load table, so we don't print one</td></tr>"
+        "</tbody></table>",
+        "<p>The makers don't agree on how much to trust voltage either. LiTime: &quot;Voltage level does not indicate the battery's actual capacity, and "
+        "it is difficult to accurately determine the remaining charge based on voltage alone.&quot; Anker SOLIX: &quot;voltage alone should be treated "
+        "as an estimate, not a perfect fuel gauge&quot;. Battle Born says a precision shunt &quot;provides far more accurate SOC estimates&quot;, as long "
+        "as it is set up correctly and reset at a known full charge, and Victron's own lithium batteries have no state-of-charge gauge built in: "
+        "Victron says to add a BMV or SmartShunt monitor. Power Queen and Epoch lean the other way and treat rested voltage as the check on a "
+        "battery app's percentage. Our view: a rested voltage is a fair check near full and near empty, and a correctly set shunt is the gauge for "
+        "everything in between. If the shunt and the app disagree, the <a href=\"/lifepo4-state-of-charge-wrong/\">state-of-charge guide</a> covers "
+        "why.</p>",
+        lambda: _t2_src(*SOC_SRC.values()),
+    ]),
+]
+
+
+# Item 6: trolling-motor runtime grid (marine-trolling-motor-batteries).
+# Max draw is Minn Kota's help-center table (updated Dec 15, 2026), with
+# MotorGuide's Xi5 sell sheet where it lists the same thrust. No maker
+# publishes part-throttle draw (Minn Kota says it can't), so the half-speed
+# column is a labelled planning assumption. Runtime = Ah × 0.85 ÷ amps, the
+# formula Minn Kota's own runtime example uses.
+_MK_DRAW = ("Minn Kota, Fuse Size, Current Draw and Power Cable Extension Requirements (updated December 15, 2026)",
+            "https://minnkota-help.johnsonoutdoors.com/hc/en-us/articles/44251283735703-Fuse-Size-Current-Draw-and-Power-Cable-Extension-Requirements")
+_MK_LITH = ("Minn Kota, Lithium Battery Selection and Recommendations (updated December 15, 2026)",
+            "https://minnkota-help.johnsonoutdoors.com/hc/en-us/articles/6477037780631")
+_MK_SPEC = ("Minn Kota, Understanding Battery Specifications and Ratings (updated December 4, 2026), runtime example",
+            "https://minnkota-help.johnsonoutdoors.com/hc/en-us/articles/8732996358423")
+_MK_AMPS = ("Minn Kota, Trolling Motor Amp Draw, Circuit Breakers, Fuses, and Extending the Battery Leads (updated December 26, 2026)",
+            "https://minnkota-help.johnsonoutdoors.com/hc/en-us/articles/24943541720471")
+_MG_XI5 = ("MotorGuide, Xi5 freshwater sell sheet (January 9, 2023)",
+           "https://www.motorguide.com/content/dam/motorguide/owners-resources/sell-sheets/MG_SellSheet_Xi5Freshwater_1-9-23.pdf")
+_DK_GUIDE = ("Dakota Lithium, Trolling Motor Lithium Battery Selection Guide",
+             "https://cdn.shopify.com/s/files/1/2407/4283/files/Trolling-Motor-Lithium-Battery-Selection-Guide-Dakota-Lithium-Batteries.pdf")
+
+TM_HALF = 0.5  # planning assumption, printed on the page
+# thrust lb, motor volts, Minn Kota max amps, MotorGuide max amps (Xi5) or None
+TM_ROWS = [(30, 12, 30, None), (40, 12, 42, None), (55, 12, 50, 52), (70, 24, 42, None), (80, 24, 56, 56), (112, 36, 52, None)]
+TM_AH = [50, 100, 200]
+
+
+def tm_hours(ah_, amps):
+    return ah_ * RTM.USABLE / amps
+
+
+def _tm_bank(v, ah_):
+    n = v // 12
+    return f"{ah_}Ah" if n == 1 else f"{n} × {ah_}Ah"
+
+
+def _bms_check(amps):
+    """The motor's max draw against the continuous ratings recorded in _RATED
+    (read on the makers' pages Dec 28, 2026); the rule where none is recorded."""
+    out = []
+    for a_, rated, brands in ((50, 50, _RATED[50]), (100, 100, _RATED[100])):
+        gap = rated - amps
+        verdict = (f"{gap}A spare" if gap > 0 else "no headroom: equal to the max draw" if gap == 0 else f"{-gap}A short")
+        out.append(f"{a_}Ah {' / '.join(brands)}, {rated}A: {verdict}")
+    return (f"Each battery needs a continuous rating of at least <b>{amps}A</b>.<br><span class='gx'>Recorded: "
+            + "; ".join(out) + ". 200Ah: check the maker's page.</span>")
+
+
+def trolling_grid():
+    head = ["Motor", "Max draw (maker)", f"Half-speed draw (assumption: {TM_HALF:.0%} of max)"]
+    head += [f"{a_}Ah per battery: max / half speed" for a_ in TM_AH] + ["BMS check"]
+    body = []
+    for lb, v, mk, mg in TM_ROWS:
+        half = mk * TM_HALF
+        draw = f"{mk}A at {v}V (Minn Kota)" + (f"<br>{mg}A (MotorGuide Xi5)" if mg else "")
+        cells = [("" if v == 12 else f"{_tm_bank(v, a_)}: ") + f"<b>{_hrs(tm_hours(a_, mk))}</b> / {_hrs(tm_hours(a_, half))}" for a_ in TM_AH]
+        body.append([f"<b>{lb} lb</b>, {v}V" + ("" if v == 12 else f"<br><span class='gx'>{v // 12} × 12V in series</span>"),
+                     draw, f"{half:g}A"] + cells + [_bms_check(mk)])
+    return table(head, body, (2, 3, 4, 5))
+
+
+TROLLING_SECTION = ("<h2 id='runtime-grid'>Trolling motor runtime grid: thrust, battery and speed (checked Dec 29, 2026)</h2><div class='prose'>"
+                    "<p>Each row is one motor class. <b>Hours = battery Ah × 0.85 ÷ amps</b>: the same 85% usable figure this site uses everywhere, "
+                    "and the formula Minn Kota uses in its own runtime example (&quot;(110Ah x .85) divided by 52 amps = 1.8 hours&quot;). Voltage "
+                    "cancels out because the motor and the battery bank run at the same voltage. A 24V or 36V motor runs from two or three 12V "
+                    "batteries in series, and every battery in the string carries the full motor current, so the Ah and the BMS check are per battery.</p>")
+
+
+def trolling_section():
+    a55 = next(r for r in TM_ROWS if r[0] == 55)
+    return (TROLLING_SECTION + trolling_grid()
+            + "<p class='note'>Max draw: Minn Kota's published figure for each thrust class, and MotorGuide's where its Xi5 sell sheet lists the same "
+            "thrust. Minn Kota says maximum draw values &quot;only occur intermittently during select conditions&quot;. Half-speed draw is our "
+            "planning assumption, not a maker figure: Minn Kota says &quot;we are unable to specify the amp draw at any speeds other than max "
+            "power&quot;, and the MotorGuide sheet we read lists only maximum draw. Your real half-throttle draw can sit above or below half, "
+            "with wind, current and boat weight; a clamp meter on the motor lead gives your own number.</p>"
+            "<p><b>The BMS check is the column people skip.</b> Minn Kota: &quot;you want to ensure the battery(s) provide(s) enough continuous "
+            f"discharge amperage to run the motor at its max amp draw&quot;, and when the motor asks for more, the battery's BMS &quot;will restrict "
+            f"power to the motor&quot;. A {a55[0]} lb motor at {a55[2]}A on a 50Ah battery rated {a55[2]}A has nothing in reserve, and MotorGuide's "
+            f"{a55[0]} lb Xi5 lists {a55[3]}A, which is over it. That's why the 50Ah column can look fine on hours and still cut out at full "
+            "throttle in wind. Minn Kota also says to keep brushed motors at speed 8.5 or lower on lithium.</p>"
+            "<p>If your motor isn't listed, a rule of thumb from Dakota Lithium's guide is that a 12V motor's max draw is &quot;roughly equal to the "
+            "lbs of thrust&quot;, and that 24V and 36V motors draw less per pound. It's a rule of thumb, not a maker figure: Minn Kota's 40 lb "
+            "motor is listed at 42A and its 55 lb at 50A.</p>"
+            + _t2_src(_MK_DRAW, _MK_LITH, _MK_SPEC, _MK_AMPS, _MG_XI5, _DK_GUIDE)
+            + "<p class='muted'>Recorded ratings are the continuous discharge figures on each battery maker's own page, read December 28, 2026, "
+            "the same ones behind the picks above.</p></div>")
+
+
+# Item 8: lead-acid replacement table (lifepo4-vs-lead-acid-cost). Nominal Ah
+# are Trojan's 20-hour ratings from its datasheets; 50% depth of discharge is
+# the convention (Trojan recommends 20 to 50%). The "one third" rule is a
+# forum rule of thumb we could not trace to a citable post, so it is labelled.
+_TJ = {
+    "T-105": ("Trojan T-105 datasheet", "https://assets.ctfassets.net/nh2mdhlonj7m/3RwDBLAA3SCrYnhfDrQnKl/01b3929a9ced420254efa6ced4fb9ab4/T105_Trojan_Data_Sheets.pdf"),
+    "24TMX": ("Trojan 24TMX datasheet", "https://assets.ctfassets.net/nh2mdhlonj7m/2TDfK5BpCMa3ARA8pBDVmq/ff88d1489d2d310abbe69229f9b561cc/24TMX_Trojan_Data_Sheets.pdf"),
+    "27TMX": ("Trojan 27TMX datasheet", "https://assets.ctfassets.net/nh2mdhlonj7m/6Cn4LBr9ORqAQq9rGGqkxv/80e070339e6fb9eb308b89f19b500e8b/27TMX_Trojan_Data_Sheets.pdf"),
+    "GR31-AES": ("Trojan GR31-AES datasheet", "https://assets.ctfassets.net/nh2mdhlonj7m/1AeFC2LnisBKfimYTETahY/38e144db8c2ffacc9bb57aaa5f0a3cb3/2023032-GR31-AES-Datasheet-WEB.pdf"),
+    "8D-AGM": ("Trojan 8D-AGM datasheet", "https://assets.ctfassets.net/nh2mdhlonj7m/4xAZklmo0JoBVdLAdfyWku/bfa8f56d140d8e2daa5a51b589d57ffd/8DAGM_Trojan_Data_Sheets.pdf"),
+}
+_TJ_FAQ = ("Trojan, FAQs (depth of discharge)", "https://www.trojanbattery.com/resources/faqs")
+LEAD_DOD = 0.5
+LEAD_V = 12
+# label, reference battery, 20-hour Ah each, in series, strings in parallel, the use the reasoning assumes
+LEAD_SETS = [
+    ("2 × 6V golf cart (GC2) batteries in series, as an RV house bank", "T-105", 225, 2, 1, "low"),
+    ("4 × 6V GC2 (two series pairs in parallel)", "T-105", 225, 2, 2, "low"),
+    ("2 × Group 27 in parallel", "27TMX", 105, 1, 2, "mixed"),
+    ("2 × Group 31 in parallel", "GR31-AES", 104, 1, 2, "high"),
+    ("1 × 8D", "8D-AGM", 230, 1, 1, "high"),
+    ("4 × 12V Group 24 house bank in parallel", "24TMX", 85, 1, 4, "low"),
+]
+LI_CLASSES = [(100, 95, 105, "12V 100Ah"), (200, 195, 205, "12V 200Ah"), (314, 280, 320, "12V 280Ah to 320Ah"), (400, 395, 405, "12V 400Ah")]
+_LEAD_WHY = {
+    "low": "Low-draw, long-runtime use (fridge, lights, a few days off-grid): energy is what runs out, so match energy and round up. "
+           "The one-third figure would leave you about 40% short of what the lead bank delivered.",
+    "mixed": "Mixed use: round the energy match up to a real class, then check the battery's continuous rating against your biggest load.",
+    "high": "Banks this size often feed an inverter, windlass or trolling motor. Size up past the energy match until the battery's continuous "
+            "rating covers your biggest load, and for daily cycling buy enough that you rarely run deep.",
+}
+
+
+def lead_bank_ah(each, series, par):
+    return each * par  # series adds volts, not Ah; each string is 12V
+
+
+def lead_usable_wh(ah_):
+    return LEAD_V * ah_ * LEAD_DOD
+
+
+def lead_energy_match(ah_):
+    return lead_usable_wh(ah_) / (RTM.VOLTS * RTM.USABLE)
+
+
+def _li_class(need):
+    for a_, lo, hi, lab in LI_CLASSES:
+        if a_ >= need:
+            return a_, lo, hi, lab
+    n = -(-need // 400)
+    return 400 * n, 395, 405, f"{int(n)} × 12V 400Ah, or a mix that adds to {400 * n:.0f}Ah"
+
+
+def lead_table():
+    body = []
+    for label, ref, each, ser, par, use in LEAD_SETS:
+        bank = lead_bank_ah(each, ser, par)
+        third = bank / 3
+        match = lead_energy_match(bank)
+        a_, lo, hi, lab = _li_class(match)
+        p = cheapest("12v", lo, hi) if a_ <= 400 else None
+        buy = f"<b>{lab}</b>" + (f"<br><span class='gx'>Cheapest open for orders: </span>{cell(p)}" if p else "")
+        body.append([
+            f"<b>{label}</b><br><span class='gx'>{ref}, {each}Ah at 20 hours each</span>",
+            f"{bank:.0f}Ah at 12V",
+            f"{bank:.0f} × 50% = <b>{bank * LEAD_DOD:.0f}Ah</b><br><span class='gx'>{lead_usable_wh(bank):,.0f} Wh</span>",
+            f"{bank:.0f} ÷ 3 = <b>{third:.0f}Ah</b><br><span class='gx'>{_usable(third):,.0f} Wh usable</span>",
+            f"{lead_usable_wh(bank):,.0f} ÷ ({RTM.VOLTS} × {RTM.USABLE}) = <b>{match:.0f}Ah</b>",
+            buy,
+            _LEAD_WHY[use],
+        ])
+    return table(["Old lead-acid set", "Nominal", "Usable at 50% depth of discharge", "One-third rule (rule of thumb)",
+                  "Energy match (same usable Wh)", "Recommended buy", "Why, for the set's usual job"], body, (1, 2, 3, 4))
+
+
+LEAD_SECTION = ("Replacing a lead-acid bank: the one-third rule, the energy match and what to buy", [
+    "<p>Forum threads answer &quot;what lithium replaces my lead-acid bank?&quot; two ways, and the gap between them is where the confusion comes "
+    "from. The <b>one-third rule</b> says buy lithium amp-hours equal to a third of the lead bank's amp-hours. The <b>energy match</b> says buy "
+    "enough lithium to deliver the same usable watt-hours. Here are both, for the common sets, with the arithmetic in every cell.</p>",
+    lead_table,
+    "<p><b>The assumptions, the same on every row.</b> Lead-acid: Trojan's 20-hour rating for the reference battery named in each row, at 12V, and "
+    "<b>50% usable</b>. That 50% is the planning convention for cycle life, not a hard limit: Trojan recommends discharging &quot;20 to 50% of the "
+    "batteries rated capacity even though the battery is capable of being cycled to 80%.&quot; Lithium: 12.8V and 85% usable, this site's "
+    "figure everywhere. Energy match = lead Ah × 12V × 0.5 ÷ (12.8V × 0.85). Recommended buy = the energy match rounded up to the next class we "
+    "track; the cheapest battery open for orders in that class comes from the live catalog.</p>",
+    "<p><b>Why the two rules disagree.</b> On these assumptions the energy match is always about 55% of the lead bank's Ah, and the one-third rule "
+    "is about 60% of the energy match. The one-third rule makes more sense where lead-acid underdelivers: its rating is for a slow 20-hour "
+    "discharge, and it gives less at high current. Trojan's own T-105 sheet lists 225Ah over 20 hours but 185Ah over 5 hours, and 115 minutes "
+    "at 75A, about 144Ah. At golf-cart or trolling-motor currents a smaller lithium bank can keep up. For a fridge and lights over a weekend, "
+    "lead gets close to its rating and the one-third rule undersizes. For high draws the deciding number is often the "
+    "battery's continuous current rating, not its energy, which pushes the buy above the energy match. Dakota Lithium, a battery maker, uses a "
+    "simpler half rule (&quot;a 100 Ah battery from Dakota Lithium is equal to 200 Ah in lead acid batteries&quot;), which lands close to the "
+    "energy match.</p>",
+    "<p class='note'>The one-third rule is a rule of thumb repeated in forum discussion; we could not trace it to one citable post, so it is "
+    "labelled, not endorsed. Sizes that look alike can carry different ratings: Trojan's SCS225 is a BCI 30H battery and its 31-AES is a BCI 29, so "
+    "check your own battery's label for its Ah.</p>",
+    lambda: _t2_src(*_TJ.values(), _TJ_FAQ, _DK_GUIDE),
+])
+
+
+CPAP_FAQS = [
+    ("How many watt-hours does a CPAP use per night?",
+     f"On ResMed's battery guide an AirSense 10 at 10 cm H2O draws 0.93A at 12V with the humidifier off and 3.66A with it at 8, "
+     f"which over 8 hours is about {cpap_wh(0.93):,.0f} Wh and {cpap_wh(3.66):,.0f} Wh, and {cpap_wh(4.92):,.0f} Wh with the heated tube on too. "
+     "ResMed prints the amps; the watt-hours are that current times 12V times 8 hours."),
+    ("How many nights will a 12V 100Ah battery run an AirSense 10?",
+     f"Through ResMed's DC converter, about {cpap_nights(100, cpap_wh(0.93), 'dc'):.0f} nights with the humidifier off and about "
+     f"{cpap_nights(100, cpap_wh(3.66), 'dc'):.1f} with it at 8, using 85% of the battery. Test your own setup for a night before relying on it."),
+]
+
+
+def _soc_lede():
+    full, half, empty = (soc_spread(r) for r in (SOC_ROWS[0], SOC_ROWS[5], SOC_ROWS[10]))
+    return (f"Makers' published charts put a rested 12V LiFePO4 battery at <b>{_v(full[0])}V to {_v(full[1])}V when full</b>, "
+            f"<b>{_v(half[0])}V to {_v(half[1])}V at half</b> and <b>about 10V when empty</b>. Those ranges are the honest answer: we put eight "
+            "makers' charts side by side below instead of picking one, and they disagree by a tenth of a volt or more at every row. Voltage is a rough "
+            "estimate, and only after the battery has rested with no load and no charger; a shunt-based monitor is the accurate gauge. Below: "
+            "the chart with every maker's figures, how to read it without fooling yourself, then the cheapest 12V batteries we track per watt-hour.")
+
+
+def _insert_after(g, heading_start, new):
+    i = next(i for i, (h, _) in enumerate(g["sections"]) if h.startswith(heading_start))
+    g["sections"] = g["sections"][:i + 1] + list(new) + g["sections"][i + 1:]
+
+
+def _edit(g, old, new):
+    """Swap a sentence in a hand-written section; fail loudly if it moved."""
+    for _, blocks in g["sections"]:
+        for k, b_ in enumerate(blocks):
+            if isinstance(b_, str) and old in b_:
+                blocks[k] = b_.replace(old, new)
+                return
+    raise KeyError(old[:40])
+
+
+for _g in GUIDES[D12]:
+    if _g["slug"] == "battery-runtime-calculator":
+        _g["updated"] = "2026-12-29"
+        _insert_after(_g, "Worked examples", [RUNTIME_MATRIX_SECTION])
+    elif _g["slug"] == "12v-battery-for-cpap":
+        _g.update({
+            "updated": "2026-12-29",
+            "title": "12V Battery for CPAP: Nights per Battery from ResMed's Own Figures",
+            "desc": "Watt-hours per night for the ResMed AirSense 10 by humidifier and heated-tube setting, from ResMed's battery guide, and the nights "
+                    "that gives on 12V 100Ah to 314Ah batteries through the DC converter or an inverter. Formula shown; confirm your own setup first.",
+            "h1": "12V Battery for CPAP: Nights per Battery, from the Maker's Figures",
+            "blurb": "ResMed's current draw by setting, turned into watt-hours and nights on 100Ah to 314Ah, with the method shown and the gaps named.",
+            "lede": "A battery's voltage and capacity alone do not tell you whether it can safely power your CPAP. Below, ResMed's own battery guide "
+                    "gives the AirSense 10's current draw at each humidifier setting, and we turn it into watt-hours and nights openly: about "
+                    f"<b>{cpap_wh(0.93):,.0f} Wh</b> a night with the humidifier off and about <b>{cpap_wh(3.66):,.0f} Wh</b> with it at maximum, "
+                    "the same machine. We do not recommend a battery here, and these figures are planning arithmetic, not a promise: confirm your "
+                    "exact setup with your equipment supplier and test it for a night before relying on it.",
+        })
+        _insert_after(_g, "Check the exact device", CPAP_SECTIONS)
+        _g["faqs"] = list(_g["faqs"]) + CPAP_FAQS
+    elif _g["slug"] == "lifepo4-battery-wont-charge-bms":
+        _g["updated"] = "2026-12-29"
+        _g["lede"] = _g["lede"].replace(
+            "Do it soon: Battle Born says to wake a pack <b>within five days</b> of the shutdown.",
+            "Do it soon: Battle Born's current manual says to jump a pack <b>within 24 hours</b> of the shutdown (an older Battle Born "
+            "article said five days).")
+        _insert_after(_g, "How to wake it", BMS_SECTIONS)
+        _g["faqs"] = [(q, a.replace("Battle Born says to wake it within five days",
+                                    "Battle Born's current manual says to jump it within 24 hours (an older Battle Born article said five days)"))
+                      for q, a in _g["faqs"]]
+    elif _g["slug"] == "12v-lifepo4-voltage-chart":
+        _g["updated"] = "2026-12-29"
+        _g["title"] = "12V LiFePO4 Voltage Chart: Every Maker's Figures Side by Side, and Why to Use a Shunt"
+        _g["desc"] = ("A 12V LiFePO4 voltage chart with eight makers' published figures side by side, the spread at every 10% of charge, "
+                      "charging vs resting vs under load, and why a shunt monitor beats a voltmeter. Prices refreshed {date}.")
+        _g["blurb"] = "Eight makers' resting-voltage charts side by side, with the spread shown, and why a voltmeter can't tell 70% from 30%."
+        _g["lede"] = _soc_lede
+        _i = next(i for i, (h, _) in enumerate(_g["sections"]) if h.startswith("The chart: rested voltage"))
+        _g["sections"] = _g["sections"][:_i] + SOC_SECTIONS + _g["sections"][_i + 1:]
+        _edit(_g, "On the chart above, 70% reads 13.2V", "On Renogy's chart, 70% reads 13.2V")
+        _edit(_g, "Below about 20% the curve drops off a cliff: 12.8V at 20%",
+              "Below about 20% the curve drops off a cliff: on Renogy's chart, 12.8V at 20%")
+        _g["faqs"] = [(q, "Between 13.0V and 13.2V at rest across the makers' charts we compared, and 40% reads almost the same. That "
+                          "flatness is why voltage alone can't pin down a mid-range charge; a shunt monitor or the battery's Bluetooth app counts "
+                          "amp-hours and can.") if q.startswith("What voltage is 50%") else (q, a) for q, a in _g["faqs"]]
+    elif _g["slug"] == "lifepo4-vs-lead-acid-cost":
+        _g["updated"] = "2026-12-29"
+        _insert_after(_g, "Making the swap", [LEAD_SECTION])
+
 # (domain, slug) -> [callables]. Rendered right after the page's ranked table,
 # or before the picks when the page is itself a budget question.
 EXTRA_TABLES = {
-    (D12, "marine-trolling-motor-batteries"): [_marine_by_motor],
+    (D12, "marine-trolling-motor-batteries"): [_marine_by_motor, trolling_section],
     (D12, "rv-batteries"): [_rv_by_use],
     (D12, "12v-100ah-lifepo4-battery"): [lambda: brand_matrix("12v", 90, 115, "12V 100Ah")],
     (D12, "12v-200ah-lifepo4-battery"): [_two_vs_one, lambda: brand_matrix("12v", 180, 235, "12V 200Ah")],
