@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-29T06:36:11Z",
+  "fetched_at": "2026-12-29T07:02:21Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -3175,6 +3175,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
+      "type": "expansion",
+      "wh": 1024,
+      "voltage": null,
+      "ah": null,
+      "price": 409.0,
+      "compare_at": 499.0,
+      "available": true,
+      "price_per_wh": 0.399,
+      "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery",
+      "variant_id": 41631849971785,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "body-mode-wh"
     },
     {
       "brand": "BLUETTI",
@@ -7168,23 +7185,6 @@
       "url": "https://www.jackery.com/products/jackery-solar-generator-300d",
       "variant_id": 43936514703447,
       "source_store": "https://www.jackery.com",
-      "image": null,
-      "wh_method": "body-mode-wh"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Series Smart Extra Battery \u2014 DELTA 3+DELTA 3 Series Smart Extra Battery",
-      "type": "expansion",
-      "wh": 1024,
-      "voltage": null,
-      "ah": null,
-      "price": 1029.0,
-      "compare_at": null,
-      "available": true,
-      "price_per_wh": 1.005,
-      "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery",
-      "variant_id": 41631881297993,
-      "source_store": "https://ecoflow.com",
       "image": null,
       "wh_method": "body-mode-wh"
     },
