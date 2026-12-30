@@ -134,7 +134,9 @@ class SeriesTrueCost(unittest.TestCase):
 
     def test_prices_hide_when_stale_and_no_em_dash(self):
         html = c.series_true_cost() + c.series_bms_note()
-        stripped = re.sub(r'<span class="pricedata">.*?</span>', "", html, flags=re.S)
+        stripped = re.sub(r'<(span|p) class="(?:note )?pricedata">.*?</\1>', "", html, flags=re.S)
+        self.assertNotRegex(stripped, "comes to|against <|rises from|best case")  # a sentence about prices goes as a whole
+        self.assertIn("The string also has to be looked after", stripped)
         stripped = re.sub(r"\$\d+\.\d\d\b", "", stripped)  # the dated parts prices in the source note
         stripped = stripped.replace("$40 to $90", "")  # the thread's estimate range, labelled as one
         self.assertNotRegex(stripped, r"\$\d")
@@ -690,7 +692,7 @@ class DraftFixes(unittest.TestCase):
         for key in ("golf_lede", "golf_cost_lede", "golf_faq", "golf_cost_faq", "golf_cost_li_faq"):
             self.assertRegex(ctx[key], r"\$700 to \$800[\w </>]* \(GC2 size not counted\)", key)
         self.assertIn("The 30Ah GC2 packs start at $300 each.", ctx["golf_lede"])
-        self.assertIn("Whether one is enough depends on your controller's current limit", ctx["golf_lede"])
+        self.assertIn("Whether one is enough depends on how much current your controller draws from the battery", ctx["golf_lede"])
         self.assertNotRegex(text, "by itself|building block|GC2 modules|modules, not")
         ctx, text = self.golf_texts(rows[1:2])  # only that size is left
         self.assertIn("No 48V lithium golf cart pack apart from the GC2 size can be ordered", ctx["golf_lede"])
@@ -735,7 +737,24 @@ class DraftFixes(unittest.TestCase):
         self.assertIn("n%1", script)
         self.assertNotIn("Math.round(amps)", script)  # a limit of 100.4A needs 101A, in every sentence
         self.assertIs(guide["picks"], False)
+        # The number on a controller is often its motor amps or a peak, so only the battery side is asked for and answered.
+        form = next(x for _, xs in guide["sections"] for x in xs if "id='gcc-a'" in x)
+        self.assertIn("Battery current limit of the controller", form)
+        self.assertIn("draws from the battery", script)
+        for word in ("upgraded", "Alltrax", ">=300", "for example 300"):
+            self.assertNotIn(word, script + form, word)
         self.assertNotRegex(" ".join([guide["desc"], guide["lede"], guide["blurb"], guide["table_heading"]]), "match|picks|lowest-priced")
+
+    def test_the_about_example_says_which_prices_and_when(self):
+        """It is the lowest price among batteries open for orders, and a price that was read by hand has a day of its own."""
+        site = next(s for s in b.SITES if s["domain"] == c.D24)
+        rows = [dict(bat("Acme 24V 50Ah Battery", 270, 50, wh=1280), checked="2026-12-28"), bat("Acme 24V 100Ah Battery", 423, 100, wh=2560),
+                bat("Acme 24V 20Ah Battery", 90, 20, wh=512, available=False)]
+        c.at(c.D24 + "/about/")
+        text = re.sub(r"<[^>]+>", "", b.about_html(site, rows, "December 30, 2026"))
+        self.assertIn("In our December 30, 2026 snapshot, the lowest price of a battery open for orders was $270 (read on December 28, 2026)", text)
+        self.assertIn("cost $423 but only", text)
+        self.assertNotIn("$90", text)
 
     def test_a_module_is_no_answer_to_which_battery_to_buy(self):
         rows = [bat(f"Acme 48V {n}Ah Golf Cart Battery", 10 * n, n, wh=51.2 * n) for n in (60, 100, 150, 200)] + [bat("Acme 48V 30Ah GC2 Golf Cart Battery", 300, 30, wh=1536)]

@@ -1468,16 +1468,16 @@ def series_true_cost():
     cheapest_sticker = min(((k, v) for k, v in totals.items() if k != "Four 12V 100Ah in series"), key=lambda kv: kv[1][2] / kv[1][1])
     sticker_gap = cheapest_sticker[1][2] / cheapest_sticker[1][1] - st_cost / st_wh
     if sticker_gap > 0:
-        sticker_line = (f"On sticker price per Wh the string wins today: <span class=\"pricedata\">${st_cost / st_wh:.3f}/Wh against "
-                        f"${cheapest_sticker[1][2] / cheapest_sticker[1][1]:.3f}/Wh</span> for the cheapest native pack. ")
+        sticker_line = (f"On sticker price per Wh the string wins today: ${st_cost / st_wh:.3f}/Wh against "
+                        f"${cheapest_sticker[1][2] / cheapest_sticker[1][1]:.3f}/Wh for the cheapest native pack. ")
     else:
-        sticker_line = (f"Today the string doesn't even win on sticker price: four batteries cost <span class=\"pricedata\">${st_cost / st_wh:.3f}/Wh "
-                        f"against ${cheapest_sticker[1][2] / cheapest_sticker[1][1]:.3f}/Wh</span> for the cheapest native pack, "
+        sticker_line = (f"Today the string doesn't even win on sticker price: four batteries cost ${st_cost / st_wh:.3f}/Wh "
+                        f"against ${cheapest_sticker[1][2] / cheapest_sticker[1][1]:.3f}/Wh for the cheapest native pack, "
                         "though a sale on either side can flip that. ")
     gap = st_total - nat[0]
-    true_line = (f"Counting the parts and the charger, the string comes to <span class=\"pricedata\">{m(st_total)}</span> against "
-                 f"<span class=\"pricedata\">{m(nat[0])}</span> for the {name(nat_p)}, "
-                 + (f'<span class="pricedata">{d0(gap)} more</span>.' if gap > 0 else f'<span class="pricedata">{d0(gap)} less</span>.'))
+    true_line = (f"Counting the parts and the charger, the string comes to {m(st_total)} against "
+                 f"{m(nat[0])} for the {name(nat_p)}, "
+                 + (f'{d0(gap)} more.' if gap > 0 else f'{d0(gap)} less.'))
     drift = st_total / (st_wh * .85)
     best = st_cost + SERIES_PARTS["balancer"][1] + charger
     c_, b_, g_ = SERIES_PARTS["cables"], SERIES_PARTS["balancer"], SERIES_PARTS["charger"]
@@ -1495,11 +1495,11 @@ def series_true_cost():
             + table(["Setup", "Battery", "Batteries alone", "Extra parts (cables, balancer)", "58.4V LiFePO4 charger",
                      "True cost", "Continuous discharge limit"], body, (2, 3, 4, 5), win=list(totals).index(nat_label))
             + src
-            + f"<p><b>What the table says today.</b> {sticker_line}{true_line} "
-            "The string also has to be looked after (see the usable capacity section below), and if its batteries drift apart the way some owners report, "
-            f"so that it gives about 85% of its label, the string's true cost rises from <span class=\"pricedata\">${st_total / st_wh:.3f} to ${drift:.3f}</span> per Wh.</p>"
-            + f"<p class='note'>The string's best case, with cables you already own and the balancer still fitted: <span class=\"pricedata\">{m(best)}</span>"
-            + (f", against <span class=\"pricedata\">{m(totals['Native 48V golf cart pack'][0])}</span> for the cheapest golf cart edition pack with the charger added"
+            + f"<p><span class=\"pricedata\"><b>What the table says today.</b> {sticker_line}{true_line} </span>"
+            "The string also has to be looked after (see the usable capacity section below), and its batteries can drift apart the way some owners report."
+            f"<span class=\"pricedata\"> If it then gives about 85% of its label, its true cost rises from ${st_total / st_wh:.3f} to ${drift:.3f} per Wh.</span></p>"
+            + f"<p class=\"note pricedata\">The string's best case, with cables you already own and the balancer still fitted: {m(best)}"
+            + (f", against {m(totals['Native 48V golf cart pack'][0])} for the cheapest golf cart edition pack with the charger added"
                if "Native 48V golf cart pack" in totals else "") + ".</p>")
 
 
@@ -1512,8 +1512,8 @@ def series_bms_note():
     return ("<p>A series string carries one current through every battery, so the whole string can only deliver what one battery's BMS allows. "
             "Four 100A batteries make a 100A string at 48V, not a 400A one, and when any one BMS trips, the cart stops. "
             "A typical 12V 100Ah battery is rated about 100A continuous, as the one in the table is; check your exact model's page. "
-            f"{s} A stock cart can pull about 150 to 160A on a hard start, by the forum figure the calculator above uses, so a 100A pack of either kind "
-            "needs the controller's current limit set to match it.</p>")
+            f"{s} By the forum figure the calculator above uses, a stock cart can pull about 150 to 160A on a hard start, for how long it doesn't say. "
+            "Compare the pack's continuous rating with your controller's battery current limit, and turn that limit down if the pack is rated lower.</p>")
 
 
 SERIES_SECTIONS = [
@@ -4253,7 +4253,7 @@ DESC_META = {
     (D24, "24v-lifepo4-voltage-chart"): "24V LiFePO4 voltage chart: what a resting battery should read at every 10% of charge, from 27.2V full to 20V empty, and how to read two 12V in series.",
     (D48, "48v-battery-bank-calculator"): "Free 48V battery bank calculator. Enter your daily kWh and the days the bank has to last, and get the size in kWh and how many 48V 100Ah batteries that takes.",
     (D48, "golf-cart-lithium-conversion-mistakes"): "Seven mistakes that make 48V golf cart lithium conversions fail, from the wrong charger to a controller that pulls more amps than the battery allows.",
-    (D48, "golf-cart-lithium-battery-calculator"): "Free golf cart lithium calculator. Enter your lead-acid set, controller amps and daily miles to get the 48V lithium Ah to buy and the range to expect.",
+    (D48, "golf-cart-lithium-battery-calculator"): "Free golf cart lithium calculator. Enter your lead-acid set, battery current limit and daily miles to get the 48V lithium Ah to buy and the range to expect.",
     (D48, "48v-200ah-lifepo4-battery"): "48V 200Ah LiFePO4 batteries store about 10kWh in one case. Live prices, and when two 100Ah batteries in parallel cost less.",
     (D48, "home-battery-system"): "What a home battery system costs: a DIY 48V LiFePO4 build priced live per kWh from the makers' stores, against typical installed quotes.",
     (D48, "off-grid-48v-battery-bank"): "How big an off-grid 48V battery bank should be: daily use times the cloudy days you need to cover, with battery counts and what each size costs today.",

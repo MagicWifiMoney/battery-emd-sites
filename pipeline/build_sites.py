@@ -1389,8 +1389,8 @@ def golf_ctx(rows, date_str, year):
     ctx["golf_lede"] = (
         f"No 48V golf cart pack is in the price feeds this site reads as of {date_str}." if not rows else
         f"The makers' own stores list <b>{len(rows)} golf cart packs at 48V</b> from {brands}. "
-        + (f"A pack costs <b>{every}</b>{but}, or {kwh} per kWh, at those stores as of {date_str}. Whether one is enough depends on your controller's current "
-           "limit and the miles you want. The 100 to 105Ah size, the one "
+        + (f"A pack costs <b>{every}</b>{but}, or {kwh} per kWh, at those stores as of {date_str}. Whether one is enough depends on how much current your "
+           "controller draws from the battery and the miles you want. The 100 to 105Ah size, the one "
            f"Vatrer's sizing guide calls standard daily use, {f'runs <b>{hundred}</b>' if mid else 'has no pack you can order right now'}." if stock else none) + gc2)
     ctx["golf_below"] = "every pack by price per kWh with its discharge rating and whether a charger is in the box, " if rows else ""
     ctx["golf_feeds"] = f"which today means {brands} for golf cart packs" if rows else f"and no 48V golf cart pack is in those feeds as of {date_str}"
@@ -2161,11 +2161,15 @@ def about_html(site, pool, date_str):
            "<h2>Why price per watt-hour</h2>")
     live = [p for p in in_stock(pool) if not _multipack(p)]
     small, best = min(live, key=lambda p: p["price"]), min(live, key=ppw)
-    # This page has no notice of old data, so its example is dated. The 12V site is frozen.
-    when, is_, costs, its = ("Today", "is", "costs", "It's") if content_compare.frozen() else (f"On {esc(date_str)}", "was", "cost", "It was")
-    ex = (f"{when} the lowest sticker here {is_} {money(small['price'])}, for the {esc(content_compare.label(small))}, which works out to ${ppw(small):.3f} per watt-hour. "
-          + (f"The {esc(content_compare.label(best))} {costs} {money(best['price'])} but only ${ppw(best):.3f} per watt-hour, so its energy is cheaper."
-             if best["url"] != small["url"] else f"{its} also the cheapest per watt-hour."))
+    if content_compare.frozen():
+        ex = (f"Today the lowest sticker here is {money(small['price'])}, for the {esc(content_compare.label(small))}, which works out to ${ppw(small):.3f} per watt-hour. "
+              + (f"The {esc(content_compare.label(best))} costs {money(best['price'])} but only ${ppw(best):.3f} per watt-hour, so its energy is cheaper."
+                 if best["url"] != small["url"] else "It's also the cheapest per watt-hour."))
+    else:  # This page has no notice of old data, so its example is dated, and a price that was read by hand carries the day of that reading.
+        paid = lambda p: money(p["price"]) + (f" (read on {esc(_long_date(p["checked"]))})" if p.get("checked") else "")
+        ex = (f"In our {esc(date_str)} snapshot, the lowest price of a battery open for orders was {paid(small)}, for the {esc(content_compare.label(small))}. That works out to ${ppw(small):.3f} per watt-hour. "
+              + (f"The {esc(content_compare.label(best))} cost {paid(best)} but only ${ppw(best):.3f} per watt-hour, so its energy was cheaper."
+                 if best["url"] != small["url"] else "It was also the cheapest per watt-hour."))
     return ABOUT_BODY.replace("{example}", ex).replace("{h1}", f"How this site tracks {esc(v)} prices").replace("{coverage}", cov)
 
 
@@ -2237,7 +2241,7 @@ SITES = [
               "Drop-in 48V lithium conversions for golf carts, ranked by $/Wh.",
               "golf",
               ["A 48V golf cart lithium conversion replaces six or eight lead-acid batteries with one pack that weighs a third as much and charges in a few hours. The models above are the 48V LiFePO4 packs marketed for golf carts, ranked by price per watt-hour.",
-               "Check your cart's controller and charger before ordering: most conversions need a LiFePO4-profile 58.4V charger, and the pack's continuous discharge rating must cover your controller's draw on hills. Most failed conversions repeat the same handful of avoidable errors - the <a href=\"/golf-cart-lithium-conversion-mistakes/\">golf cart lithium conversion mistakes</a> guide covers them before you order. Not sure how many amp-hours replace your old set? The <a href=\"/golf-cart-lithium-battery-calculator/\">golf cart lithium battery calculator</a> turns your lead-acid batteries, controller amps and daily miles into the Ah, range and discharge rating to look for. Parking the cart for the season? The <a href=\"/golf-cart-lithium-winter-storage/\">lithium golf cart winter storage</a> guide sets out what each maker says about charge level, leaving the charger on and disconnecting."]),
+               "Check your cart's controller and charger before ordering: most conversions need a LiFePO4-profile 58.4V charger, and the pack's continuous discharge rating must cover what your controller draws from the battery on hills. Most failed conversions repeat the same handful of avoidable errors - the <a href=\"/golf-cart-lithium-conversion-mistakes/\">golf cart lithium conversion mistakes</a> guide covers them before you order. Not sure how many amp-hours replace your old set? The <a href=\"/golf-cart-lithium-battery-calculator/\">golf cart lithium battery calculator</a> turns your lead-acid batteries, battery current limit and daily miles into the Ah, range and discharge rating to look for. Parking the cart for the season? The <a href=\"/golf-cart-lithium-winter-storage/\">lithium golf cart winter storage</a> guide sets out what each maker says about charge level, leaving the charger on and disconnecting."]),
             C("solar-storage-batteries", "Solar storage", "48V LiFePO4 Batteries for Solar Storage",
               "48V batteries sold for solar, with the panels and charge controller each size needs.",
               "solar_kw",
