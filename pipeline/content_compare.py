@@ -34,6 +34,8 @@ def setup(ns, pools):
     H = ns
     POOLS.clear()
     POOLS.update(pools)
+    for slug in PAGE_PICKS:  # guide filter "picks:<slug>": the short list for one page
+        ns["FILTERS"]["picks:" + slug] = lambda pool, s=slug: page_rows(s, pool)
 
 
 def render(fn):
@@ -3422,6 +3424,255 @@ for _g in GUIDES[D48]:
         _g["updated"] = "2026-12-29"
         _g["h1"] = "48V LiFePO4 Charging Voltage: Absorption, Float and Full Charge"
         _g["desc"] = "48V LiFePO4 charging voltage: 56.8V to 58.4V absorption, 54.0V to 54.4V float, no equalization, and 54V for a 15-cell battery. Five makers' own settings."
+
+# ----- 48V: guides that all ended in the homepage's table (Dec 29, 2026) -----
+# Eight guides printed the whole 48V list, the same 39 rows as the homepage,
+# under a few hundred words of their own. Google crawled all eight and indexed
+# none. Two more repeated a neighbour's table: /5kwh-battery/ had the 100Ah
+# page's list and /price-per-watt-hour/ had the buying guide's top 15. Now each
+# page prices its own question, and its ranked table (PAGE_PICKS) holds only
+# the batteries that question is about. The full list lives on the homepage,
+# which every page links to.
+def _per_kwh(price, wh):
+    return f'<span class="pricedata">${price / wh * 1000:,.0f}</span>'
+
+
+def _times(n, p):
+    return (f"{n} × " if n > 1 else "") + name(p)
+
+
+def _per_maker(ps):
+    return [_low([p for p in ps if p["brand"] == b]) for b in sorted({p["brand"] for p in ps})]
+
+
+def _home48():
+    return [p for p in _many(SITE_SEGS[D48]) if p["wh"] >= 4500 and not re.search(r"golf|marine", p["title"], re.I)]
+
+
+def _paths():
+    box = [p for p in _home48() if format_of(p) == "box" and p["wh"] < 7000]
+    got = [("One 200Ah battery", 1, cheapest("48v", 195, 215)), ("Two rack batteries", 2, cheapest("rack", 95, 110)),
+           ("Two wall-mounted batteries", 2, cheapest("48v", 95, 110, title=r"wall")), ("Two in a plain sealed case", 2, _low(box))]
+    return [(lab, n, p) for lab, n, p in got if p]
+
+
+def _ten_paths():
+    got = _paths()
+    if len(got) < 2:
+        return ""
+    best = min(range(len(got)), key=lambda i: got[i][1] * got[i][2]["price"])
+    body = [[f"<b>{lab}</b>", _times(n, p), f'{n * p["wh"] / 1000:.1f}kWh', _cost(n * p["price"]), _per_kwh(p["price"], p["wh"])] for lab, n, p in got]
+    wall = " The 200Ah battery here also hangs on the wall, so it covers paths 1 and 3." if got[0][1] == 1 and format_of(got[0][2]) == "wall" else ""
+    return (f"<p>Each row is the cheapest way to build it from batteries in stock today. Cheapest right now: {got[best][0][0].lower() + got[best][0][1:]}.{wall}</p>"
+            + table(["Build", "Cheapest in stock", "Stores", "Batteries cost", "Per kWh"], body, (2, 3, 4), win=best)
+            + "<p>A plain sealed case often has no data link to the inverter, so check that yours can run a lithium battery by voltage alone "
+            "before you pick on price.</p>" + RULE)
+
+
+def _system_cost():
+    body = []
+    for kwh in (5, 10, 20):
+        n, p = _bank(kwh)
+        cost, wh = n * p["price"], n * p["wh"]
+        body.append([f"<b>{wh / 1000:.0f}kWh</b>", _times(n, p), _cost(cost), f"{_cost(cost + 900)} to {_cost(cost + 2500)}", _per_kwh(cost, wh)])
+    return ("<p>Each row is the cheapest set of matching batteries in stock that reaches the size. The next column adds the $900 to $2,500 inverter "
+            "estimate from the section above.</p>"
+            + table(["Storage", "Cheapest set today", "Batteries", "Batteries and inverter", "Batteries per kWh"], body, (2, 3, 4))
+            + "<p>Still to add: a rack or shelf, cable, breakers, a transfer switch or sub-panel, the permit, and an electrician if you use one. "
+            "Those are the parts an installer's quote already includes.</p>" + RULE)
+
+
+_DAY_LOADS = [("Fridge, lights, internet, phones", 300), ("All that plus a furnace blower", 600),
+              ("All that plus a well pump", 800), ("All that plus a mini-split", 1400)]
+_DAY_EFF = .88  # the page's own rule: about 12% lost in the inverter
+
+
+def _day_sets():
+    return [(lab, w, *_bank(w * 24 / _DAY_EFF / 1000)) for lab, w in _DAY_LOADS]
+
+
+def _day_banks():
+    body = [[lab, f"{w:,}W", f"{w * 24 / _DAY_EFF / 1000:.0f}kWh", _times(n, p), _cost(n * p["price"]), _hrs(n * p["wh"] * _DAY_EFF / w)]
+            for lab, w, n, p in _day_sets()]
+    return ("<p>The table above starts from the battery. This one starts from the house: 24 hours of each set of loads, and the cheapest matching "
+            "batteries in stock that carry it.</p>"
+            + table(["What stays on", "Average draw", "Needed for 24h", "Cheapest set today", "Batteries cost", "Lasts"], body, (1, 2, 4, 5))
+            + "<p>These figures run the bank from full to empty. To keep a fifth in reserve, buy the next size up. The inverter, "
+            "rack and electrician are extra.</p>" + RULE)
+
+
+_OFFGRID = [("Weekend cabin", 3), ("Frugal full-time", 8), ("Typical homestead", 15), ("Comfort off-grid", 25)]
+
+
+def _offgrid_sets():
+    return [(lab, d, *_bank(d * 2 / .8)) for lab, d in _OFFGRID]
+
+
+def _offgrid_cost():
+    body = [[f"<b>{lab}</b>", f"{d}kWh", f"{d * 2 / .8:.1f}kWh", _times(n, p), f'{n * p["wh"] / 1000:.0f}kWh', _cost(n * p["price"])]
+            for lab, d, n, p in _offgrid_sets()]
+    return ("<p>The same four homes, priced with the cheapest matching batteries in stock. Each bank covers two days without sun and keeps 20% in reserve.</p>"
+            + table(["Home", "Uses per day", "Bank needed", "Cheapest set today", "Stores", "Batteries cost"], body, (1, 2, 4, 5))
+            + "<p>Before you order, check the maker's limit on how many can run in parallel. If the bank sits in an unheated shed or cabin, it also "
+            "has to charge on freezing mornings, so compare the <a href=\"/heated-batteries/\">heated 48V batteries</a>. Panels, charge controller and "
+            "inverter are extra.</p>" + RULE)
+
+
+def _reach(ps, wh):
+    """Cheapest one to four of the same battery that store at least this much."""
+    opts = [(n, p) for p in ps for n in (1, 2, 3, 4) if n * p["wh"] >= wh * .98]
+    return min(opts, key=lambda o: (o[0] * o[1]["price"], o[0])) if opts else None
+
+
+def _v12_v48():
+    body, a12, a48 = [], rows("12v"), [p for p in _many(SITE_SEGS[D48]) if not re.search(r"golf", p["title"], re.I)]
+    show = lambda o: f'{_times(*o)}<br>{_cost(o[0] * o[1]["price"])}' if o else "Takes more than four"
+    for lab, wh in (("5kWh", 5120), ("10kWh", 10240), ("16kWh", 16000)):
+        x, y = _reach(a12, wh), _reach(a48, wh)
+        if not x and not y:
+            continue
+        d = x[0] * x[1]["price"] - y[0] * y[1]["price"] if x and y else 0
+        res = "Only one voltage reaches it" if not (x and y) else (
+            f'<span class="pricedata">{"48V" if d > 0 else "12V"}, by {d0(d)}</span>' if abs(d) >= 1 else "Same price")
+        body.append([f"<b>{lab}</b>", show(x), show(y), res])
+    if not body:
+        return ""
+    return ("<p>The cheapest matching batteries in stock that store at least this much, using up to four in parallel.</p>"
+            + table(["Storage", "Cheapest at 12V", "Cheapest at 48V", "Cheaper today"], body)
+            + "<p>So price alone doesn't settle it. A 12V bank this size still has to push four times the current, which means thicker cable, "
+            "bigger fuses and a smaller choice of inverters. Add those to the 12V column before you compare.</p>" + RULE)
+
+
+_INV_SIZES = [(3, 1), (5, 2), (6, 2), (8, 2), (10, 3), (12, 3)]  # the page's own module counts
+
+
+def _inverter_cost():
+    p = cheapest("rack", 95, 110)
+    if not p:
+        return ""
+    body = [[f"<b>{kw}kW</b>", str(n), f'{n * p["wh"] / 1000:.1f}kWh', f'{n * p["wh"] * .9 / (kw * 1000) * 60:.0f} minutes', _cost(n * p["price"])]
+            for kw, n in _INV_SIZES]
+    return (f"<p>The smallest bank that can feed each inverter, how long it lasts flat out, and its price using the cheapest rack battery in stock today: {name(p)} at {pr(p)}.</p>"
+            + table(["Inverter", "Batteries", "Stores", "Lasts at full output", "Batteries cost"], body, (1, 2, 3, 4))
+            + "<p>Counts assume 100A per battery, as in the table above, so check the rating on the one you buy. Few homes run an inverter flat out for "
+            "long. At a tenth of full output, the same bank lasts about ten times as long.</p>" + RULE)
+
+
+def _packs():
+    """Multi-pack listings next to the same maker's same battery sold singly."""
+    code = lambda p: (re.search(r"\bSGH?\d{4,}\w*", p["title"], re.I) or [""])[0].lower()
+    out = []
+    for p in [q for s in SITE_SEGS[D48] for q in POOLS.get(s, [])]:
+        x = re.search(r"\b([2-9]) ?[x×]", p["title"], re.I)
+        if not x or not p.get("available", True) or not p.get("wh") or not H["_multipack"](p):
+            continue
+        n = int(x.group(1))
+        one = _low([q for q in _many(SITE_SEGS[D48], brand=p["brand"]) if code(q) == code(p) and abs(n * q["wh"] / p["wh"] - 1) < .02
+                    and ("heat" in H["_row_feats"](q)) == ("heat" in H["_row_feats"](p))])
+        if one:
+            out.append((n, p, one))
+    return sorted(out, key=lambda o: (o[2]["price"], o[0], o[1]["price"]))
+
+
+def _pack_prices():
+    got = _packs()
+    if not got:
+        return ""
+    body, cut = [], []
+    for n, p, one in got:
+        each = p["price"] / n
+        d = one["price"] - each
+        cut.append(100 * d / one["price"])
+        body.append([f'<a href="{H["esc"](H["_pref"](p))}">{n} × {H["esc"](label(one))}</a>', _cost(p["price"]), _cost(each), _cost(one["price"]),
+                     f'<span class="pricedata">{d0(d)} {"less" if d > 0 else "more"} ({abs(cut[-1]):.1f}%)</span>' if abs(d) >= 1 else "Same price"])
+    lead = (f'Hardly. The biggest saving today is <span class="pricedata">{max(cut):.1f}%</span> per battery.' if 0 < max(cut) < 3 else
+            f'A little. The biggest saving today is <span class="pricedata">{max(cut):.1f}%</span> per battery.' if max(cut) > 0 else
+            "Not today. No pack costs less per battery than buying singles.")
+    return (f"<p>{lead} These are the 48V packs makers list in their own stores, next to the same battery bought singly.</p>"
+            + table(["Pack", "Pack price", "Each", "Bought singly", "Each one costs"], body, (1, 2, 3, 4))
+            + "<p>That's a useful check on any bulk quote. If a reseller offers a big quantity discount on a battery whose maker barely gives one, "
+            "ask what is different about it.</p>")
+
+
+def _band5(key):
+    return sorted((p for p in _many(SITE_SEGS[D48]) if 4800 <= p["wh"] <= 5600 and format_of(p) == key), key=lambda p: (p["price"], H["ppw"](p), p["title"]))
+
+
+_CASES5 = [("rack", "Server rack", "You'll add more later, or your inverter needs a data link to the battery."),
+           ("wall", "Wall mount", "You want the floor clear and one or two batteries is the plan."),
+           ("box", "Plain sealed case", "One battery for a cabin, boat or shed, running by voltage alone."),
+           ("golf", "Golf cart", "It's going in a cart. Check its amp rating against the controller.")]
+
+
+def _five_cases():
+    body = []
+    for key, lab, why in _CASES5:
+        r = _band5(key)
+        if r:
+            body.append([f"<b>{lab}</b>", cell(r[0]), _cost(2 * r[0]["price"]), str(len(r)), why])
+    if len(body) < 2:
+        return ""
+    return ("<p>The energy is the same in every row. What changes is where the battery can go and what it can talk to.</p>"
+            + table(["Type", "Cheapest in stock", "Two of them, 10kWh", "In stock", "Pick it if"], body, (2, 3)) + RULE)
+
+
+def _stickers():
+    got = [(lab, p) for lab, p in (("12V 100Ah", cheapest("12v", 95, 105)), ("12V 300Ah class", cheapest("12v", 280, 330)),
+                                   ("48V 100Ah", _low(_many(SITE_SEGS[D48], lo=95, hi=110))), ("48V 300Ah class", cheapest("48v", 280, 330))) if p]
+    if len(got) < 3:
+        return ""
+    small, best = min(got, key=lambda g: g[1]["price"]), min(got, key=lambda g: H["ppw"](g[1]))
+    body = [[f"<b>{lab}</b>", name(p), _cost(p["price"]), f'{p["wh"]:,.0f}Wh', f'<span class="pricedata">${H["ppw"](p):.3f}</span>'] for lab, p in got]
+    lead = (f"The {small[0]} has the smallest price tag today, but the {best[0]} is the cheapest per watt-hour." if small[0] != best[0] else
+            f"Today the {best[0]} wins on both the price tag and the price per watt-hour, which is unusual.")
+    return (f"<p>{lead} These are the cheapest ones in stock at four common sizes.</p>"
+            + table(["Size", "Cheapest in stock", "Price tag", "Stores", "Price per Wh"], body, (2, 3, 4)) + RULE)
+
+
+# slug -> the batteries that page's ranked table lists.
+PAGE_PICKS = {
+    "home-battery-system": lambda: _per_maker(_home48()),
+    "10kwh-battery": lambda: [p for _, _, p in _paths()] + _per_maker(rows("rack", 95, 110)),
+    "5kwh-battery": lambda: [p for key, _, _ in _CASES5 for p in _band5(key)[:2]],
+    "price-per-watt-hour": lambda: [r[0] for lo, hi in ((25, 45), (46, 70), (95, 110), (140, 170), (195, 215), (280, 330))
+                                    if (r := _many(SITE_SEGS[D48], lo=lo, hi=hi))],
+    "whole-home-battery-backup": lambda: [p for p in _home48() if p["wh"] >= 9500] + [p for _, _, _, p in _day_sets()],
+    "off-grid-48v-battery-bank": lambda: [p for _, _, _, p in _offgrid_sets()] + _per_maker(rows("rack", feats=("heat",))),
+    "48v-vs-12v-for-solar": lambda: _per_maker([p for p in _home48() if re.search(r"solar|off[- ]?grid|energy storage", p["title"], re.I)]),
+    "48v-lifepo4-voltage-chart": lambda: _per_maker(_many(SITE_SEGS[D48], feats=("bt",))),
+    "what-size-inverter-for-48v-battery-bank": lambda: _per_maker(rows("rack", 95, 110)),
+    "wholesale-48v-lifepo4-batteries": lambda: _per_maker(_home48()) + [p for _, p, _ in _packs()],
+}
+
+
+def page_rows(slug, pool):
+    try:
+        want = {p["url"] for p in PAGE_PICKS[slug]() if p}
+    except (TypeError, IndexError, KeyError, ValueError) as e:
+        print(f"[compare] no picks for {slug}: {type(e).__name__}: {e}")
+        want = set()
+    return [p for p in pool if p["url"] in want]
+
+
+# slug -> (heading it follows, or None for first; the new section)
+PAGE_SECTIONS = {
+    "home-battery-system": ("The two ways to buy", ("What a 5, 10 and 20kWh DIY system costs today", [_system_cost])),
+    "10kwh-battery": (None, ("The ways to build 10kWh, priced today", [_ten_paths])),
+    "5kwh-battery": ("The ladder", ("Rack, wall, sealed case or golf cart: 5kWh by type", [_five_cases])),
+    "price-per-watt-hour": ("Why amp-hours mislead", ("Four batteries, two ways to call one cheap", [_stickers])),
+    "whole-home-battery-backup": ("The load table", ("Batteries for a full day, by what stays on", [_day_banks])),
+    "off-grid-48v-battery-bank": ("The sizing table", ("What each off-grid bank costs today", [_offgrid_cost])),
+    "48v-vs-12v-for-solar": ("The current table", ("The same storage at 12V and 48V, priced today", [_v12_v48])),
+    "what-size-inverter-for-48v-battery-bank": ("Inverter size to module count", ("What the batteries for each inverter cost", [_inverter_cost])),
+    "wholesale-48v-lifepo4-batteries": ("The bulk ladder", ("Do makers give a discount for buying more?", [_pack_prices])),
+}
+for _g in GUIDES[D48]:
+    if _g["slug"] in PAGE_SECTIONS:
+        _after, _sec = PAGE_SECTIONS[_g["slug"]]
+        if _after:
+            _insert_after(_g, _after, [_sec])
+        else:
+            _g["sections"] = [_sec] + list(_g["sections"])
 
 # Questions with an answer only that page has. Each answer is computed, so a
 # gap in the catalog drops the question instead of stopping the build.
