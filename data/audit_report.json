@@ -5,10 +5,18 @@
    "https://ecoflow.com/products/delta-2-max-portable-power-station",
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator"
   ],
-  "fetched_at": "2026-12-30T06:29:25Z",
+  "fetched_at": "2026-12-30T07:50:44Z",
   "hours_since_fetch": 0.0,
-  "moves_24h": [],
-  "moves_24h_since": "2026-12-29T06:00:23Z",
+  "moves_24h": [
+   {
+    "new": 1029.0,
+    "old": 409.0,
+    "pct": 151.6,
+    "title": "EcoFlow DELTA 3 Series Smart Extra Battery \u2014 DELTA 3+DELTA 3 Series Smart Extra Battery",
+    "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
+   }
+  ],
+  "moves_24h_since": "2026-12-29T07:50:42Z",
   "moves_7d": [
    {
     "new": 1219.99,
@@ -116,7 +124,7 @@
     "url": "https://www.litime.com/products/16v-30ah-lifepo4-lithium-fish-finder-battery"
    }
   ],
-  "moves_7d_since": "2026-12-23T06:28:53Z",
+  "moves_7d_since": "2026-12-23T07:50:41Z",
   "products": 412,
   "unavailable": [
    {
