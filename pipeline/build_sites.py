@@ -1312,10 +1312,10 @@ GOLF_SPECS = {
         ("300A", "No; LiTime recommends its 58.4V 18A charger", "5 years"),
     "https://www.litime.com/products/48v-100ah-bluetooth-golf-cart-lithium-battery":
         ("100A (200A for 2 minutes)", "No; LiTime suggests its 58.4V 18A charger", "5 years"),
-    # This listing's page contradicts itself (1C and 200A; 5 and 3 years), so
+    # This listing's page contradicts itself on the warranty (5 and 3 years), so
     # both figures are shown rather than one picked.
     "https://www.litime.com/products/48v-lithium-lawn-mower-battery":
-        ("Page states both 1C (about 100A) and 200A for 30 seconds", "Not with the base option; a charger option is sold",
+        ("1C continuous (about 100A); 200A for 30 seconds", "Not with the base option; a charger option is sold",
          "Page shows both 5 and 3 years"),
     "https://www.litime.com/products/48v-30ah-lithium-golf-cart-battery-gc2":
         ("80A", "No; the Essential Kit adds one", "5 years"),
@@ -1325,8 +1325,8 @@ GOLF_SPECS = {
         ("210A", "Yes: 20A charger", "5 years, prorated"),
 }
 # "Max. continuous output power" on the same pages. LiTime gives a cart less than
-# its amps times 51.2V on most packs, and doesn't say which of the two rules, so
-# both limits are printed. A pack that isn't here has no such figure on its page.
+# its amps times 51.2V on most packs. A pack has to meet both limits, so both
+# are printed. A pack that isn't here has no such figure on its page.
 GOLF_POWER = {
     "https://www.litime.com/products/48v-100ah-lithium-golf-cart-bluetooth-battery": "Cart 5,000W; energy storage 5,120W",
     "https://www.litime.com/products/48v-100ah-golf-cart-battery-kit": "Cart 5,000W; energy storage 5,120W",

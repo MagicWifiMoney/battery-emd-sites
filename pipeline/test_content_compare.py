@@ -743,7 +743,8 @@ class DraftFixes(unittest.TestCase):
         self.assertIn("a peak or boost mode can go above the battery limit", form)
         self.assertIn("can draw from the battery", script)
         self.assertIn("only if the controller's maker confirms that the limit then holds in every mode", script)
-        self.assertIn("setV===48?\"If the pack's maker also prints a power limit", script)
+        self.assertIn("setV===48?\"If the pack's page also gives a power limit", script)
+        self.assertIn("W at the pack's nominal 51.2V, and more at a higher voltage", script)
         for word in ("upgraded", "Alltrax", ">=300", "for example 300"):
             self.assertNotIn(word, script + form, word)
         self.assertNotRegex(" ".join([guide["desc"], guide["lede"], guide["blurb"], guide["table_heading"]]), "match|picks|lowest-priced")
@@ -773,7 +774,7 @@ class DraftFixes(unittest.TestCase):
         self.assertIn("Today the lowest sticker here is $270", b.about_html(site(c.D12), [gone], "December 30, 2026"))
 
     def test_the_golf_table_prints_both_limits_a_maker_gives(self):
-        """LiTime gives a cart less power than amps times volts, and doesn't say which of the two rules."""
+        """LiTime gives a cart less power than amps times volts, and a pack has to meet both limits."""
         self.assertLessEqual(set(b.GOLF_POWER), set(b.GOLF_SPECS))
         gc2 = "https://www.litime.com/products/48v-30ah-lithium-golf-cart-battery-gc2"
         renogy = "https://www.renogy.com/products/48v-105ah-golf-cart-lithium-iron-phosphate-battery"
@@ -788,6 +789,7 @@ class DraftFixes(unittest.TestCase):
         self.assertIn("60A or 80A", text)
         for near in re.findall(r"60A or 80A.{0,160}", text):
             self.assertIn("2,000W or 3,000W", near)
+        self.assertNotRegex(text, "which (limit|of the two) applies")
 
     def test_a_module_is_no_answer_to_which_battery_to_buy(self):
         rows = [bat(f"Acme 48V {n}Ah Golf Cart Battery", 10 * n, n, wh=51.2 * n) for n in (60, 100, 150, 200)] + [bat("Acme 48V 30Ah GC2 Golf Cart Battery", 300, 30, wh=1536)]
