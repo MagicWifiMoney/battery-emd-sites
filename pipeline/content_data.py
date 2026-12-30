@@ -764,7 +764,7 @@ def jobs_24():
             body.append([f"<b>{job}</b>", f"{amps:.0f}A", C.cell(a), cold_spec(a)["cont"], C._hrs(C.tm_hours(C.ah(a), amps))])
     if not body:
         return ""
-    return ("<p>Each row is the cheapest single battery whose maker states a rating that covers the load. The hours are at that full load, using 85% of the battery.</p>"
+    return ("<p>Each row is the cheapest single battery whose maker states a rating that covers the load. The hours are at that current, using 85% of the battery. For an inverter they are on the low side, because its current is lower while the battery is fuller.</p>"
             + table(["Load", "It draws", "Cheapest that can carry it", "Maker's rating", "Runs for"], body, (1, 4))
             + f"<p class='muted'>Motor draws are Minn Kota's maximums. Inverter draws are for a nearly empty battery, at {LOW_24}V, and allow 15% for the "
             f"inverter's own losses. Leave room on top for start-up surges. {RATED_NOTE}</p>")
@@ -780,19 +780,20 @@ def inverter_24():
         if not a or k in seen:  # same maker, size and ratings: the cheaper one is already in
             continue
         seen.add(k)
-        body.append([C.cell(p), cold_spec(p)["cont"], f"{a * LOW_24:,.0f}W", f"About {a * LOW_24 * INV_EFF // 100 * 100:,.0f}W",
-                     peak or "Not published", C._hrs(C.tm_hours(C.ah(p), a))])
+        out = a * LOW_24 * INV_EFF // 100 * 100
+        body.append([C.cell(p), cold_spec(p)["cont"], f"{a * LOW_24:,.0f}W", f"About {out:,.0f}W",
+                     peak or "Not published", C._hrs(p["wh"] * .85 * INV_EFF / out)])
     if not body:
         return ""
     return (f"<p>The same rule applied to the 24V batteries in stock today, for a battery that is nearly empty, at {LOW_24}V. For start-up surges, compare the peak current with what your load pulls as it starts: "
             "a peak that lasts one second won't start a pump that needs three.</p>"
-            + table(["Battery", "Maker's rating", f"Supplies at {LOW_24}V", "Inverter it runs at full output", "Peak current", "Hours at that output"], body, (2, 3, 5))
-            + f"<p class='muted'>Hours use 85% of the battery. Where a maker has several listings with the same size and ratings, only the cheapest is shown. {RATED_NOTE}</p>")
+            + table(["Battery", "Maker's rating", f"Supplies at {LOW_24}V", f"Inverter it runs at full output, at {LOW_24}V", "Peak current", "Hours at that output"], body, (2, 3, 5))
+            + f"<p class='muted'>Hours use 85% of the battery's energy and lose 15% of that in the inverter. Below {LOW_24}V a battery supplies less than the table shows. Where a maker has several listings with the same size and ratings, only the cheapest is shown. {RATED_NOTE}</p>")
 
 
 def _for_3000w():
-    amps = 3000 / INV_EFF / LOW_24
-    need = (f"One that can deliver about {amps:.0f}A continuous. That's the draw at full output with the battery nearly empty, at {LOW_24}V, "
+    amps = math.ceil(3000 / INV_EFF / LOW_24)
+    need = (f"One that can deliver at least {amps}A continuous. That's the draw at full output with the battery nearly empty, at {LOW_24}V, "
             "once you allow 15% for the inverter's losses. ")
     rated = [p for p in C.rows("24v") if _spec_amps(p)]
     p = C._low([p for p in rated if _spec_amps(p) >= amps])

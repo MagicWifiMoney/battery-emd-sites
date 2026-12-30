@@ -90,10 +90,10 @@ GUIDES = {
         "slug": "10kwh-battery",
         "updated": "2026-12-29",
         "title": "10kWh Battery: Three Ways to Build It, Priced Live by $/Wh",
-        "desc": "Three real ways to get a 10kWh battery - one 48V 200Ah unit, two server rack modules, or a wall-mount - each priced from live maker-store data, refreshed {date}.",
+        "desc": "Three real ways to get a 10kWh battery - one 48V 200Ah unit, two server rack modules, or a wall-mount - each priced from live maker-store data when in stock, refreshed {date}.",
         "h1": "A 10kWh Battery, Three Ways - Each Priced from Live Listings",
         "blurb": "One big unit, two rack modules, or a wall battery: what 10kWh actually costs today, path by path.",
-        "lede": "There is no single product called a '10kWh battery' - there are three ways to assemble one: a single 200Ah battery, two 100Ah batteries wired together, or batteries that hang on the wall. The first table prices each one with batteries you can order today. For scale, 10.24kWh at the median 48V price (${medppw}/Wh) would be <b>{med10k}</b>.",
+        "lede": "There is no single product called a '10kWh battery' - there are three ways to assemble one: a single 200Ah battery, two 100Ah batteries wired together, or batteries that hang on the wall. The first table prices the ones you can order today. For scale, 10.24kWh at the median 48V price (${medppw}/Wh) would be <b>{med10k}</b>.",
         "filter": "picks:10kwh-battery",
         "ctx_filter": "all",
         "stats": False,
@@ -103,13 +103,13 @@ GUIDES = {
                 "<p>A 48V 200Ah battery stores 51.2V × 200Ah = 10,240Wh by itself. It is the simplest install: one box, one set of cables, one BMS. The trade-offs are weight, a single point of failure, and very little choice: few makers sell a 200Ah battery on its own, as the <a href=\"/48v-200ah-lifepo4-battery/\">48V 200Ah page</a> explains.</p>",
             ]),
             ("Path 2 - two server rack modules (2 × 5.12kWh)", [
-                "<p>The value path, and the one installers use: two standard 48V 100Ah rack modules in parallel. Several makers sell nearly the same module, which keeps prices close. They carry CAN/RS485 inverter communications the big floor batteries often lack, and the bank grows one module at a time - start at 10.24kWh, add a third module next year for 15.36kWh. Our sister tracker <a href=\"https://serverrackbatteries.com/10kwh-battery-bank/\">prices this exact build</a> on rack modules only.</p>",
+                "<p>The path built to grow: two standard 48V 100Ah rack modules in parallel. Several makers sell nearly the same module, and most carry a CAN or RS485 link that lets the inverter read the battery. The bank grows one module at a time: start at 10.24kWh, add a third module for 15.36kWh, up to the number the maker allows. Our sister tracker <a href=\"https://serverrackbatteries.com/10kwh-battery-bank/\">prices this exact build</a> on rack modules only.</p>",
             ]),
             ("Path 3 - a wall-mounted 10kWh unit", [
-                "<p>Wall-mount 48V batteries come as one 200Ah case or as a pair of 100Ah ones. They trade money for tidiness: no rack cabinet and no floor footprint. Compare the wall-mount and rack rows in the first table to see what that costs today. This path suits garages and utility rooms where the install has to look finished.</p>",
+                "<p>Wall-mount 48V batteries come as one 200Ah case or as a pair of 100Ah ones. They need no rack cabinet and take no floor space. This path suits garages and utility rooms where the install has to look finished.</p>",
             ]),
             ("Which path should you take?", [
-                "<ul><li><b>Cheapest per kWh, plans to expand:</b> Path 2, rack modules.</li><li><b>Simplest wiring, one-and-done:</b> Path 1, single 200Ah unit.</li><li><b>Cleanest install, space-constrained:</b> Path 3, wall-mount - and price the premium in the table first.</li></ul>",
+                "<ul><li><b>You plan to expand:</b> Path 2, rack modules.</li><li><b>You want the simplest wiring:</b> Path 1, a single 200Ah unit.</li><li><b>You are short on floor space:</b> Path 3, a wall-mount.</li><li><b>You are buying on price:</b> the first table shows what each one costs today, with two plain sealed cases in the running too. Those often have no data link to the inverter.</li></ul>",
                 "<p>Whichever path: the inverter must be a 48V model whose battery list (or voltage-based settings) covers your pick, and 10kWh of backup is a loads question before it is a shopping question - see the runtime framing on our <a href=\"/home-battery-system/\">home battery system page</a>. Every figure on this page is ranked in the unit explained on the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page, and the rung below this one - a single module - is priced on the <a href=\"/5kwh-battery/\">5kWh battery page</a>.</p>",
             ]),
         ],
@@ -340,18 +340,19 @@ GUIDES = {
         "desc": "Off-grid banks are sized to daily consumption and cloudy-day autonomy, not outage hours. The method, a sizing table, and live 48V prices - refreshed {date}.",
         "h1": "Building an Off-Grid 48V Battery Bank That Survives November",
         "blurb": "Daily-cycle sizing for cabins and homesteads: consumption first, autonomy second, modules third.",
-        "lede": "An off-grid bank is not a backup battery - it is the power company. Sizing flips accordingly: you start from <b>daily consumption</b> (not outage loads) and multiply by <b>autonomy days</b> (how many sunless days the bank must bridge). A frugal cabin at 5kWh/day with 2 days of autonomy needs 10kWh usable, or 12.5kWh of nameplate, while a full homestead at 20kWh/day needs four times that. Below: the sizing table, then what each size costs today with batteries you can order.",
+        "lede": "An off-grid bank is not a backup battery - it is the power company. Sizing flips accordingly: you start from <b>daily consumption</b> (not outage loads) and multiply by <b>autonomy days</b> (how many sunless days the bank must bridge). A frugal cabin that takes 5kWh a day from the battery needs 10kWh usable for 2 days of autonomy, or 12.5kWh of nameplate, while a full homestead at 20kWh/day needs four times that. Below: the sizing table, then what each size costs today with batteries you can order.",
         "filter": "picks:off-grid-48v-battery-bank",
         "stats": False,
         "table_heading": "The batteries priced above, and heated ones for a cold building",
         "sections": [
             ("The sizing table (nameplate, before you shop)", [
-                "<table><thead><tr><th>Lifestyle</th><th>Daily use</th><th>2 days autonomy</th><th>Modules (5.12kWh)</th></tr></thead><tbody>"
+                "<table><thead><tr><th>Lifestyle</th><th>Daily use, at the battery</th><th>2 days autonomy</th><th>Modules (5.12kWh)</th></tr></thead><tbody>"
                 "<tr><td>Weekend cabin (lights, fridge, devices)</td><td>~3kWh</td><td>~7.5kWh nameplate</td><td>2</td></tr>"
                 "<tr><td>Frugal full-time (efficient home, gas heat/cooking)</td><td>~8kWh</td><td>~20kWh nameplate</td><td>4</td></tr>"
                 "<tr><td>Typical homestead (well pump, workshop, laundry)</td><td>~15kWh</td><td>~37kWh nameplate</td><td>8</td></tr>"
                 "<tr><td>Comfort off-grid (mini-splits, EV top-ups)</td><td>25kWh+</td><td>62.5kWh+ nameplate</td><td>13+</td></tr>"
                 "</tbody></table>",
+                "<p>Daily use here is what leaves the battery. If your number comes from a plug-in meter or the loads themselves, divide it by 0.88 first, because the inverter loses about 12%.</p>",
                 "<p>Nameplate includes the two off-grid realities: you plan to use ~80% of rated capacity day-to-day (LiFePO4 allows it, but headroom extends life), and autonomy is calculated on usable energy. The other half of the design is generation: the array must refill a day's use in a winter day's sun, or the biggest bank only delays the generator. To run the same rule on your own daily kWh, the <a href=\"/48v-battery-bank-calculator/\">48V battery bank calculator</a> returns the count of 100Ah, 200Ah or 314Ah batteries and a live cost. For a cabin or van-scale system built up from individual appliances, the <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> adds loads one by one and checks the solar needed to refill them.</p>",
             ]),
             ("Why 48V is the off-grid default", [
@@ -361,7 +362,7 @@ GUIDES = {
         ],
         "faqs": [
             ("How big should an off-grid battery bank be?",
-             "Daily consumption × autonomy days ÷ 0.8 (usable share). A home using 10kWh/day that wants 2 sunless days needs ~25kWh nameplate - five 5.12kWh modules. Measure or honestly estimate daily kWh first; it is the number everything else multiplies."),
+             "Daily use × autonomy days ÷ 0.88 (inverter losses) ÷ 0.8 (usable share). A home that uses 10kWh a day and wants 2 sunless days needs about 28.4kWh nameplate, or six 5.12kWh modules. If the 10kWh is already measured at the battery, skip the 0.88: that is 25kWh, or five. Measure daily kWh first, because everything else multiplies it."),
             ("How long does an off-grid LiFePO4 bank last?",
              "At one cycle per day, a bank rated 4,000–6,000 cycles reaches its cycle rating in 11–16 years, and LiFePO4 typically continues at reduced capacity beyond it. Calendar aging, heat and chronic undercharging from an undersized array are the usual real-world limiters."),
             ("Can I add modules to an off-grid bank later?",
@@ -1124,7 +1125,7 @@ GUIDES = {
             ("The three side by side", []),
             ("Which one to buy", [
                 "<ul><li><b>You need a permit:</b> for a permitted installation, ask for the UL 9540 listing covering your proposed configuration and confirm it with your building department. Eco-Worthy names the most paperwork for the Cubix100: UL 1973, UL 9540A, the CEC list and UL 9540 testing of the system. SunGoldPower names the first two. LiTime's listing names none of them, so ask LiTime for a certificate before you plan around it. The <a href=\"/server-rack-battery-ul-listing/\">UL guide</a> says which one inspectors ask for.</li>"
-                "<li><b>You'll build a big bank:</b> the SG48100P. SunGoldPower's manual allows up to 63 in parallel, and it sells packs of two and four. Eco-Worthy allows 32 and LiTime 16.</li>"
+                "<li><b>You'll build a big bank:</b> the SG48100P. SunGoldPower's manual allows up to 63 in parallel, and it sells packs of two and four. Eco-Worthy allows 32, after an update to the battery's software and app, and LiTime 16.</li>"
                 "<li><b>Your inverter is a Schneider:</b> the SG48100P is the only one of the three whose maker names it. All the pairings are on the <a href=\"/inverter-compatibility/\">inverter compatibility</a> page.</li>"
                 "<li><b>The battery will live somewhere that freezes:</b> none of these three. Buy the heated version from Eco-Worthy or SunGoldPower instead. LiTime doesn't list one for a rack.</li></ul>",
                 "<p>That leaves the ComFlex with a shorter warranty than the other two. It makes sense when it's on sale for clearly less, or when you already own ComFlex batteries and are adding to them.</p>",
@@ -1189,7 +1190,7 @@ GUIDES = {
         "blurb": "Three rack batteries plus an inverter against one installed Powerwall 3, line by line.",
         # The lede, the bill and the first FAQ are computed: see "server rack
         # guides" in content_compare.py.
-        "lede": "Current rack prices are unavailable, so there is no parts bill today. One Powerwall 3 delivers 13.5kWh and costs about $13,473 installed by EnergySage's estimate, or $15,300 to $16,200 by SolarReviews', before incentives. Three server rack batteries hold 15.36kWh on the label, and you supply the inverter, the rack and the electrician.",
+        "lede": "Current rack prices are unavailable, so there is no parts bill today. One Powerwall 3 delivers 13.5kWh and costs about $13,473 installed by EnergySage's estimate, or $15,300 to $16,200 by SolarReviews', before incentives. For a rack bank you also supply the inverter, the rack and the electrician.",
         "filter": "wh4800_5600",
         "stats": False,
         "table_heading": "Single rack batteries you could build it from, ranked by $/Wh",
@@ -1204,7 +1205,7 @@ GUIDES = {
                 "<p><b>Pick the rack</b> if you can do some of the work or already have an electrician, and you want to add storage later. A fourth battery costs the price of one battery.</p>",
                 "<p><b>Pick the installed battery</b> if you want one quote, one app and someone else to pull the permit.</p>",
                 "<p>Plenty of people land in between: they buy the batteries and inverter themselves and pay an electrician for the house side. Before you do, check <a href=\"/where-to-install-server-rack-battery/\">where a rack battery is allowed to go</a> and <a href=\"/server-rack-battery-ul-listing/\">which UL listing your inspector wants</a>. Want a tidier box without the installed price? See <a href=\"/server-rack-vs-wall-mount-battery/\">rack vs wall mount</a>.</p>",
-                "<p class='note'>Sources, read December 29, 2026: <a href=\"https://www.energysage.com/energy-storage/best-home-batteries/tesla-powerwall-battery-complete-review/\" rel=\"nofollow noopener\">EnergySage's Powerwall 3 review</a>, updated May 15, 2026 ($13,473 typical installed cost before incentives, 13.5kWh, 10 years with 70% capacity), and <a href=\"https://www.solarreviews.com/blog/is-the-tesla-powerwall-the-best-solar-battery-available\" rel=\"nofollow noopener\">SolarReviews</a> ($15,300 to $16,200 before taxes and incentives, about $6,100 of it labor). Rack battery prices are live. The inverter and rack ranges are our own planning figures.</p>",
+                "<p class='note'>Sources, read December 29, 2026: <a href=\"https://www.energysage.com/energy-storage/best-home-batteries/tesla-powerwall-battery-complete-review/\" rel=\"nofollow noopener\">EnergySage's Powerwall 3 review</a>, updated May 15, 2026 ($13,473 typical installed cost before incentives, 13.5kWh, 10 years with 70% capacity), and <a href=\"https://www.solarreviews.com/blog/is-the-tesla-powerwall-the-best-solar-battery-available\" rel=\"nofollow noopener\">SolarReviews</a> ($15,300 to $16,200 before taxes and incentives, about $6,100 of it labor). Rack battery prices are live. The inverter range is our own planning figure.</p>",
             ]),
         ],
         "faqs": [
@@ -1224,7 +1225,7 @@ GUIDES = {
         "desc": "Off-grid rack banks are sized from daily use, autonomy days and the worst month's sun - not outage hours. Module counts and live battery costs, refreshed {date}.",
         "h1": "Server Rack Batteries for Off-Grid Solar: Counts, Cost and Winter Sun",
         "blurb": "Battery counts, winter solar and today's cost for a cabin, a full-time home and a homestead.",
-        "lede": "A small cabin needs about <b>three</b> 48V 100Ah rack batteries, an efficient full-time home about <b>five</b>, and a homestead with a workshop about <b>eight</b>. That covers two days without sun. The count comes from what you use in a day, and the solar array has to refill that day's use in your darkest month. Below: what each size costs today, with and without heaters, and how to size the panels that go with it.",
+        "lede": "Counting in 5.12kWh batteries, a small cabin that takes 5kWh a day from the bank needs about <b>three</b>, a full-time home at 10kWh about <b>five</b>, and a homestead at 15kWh about <b>eight</b>. That covers two days without sun. If the 10kWh is what the house itself uses, plan on six, because the inverter loses some. The solar array then has to refill a day's use in your darkest month. Below: what each size costs today, with and without heaters, and how to size the panels that go with it.",
         "filter": "wh4800_5600",
         "stats": False,
         "table_heading": "Single rack batteries for an off-grid bank, ranked by $/Wh",
@@ -1234,20 +1235,20 @@ GUIDES = {
                 "<p>The count is your daily use times two days, divided by 0.8 so a normal day never empties the bank, then by what one battery stores and rounded up. Most of these store 5.12kWh. The inverter, panels and rack are extra. On the grid and only planning for outages? <a href=\"/home-energy-storage/\">Rack batteries for home storage</a> covers that.</p>",
             ]),
             ("The winter rule: the array must refill a day, in the worst month", [
-                "<p>A bank sized perfectly still fails in December if the array cannot replace a day's use in a short winter day. The planning rule: <b>array kW ≈ daily kWh ÷ worst-month peak sun hours</b>. A 10kWh/day home under 2.5 winter sun-hours needs roughly a 4kW array just to break even on an average December day - before storm reserves. That is why off-grid systems are designed array-first and bank-second, and why the table above stops at two days: beyond that, a small generator run a few hours per storm is almost always cheaper than the extra modules and panels that would replace it. Size the bank for weather, the array for the season, and let the generator cover the tail. The <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> runs this check for you: set it to 48V, list your loads and enter your panel watts and winter sun hours.</p>",
+                "<p>A bank sized perfectly still fails in December if the array cannot replace a day's use in a short winter day. The planning rule: <b>array kW ≈ daily kWh ÷ worst-month peak sun hours</b>. A 10kWh/day home under 2.5 winter sun hours needs at least a 4kW array to break even on an average December day, and that is with nothing lost on the way. With 15% lost in the panels, wiring and charging it is about 4.7kW, before any reserve for storms. That is why off-grid systems are designed array-first and bank-second, and why the table above stops at two days: beyond that, a small generator run a few hours per storm is almost always cheaper than the extra modules and panels that would replace it. Size the bank for weather, the array for the season, and let the generator cover the tail. The <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> runs this check for you: set it to 48V, list your loads and enter your panel watts and winter sun hours.</p>",
                 "<ul><li><b>Daily cycling is the economic case for this format:</b> at one cycle a day, a module rated in the thousands of cycles is a decade-plus asset, and its $/Wh - the table's sort - is the price of every one of those days.</li><li><b>Closed-loop communications matter more off-grid:</b> with no grid to fall back on, the inverter must charge exactly as the BMS directs; check your inverter on our <a href=\"/inverter-compatibility/\">compatibility guide</a> before you order.</li><li><b>Cold sheds need heat:</b> a bank in an unheated outbuilding cannot charge below freezing. Eco-Worthy, SunGoldPower and Vatrer each sell a self-heating version, and every battery in the bank needs it. In a heated space you'd be paying for nothing.</li></ul>",
             ]),
-            ("Before you buy five or eight of anything", [
+            ("Before you order a bank", [
                 "<ul><li><b>Check the parallel limit.</b> LiTime allows 16 ComFlex batteries in one bank. SunGoldPower's manuals allow 63 of the SG48100P and 32 of the heated SGH48100T. Vatrer allows 10 of its WiFi models. Eco-Worthy's pages allow 32 of the Cubix100, after an update to its battery software and app, and 32 of the heated Cubix100 Pro V3. We don't have a figure for Vatrer's models without WiFi, so ask first.</li>"
                 "<li><b>Price the packs.</b> SunGoldPower sells the same two models in twos and fours. The <a href=\"/server-rack-battery-price-per-kwh/\">price per kWh</a> page shows whether a pack saves you anything today.</li>"
                 "<li><b>Buy one model, all at once.</b> A bank should be the same battery repeated. A different brand added later won't share the load evenly.</li>"
-                "<li><b>Check the room.</b> Eight batteries hold 40.96kWh, just over the 40kWh the model building code allows in a basement or utility room. A garage or outbuilding gets 80kWh. See <a href=\"/where-to-install-server-rack-battery/\">where a rack battery can go</a>.</li></ul>",
+                "<li><b>Check the room.</b> Eight 5.12kWh batteries hold 40.96kWh, just over the 40kWh the model building code allows in a basement or utility room. A garage or outbuilding gets 80kWh. See <a href=\"/where-to-install-server-rack-battery/\">where a rack battery can go</a>.</li></ul>",
                 "<p>Know your loads in watts instead of kWh a day? The <a href=\"/how-many-server-rack-batteries/\">rack battery calculator</a> starts from those.</p>",
             ]),
         ],
         "faqs": [
             ("How many server rack batteries do I need for off-grid solar?",
-             "From your daily use: modules = daily kWh × autonomy days ÷ 0.8 usable share ÷ 5.12kWh per module, rounded up. A 10kWh/day home wanting two sunless days needs five modules (25.6kWh nameplate). Measure daily consumption first - it is the number everything else multiplies."),
+             "Batteries = daily kWh × days without sun ÷ 0.88 for the inverter ÷ 0.8 usable share ÷ 5.12kWh each, rounded up. A home that uses 10kWh a day and wants two sunless days needs six. If the 10kWh is already measured at the battery, skip the 0.88 and it is five. Measure your daily use first, because everything else multiplies it."),
             ("Can server rack batteries run a home completely off-grid?",
              "Yes - that is a standard use of the format: rack modules plus an off-grid or hybrid inverter and a correctly sized array. The constraints are system design, not the batteries: the array must replace a day's use in the worst month's sun, and the inverter must be an off-grid-capable model paired (ideally closed-loop) with the modules."),
             ("Do I need self-heating rack batteries for an off-grid cabin?",
@@ -1753,12 +1754,12 @@ GUIDES["24vlifepo4battery.com"] += [
     },
     {
         "slug": "what-size-inverter-for-24v-lifepo4-battery",
-        "updated": "2026-12-08",
+        "updated": "2026-12-30",
         "title": "What Size Inverter for a 24V LiFePO4 Battery? The BMS Amp Rule",
         "desc": "How to size an inverter for a 24V LiFePO4 battery: BMS continuous amps times volts, worked for a battery that is nearly empty, plus series pairs, surge, cable and when to step up to 48V.",
         "h1": "What Size Inverter Can a 24V LiFePO4 Battery Run?",
         "blurb": "BMS amps times volts is the ceiling. Worked for common ratings, series pairs and the step up to 48V.",
-        "lede": "A 24V LiFePO4 battery's inverter ceiling is its <b>BMS continuous current rating times its voltage</b>, less the inverter's own losses. A battery whose spec sheet says 100A continuous supplies about 2,560W at its nominal 25.6V, but only about <b>2,200W</b> when it is nearly empty, at 22V. Size for the low figure, and that battery runs an inverter of about <b>1,800W</b> at full output from full to empty: twice what the same current buys at 12V. Below is that math for common ratings, what changes with two 12V batteries in series, and where 48V takes over; every 24V battery we track ({n} today) is ranked by price per watt-hour in the live table.",
+        "lede": "A 24V LiFePO4 battery's inverter ceiling is its <b>BMS continuous current rating times its voltage</b>, less the inverter's own losses. A battery whose spec sheet says 100A continuous supplies about 2,560W at its nominal 25.6V, but only about <b>2,200W</b> when it is nearly empty, at 22V. Size for the low figure: at 22V, after about 15% in losses, that battery still runs an inverter of about <b>1,800W</b> at full output, twice what the same current buys at 12V. Below 22V it supplies less. Below is that math for common ratings, what changes with two 12V batteries in series, and where 48V takes over; every 24V battery we track ({n} today) is ranked by price per watt-hour in the live table.",
         "filter": "all",
         "table_heading": "Every 24V LiFePO4 battery we track, ranked by $/Wh",
         "sections": [
@@ -1769,7 +1770,7 @@ GUIDES["24vlifepo4battery.com"] += [
                 "<tr><td>150A</td><td class='num'>3,840W</td><td class='num'>3,300W</td><td class='num'>about 2,800W</td></tr>"
                 "<tr><td>200A</td><td class='num'>5,120W</td><td class='num'>4,400W</td><td class='num'>about 3,700W</td></tr>"
                 "</tbody></table>",
-                "<p>An inverter holds its watts steady, so it pulls more amps as the battery's voltage drops. That is why the last column uses 22V, about where a 24V battery is nearly empty. "
+                "<p>An inverter holds its watts steady, so it pulls more amps as the battery's voltage drops. That is why the last column uses 22V, about where a 24V battery is nearly empty. Below 22V the same amps give fewer watts, so set the inverter's low-voltage cutoff at 22V or higher if you plan to run it flat out. "
                 "These are planning figures: your inverter's own low-voltage cutoff and losses are in its manual.</p>",
                 "<p>The continuous discharge rating is on each maker's spec sheet and varies by model, even between two 24V 100Ah batteries, so check the exact battery. Amp-hours set how long the inverter runs; BMS amps set how big it can be. Identical batteries in parallel share current, so two 100A packs can feed about 200A together within the maker's parallel rules.</p>",
             ]),
@@ -1786,7 +1787,7 @@ GUIDES["24vlifepo4battery.com"] += [
         ],
         "faqs": [
             ("What size inverter can a 24V 100Ah LiFePO4 battery run?",
-             "It depends on the BMS rating. A model rated 100A continuous supplies about 2,200W when it is nearly empty, at 22V, so it runs an inverter of about 1,800W at full output. The 100Ah sets runtime: it runs a 1,000W load for a bit under two hours, using 85% of the battery and allowing 15% for the inverter."),
+             "It depends on the BMS rating. A model rated 100A continuous supplies about 2,200W when it is nearly empty, at 22V, so at 22V it runs an inverter of about 1,800W at full output, after about 15% in losses. Below 22V it supplies less. The 100Ah sets runtime: it runs a 1,000W load for a bit under two hours, using 85% of the battery and allowing 15% for the inverter."),
             ("Is a 24V inverter better than a 12V one?",
              "For the same watts it draws half the current, so it needs lighter cable, loses less to heat and gets twice the inverter size from the same BMS rating. Below about 1,000W the difference matters little; from 1,500W up, 24V is usually the better system."),
             ("Why does my inverter alarm low voltage when the battery still has charge?",
@@ -1870,27 +1871,28 @@ GUIDES["48vlifepo4battery.com"] += [
         "slug": "what-size-inverter-for-48v-battery-bank",
         "updated": "2026-12-29",
         "title": "What Size Inverter for a 48V Battery Bank? Matching Inverter kW to Modules",
-        "desc": "How many 48V LiFePO4 modules a 3kW to 12kW inverter needs: BMS continuous amps times 51.2V per module, the energy vs power split, and the discharge-current setting. Live 48V prices refreshed {date}.",
+        "desc": "How many 48V LiFePO4 modules a 3kW to 12kW inverter needs: BMS continuous amps times the voltage of a nearly empty battery, the energy vs power split, and the discharge-current setting. Live 48V prices refreshed {date}.",
         "h1": "What Size Inverter Can a 48V Battery Bank Run?",
-        "blurb": "Inverter kW against module count: the BMS amp math that decides whether a 10kW inverter needs two modules or three.",
-        "lede": "A 48V bank's inverter ceiling is the <b>combined BMS continuous current of its modules times 51.2V</b>, less inverter losses. A module rated 100A continuous can supply about <b>5,120W</b>, so a 5kW inverter at full output already wants two of them, and a 10kW inverter wants three. That is a power limit, separate from how many kWh you need for runtime; size for whichever is bigger. The table below works it through from 3kW to 12kW.",
+        "blurb": "Inverter kW against module count: the BMS amp math that decides whether an 8kW inverter needs two modules or three.",
+        "lede": "A 48V bank's inverter ceiling is the <b>combined BMS continuous current of its modules times the battery's voltage</b>, less inverter losses. A module rated 100A continuous supplies about 5,120W at its nominal 51.2V, but only about <b>4,300W</b> when it is nearly empty, at 43.2V. So a 5kW inverter at full output wants two of them, and an 8kW or 10kW inverter wants three. That is a power limit, separate from how many kWh you need for runtime; size for whichever is bigger. The table below works it through from 3kW to 12kW.",
         "filter": "picks:what-size-inverter-for-48v-battery-bank",
         "stats": False,
         "table_heading": "Each maker's cheapest 48V rack battery",
         "sections": [
             ("Inverter size to module count", [
-                "<table><thead><tr><th>Inverter continuous output</th><th>Battery current at 51.2V (incl. ~10% losses)</th><th>Modules needed if each is rated 100A continuous</th></tr></thead><tbody>"
-                "<tr><td>3kW</td><td class='num'>about 65A</td><td class='num'>1</td></tr>"
-                "<tr><td>5kW</td><td class='num'>about 109A</td><td class='num'>2</td></tr>"
-                "<tr><td>6kW</td><td class='num'>about 130A</td><td class='num'>2</td></tr>"
-                "<tr><td>8kW</td><td class='num'>about 174A</td><td class='num'>2</td></tr>"
-                "<tr><td>10kW</td><td class='num'>about 217A</td><td class='num'>3</td></tr>"
-                "<tr><td>12kW</td><td class='num'>about 260A</td><td class='num'>3</td></tr>"
+                "<table><thead><tr><th>Inverter continuous output</th><th>Battery current when nearly empty, at 43.2V (incl. ~10% losses)</th><th>Modules needed if each is rated 100A continuous</th></tr></thead><tbody>"
+                "<tr><td>3kW</td><td class='num'>about 77A</td><td class='num'>1</td></tr>"
+                "<tr><td>5kW</td><td class='num'>about 129A</td><td class='num'>2</td></tr>"
+                "<tr><td>6kW</td><td class='num'>about 154A</td><td class='num'>2</td></tr>"
+                "<tr><td>8kW</td><td class='num'>about 206A</td><td class='num'>3</td></tr>"
+                "<tr><td>10kW</td><td class='num'>about 257A</td><td class='num'>3</td></tr>"
+                "<tr><td>12kW</td><td class='num'>about 309A</td><td class='num'>4</td></tr>"
                 "</tbody></table>",
+                "<p>An inverter holds its watts steady, so it pulls more amps as the battery's voltage drops. The table uses 43.2V, where SunGoldPower's <a href=\"https://cdn.shopify.com/s/files/1/0323/4090/2025/files/SG48100P_48V100Ah_Lithium_Battery_User_Manual.pdf\" rel=\"nofollow noopener\">manual for its SG48100P</a> ends a discharge. If your inverter stops higher than that, it pulls fewer amps at the end.</p>",
                 "<p>The 100A figure is an example input, not a claim about any model: use the continuous discharge rating on your module's spec sheet, and if the maker lists a lower <i>recommended</i> continuous current alongside the maximum, size to the recommended one. Modules in parallel share current, so the bank's ceiling is roughly the per-module rating times the module count, within the maker's parallel limit (see our <a href=\"/48v-lifepo4-series-parallel-guide/\">series and parallel guide</a>).</p>",
             ]),
             ("Power vs energy: two different reasons to add a module", [
-                "<p>The table answers <i>how big an inverter</i>. Runtime is a separate question: one 5.12kWh module holds about an hour of a 4kW load, however big your inverter is. Work out both numbers, the modules your inverter's current needs and the modules your overnight or backup kWh needs, and buy the larger count. For most home systems the energy number wins; for small banks behind big inverters, the power number does. Runtime by load is worked on our <a href=\"/home-battery-system/\">home battery system page</a> and the <a href=\"/10kwh-battery/\">10kWh battery page</a>.</p>",
+                "<p>The table answers <i>how big an inverter</i>. Runtime is a separate question: at 4kW, 5.12kWh lasts a little over an hour, whether it sits in one module or is shared by more. Whether one module can supply 4kW is the current question above. Work out both numbers, the modules your inverter's current needs and the modules your overnight or backup kWh needs, and buy the larger count. For most home systems the energy number wins; for small banks behind big inverters, the power number does. Runtime by load is worked on our <a href=\"/home-battery-system/\">home battery system page</a> and the <a href=\"/10kwh-battery/\">10kWh battery page</a>.</p>",
             ]),
             ("Set the inverter's current limits to the bank", [
                 "<p>Hybrid inverters have settings for maximum battery discharge and charge current. With closed-loop communication (CAN or RS485 between the bank's master module and the inverter), the BMS sends those limits itself. Without it, set them by hand to the bank's combined rating, and set the charge current no higher than the modules' recommended charge rate. A bank that trips its BMS under heavy load is usually a bank whose limits were never set, not a faulty battery.</p>",
@@ -1899,9 +1901,9 @@ GUIDES["48vlifepo4battery.com"] += [
         ],
         "faqs": [
             ("What size inverter can a 48V 100Ah battery run?",
-             "It depends on the BMS rating. A module rated 100A continuous can supply about 5,120W, so it runs up to about a 4.5kW inverter at full output after losses. Its 5.12kWh runs a 4kW load for a little over an hour."),
+             "It depends on the BMS rating. A module rated 100A continuous supplies about 4,300W when it is nearly empty, at 43.2V, so it runs an inverter of about 3.8kW at full output after about 10% in losses. Runtime is separate: its 5.12kWh runs a 3kW load for about an hour and a half."),
             ("How many 48V batteries does a 10kW inverter need?",
-             "For power, a 10kW inverter at full output draws about 217A at 51.2V, so three modules rated 100A continuous each. For runtime, count kWh separately: three 5.12kWh modules hold 15.36kWh. Use whichever count is larger."),
+             "For power, a 10kW inverter at full output draws about 257A from a nearly empty battery, at 43.2V, so it needs three modules rated 100A continuous each. For runtime, count kWh separately: three 5.12kWh modules hold 15.36kWh. Use whichever count is larger."),
             ("Can a bigger inverter damage a smaller battery bank?",
              "The BMS protects the cells by cutting off when the current is too high, so the usual result is shutdowns rather than damage. Set the inverter's maximum discharge current to the bank's rating, or use closed-loop communication so the BMS sets it, and the shutdowns stop."),
         ],
@@ -2491,10 +2493,10 @@ GUIDES["serverrackbatteries.com"] += [
         "slug": "used-server-rack-batteries",
         "updated": "2026-12-29",
         "title": "Used Server Rack Batteries: Risks, Pre-Buy Checklist and the Price Rule vs New",
-        "desc": "Buying a used server rack battery: the risks (unknown cycles, no warranty, BMS mismatch, swollen cells), a pre-buy test checklist, and our price rule against the cheapest new module - today {cheap_title} at {cheap_price} (${cheap_ppw}/Wh), {date}.",
+        "desc": "Buying a used server rack battery: the risks (unknown cycles, no warranty, BMS mismatch, swollen cells), a pre-buy test checklist, and our price rule against the cheapest new module, refreshed {date}.",
         "h1": "Used Server Rack Batteries: When They Are Worth It, and When New Wins",
         "blurb": "Unknown cycle history, no warranty, comms mismatches: the risks, the tests to run before paying, and a price rule anchored to the cheapest new module.",
-        "lede": "A used server rack battery can be a bargain or a dead module with a nice case, and from the outside they look the same. The risks are unknown cycle history, no transferable warranty, a BMS that does not talk to your inverter, and cells that have swollen. The price has to cover those risks, and the comparison is live: the cheapest <b>new</b> rack module today is the <b>{cheap_title}</b> at <b>{cheap_price} (${cheap_ppw}/Wh)</b>, with a floor of ${minppw}/Wh across the {n} new modules we track. Our rule of thumb follows, after the checklist.",
+        "lede": "A used server rack battery can be a bargain or a dead module with a nice case, and from the outside they look the same. The risks are unknown cycle history, no transferable warranty, a BMS that does not talk to your inverter, and cells that have swollen. The price has to cover those risks, and the thing to beat is a new battery with a warranty. New-battery prices are unavailable right now: no single rack battery is in stock at the makers' own stores we track. Our rule of thumb follows, after the checklist.",
         "filter": "wh4800_5600",
         "ctx_filter": "all",
         "stats": False,
@@ -2531,7 +2533,7 @@ GUIDES["serverrackbatteries.com"] += [
             ("Is it safe to buy a used server rack battery?",
              "It can be if the module passes a physical inspection (no swelling, damage or corrosion), a capacity test and a BMS check, and comes from a seller who can tell you its history. Without those, you are buying an unknown, and a damaged lithium module is a safety risk, not just a bad deal."),
             ("How much should a used server rack battery cost?",
-             "Our rule of thumb is no more than about 70% of the cheapest new module's price per watt-hour, measured against tested capacity. The cheapest new module today is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh), from the maker's store as of {date}."),
+             "Our rule of thumb is no more than about 70% of the cheapest new module's price per watt-hour, measured against tested capacity. New-battery prices are unavailable right now, so check a maker's store for the price to beat."),
             ("Can I add a used module to my existing rack battery bank?",
              "Only if it is the same brand and model, and ideally similar age. Mixing models or very different ages in a parallel bank makes modules share load unevenly and can cause communication errors. A used module of a different model belongs in a separate bank."),
         ],
@@ -3022,7 +3024,7 @@ GUIDES["serverrackbatteries.com"] += [
                 "<tr><td>Bedroom, or a closet or space opening into one</td><td><b>No</b></td><td>None</td><td>Prohibited outright</td></tr>"
                 "<tr><td>Living room, office, other habitable space</td><td><b>No</b></td><td>None</td><td>Not on the allowed list</td></tr>"
                 "</tbody></table>",
-                "<p>The caps are per area, not per house. A 30kWh bank in the basement and a 60kWh bank in the garage are two compliant installs, as long as each room stays under its own limit. Some jurisdictions go further in either direction: San Francisco's fire department, for example, allows more energy outdoors and in detached buildings set well back from property lines, while others add rules of their own. Ask before you buy, because the location decides how many modules you can actually use.</p>",
+                "<p>The caps are per area, not per house. A 30kWh bank in the basement and a 60kWh bank in the garage each fit the total for their own area. The code also covers the listing, the size of each unit and the space between units, so each bank has to meet those too. Some jurisdictions go further in either direction: San Francisco's fire department, for example, allows more energy outdoors and in detached buildings set well back from property lines, while others add rules of their own. Ask before you buy, because the location decides how many modules you can actually use.</p>",
             ]),
             ("The 20kWh unit cap and the 3-foot spacing, for rack banks", [
                 "<p>The model code caps an individual energy storage unit at 20kWh and wants units 3 feet apart. A maker's UL 9540A fire test report can support closer spacing. It doesn't raise the 20kWh cap: a bigger unit, or a bank over the limits above, goes by section 1207 of the International Fire Code instead. Rack banks make this the confusing part: four 5.12kWh modules in one cabinet total 20.48kWh, just over the line, and whether your inspector treats the cabinet or each module as the unit is a local call. Two practical moves: ask the battery maker whether it has a UL 9540A report covering your module count and spacing, and ask the inspector how they count a rack before you fill one.</p>",
