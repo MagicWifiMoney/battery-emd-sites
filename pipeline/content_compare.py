@@ -4106,9 +4106,7 @@ def extra(domain, slug, lead=False):
 # Google crawled seven 24V product pages and left them out. Each is one of
 # several near-identical listings from the same maker, and no page said what set
 # it apart. This block does, from the makers' titles and our recorded prices.
-# NOT WIRED IN YET: nothing shows until the product template in build_sites.py
-# calls it, right after product_verdict_html(site, p, cc, cap_slug, by_slug_all):
-#   + content_compare.render(lambda: content_compare.same_battery_listings(site["domain"], p))
+# The product template in build_sites.py shows it right after the verdict.
 _TITLE_SPECS = [("ComFlex", r"comflex"), ("Victron communication", r"victron"), ("Bluetooth", r"bluetooth"),
                 ("self-heating", r"self[- ]?heat|liheat"), ("low-temperature cut-off", r"low[- ]?temp"), ("IP65", r"\bIP65\b")]
 _TITLE_USES = [("trolling motors", r"trolling|\bTM\b"), ("RV", r"\brvs?\b"), ("truck", r"\btruck"), ("marine", r"\bmarine\b"),

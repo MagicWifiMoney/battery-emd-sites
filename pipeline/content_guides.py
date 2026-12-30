@@ -267,7 +267,7 @@ GUIDES = {
         "desc": "Whole-home backup is a loads problem, not a product: runtime math for 10, 20 and 30kWh banks, what stays on, and what the batteries cost at live $/Wh.",
         "h1": "Whole-Home Battery Backup, Priced and Sized Honestly",
         "blurb": "What 'whole-home' really takes: the load table, the 20kWh reality, and live battery costs.",
-        "lede": "How big a battery backs up a whole house depends on what you refuse to switch off. A 10.24kWh bank runs a fridge, lights and internet for about a day. Adding a furnace blower, a well pump and most circuits takes <b>about 20kWh, or four 100Ah batteries</b>. At the median 48V price that is about {med10k} for every 10.24kWh. Below: hours for each set of loads, then the cheapest batteries that carry each one through a full day.",
+        "lede": "How big a battery backs up a whole house depends on what you refuse to switch off. A 10.24kWh bank runs a fridge, lights and internet for about a day. Adding a furnace blower, a well pump and most circuits takes <b>about 22kWh, or five 100Ah batteries</b>. At the median 48V price that is about {med10k} for every 10.24kWh. Below: hours for each set of loads, then the cheapest batteries that carry each one through a full day.",
         "filter": "picks:whole-home-battery-backup",
         "ctx_filter": "all",
         "stats": False,

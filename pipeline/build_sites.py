@@ -3856,6 +3856,7 @@ def build():
                          + f'</p><p class="fine">{esc(buy_note)} We may earn a commission.</p></div><!--/side-->'
                          + disclosure([], fetched, date_str)
                          + product_verdict_html(site, p, cc, cap_slug, by_slug_all)
+                         + content_compare.render(lambda: content_compare.same_battery_listings(site["domain"], p))
                          + '<h2>Specs and price</h2>' + spec_table(p, rank, cc, avail_txt, note, store_host)
                          + trend_html(p, site)
                          + f'<h2>Where it ranks in its class</h2>{rankline}'
