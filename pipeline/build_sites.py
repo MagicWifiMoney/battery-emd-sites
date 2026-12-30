@@ -417,8 +417,9 @@ def table_html(rows, show_brand_filter=False, tid="t", show_buy_destination=Fals
             title_cell = (f'<a href="{esc(go_url(p))}" rel="nofollow sponsored noopener" '
                           f'target="_blank">{name_html(p)}</a>')
         is_best = p["url"] == best_url
-        tags = ('<span class="besttag">Best value in stock</span>' if is_best else "") \
-            + ("" if p.get("available", True) else '<span class="oos">Check stock</span>')
+        wait = content_compare.ships_later(p)  # "preorder", "backordered" or ""
+        tags = (f'<span class="besttag">Best value {"to order" if wait else "in stock"}</span>' if is_best else "") \
+            + (f'<span class="oos">{wait.capitalize()}</span>' if wait else "" if p.get("available", True) else '<span class="oos">Check stock</span>')
         if tags:
             tags = f'<span class="tags">{tags}</span>'
         fattr = ""

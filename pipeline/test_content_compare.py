@@ -7,6 +7,7 @@ import io
 import re
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import build_sites as b
 import content_compare as c
@@ -454,7 +455,7 @@ class DraftFixes(unittest.TestCase):
         self.setup(**{"12v": [short], "48v": [self.redodo]})
         self.assertIsNone(c._reach(c.rows("12v"), 5120))            # four hold 5,069Wh
         html = c._v12_v48()
-        self.assertIn("No in-stock option within four batteries", html)
+        self.assertIn("No option you can order within four batteries", html)
         self.assertIn("stores 5,120Wh", html)
 
     def test_the_powerwall_answer_never_calls_a_parts_price_a_saving(self):
@@ -513,7 +514,7 @@ class DraftFixes(unittest.TestCase):
 
     def test_prices_side_by_side_are_exact_and_a_tie_names_both(self):
         flex = bat("LiTime 48V 100Ah ComFlex Server Rack Battery", 900, 100, 51.2, brand="LiTime", url=dict(c._TRIO)["LiTime ComFlex"])
-        for price, words in ((900, "cost the same today, $900"), (900.4, "is the cheapest of the two in stock today at"), (899.6, "The <b>LiTime ComFlex</b> is the cheapest")):
+        for price, words in ((900, "cost the same today, $900"), (900.4, "is the cheapest of the two you can order today at"), (899.6, "The <b>LiTime ComFlex</b> is the cheapest")):
             self.setup(rack=[self.cubix, dict(flex, price=price)])
             self.assertIn(words, re.sub(r"</?span[^>]*>", "", c._trio_lede()))
             self.assertIn("$900.40" if price == 900.4 else "$899.60" if price == 899.6 else "$900", c._trio_lede())
@@ -526,7 +527,7 @@ class DraftFixes(unittest.TestCase):
         self.setup(**{"48v": [one], "rack": []})
         html = c._ten_paths()
         self.assertIn("The only one you can buy today: one 200Ah battery.", html)
-        self.assertIn("Nothing in stock fits this today: two rack batteries or two wall-mounted batteries or two in a plain sealed case.", html)
+        self.assertIn("No listing we track qualifies today for two rack batteries or two wall-mounted batteries or two in a plain sealed case.", html)
         self.setup(**{"48v": [one, self.redodo], "rack": []})
         self.assertIn("Cheapest right now: one 200Ah battery and two in a plain sealed case, at the same price.", c._ten_paths())
 
@@ -553,10 +554,40 @@ class DraftFixes(unittest.TestCase):
         self.assertNotIn("Ask the maker", row(c._bank_by_brand(), "Cubix100"))
         self.assertIn("Ask the maker", row(c._ten_kwh(), "Acme"))
         self.assertNotIn("Ask the maker", row(c._ten_kwh(), "Cubix100"))
+        self.assertNotIn("$1,400", c._ten_kwh())                    # and no price for a pair of those either
+        self.assertIn("None that we track", c._ten_kwh())
+        self.setup(rack=[acme])
+        self.assertEqual(c._bank_by_brand().count("7.0h"), 1)       # no hours for a bank it may not be part of
+        self.assertNotIn("batteries</td>", c._bank_by_brand())
+        self.setup(rack=[acme, dict(acme, title="Acme 48V 100Ah Server Rack Battery Two", price=750, url=self.CUBIX)])
+        self.assertIn("$1,500", c._ten_kwh())                       # the cheapest pair that is allowed, not the cheapest battery
         odd = dict(self.cubix, wh=5376, display_ah=105)
         self.setup(rack=[odd])
         self.assertIn("10.8kWh", c._bank_by_brand())                # the real size, not a round 10.24kWh
         self.assertIn("10.75kWh", c._ten_kwh())
+
+    def test_a_battery_that_ships_later_is_marked_until_a_while_after_that(self):
+        flex = bat("LiTime 48V 100Ah ComFlex Server Rack Battery", 1100, 100, 51.2, brand="LiTime", url=dict(c._TRIO)["LiTime ComFlex"])
+        self.setup(**{"48v": [self.redodo], "rack": [self.cubix, flex]})
+        with mock.patch.object(c, "_today", lambda: "2027-01-29"):
+            self.assertEqual(c.later(self.cubix), " (preorder on December 30, shipping about January 15)")
+            self.assertEqual((c.later(self.redodo), c.ships_later(dict(self.cubix, available=False))), ("", ""))
+            for html in (c._trio_lede(), c._kwh_lede(), c._ten_paths(), c._q_bank(2), c._used_answer(), c._pw_lede() + c._pw_bill()):
+                self.assertIn("(preorder on December 30, shipping about January 15)", html)
+                self.assertNotIn("in stock", html.replace("None in stock", ""))
+            table = b.table_html([dict(self.cubix, price=700, price_per_wh=700 / 5120), self.redodo])
+            self.assertIn("Best value to order", table)
+            self.assertIn('<span class="oos">Preorder</span>', table)
+        with mock.patch.object(c, "_today", lambda: "2027-01-30"):
+            self.assertEqual((c.later(self.cubix), c.ships_later(self.cubix)), ("", ""))
+        for url, (what, when, last) in c.SHIPS_LATER.items():
+            self.assertTrue(what in ("preorder", "backordered") and when and re.fullmatch(r"2027-01-\d\d", last), url)
+
+    def test_every_vatrer_rack_model_has_its_makers_limit(self):
+        for tail in ("48v-100ah-wifi-bluetooth-server-rack-lithium-solar-battery", "48v-51-2v-100ah-wifi-heated-server-rack-lithium-solar-battery",
+                     "48v-100ah-self-heating-lifepo4-lithium-solar-battery", "51-2v-100ah-lifepo4-lithium-solar-battery-built-in-100a-bms-max-5120w-load-power"):
+            v = bat("Vatrer 48V 100Ah Battery", 900, 100, 51.2, brand="Vatrer", url="https://www.vatrerpower.com/products/vatrer-" + tail)
+            self.assertEqual((c._fits(v, 10), c._fits(v, 11)), (True, False), tail)
 
     def test_a_makers_page_is_linked_only_while_it_exists(self):
         self.setup(rack=[self.cubix])
@@ -610,12 +641,25 @@ class DraftFixes(unittest.TestCase):
         self.assertIn("200Ah", rows["2,000W inverter at full output"])   # 100A can't carry 107A
         self.assertIn("2,200W", d.inverter_24())
         self.assertIn("About 1,800W", d.inverter_24())
+        self.assertEqual([re.search(r"<td[^>]*>(\d+)A</td>", r).group(1) for r in d.jobs_24().split("<tr>")[2:6]], ["42", "56", "54", "107"])
         self.assertIn("at least 161A continuous", d._for_3000w())        # 160.4A, so 160A would fall short
         self.assertIn("$800 for both", d._for_3000w())
         self.setup(**{"24v": [big]})
         self.assertNotIn("for both", d._for_3000w())
         self.setup(**{"24v": [bat("Acme 24V 100Ah Battery", 1, 100, 25.6)]})
-        self.assertIn("No battery in stock today", d._for_3000w())       # nothing with a rating on record
+        self.assertIn("No battery you can order today", d._for_3000w())       # nothing with a rating on record
+
+    def test_native_against_two_in_series_is_compared_to_the_cent(self):
+        import content_data as d
+        half = bat("LiTime 12V 100Ah Battery", 200, 100, brand="LiTime")
+        extra = d._cable()[1] + c.SERIES_PARTS["balancer"][1]
+        for off, words, answer in ((0, "the two cost the same", "They cost the same today."), (.4, "the pair costs $0.40 less", "Yes, today."), (-.4, "the native battery costs $0.40 less", "No, not today.")):
+            native = bat("LiTime 24V 100Ah Battery", round(400 + extra + off, 2), 100, 25.6, brand="LiTime")
+            with mock.patch.object(d, "_pair_24", lambda: (native, half)), mock.patch.object(d, "_spec_amps", lambda p: 100):
+                self.setup(**{"24v": [native], "12v": [half]})
+                self.assertIn(words, re.sub(r"<[^>]+>", "", d.series_pair_24()))
+                self.assertIn(c._exact(native["price"]), d.series_pair_24())
+                self.assertTrue(d._native_dearer().startswith(answer), d._native_dearer())
 
 
 if __name__ == "__main__":
