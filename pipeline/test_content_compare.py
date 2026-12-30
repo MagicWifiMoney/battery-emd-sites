@@ -433,9 +433,21 @@ class DraftFixes(unittest.TestCase):
             self.assertGreaterEqual(n * p["wh"] * c._DAY_EFF, w * 24, lab)
 
     def test_a_maker_without_a_published_limit_is_never_in_a_bank(self):
-        self.setup(**{"48v": [bat("Acme 48V 100Ah Battery", 100, 100, 51.2), self.redodo]})
-        self.assertEqual(c._bank(5)[1]["brand"], "Acme")            # one alone needs no limit
+        acme = bat("Acme 48V 100Ah Battery", 100, 100, 51.2)
+        other = bat("Redodo 48V 100Ah Trolling Battery", 90, 100, 51.2, brand="Redodo")  # Redodo's own rule for other models doesn't count
+        self.setup(**{"48v": [acme, other, self.redodo], "rack": [dict(acme, title="Acme 48V 100Ah Server Rack Battery"), self.cubix]})
+        self.assertEqual(c._bank(5)[0], 1)                          # one alone needs no limit
         self.assertEqual(c._bank(10), (2, self.redodo))
+        self.assertEqual([(n, p) for _, n, p in c._paths()], [(2, self.cubix), (2, self.redodo)])
+        self.assertEqual(c._offgrid_bank(5), (3, self.cubix))
+
+    def test_an_off_grid_count_uses_the_size_of_the_battery_it_names(self):
+        big = dict(self.cubix, wh=5376, display_ah=105)
+        self.setup(rack=[big])
+        self.assertEqual(c._offgrid_bank(13), (7, big))             # 32.5kWh is six and a bit of these
+        self.setup(rack=[self.cubix])
+        self.assertEqual(c._offgrid_bank(15), (8, self.cubix))
+        self.assertIn("stores 40.96kWh", c._offgrid_banks())
 
     def test_twelve_against_48_volts_never_shows_less_than_it_promises(self):
         short = bat("Redodo 12V 99Ah Battery", 100, 99, brand="Redodo")
@@ -445,20 +457,27 @@ class DraftFixes(unittest.TestCase):
         self.assertIn("No in-stock option within four batteries", html)
         self.assertIn("stores 5,120Wh", html)
 
-    def test_the_powerwall_answer_follows_the_rack_price(self):
-        for price, words in ((900, "In parts, by about"), (4000, "at most today, and it can cost more"), (5000, "It isn't today")):
+    def test_the_powerwall_answer_never_calls_a_parts_price_a_saving(self):
+        for price in (900, 4000, 5000):
             self.setup(rack=[dict(self.cubix, price=price)])
-            self.assertIn(words, c._pw_answer())
-            self.assertNotIn("$-", c._pw_answer() + c._pw_bill())
+            text = c._pw_lede() + c._pw_answer() + c._pw_bill()
+            self.assertIn(f"${3 * price + 1050:,}", c._pw_answer())
+            self.assertNotRegex(text, r"\$-|cheaper|[Ss]av(e|es) |\d% ")
+            for part in (c._pw_lede(), c._pw_answer()):
+                self.assertIn("leaves out transfer equipment, breakers, wiring, an electrician and a permit", part)
         self.assertIn("EnergySage", c._pw_bill())
         self.assertIn("$15,300 to $16,200", c._pw_bill())
+        self.setup(rack=[dict(self.cubix, wh=5376, display_ah=105)])
+        self.assertIn("16.13kWh on the label, about 14.2kWh after the inverter", c._pw_bill())
 
     def test_with_nothing_in_stock_the_page_says_so_and_the_log_names_it(self):
+        import content_data as d
         self.setup()
         c.at("serverrackbatteries.com/server-rack-battery-vs-powerwall-cost/")
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            for block in (c._pw_bill, c._offgrid_banks, c._used_ceiling, c._day_banks, c._offgrid_cost, c._system_cost, c._v12_v48):
+            for block in (c._pw_bill, c._offgrid_banks, c._used_ceiling, c._day_banks, c._offgrid_cost, c._system_cost, c._v12_v48, c._maker_prices,
+                          c._pack_prices, c._five_cases, c._stickers, d.jobs_24, d.inverter_24, d.ppw_by_size, d.one_or_two_24, d.series_pair_24):
                 self.assertEqual(block(), c.NO_STOCK, block.__name__)
         self.assertIn("serverrackbatteries.com/server-rack-battery-vs-powerwall-cost/: _pw_bill", out.getvalue())
         for lede in (c._pw_lede, c._kwh_lede, c._pw_answer):
@@ -470,41 +489,62 @@ class DraftFixes(unittest.TestCase):
 
     def test_a_makers_page_is_linked_only_while_it_exists(self):
         self.setup(rack=[self.cubix])
+        self.addCleanup(c.BRAND_PAGES.update, dict(c.BRAND_PAGES))
+        c.BRAND_PAGES[c.D48] = {"LiTime"}
         self.assertEqual(c._brand(c.D48, "Eco-Worthy"), "Eco-Worthy")
-        self.setup(rack=[self.cubix, dict(self.cubix, url="https://example.com/other")])
+        c.BRAND_PAGES[c.D48] = {"LiTime", "Eco-Worthy"}
         self.assertIn('href="/brand/eco-worthy/"', c._brand(c.D48, "Eco-Worthy"))
 
-    def test_same_price_is_said_only_when_it_was_the_same(self):
-        p, q = (bat(f"Acme 24V 100Ah {x}", 500, 100, 25.6) for x in ("A", "B"))
-        days = [f"2026-11-2{d}T12:00:00Z" for d in range(1, 4)]
-        for others, words in (((500, 500, 500), "They had the same price in all 3 snapshots that hold both listings"),
-                              ((500, 500.01, 500), "stayed within $1 of each other in all 3 snapshots"),
-                              ((520, 530, 540), "In the 3 snapshots that hold both listings since November 21, 2026, they never had the same price"),
-                              ((500, 530, 500), "Their prices differed on November 22, 2026")):
-            self.setup()
-            c.H = dict(c.H, price_series=lambda url, o=others: list(zip(days, (500, 500, 500) if url == p["url"] else o)))
-            self.assertIn(words, c._price_record(p, q))
+    def test_same_price_is_said_only_when_it_is_the_same(self):
+        p = bat("Acme 24V 100Ah Battery for RV", 500, 100, 25.6)
+        for price, words in ((500, "The two cost the same today."), (499.5, "less than $1</span> more today."), (500.5, "less than $1</span> less today."),
+                             (460, "$40</span> more today.")):
+            self.setup(**{"24v": [p, bat("Acme 24V 100Ah Battery", price, 100, 25.6)]})
+            c.H = dict(c.H, PROD_TITLE={})
+            html = c.same_battery_listings(c.D24, p)
+            self.assertIn(words, html)
+            self.assertEqual("none of the others in stock costs less today" in html, price >= 500, price)
 
     def test_the_most_similar_listing_has_the_same_case_when_that_is_known(self):
         mine = bat("Acme 24V 100Ah Group 31 Battery for RV", 500, 100, 25.6)
         case = bat("Acme 24V 100Ah Group 31 Battery", 700, 100, 25.6)
         use = bat("Acme 24V 100Ah Battery for RV", 500, 100, 25.6, available=False)
         self.setup(**{"24v": [mine, case, use]})
-        c.H = dict(c.H, price_series=lambda url: [], PROD_TITLE={})
+        c.H = dict(c.H, PROD_TITLE={})
         html = c.same_battery_listings(c.D24, mine)
         self.assertRegex(html, r"Most similar listing title:</b> <a [^>]*>[^<]*Group 31")
         self.assertEqual(html.count("Last recorded: "), 1)
 
-    def test_a_pair_is_priced_without_a_cable_that_cannot_carry_it(self):
+    def two_24(self):
         import content_data as d
-        url = next(u for u, s in d.COLD_SPECS.items() if s["model"] == "Redodo 24V 100Ah")
-        big = next(u for u, s in d.COLD_SPECS.items() if s["model"] == "Redodo 24V 200Ah")
-        self.setup(**{"24v": [bat("Redodo 24V 100Ah Battery", 400, 100, 25.6, brand="Redodo", url=url),
-                              bat("Redodo 24V 200Ah Battery", 900, 200, 25.6, brand="Redodo", url=big)]})
+        url = {s["model"]: u for u, s in d.COLD_SPECS.items()}
+        small = bat("Redodo 24V 100Ah Battery", 400, 100, 25.6, brand="Redodo", url=url["Redodo 24V 100Ah"])
+        big = bat("Redodo 24V 200Ah Battery", 900, 200, 25.6, brand="Redodo", url=url["Redodo 24V 200Ah"])
+        return d, small, big
+
+    def test_a_pair_is_priced_without_a_cable_that_cannot_carry_it(self):
+        d, small, big = self.two_24()
+        self.setup(**{"24v": [small, big]})
         html = d.one_or_two_24()
         self.assertIn("$800", html)
         self.assertIn("Wiring sized separately for the load", html)
         self.assertNotIn("28.99", html)
+
+    def test_an_inverter_is_sized_for_a_battery_that_is_nearly_empty(self):
+        d, small, big = self.two_24()
+        self.assertEqual([round(a, 1) for _, a in d.JOBS_24], [42, 56, 53.5, 107.0, 160.4])
+        self.setup(**{"24v": [small, big]})
+        rows = {re.sub(r"<.*?>", "", r.split("</td>")[0]): r for r in d.jobs_24().split("<tr>")}
+        self.assertIn("100Ah", rows["1,000W inverter at full output"])
+        self.assertIn("200Ah", rows["2,000W inverter at full output"])   # 100A can't carry 107A
+        self.assertIn("2,200W", d.inverter_24())
+        self.assertIn("About 1,800W", d.inverter_24())
+        self.assertIn("about 160A continuous", d._for_3000w())
+        self.assertIn("$800 for both", d._for_3000w())
+        self.setup(**{"24v": [big]})
+        self.assertNotIn("for both", d._for_3000w())
+        self.setup(**{"24v": [bat("Acme 24V 100Ah Battery", 1, 100, 25.6)]})
+        self.assertIn("No battery in stock today", d._for_3000w())       # nothing with a rating on record
 
 
 if __name__ == "__main__":

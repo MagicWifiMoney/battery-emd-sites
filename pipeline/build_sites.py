@@ -3505,6 +3505,7 @@ def build():
         p2 = site["domain"] in PHASE2_SITES
         hubs = facet_hubs(site, pool) if p2 else []
         brand_hubs = {hub["key"] for hub in hubs if hub["kind"] == "brand"}
+        content_compare.BRAND_PAGES[site["domain"]] = brand_hubs
         alt_guides = gen_alt_guides(site, pool, date_str, brand_hubs) if p2 else []
         dgate = deals_info(pool)[0] if p2 else False
         root = OUT / site["domain"]

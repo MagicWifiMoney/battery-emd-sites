@@ -3060,12 +3060,15 @@ def _cost(x):
 SITE_SEGS = {D12: ("12v",), D24: ("24v",), D48: ("48v", "rack"), RACK: ("rack",)}
 
 
+# domain -> makers that have a /brand/ page there, set by build_sites.py once it
+# knows which pages it makes
+BRAND_PAGES = {}
+
+
 def _brand(domain, brand, text=None):
-    """A link to a maker's page, or plain words while that page doesn't exist:
-    build_sites.py makes one only for a maker with two or more batteries."""
-    have = {p["url"] for s in SITE_SEGS[domain] for p in POOLS.get(s, []) if p["brand"] == brand}
+    """A link to a maker's page, or plain words where that page doesn't exist."""
     text = text or H["esc"](brand)
-    return f'<a href="/brand/{H["brand_slug"](brand)}/">{text}</a>' if len(have) >= 2 else text
+    return f'<a href="/brand/{H["brand_slug"](brand)}/">{text}</a>' if brand in BRAND_PAGES.get(domain, ()) else text
 
 
 def brand_lineup(domain, brand):
@@ -3209,10 +3212,19 @@ def _cheapest_type():
 
 
 # ----- 48V: home backup -----
+_CUBIX = "https://www.eco-worthy.com/products/eco-worthy-51-2v-100ah-lifepo4-lithium-battery-5-12kwh-capacity-server-rack-battery"
+# Limits read on the maker's own page for models without one in COLD_SPECS.
+MODEL_PARALLEL = {
+    _CUBIX: 32,  # after a software and app update
+    "https://www.eco-worthy.com/products/eco-worthy-cubix100-pro-v3-48v-100ah-self-heating-server-rack-battery-active-balancing-low-temp-charge-10-years-warranty-ul1973": 32,
+}
+
+
 def _fits(p, n):
-    """Whether the maker publishes that n of this battery may run in parallel."""
+    """Whether this model's own maker page or manual says n may run in parallel.
+    A brand-wide rule isn't enough, because models differ."""
     import content_data  # it imports this module, so only once both are loaded
-    limit = content_data._par_limit(p)[0]
+    limit = (content_data.cold_spec(p) or {}).get("par") or MODEL_PARALLEL.get(p["url"])
     return n == 1 or bool(limit and n <= limit)
 
 
@@ -3231,6 +3243,8 @@ def _bank(kwh):
 
 _NO_SET = "No set in stock reaches this today"
 _ALLOWED = "in a number the maker says can run in parallel"
+_AT_BATTERY = ("Use per day is what leaves the battery. If your number comes from a power bill or a plug-in meter, divide it by 0.88 first, "
+               "because the inverter loses about 12%.")
 
 
 def _backup_hours():
@@ -3390,7 +3404,6 @@ def _sgp_packs():
 # ended in the homepage's full table, and four still carried typed-in prices
 # and pack claims that the live table beside them contradicted. The numbers
 # below are computed, so they can't drift from the catalog again.
-_CUBIX = "https://www.eco-worthy.com/products/eco-worthy-51-2v-100ah-lifepo4-lithium-battery-5-12kwh-capacity-server-rack-battery"
 _TRIO = (("Eco-Worthy Cubix100", _CUBIX),
          ("SunGoldPower SG48100P", _SG + "48v-100ah-server-rack-lifepo4-lithium-battery-sg48100p"),
          ("LiTime ComFlex", _LTP + "48v-100ah-lithium-home-storage-battery"))
@@ -3421,12 +3434,12 @@ def _trio_table():
         ["<b>Price today</b>"] + [cell(p) for _, p in t],
         ["<b>Same maker, with a heater</b>"] + [cell(p) for p in hot],
         ["<b>Warranty</b>", "10 years", "10 years", "5 years"],
-        ["<b>Rated cycles</b>", "6,000 at 80% depth", "7,000, with no depth of discharge given", "4,000 or more at full depth"],
+        ["<b>Rated cycles</b>", "6,000 at 80% depth", "7,000 or more at 80% depth", "4,000 or more at full depth"],
         ["<b>UL paperwork the maker names</b>", "UL 1973, UL 9540A, CEC list, and UL 9540 testing", "UL 1973, UL 9540A", "None in the listing's name"],
         ["<b>Nonstop discharge</b>", "100A", "100A", "100A"],
         ["<b>Most in parallel</b>", "32, after an update to its battery software and app", "63", "16"],
-        ["<b>Charging in the cold</b>", "Low-temperature protection listed, with no figure. No heater", "Stops at 23°F (-5°C), though the manual's own range starts at 32°F", "Low-temperature charging protection and auto-recovery listed. The spec table gives a 32°F minimum charging temperature"],
-        ["<b>Inverter brands it names</b>", "Victron, Deye, Growatt, Lux Power, Sol-Ark, GoodWe, EG4, SRNE", "Victron, Growatt, Deye, Schneider", "Victron, Growatt, Deye"],
+        ["<b>Charging in the cold</b>", "Charge it at 32°F (0°C) or above. It lists low-temperature protection, but not the temperature where that trips. No heater", "Charge it at 32°F (0°C) or above. The manual's default cutoff is lower, 23°F (-5°C). No heater", "Charge it at 32°F (0°C) or above. It lists a low-temperature cutoff that resets itself. No heater"],
+        ["<b>Inverter brands it names</b>", "Victron, Deye, Growatt, Lux Power, Sol-Ark, GoodWe, EG4, SRNE", "Victron, Growatt, Deye, Schneider", "Victron, SMA, Deye, GoodWe, Growatt"],
     ]) + RULE
 
 
@@ -3492,8 +3505,10 @@ def _pack_answer():
     if not out:
         return "No maker we track has a pack in stock today that matches a battery it also sells singly."
     d, n, model, b = max(out)
-    if d < 1:
+    if d < .005:
         return "Not today. The packs we track cost at least as much per battery as buying one at a time."
+    if d < 1:
+        return "Barely. The best pack today saves less than $1 a battery."
     return (f"Yes, by up to {_cost(d)} a battery today, on {H['esc'](b)}'s {model} in a pack of {n}. "
             "Another maker's single battery can still be cheaper per kWh, so check the table.")
 
@@ -3503,47 +3518,54 @@ _PW_ES = 13473                            # EnergySage: typical installed cost
 _PW_SR = (15300, 16200)                   # SolarReviews: before taxes, about $6,100 of it labor
 _PW_BOTH = f"about ${_PW_ES:,} by EnergySage's estimate, or ${_PW_SR[0]:,} to ${_PW_SR[1]:,} by SolarReviews'"
 _INV, _CAB = (900, 2500), (150, 600)      # our planning figures, labelled as such on the page
+_PW_EXTRA = "transfer equipment, breakers, wiring, an electrician and a permit"
 
 
 def _parts_range(p):
     return tuple(3 * p["price"] + _INV[i] + _CAB[i] for i in (0, 1))
 
 
-def _pw_rack():
-    """The cheapest rack battery that may run three in parallel, about 5.12kWh each."""
-    return _low([p for p in rows("rack", 95, 110) if _fits(p, 3)])
+def _pw_rack(**k):
+    """The cheapest rack battery that may run three in parallel."""
+    return _low([p for p in rows("rack", 95, 110, **k) if _fits(p, 3)])
+
+
+def _pw_holds(p):
+    """What three hold on the label, and after about 12% lost in the inverter."""
+    return f'{3 * p["wh"] / 1000:.2f}kWh', f'{3 * p["wh"] * .88 / 1000:.1f}kWh'
 
 
 def _pw_lede():
     p = _pw_rack()
     if not p:
         return ""
-    lo, hi = _parts_range(p)
-    return (f"Three rack batteries cost {_cost(3 * p['price'])} today. With an inverter and a rack, the parts come to about "
-            f"<b>{_cost(lo)} to {_cost(hi)}</b>, before an electrician. One Powerwall 3 costs <b>{_PW_BOTH}, installed</b>, before incentives. "
-            "The rack holds 15.36kWh on its label and the Powerwall delivers 13.5kWh. After about 12% lost in the inverter, the two deliver about the same. "
-            "The difference is that you, or someone you hire, has to put the rack together.")
+    (lo, hi), (label_, out) = _parts_range(p), _pw_holds(p)
+    return (f"Three rack batteries cost {_cost(3 * p['price'])} today. With an inverter and a rack, that comes to about "
+            f"<b>{_cost(lo)} to {_cost(hi)}</b>, and it leaves out {_PW_EXTRA}. One Powerwall 3 costs <b>{_PW_BOTH}, installed</b>, before incentives. "
+            f"The three batteries hold {label_} on the label, or about {out} after the inverter's losses. The Powerwall delivers 13.5kWh. "
+            "So this isn't like for like until you have a quote for the rest of the rack job.")
 
 
 @priced
 def _pw_bill():
-    p, hot = _pw_rack(), _low([p for p in rows("rack", 95, 110, feats=("heat",)) if _fits(p, 3)])
+    p, hot = _pw_rack(), _pw_rack(feats=("heat",))
     if not p:
         return ""
-    lo, hi = _parts_range(p)
-    note = (f" Need heaters? Three of the {name(hot)} cost {_cost(3 * hot['price'])}." if hot else "")
+    (lo, hi), (label_, out) = _parts_range(p), _pw_holds(p)
+    note = (f"<p>Need heaters? Three of the {name(hot)} cost {_cost(3 * hot['price'])}.</p>" if hot else "")
     return (table(["", "Three rack batteries", "One Powerwall 3"], [
         ["<b>Batteries</b>", f"3 × {name(p)}<br>{_cost(3 * p['price'])}", "Included"],
         ["<b>Inverter</b>", f"${_INV[0]:,} to ${_INV[1]:,}, our estimate", "Built in"],
         ["<b>Rack or cabinet, bus bars</b>", f"${_CAB[0]:,} to ${_CAB[1]:,}, our estimate", "Included"],
-        ["<b>Electrician and permit</b>", "Extra. Get a quote", "Usually in the quote"],
-        ["<b>Total</b>", f"<b>{_cost(lo)} to {_cost(hi)}</b> in parts",
-         f"<b>${_PW_ES:,}</b> installed, EnergySage's typical price<br><b>${_PW_SR[0]:,} to ${_PW_SR[1]:,}</b> installed, SolarReviews' estimate, about $6,100 of it labor"],
-        ["<b>Stores</b>", "15.36kWh on the label", "13.5kWh usable, as household AC power"],
+        ["<b>These parts together</b>", f"<b>{_cost(lo)} to {_cost(hi)}</b>", "Not sold as parts"],
+        ["<b>Transfer switch or backup panel, breakers, wiring</b>", "Extra. Not in the figure above", "Usually in the quote"],
+        ["<b>Electrician and permit</b>", "Extra. Not in the figure above", "Usually in the quote"],
+        ["<b>Published installed price</b>", "None. Get a quote",
+         f"<b>${_PW_ES:,}</b>, EnergySage's typical price<br><b>${_PW_SR[0]:,} to ${_PW_SR[1]:,}</b>, SolarReviews' estimate, about $6,100 of it labor"],
+        ["<b>Stores</b>", f"{label_} on the label, about {out} after the inverter", "13.5kWh usable, as household AC power"],
         ["<b>Warranty</b>", "Battery and inverter each have their own", "10 years on the whole unit"],
-    ]) + f"<p>Both Powerwall prices are before incentives, and SolarReviews' is before taxes too. The parts come to {100 * lo / _PW_ES:.0f}% to "
-        f"{100 * hi / _PW_ES:.0f}% of the EnergySage figure.{note} "
-        "To price a bigger bank by brand, see <a href=\"/home-energy-storage/\">what a home battery bank costs</a>.</p>")
+    ]) + "<p>Both Powerwall prices are before incentives, and SolarReviews' is before taxes too. The rack column stops at the parts we can price, so don't read the gap "
+        f"between the two as a saving.</p>{note}<p>To price a bigger bank by brand, see <a href=\"/home-energy-storage/\">what a home battery bank costs</a>.</p>")
 
 
 def _pw_answer():
@@ -3551,32 +3573,29 @@ def _pw_answer():
     if not p:
         return ""
     lo, hi = _parts_range(p)
-    least, most = _PW_ES - hi, _PW_ES - lo
-    if most < 1:
-        return (f"It isn't today. The parts alone come to {_cost(lo)} to {_cost(hi)}, against {_PW_BOTH} for an installed Powerwall 3, "
-                "and an electrician and a permit are extra.")
-    if least < 1:
-        return (f"By {_cost(most)} at most today, and it can cost more. The parts come to {_cost(lo)} to {_cost(hi)}, against {_PW_BOTH} for an installed "
-                "Powerwall 3, and an electrician and a permit are extra.")
-    return (f"In parts, by about {_cost(least)} to {_cost(most)} today against EnergySage's typical installed price of ${_PW_ES:,}, and by more against "
-            f"SolarReviews' ${_PW_SR[0]:,} to ${_PW_SR[1]:,}. An electrician and a permit come out of that, so the real saving is smaller unless you can do "
-            "some of the work yourself.")
+    return (f"We can't give one figure, because the two prices cover different things. Three rack batteries, an inverter and a rack come to about {_cost(lo)} to {_cost(hi)} today. "
+            f"That leaves out {_PW_EXTRA}. An installed Powerwall 3 runs {_PW_BOTH}, before incentives. Get a quote for the missing work, add it to the parts, and then compare.")
+
+
+def _offgrid_bank(day, **k):
+    """Cheapest matching rack batteries for two days without sun, counted from each model's own size."""
+    ps = [(math.ceil(day * 2 / .8 * 1000 / p["wh"] - 1e-9), p) for p in rows("rack", 95, 110, **k)]
+    return min((o for o in ps if _fits(o[1], o[0])), key=lambda o: (o[0] * o[1]["price"], o[0], o[1]["title"]), default=None)
 
 
 @priced
 def _offgrid_banks():
-    body, pick = [], lambda n, **k: _low([p for p in rows("rack", 95, 110, **k) if _fits(p, n)])
-    show = lambda n, p: f'{n} × {name(p)}<br>{_cost(n * p["price"])}' if p else "None in stock"
+    show = lambda o: (f'{o[0]} × {name(o[1])}<br>{_cost(o[0] * o[1]["price"])}, stores {o[0] * o[1]["wh"] / 1000:.2f}kWh' if o else "None in stock")
+    body = []
     for what, day in (("Small cabin: fridge, lights, devices", 5), ("Full-time home: gas heat and cooking, well pump", 10),
                       ("Homestead: workshop, laundry, freezer, pump", 15)):
-        n = math.ceil(day * 2 / .8 / 5.12)
-        p = pick(n)
-        if p:
-            body.append([f"<b>{what}</b>", f"{day}kWh", f"{n}, storing {n * 5.12:.2f}kWh", show(n, p), show(n, pick(n, feats=("heat",))), f"{day / 2.5:.0f}kW"])
+        got, hot = _offgrid_bank(day), _offgrid_bank(day, feats=("heat",))
+        if got:
+            body.append([f"<b>{what}</b>", f"{day}kWh", f"{day * 2 / .8:.1f}kWh", show(got), show(hot)])
     if not body:
         return ""
-    return (table(["Who it suits", "Use per day", "Batteries for two days", "Cheapest today", "With heaters", "Solar for 2.5 hours of winter sun"], body, (1, 5))
-            + f"<p>Each price is for one 48V 100Ah model repeated, {_ALLOWED}.</p>")
+    return (table(["Who it suits", "Use per day", "Storage for two days", "Cheapest today", "With heaters"], body, (1, 2))
+            + f"<p>Each price is for one 48V 100Ah model repeated, {_ALLOWED}. {_AT_BATTERY}</p>")
 
 
 @priced
@@ -3589,6 +3608,7 @@ def _used_ceiling():
             + f"<p>Based on the {name(p)}, the new one in stock with the lowest price per kWh today, at {pr(p)}.</p>")
 
 
+@priced
 def _maker_prices():
     """Each maker's cheapest rack battery, for guides that aren't price pages."""
     body = []
@@ -3758,9 +3778,12 @@ def _home48():
 
 
 def _paths():
-    box = [p for p in _home48() if format_of(p) == "box" and p["wh"] < 7000]
-    got = [("One 200Ah battery", 1, cheapest("48v", 195, 215)), ("Two rack batteries", 2, cheapest("rack", 95, 110)),
-           ("Two wall-mounted batteries", 2, cheapest("48v", 95, 110, title=r"wall")), ("Two in a plain sealed case", 2, _low(box))]
+    """The cheapest of each kind that really reaches 10kWh with batteries its maker lets you pair."""
+    def pick(n, ps):
+        return n, _low([p for p in ps if n * p["wh"] >= 10000 and _fits(p, n)])
+    got = [("One 200Ah battery", *pick(1, rows("48v", 195, 215))), ("Two rack batteries", *pick(2, rows("rack", 95, 110))),
+           ("Two wall-mounted batteries", *pick(2, rows("48v", 95, 110, title=r"wall"))),
+           ("Two in a plain sealed case", *pick(2, [p for p in _home48() if format_of(p) == "box" and p["wh"] < 7000]))]
     return [(lab, n, p) for lab, n, p in got if p]
 
 
@@ -3772,7 +3795,7 @@ def _ten_paths():
     best = min(range(len(got)), key=lambda i: got[i][1] * got[i][2]["price"])
     body = [[f"<b>{lab}</b>", _times(n, p), f'{n * p["wh"] / 1000:.1f}kWh', _cost(n * p["price"]), _per_kwh(p["price"], p["wh"])] for lab, n, p in got]
     wall = " The 200Ah battery here also hangs on the wall, so it covers paths 1 and 3." if got[0][1] == 1 and format_of(got[0][2]) == "wall" else ""
-    return (f"<p>Each row is the cheapest way to build it from batteries in stock today. Cheapest right now: {got[best][0][0].lower() + got[best][0][1:]}.{wall}</p>"
+    return (f"<p>Each row is the cheapest way to build it from batteries in stock today. A pair is listed only when its maker says two can run in parallel. Cheapest right now: {got[best][0][0].lower() + got[best][0][1:]}.{wall}</p>"
             + table(["Build", "Cheapest in stock", "Stores", "Batteries cost", "Per kWh"], body, (2, 3, 4), win=best)
             + "<p>A plain sealed case often has no data link to the inverter, so check that yours can run a lithium battery by voltage alone "
             "before you pick on price.</p>" + RULE)
@@ -3818,7 +3841,7 @@ def _day_banks():
     return ("<p>The table above starts from the battery. This one starts from the house: 24 hours of each set of loads, and the cheapest matching "
             f"batteries in stock that carry it, {_ALLOWED}.</p>"
             + table(["What stays on", "Average draw", "Needed for 24h", "Cheapest set today", "Batteries cost", "Lasts"], body, (1, 2, 4, 5))
-            + "<p>These figures run the bank from full to empty. To keep a fifth in reserve, buy the next size up. The inverter, "
+            + "<p>These figures run the bank from full to empty. To keep a fifth in reserve, divide the energy needed by 0.8 and look for a set that holds that much. The inverter, "
             "rack and electrician are extra.</p>" + RULE)
 
 
@@ -3838,7 +3861,7 @@ def _offgrid_cost():
                     + ([_times(n, p), f'{n * p["wh"] / 1000:.1f}kWh', _cost(n * p["price"])] if p else [_NO_SET, "-", "-"]))
     if not got:
         return ""
-    return ("<p>The same four homes, priced with the cheapest matching batteries in stock. Each bank covers two days without sun and keeps 20% in reserve.</p>"
+    return (f"<p>The same four homes, priced with the cheapest matching batteries in stock. Each bank covers two days without sun and keeps 20% in reserve. {_AT_BATTERY}</p>"
             + table(["Home", "Uses per day", "Bank needed", "Cheapest set today", "Stores", "Batteries cost"], body, (1, 2, 4, 5))
             + "<p>Every set stays within the number its maker says can run in parallel. If the bank sits in an unheated shed or cabin, it also "
             "has to charge on freezing mornings, so compare the <a href=\"/heated-batteries/\">heated 48V batteries</a>. Panels, charge controller and "
@@ -3873,22 +3896,6 @@ def _v12_v48():
             "bigger fuses and a smaller choice of inverters. Add those to the 12V column before you compare.</p>" + RULE)
 
 
-_INV_SIZES = [(3, 1), (5, 2), (6, 2), (8, 2), (10, 3), (12, 3)]  # the page's own module counts
-
-
-@priced
-def _inverter_cost():
-    p = _low([p for p in rows("rack", 95, 110) if _fits(p, max(n for _, n in _INV_SIZES))])
-    if not p:
-        return ""
-    body = [[f"<b>{kw}kW</b>", str(n), f'{n * p["wh"] / 1000:.1f}kWh', f'{n * p["wh"] * .9 / (kw * 1000) * 60:.0f} minutes', _cost(n * p["price"])]
-            for kw, n in _INV_SIZES]
-    return (f"<p>The smallest bank that can feed each inverter, how long it lasts flat out, and its price using the cheapest rack battery in stock today: {name(p)} at {pr(p)}.</p>"
-            + table(["Inverter", "Batteries", "Stores", "Lasts at full output", "Batteries cost"], body, (1, 2, 3, 4))
-            + "<p>Counts assume 100A per battery, as in the table above, so check the rating on the one you buy. Few homes run an inverter flat out for "
-            "long. At a tenth of full output, the same bank lasts about ten times as long.</p>" + RULE)
-
-
 def _packs():
     """Multi-pack listings next to the same maker's same battery sold singly."""
     code = lambda p: (re.search(r"\bSGH?\d{4,}\w*", p["title"], re.I) or [""])[0].lower()
@@ -3905,6 +3912,7 @@ def _packs():
     return sorted(out, key=lambda o: (o[2]["price"], o[0], o[1]["price"]))
 
 
+@priced
 def _pack_prices():
     got = _packs()
     if not got:
@@ -3913,12 +3921,12 @@ def _pack_prices():
     for n, p, one in got:
         each = p["price"] / n
         d = one["price"] - each
-        cut.append(100 * d / one["price"])
+        cut.append(100 * d / one["price"] if abs(d) >= .005 else 0)
         body.append([f'<a href="{H["esc"](H["_pref"](p))}">{n} × {H["esc"](label(one))}</a>', _cost(p["price"]), _cost(each), _cost(one["price"]),
-                     f'<span class="pricedata">{d0(d)} {"less" if d > 0 else "more"} ({abs(cut[-1]):.1f}%)</span>' if abs(d) >= 1 else "Same price"])
-    lead = (f'Hardly. The biggest saving today is <span class="pricedata">{max(cut):.1f}%</span> per battery.' if 0 < max(cut) < 3 else
-            f'A little. The biggest saving today is <span class="pricedata">{max(cut):.1f}%</span> per battery.' if max(cut) > 0 else
-            "Not today. No pack costs less per battery than buying singles.")
+                     f'<span class="pricedata">{_gap(d)} {"less" if d > 0 else "more"}</span>' if abs(d) >= .005 else "Same price"])
+    top = max(cut)
+    lead = ("Not today. No pack costs less per battery than buying singles." if top <= 0 else
+            f'{"Hardly" if top < 3 else "A little" if top < 10 else "Yes"}. The biggest saving today is <span class="pricedata">{"under 0.1" if top < .1 else f"{top:.1f}"}%</span> per battery.')
     return (f"<p>{lead} These are the 48V packs makers list in their own stores, next to the same battery bought singly.</p>"
             + table(["Pack", "Pack price", "Each", "Bought singly", "Each one costs"], body, (1, 2, 3, 4))
             + "<p>That's a useful check on any bulk quote. If a reseller offers a big quantity discount on a battery whose maker barely gives one, "
@@ -3935,18 +3943,20 @@ _CASES5 = [("rack", "Server rack", "You'll add more later, or your inverter need
            ("golf", "Golf cart", "It's going in a cart. Check its amp rating against the controller.")]
 
 
+@priced
 def _five_cases():
     body = []
     for key, lab, why in _CASES5:
         r = _band5(key)
         if r:
-            body.append([f"<b>{lab}</b>", cell(r[0]), _cost(2 * r[0]["price"]), str(len(r)), why])
+            body.append([f"<b>{lab}</b>", cell(r[0]), str(len(r)), why])
     if len(body) < 2:
         return ""
     return ("<p>The energy is the same in every row. What changes is where the battery can go and what it can talk to.</p>"
-            + table(["Type", "Cheapest in stock", "Two of them, 10kWh", "In stock", "Pick it if"], body, (2, 3)) + RULE)
+            + table(["Type", "Cheapest in stock", "In stock", "Pick it if"], body, (2,)) + RULE)
 
 
+@priced
 def _stickers():
     got = [(lab, p) for lab, p in (("12V 100Ah", cheapest("12v", 95, 105)), ("12V 300Ah class", cheapest("12v", 280, 330)),
                                    ("48V 100Ah", _low(_many(SITE_SEGS[D48], lo=95, hi=110))), ("48V 300Ah class", cheapest("48v", 280, 330))) if p]
@@ -3995,7 +4005,6 @@ PAGE_SECTIONS = {
     "whole-home-battery-backup": ("The load table", ("Batteries for a full day, by what stays on", [_day_banks])),
     "off-grid-48v-battery-bank": ("The sizing table", ("What each off-grid bank costs today", [_offgrid_cost])),
     "48v-vs-12v-for-solar": ("The current table", ("The same storage at 12V and 48V, priced today", [_v12_v48])),
-    "what-size-inverter-for-48v-battery-bank": ("Inverter size to module count", ("What the batteries for each inverter cost", [_inverter_cost])),
     "wholesale-48v-lifepo4-batteries": ("The bulk ladder", ("Do makers give a discount for buying more?", [_pack_prices])),
 }
 for _g in GUIDES[D48]:
@@ -4245,27 +4254,9 @@ def _each(p):
     return p["price"] / _pack_n(p)
 
 
-def _price_record(p, q):
-    """Whether two listings have been priced alike. The text carries dates and
-    a snapshot total only, so a refresh alone never moves a page's lastmod."""
-    a, b = (dict(H["price_series"](x["url"])) for x in (p, q))
-    both = sorted(set(a) & set(b))
-    if len(both) < 2:
-        return ""
-    day = lambda ts: f"{H['_parse_ts'](ts):%B} {H['_parse_ts'](ts).day}, {H['_parse_ts'](ts).year}"
-    gaps = [(t, abs(a[t] / _pack_n(p) - b[t] / _pack_n(q))) for t in both]
-    exact = all(g < .005 for _, g in gaps)
-    gaps = [(t, g) for t, g in gaps if g >= 1]
-    each = " per battery" if _pack_n(p) != _pack_n(q) else ""
-    if not gaps:
-        return (f" They had the same price{each}" if exact else f" Their prices{each} stayed within $1 of each other") + (
-            f" in all {len(both)} snapshots that hold both listings since {day(both[0])}.")
-    top = f'<span class="pricedata">{d0(max(g for _, g in gaps))}</span>{each}'
-    if len(gaps) == len(both):
-        return (f" In the {len(both)} snapshots that hold both listings since {day(both[0])}, they never had the same price{each}. "
-                f"The widest gap was {top}.")
-    when = f"on {day(gaps[0][0])}" if day(gaps[0][0]) == day(gaps[-1][0]) else f"at times between {day(gaps[0][0])} and {day(gaps[-1][0])}"
-    return f" Their prices differed {when}, by up to {top}."
+def _gap(x):
+    """A price difference in words that stay true: never a rounded-off 'same'."""
+    return d0(x) if abs(x) >= 1 else "less than $1"
 
 
 def same_battery_listings(domain, p):
@@ -4292,15 +4283,15 @@ def same_battery_listings(domain, p):
                                       abs(_each(q) - _each(p)), q["title"]))
     gap = _each(p) - _each(twin)
     when = "today" if p.get("available", True) and twin.get("available", True) else "at the last recorded prices"
-    today = (f"The two cost {'the same' if abs(gap) < .005 else 'within $1 of each other'}{each} {when}." if abs(gap) < 1 else
-             f'This one costs <span class="pricedata">{d0(gap)}</span> {"more" if gap > 0 else "less"}{each} {when}.')
-    notes = [f"<b>Most similar listing title:</b> {link(twin)}. {today}{_price_record(p, twin)}"]
+    today = (f"The two cost the same{each} {when}." if abs(gap) < .005 else
+             f'This one costs <span class="pricedata">{_gap(gap)}</span> {"more" if gap > 0 else "less"}{each} {when}.')
+    notes = [f"<b>Most similar listing title:</b> {link(twin)}. {today}"]
     live = [q for q in group if q.get("available", True)]
     if live:
         low = min(live, key=lambda q: (_each(q), _pack_n(q), q["title"]))
         save = _each(p) - _each(low)
-        if save >= 1:
-            notes.append(f'<b>Cheapest in stock:</b> {link(low)}, <span class="pricedata">{d0(save)}</span> less{each} than this one. '
+        if save >= .005:
+            notes.append(f'<b>Cheapest in stock:</b> {link(low)}, <span class="pricedata">{_gap(save)}</span> {"cheaper" if save < 1 else "less"}{each} than this one. '
                          "Pay the difference only if you need something this title names and that one doesn't.")
         elif p in live:
             notes.append(f"<b>Cheapest in stock:</b> none of the others in stock costs less{each} today.")

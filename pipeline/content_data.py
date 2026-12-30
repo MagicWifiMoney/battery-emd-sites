@@ -539,11 +539,6 @@ ROUTES = [("12V batteries in parallel", "12v", 12.8), ("24V batteries in paralle
 # Brand-level parallel limits from the Dec 28 mixing matrix (each maker's own
 # manual or wiring guide). A per-model figure in COLD_SPECS["wiring"] wins.
 BRAND_PARALLEL = {"Redodo": (4, "Redodo's wiring guide: up to 4P4S")}
-# A limit read on the maker's page for a model without a COLD_SPECS row.
-URL_PARALLEL = {
-    "https://www.eco-worthy.com/products/eco-worthy-51-2v-100ah-lifepo4-lithium-battery-5-12kwh-capacity-server-rack-battery":
-        (32, "Eco-Worthy's product page, read Dec 30, 2026: up to 32, after a software and app update"),
-}
 PARALLEL_LOAD_W = 3000
 
 
@@ -551,8 +546,6 @@ def _par_limit(p):
     s = cold_spec(p) or {}
     if s.get("par"):
         return s["par"], f'maker: {s["wiring"]}'
-    if p["url"] in URL_PARALLEL:
-        return URL_PARALLEL[p["url"]]
     if p["brand"] in BRAND_PARALLEL:
         return BRAND_PARALLEL[p["brand"]]
     return None, "no published parallel limit on record"
@@ -742,10 +735,10 @@ GUIDES[D12] += [
 # also show. These blocks answer each page's own question from the live catalog
 # and the ratings in COLD_SPECS. A battery with no rating on record is never
 # matched to a load.
-V24 = 25.6
+LOW_24 = 22  # volts when nearly empty: an inverter pulls the most current then
 INV_EFF = 0.85  # inverter loss, the same 15% as the other guides
 JOBS_24 = [("70 lb trolling motor, flat out", 42), ("80 lb trolling motor, flat out", 56)] + [
-    (f"{w:,}W inverter at full output", w / INV_EFF / V24) for w in (1000, 2000, 3000)]
+    (f"{w:,}W inverter at full output", w / INV_EFF / LOW_24) for w in (1000, 2000, 3000)]
 
 
 def _spec_amps(p):
@@ -756,33 +749,28 @@ def _span(x):
     return f'<span class="pricedata">{x}</span>'
 
 
-def _stops_in_cold(p):
-    """The maker names a low-temperature charge cutoff, on its page or in the listing."""
-    cut = (cold_spec(p) or {}).get("cutoff") or ""
-    return bool(cut and not cut.startswith("none")) or bool(re.search(r"low[- ]?temp", p["title"] + " " + p["url"], re.I))
-
-
 RATED_NOTE = (f"Ratings were read on the makers' own pages on {COLD_CHECKED}. Batteries whose rating we haven't read are left out, "
               "and so are kits, multi-packs and anything out of stock. We haven't tested these.")
 
 
+@C.priced
 def jobs_24():
     """The cheapest single battery whose stated rating covers each load."""
     body = []
     for job, amps in JOBS_24:
         fit = [p for p in C.rows("24v") if _spec_amps(p) >= amps]
-        a, cold = C._low(fit), C._low([p for p in fit if _stops_in_cold(p)])
-        if not a:
-            continue
-        body.append([f"<b>{job}</b>", f"{amps:.0f}A", C.cell(a), cold_spec(a)["cont"], C._hrs(C.tm_hours(C.ah(a), amps)),
-                     "Same battery" if cold and cold["url"] == a["url"] else C.cell(cold, "None on record")])
+        a = C._low(fit)
+        if a:
+            body.append([f"<b>{job}</b>", f"{amps:.0f}A", C.cell(a), cold_spec(a)["cont"], C._hrs(C.tm_hours(C.ah(a), amps))])
     if not body:
         return ""
     return ("<p>Each row is the cheapest single battery whose maker states a rating that covers the load. The hours are at that full load, using 85% of the battery.</p>"
-            + table(["Load", "It draws", "Cheapest that can carry it", "Maker's rating", "Runs for", "Cheapest that also stops charging in the cold"], body, (1, 4))
-            + f"<p class='muted'>Motor draws are Minn Kota's maximums. Inverter draws allow 15% for the inverter's own losses. {RATED_NOTE}</p>")
+            + table(["Load", "It draws", "Cheapest that can carry it", "Maker's rating", "Runs for"], body, (1, 4))
+            + f"<p class='muted'>Motor draws are Minn Kota's maximums. Inverter draws are for a nearly empty battery, at {LOW_24}V, and allow 15% for the "
+            f"inverter's own losses. Leave room on top for start-up surges. {RATED_NOTE}</p>")
 
 
+@C.priced
 def inverter_24():
     """Every rated 24V battery in stock, turned into an inverter size."""
     seen, body = set(), []
@@ -792,25 +780,32 @@ def inverter_24():
         if not a or k in seen:  # same maker, size and ratings: the cheaper one is already in
             continue
         seen.add(k)
-        body.append([C.cell(p), cold_spec(p)["cont"], f"{a * V24:,.0f}W", f"About {round(a * V24 * INV_EFF, -2):,.0f}W",
+        body.append([C.cell(p), cold_spec(p)["cont"], f"{a * LOW_24:,.0f}W", f"About {a * LOW_24 * INV_EFF // 100 * 100:,.0f}W",
                      peak or "Not published", C._hrs(C.tm_hours(C.ah(p), a))])
     if not body:
         return ""
-    return ("<p>The same rule applied to the 24V batteries in stock today. For start-up surges, compare the peak current with what your load pulls as it starts: "
+    return (f"<p>The same rule applied to the 24V batteries in stock today, for a battery that is nearly empty, at {LOW_24}V. For start-up surges, compare the peak current with what your load pulls as it starts: "
             "a peak that lasts one second won't start a pump that needs three.</p>"
-            + table(["Battery", "Maker's rating", "Most it can supply", "Inverter it runs at full output", "Peak current", "Hours at that output"], body, (2, 3, 5))
+            + table(["Battery", "Maker's rating", f"Supplies at {LOW_24}V", "Inverter it runs at full output", "Peak current", "Hours at that output"], body, (2, 3, 5))
             + f"<p class='muted'>Hours use 85% of the battery. Where a maker has several listings with the same size and ratings, only the cheapest is shown. {RATED_NOTE}</p>")
 
 
 def _for_3000w():
-    p = C._low([p for p in C.rows("24v") if _spec_amps(p) >= 3000 / INV_EFF / V24])
-    need = "About 138A continuous at full output, once you allow 15% for the inverter's losses. "
-    if not p:
-        return need + "One 100A battery isn't enough, so plan on two in parallel or a single battery rated 200A."
-    return (need + f"One 100A battery isn't enough. The cheapest single battery in stock with a high enough rating on record is the {_h('esc')(C.label(p))}, "
-            f"rated {cold_spec(p)['cont']}, at {m(p['price'])}. Two matching 100A batteries in parallel also cover it if the maker allows parallel wiring.")
+    amps = 3000 / INV_EFF / LOW_24
+    need = (f"One that can deliver about {amps:.0f}A continuous. That's the draw at full output with the battery nearly empty, at {LOW_24}V, "
+            "once you allow 15% for the inverter's losses. ")
+    rated = [p for p in C.rows("24v") if _spec_amps(p)]
+    p = C._low([p for p in rated if _spec_amps(p) >= amps])
+    pair = C._low([p for p in rated if 2 * _spec_amps(p) >= amps > _spec_amps(p) and ((cold_spec(p) or {}).get("par") or 0) >= 2])
+    said = lambda q: f"{_h('esc')(C.label(q))}, rated {cold_spec(q)['cont']}"
+    if p:
+        need += f"The cheapest single battery in stock with a high enough rating on record is the {said(p)}, at {m(p['price'])}. "
+    if pair:
+        need += f"Two of the {said(pair)}, wired in parallel as its maker allows, also cover it, at {m(2 * pair['price'])} for both. "
+    return need + ("" if p or pair else "No battery in stock today, or matching pair, has a high enough rating on record. ") + "Check the start-up surge too."
 
 
+@C.priced
 def ppw_by_size():
     """The cheapest and dearest watt-hour at each size, on one battery each."""
     ps = C.rows("24v")
@@ -833,6 +828,7 @@ def ppw_by_size():
             + table(["Size", "Stores", "Cheapest energy at this size", "Against the lowest $/Wh", "Dearest at this size"], body, (1, 3)) + note)
 
 
+@C.priced
 def one_or_two_24():
     """One 200Ah or 230Ah pack against two 100Ah packs in parallel."""
     ps, opts = C.rows("24v"), []
@@ -865,6 +861,7 @@ def _pair_24():
     return native, half
 
 
+@C.priced
 def series_pair_24():
     native, half = _pair_24()
     if not native or not half:
