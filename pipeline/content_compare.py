@@ -1559,7 +1559,7 @@ SERIES_FAQS = [
 
 for _g in GUIDES[D48]:
     if _g["slug"] == "golf-cart-lithium-battery-calculator":
-        _g["updated"] = "2026-12-28"
+        _g["updated"] = "2026-12-30"
         _i = next(i for i, (h, _) in enumerate(_g["sections"]) if h == "Before you order")
         _g["sections"] = _g["sections"][:_i] + SERIES_SECTIONS + _g["sections"][_i:]
         _g["faqs"] = list(_g["faqs"]) + SERIES_FAQS
@@ -4191,7 +4191,7 @@ for _g in GUIDES[D48]:
 # gap in the catalog drops the question instead of stopping the build.
 def _q_bank(n):
     p = _low([p for p in rows("rack", 95, 110) if _fits(p, n)])
-    return (f"The batteries cost about {m(n * p['price'])} at today's lowest price: {n} of the {label(p)}{later(p)} at {m(p['price'])} each. "
+    return (f"The batteries cost about {m(n * p['price'])} at the lowest price we track: {n} of the {label(p)}{later(p)} at {m(p['price'])} each. "
             "The inverter, rack, breakers and any installer are on top.")
 
 

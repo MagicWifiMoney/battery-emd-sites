@@ -2851,22 +2851,20 @@ GUIDES["48vlifepo4battery.com"] += [
 # answers side by side: the forum's 1/3 rule (quoted, labelled as a rule of
 # thumb) and an energy match (lead-acid at 50% depth vs lithium at the site's
 # 80% usable). No miles-per-Ah constant is printed: range comes from the
-# reader's own Wh per mile or from two cited forum reports. Matching packs are
-# read at run time from the live table rendered under the page (#t), so the
-# picks can never disagree with the table, and prices hide when that table's
-# data is over 72 hours old. The script block has no {placeholders}; fmt()
-# leaves it untouched.
+# reader's own Wh per mile or from two cited forum reports. It names no pack:
+# the feed has no discharge ratings, so it can't tell which ones fit a cart.
+# The script block has no {placeholders}; fmt() leaves it untouched.
 GUIDES["48vlifepo4battery.com"] += [
     {
         "slug": "golf-cart-lithium-battery-calculator",
         "updated": "2026-12-30",
         "title": "Golf Cart Lithium Battery Calculator: How Many Ah Replace Your Lead-Acid Set?",
-        "desc": "Free golf cart lithium calculator: enter your lead-acid set, controller amps and daily miles to get the 48V lithium Ah you need, your range, the discharge rating to look for and the 48V packs that match. Refreshed {date}.",
+        "desc": "Free golf cart lithium calculator: enter your lead-acid set, controller amps and daily miles to get the 48V lithium Ah you need, your range, and the discharge rating to look for. Prices of 48V golf packs refreshed {date}.",
         "h1": "Golf Cart Lithium Battery Calculator: How Many Ah Replace Your Lead-Acid Set?",
-        "blurb": "Old lead-acid set, controller amps and daily miles in; lithium Ah, range, minimum discharge rating and the matching 48V packs out.",
-        "lede": "Golf cart forums use a rule of thumb: <b>about one third of your lead-acid amp-hours in lithium gives the same range</b> (\"180 ah LA = 60 ah lithium\"). Matching usable energy instead, with lead-acid at half depth and lithium at 80%, lands higher: <b>about 100Ah for a common set of six 8V 170Ah batteries</b>, which is close to what one installer who has converted about 20 carts recommends (\"90aH minimum, 105aH is better\" if you live 2 or more miles from the course). The calculator below works both numbers for your cart, estimates range from your own watt-hours per mile, and names the continuous discharge rating to look for. For a 48V cart it also lists the lowest-priced matching packs that were open for orders at our last check.",
+        "blurb": "Old lead-acid set, controller amps and daily miles in; lithium Ah, range and minimum discharge rating out.",
+        "lede": "Golf cart forums use a rule of thumb: <b>about one third of your lead-acid amp-hours in lithium gives the same range</b> (\"180 ah LA = 60 ah lithium\"). Matching usable energy instead, with lead-acid at half depth and lithium at 80%, lands higher: <b>about 100Ah for a common set of six 8V 170Ah batteries</b>, which is close to what one installer who has converted about 20 carts recommends (\"90aH minimum, 105aH is better\" if you live 2 or more miles from the course). The calculator below works both numbers for your cart, estimates range from your own watt-hours per mile, and names the continuous discharge rating to look for.",
         "filter": "golf",
-        "table_heading": "48V golf cart lithium packs the calculator picks from, ranked by $/Wh",
+        "table_heading": "48V golf cart lithium packs, ranked by $/Wh",
         "sections": [
             ("The calculator", [
                 "<form id='gcc' class='calc' action='#' onsubmit='return false'>"
@@ -2889,18 +2887,10 @@ var f=document.getElementById("gcc"),out=document.getElementById("gcc-out");if(!
 function q(id){return document.getElementById(id);}
 function num(id){var v=parseFloat(q(id).value);return isFinite(v)&&v>0?v:0;}
 function r1(x){return (Math.round(x*10)/10).toString();}
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function usd(x){return "$"+Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");}
-function stale(){var e=q("fetched");if(!e)return true;var t=new Date(e.getAttribute("data-ts")).getTime();return !isFinite(t)||(Date.now()-t)/36e5>72;}
-function packs(){var list=[],t=q("t");if(!t)return list;var trs=t.querySelectorAll("tbody tr");
-for(var i=0;i<trs.length;i++){var tr=trs[i],c=tr.querySelector("td.cp"),p=tr.querySelector("td.pc"),w=tr.querySelector("td.pw"),a=tr.querySelector("td.t a");
-if(!c||!a||tr.getAttribute("data-off")||/\bGC2\b/i.test(tr.getAttribute("data-s")||""))continue;
-list.push({ah:parseFloat(c.getAttribute("data-v")),price:p?parseFloat(p.getAttribute("data-v")):NaN,ppw:w?parseFloat(w.getAttribute("data-v")):NaN,href:a.getAttribute("href"),rel:a.getAttribute("rel"),title:a.textContent,later:tr.getAttribute("data-later")});}
-return list;}
 q("gcc-w").addEventListener("change",function(){q("gcc-wc").style.display=this.value==="custom"?"":"none";});
 function calc(){
 var n=num("gcc-n"),v=parseFloat(q("gcc-v").value),ah=num("gcc-ah"),amps=num("gcc-a"),mi=num("gcc-mi"),lam=num("gcc-lam"),hills=q("gcc-h").checked;
-if(!(n>0)||!(ah>0)){out.innerHTML="<p><b>Result:</b> enter how many lead-acid batteries the cart has and their amp-hours.</p>";return;}
+if(!(n>0)||n%1||!(ah>0)){out.innerHTML="<p><b>Result:</b> enter how many lead-acid batteries the cart has, as a whole number, and their amp-hours.</p>";return;}
 var setV=n*v,laWh=setV*ah,usableLi=51.2*0.8;
 var ruleAh=ah*(setV/48)/3,energyAh=laWh*0.5/usableLi;
 var whpm=0,src="";
@@ -2909,7 +2899,7 @@ else{var sel=q("gcc-w").value;if(sel==="custom"){whpm=num("gcc-wc");src="your fi
 var needAh=(mi>0&&whpm>0)?mi*whpm/usableLi*(hills?1.2:1):0;
 var target=needAh>0?needAh:energyAh;
 var h="";
-if(Math.abs(setV-48)>0.5)h+="<p class='note'>Your set is "+setV+"V. The Ah figures below are for a 48V pack, so use them only as a guide and buy a pack made for "+setV+"V. This site tracks 48V packs, so none is suggested for your cart.</p>";
+if(setV!==48)h+="<p class='note'>Your set is "+setV+"V. The Ah figures below are for a 48V pack, so use them only as a guide and buy a pack made for "+setV+"V. The packs in the table on this page are 48V.</p>";
 h+="<p><b>Your lead-acid set:</b> "+n+" × "+v+"V × "+r1(ah)+"Ah = <b>"+setV+"V, "+Math.round(laWh).toLocaleString("en-US")+"Wh</b> on the label, about "+Math.round(laWh*0.5).toLocaleString("en-US")+"Wh usable at half depth.</p>";
 h+="<table><thead><tr><th>Method</th><th>48V lithium Ah</th></tr></thead><tbody>"
 +"<tr><td>Forum rule of thumb (one third of lead-acid Ah)</td><td class='num'>"+Math.round(ruleAh)+"Ah</td></tr>"
@@ -2920,14 +2910,7 @@ if(whpm>0){h+="<p><b>Range estimate</b> at "+Math.round(whpm)+" Wh a mile, "+src
 else{h+="<p class='note'>Add the miles your lead-acid set gave, or a watt-hours-per-mile figure, to see range in miles.</p>";}
 if(amps>0){h+="<p><b>Discharge rating to look for:</b> a pack (or a parallel set of one model) whose <b>continuous</b> rating is at least <b>"+Math.round(amps)+"A</b>, your controller's limit. A short peak rating does not count. If the pack you want is rated lower, set the controller's current limit down to the pack's continuous rating, or choose a bigger pack."+(amps>=300?" At "+Math.round(amps)+"A you are in upgraded-controller territory, where 100A packs trip.":"")+"</p>";}
 else{h+="<p class='note'>Add your controller's amp limit to see the discharge rating to look for. Forum figure for a stock cart: up to about 150 to 160A on a hard start, about 60A cruising.</p>";}
-if(Math.abs(setV-48)<=0.5){
-if(stale())h+="<p class='note'>The prices and stock on this page are more than 72 hours old, so no pack is suggested. Look for a 48V pack of at least "+Math.round(target)+"Ah.</p>";
-else{var all=packs(),ps=all.filter(function(p){return p.ah>=target-0.5;}).sort(function(a,b){return a.price-b.price;}).slice(0,3);
-if(ps.length){h+="<p><b>Lowest-priced single 48V golf packs of at least "+Math.round(target)+"Ah that were open for orders at our last check</b> (from the table below):</p><table><thead><tr><th>Pack</th><th>Ah</th><th>Price</th><th>$/Wh</th>"+(whpm>0?"<th>Range</th>":"")+"</tr></thead><tbody>";
-for(var i=0;i<ps.length;i++){var p=ps[i];h+="<tr><td><a href='"+esc(p.href)+"'"+(p.rel?" rel='"+esc(p.rel)+"'":"")+">"+esc(p.title)+"</a>"+(p.later?" "+esc(p.later):"")+"</td><td class='num'>"+Math.round(p.ah)+"</td><td class='num'>"+(isFinite(p.price)?usd(p.price):"")+"</td><td class='num'>"+(isFinite(p.ppw)?"$"+p.ppw.toFixed(3):"")+"</td>"+(whpm>0?"<td class='num'>about "+Math.round(p.ah*usableLi/whpm)+" mi</td>":"")+"</tr>";}
-h+="</tbody></table><p class='note'>Check each pack's continuous discharge rating and low-temperature charge protection on its product page; this table does not track them. GC2 modules are left out, because they are modules for a parallel set of one model.</p>";}
-else if(!all.length){h+="<p class='note'>No single 48V golf cart pack was open for orders at our last check, so there is none to suggest.</p>";}
-else{h+="<p class='note'>No single pack that was open for orders at our last check reaches "+Math.round(target)+"Ah. Look at a parallel set of one model, or lower the miles.</p>";}}}
+if(setV===48)h+="<p><b>What to look for:</b> one 48V pack of at least <b>"+Math.ceil(target)+"Ah</b>"+(amps>0?" rated for at least <b>"+Math.ceil(amps)+"A continuous</b>":"")+", or a parallel set of one model that adds up to it. The <a href='/golf-cart-batteries/'>golf cart battery guide</a> lists the packs we track with their prices and the continuous ratings we have checked. Confirm the rating on the pack's own page before you order.</p>";
 h+="<p class='note'>Planning estimate on the method below. Lead-acid capacity falls with age and heavy current, so a tired set gave less than its label; your own range on the old set is the best input.</p>";
 out.innerHTML=h;}
 f.addEventListener("input",calc);f.addEventListener("change",calc);
@@ -3428,7 +3411,7 @@ GUIDES["48vlifepo4battery.com"] += [
         "desc": "Which 48V LiFePO4 batteries can actually be repaired: bolted busbars, standard prismatic cells, a swappable BMS and DIY kits like the Seplos Mason, vs sealed packs where a fault is a warranty claim. Live 48V prices refreshed {date}.",
         "h1": "Repairable 48V LiFePO4 Batteries: What Can Be Fixed, and What Can Only Be Replaced",
         "blurb": "Bolted busbars, standard cells and a swappable BMS: the short list of 48V packs you can open and fix, and the modular way to get repairability from sealed batteries.",
-        "lede": "Most finished 48V LiFePO4 batteries are <b>sealed products</b>: the cells are welded or glued in, the BMS is wired to them, and a failed cell or BMS is handled as a warranty swap, not a repair. A <b>repairable</b> 48V battery is a different build: 16 standard prismatic cells joined with <b>bolted busbars</b>, a <b>BMS on its own board</b> that unplugs, and a case held with screws. Today that mostly means DIY kits (the Seplos Mason is the common one) or makers who ship replacement parts. The other route is modular: a bank of several 5kWh rack modules, where the repair is pulling one module. The {n} tracked 48V models below start at <b>${minppw}/Wh</b>, and a 10.24kWh modular bank costs {low10k}–{med10k} in batteries.",
+        "lede": "Most finished 48V LiFePO4 batteries are <b>sealed products</b>: the cells are welded or glued in, the BMS is wired to them, and a failed cell or BMS is handled as a warranty swap, not a repair. A <b>repairable</b> 48V battery is a different build: 16 standard prismatic cells joined with <b>bolted busbars</b>, a <b>BMS on its own board</b> that unplugs, and a case held with screws. Today that mostly means DIY kits (the Seplos Mason is the common one) or makers who ship replacement parts. The other route is modular: a bank of several 5kWh rack modules, where the repair is pulling one module. The {n} tracked 48V models below start at <b>${minppw}/Wh</b>, and at the lowest and the median price per watt-hour 10.24kWh works out to {low10k} and {med10k}. That is an estimate, not the price of a pair of modules.",
         "filter": "all",
         "table_heading": "48V LiFePO4 batteries tracked today - live prices for the modular route",
         "sections": [
@@ -3457,7 +3440,7 @@ GUIDES["48vlifepo4battery.com"] += [
                 "<tr><td>280Ah</td><td>14.34kWh</td></tr>"
                 "<tr><td>314Ah</td><td>16.08kWh</td></tr>"
                 "</tbody></table>",
-                "<ul><li><b>Build around 200Ah cells.</b> 16 cells of 200Ah make 10.24kWh. Check that the kit's case and busbars fit the cell's size and terminal spacing before you order; kits are usually designed around one cell family.</li><li><b>Go modular instead.</b> Two 5.12kWh rack modules in parallel give the same 10.24kWh. That much storage costs {low10k} at the lowest price per watt-hour we track and {med10k} at the median, so a given pair can cost more than the lower figure. Each module is sealed, but if one fails you disconnect it, keep running on the other, and send one module back. The <a href=\"/48v-lifepo4-series-parallel-guide/\">parallel guide</a> covers adding and removing modules safely, and the <a href=\"/48v-battery-bank-calculator/\">bank calculator</a> sizes the bank.</li></ul>",
+                "<ul><li><b>Build around 200Ah cells.</b> 16 cells of 200Ah make 10.24kWh. Check that the kit's case and busbars fit the cell's size and terminal spacing before you order; kits are usually designed around one cell family.</li><li><b>Go modular instead.</b> Two 5.12kWh rack modules in parallel give the same 10.24kWh. As an estimate, 10.24kWh comes to {low10k} at the lowest price per watt-hour we track, whatever the battery's size, and {med10k} at the median. Neither is the price of a pair you can buy: add up two of the same module in the table below. Each module is sealed, but if one fails you disconnect it, keep running on the other, and send one module back. The <a href=\"/48v-lifepo4-series-parallel-guide/\">parallel guide</a> covers adding and removing modules safely, and the <a href=\"/48v-battery-bank-calculator/\">bank calculator</a> sizes the bank.</li></ul>",
             ]),
             ("Before you open any pack", [
                 "<ol><li><b>Read the warranty first.</b> Opening a sealed pack almost always ends its warranty. On a pack still under warranty, the claim is the repair.</li><li><b>Isolate it.</b> Switch off the breaker, disconnect inverter and charger cables, and remove rings and watches. A 48V pack can deliver hundreds of amps into a dropped tool.</li><li><b>Diagnose with the BMS app before tools.</b> Most faults show up as one cell drifting high or low. A cell that will not hold voltage is a cell swap; a BMS that will not wake with healthy cells is a BMS swap.</li><li><b>Match the replacement.</b> Same cell model and grade, charged to within about a tenth of a volt of the others before it goes in. The <a href=\"/how-to-charge-48v-lifepo4-battery/\">charging guide</a> has the voltages.</li><li><b>Re-torque and re-test.</b> Loose busbar nuts are a known cause of heat at terminals; torque to the cell maker's figure and check every cell voltage under load before closing the case.</li></ol>",
@@ -4926,11 +4909,11 @@ _GOLF_FIT_SRC = ("<p class='note'>Fit sources, read December 18 to 22, 2026: Epo
                  "We have not test-fitted any of these packs.</p>")
 
 _GOLF_COST_SRC = ("<p class='note'>Sources: lithium prices from the makers' own stores, refreshed {date}. "
-                  "Lead-acid set prices checked December 18, 2026: Golf Cart Tire Supply, "
+                  "Lead-acid set prices checked December 30, 2026: Golf Cart Tire Supply, "
                   "<a href=\"https://www.golfcarttiresupply.com/8-volt-golf-cart-batteries-trojan-battery-8v-170ah-t-875-6-pack-48v/\" rel=\"nofollow noopener\" target=\"_blank\">Trojan T-875 8V 170Ah, 6 pack</a> "
                   "($1,988.95, free LTL freight shipping in the continental US); Golf Cart Garage, "
-                  "<a href=\"https://golfcartgarage.com/8-volt-golf-cart-batteries-powertron-p8000-8v-160ah-6-pack-48v\" rel=\"nofollow noopener\" target=\"_blank\">Powertron P8000 8V 160Ah, 6 pack</a> "
-                  "($1,649.99, listed in stock, ships by freight in 2 to 3 weeks). Neither page mentions a core charge or installation. "
+                  "<a href=\"https://www.golfcartgarage.com/8-volt-golf-cart-batteries-trojan-battery-t-875-8v-170ah-6-pack-48v/\" rel=\"nofollow noopener\" target=\"_blank\">Trojan T-875 8V 170Ah, 6 pack</a> "
+                  "($1,649.99, listed in stock, delivered free by freight in 2 to 3 weeks). Neither listing says that its price includes installation or the return of old batteries. "
                   "Kit contents: LiTime's <a href=\"https://www.litime.com/products/48v-100ah-golf-cart-battery-kit\" rel=\"nofollow noopener\" target=\"_blank\">48V 100Ah golf cart kit</a> page "
                   "and Renogy's <a href=\"https://www.renogy.com/products/48v-105ah-golf-cart-lithium-iron-phosphate-battery\" rel=\"nofollow noopener\" target=\"_blank\">48V 105Ah golf cart battery</a> page, checked December 18, 2026.</p>")
 
@@ -5033,10 +5016,10 @@ GUIDES["48vlifepo4battery.com"] += [
         "golf_ctx": True,
         "updated": "2026-12-30",
         "title": "How Much Are Golf Cart Batteries? 48V Lithium vs Lead-Acid Cost ({year})",
-        "desc": "Golf cart battery cost today: {golf_cost_desc} six 8V lead-acid sets {lead_lo} to {lead_hi} at two retailers, compared per usable kWh. Refreshed {date}.",
+        "desc": "Golf cart battery cost as of {date}: {golf_cost_desc} six 8V lead-acid sets {lead_lo} to {lead_hi} at two retailers, compared per usable kWh. Refreshed {date}.",
         "h1": "Golf Cart Battery Cost: 48V Lithium vs Lead-Acid, Priced Today",
         "blurb": "What 48V lithium golf cart batteries cost at the makers' stores today, by size, against two retailers' lead-acid set prices per usable kWh.",
-        "lede": "{golf_cost_lede} A new set of six 8V lead-acid batteries was listed at <b>{lead_lo} to {lead_hi}</b> at two golf cart retailers when we checked on December 18, 2026. Lithium prices on this page refresh several times a day; the lead-acid prices are dated and don't.",
+        "lede": "{golf_cost_lede} A new set of six 8V lead-acid batteries was listed at <b>{lead_lo} to {lead_hi}</b> at two golf cart retailers when we checked on {lead_checked}. Lithium prices on this page refresh several times a day; the lead-acid prices are dated and don't.",
         "filter": "golf",
         "table_heading": "Every 48V lithium golf cart pack in the makers' stores, ranked by $/Wh",
         "sections": [

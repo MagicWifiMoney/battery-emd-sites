@@ -684,7 +684,7 @@ class DraftFixes(unittest.TestCase):
         rows = [bat("Acme 48V 120Ah Golf Cart Battery", 700, 120, wh=6144), bat("Acme 48V 30Ah GC2 Golf Cart Battery", 300, 30, wh=1536),
                 bat("Acme 48V 60Ah Golf Cart Battery", 800, 60, wh=3072)]
         ctx, text = self.golf_texts(rows)
-        self.assertIn("so the table has only the two lead-acid sets", ctx["golf_vs_lead_line"])
+        self.assertIn("so the table has only the lead-acid set at two retailers", ctx["golf_vs_lead_line"])
         self.assertIn("None of the 100 to 105Ah packs", ctx["golf_cost_lede"])
         self.assertNotIn("Acme", ctx["golf_vs_lead_table"])
         for key in ("golf_lede", "golf_cost_lede", "golf_faq", "golf_cost_faq", "golf_cost_li_faq"):
@@ -694,8 +694,8 @@ class DraftFixes(unittest.TestCase):
     def test_golf_pages_stay_whole_when_no_golf_pack_is_in_the_feed(self):
         ctx, text = self.golf_texts([])
         self.assertNotRegex(re.sub("<[^>]+>", "", text), r"  |\bfrom today|\bmeans for\b| ,|\bfrom \.")
-        self.assertIn("None of the makers' stores we track lists a 48V golf cart pack today. Below: a cart sizing table", text)
-        self.assertIn("no 48V golf cart pack is in those feeds today", text)
+        self.assertIn("No 48V golf cart pack is in the price feeds this site reads as of December 30, 2026. Below: a cart sizing table", text)
+        self.assertIn("no 48V golf cart pack is in those feeds as of December 30, 2026", text)
         self.assertEqual(text.count("so there is no table to show"), 3)
 
     def test_a_page_on_which_nothing_can_be_ordered_says_so_first(self):
@@ -707,43 +707,32 @@ class DraftFixes(unittest.TestCase):
         c.at(c.D12 + "/")
         self.assertEqual((b.none_to_order(rows, "December 30, 2026"), b.stats_html(rows).count("last recorded")), ("", 0))
 
-    def test_a_price_in_the_text_is_marked_so_that_it_can_be_hidden(self):
-        c.at(c.D48 + "/wholesale-48v-lifepo4-batteries/")
-        ctx = b.live_ctx(b.guide_ctx(self.golf(), self.golf(), "December 30, 2026"))
-        got = b.live_text(b.fmt("<p data-lo='{minppw}'>From <b>${minppw}/Wh</b> or {low5k} for {n}</p><script>var a='{medppw}';</script>", ctx))
-        self.assertRegex(got, r"^<p data-lo='[\d.]+'>From <b><span class=\"lp\">\$[\d.]+/Wh</span></b> or <span class=\"lp\">\$[\d,]+</span> for 3</p><script>var a='[\d.]+';</script>$")
-        plain = b.guide_ctx(self.golf(), self.golf(), "December 30, 2026")
+    def test_old_prices_are_hidden_outside_the_frozen_site(self):
+        site = lambda domain: next(s for s in b.SITES if s["domain"] == domain)
+        body = lambda: "<p>From $900.</p>" + b.disclosure([], "2026-12-30T00:00:00Z", "December 30, 2026")
+        c.at(c.D48 + "/golf-cart-battery-cost/")
+        self.assertIn(b.STALE_JS, b.page(site(c.D48), "golf-cart-battery-cost", "t", "d", body()))
+        self.assertNotIn(b.STALE_JS, b.page(site(c.D48), "about", "t", "d", "<p>No prices.</p>"))
         c.at(c.D12 + "/")
-        self.assertIs(b.live_ctx(plain), plain)
-        self.assertNotIn("still shows in the text", b.disclosure([], "2026-12-30T00:00:00Z", "December 30, 2026"))
-        c.at(c.D48 + "/")
-        self.assertIn("still shows in the text was read on December 30, 2026", b.disclosure([], "2026-12-30T00:00:00Z", "December 30, 2026"))
+        self.assertNotIn("location.reload", b.page(site(c.D12), "about", "t", "d", body()))
+        self.assertIn(r"/\$\s?\d/", b.STALE_JS)
 
-    def test_the_golf_calculator_suggests_only_what_it_can_stand_behind(self):
+    def test_the_golf_calculator_names_no_pack(self):
+        """The feed has no discharge ratings, so nothing here can tell which pack fits a cart."""
         guide = next(g for g in b.GUIDES[c.D48] if g["slug"] == "golf-cart-lithium-battery-calculator")
-        script = next(x for _, xs in guide["sections"] for x in xs if "function packs()" in x)
-        self.assertIn(r'/\bGC2\b/i.test(tr.getAttribute("data-s")', script)
-        self.assertLess(script.index("if(Math.abs(setV-48)<=0.5){"), script.index("if(stale())"))
-        self.assertLess(script.index("if(stale())"), script.index("var all=packs()"))
-        self.assertNotIn("{", guide["lede"])
+        script = next(x for _, xs in guide["sections"] for x in xs if 'getElementById("gcc")' in x)
+        for word in ('q("t")', "querySelector", "$", "data-v"):
+            self.assertNotIn(word, script, word)
+        self.assertIn("n%1", script)
+        self.assertNotRegex(" ".join([guide["desc"], guide["lede"], guide["blurb"], guide["table_heading"]]), "match|picks|lowest-priced")
 
-    def test_the_golf_calculator_reads_the_table_as_it_is_built(self):
-        rows = self.golf()
-        guide = next(g for g in b.GUIDES[c.D48] if g["slug"] == "golf-cart-lithium-battery-calculator")
-        script = next(x for _, xs in guide["sections"] for x in xs if "function packs()" in x)
-        with mock.patch.dict(c.SHIPS_LATER, {rows[1]["url"]: ("backordered", "no date given", "2027-01-29")}, clear=True), \
-             mock.patch.object(c, "_today", lambda: "2027-01-02"):
-            trs = re.findall(r"<tr data-i.*?</tr>", b.table_html(rows), re.S)
-        self.assertEqual([('data-off="1"' in t, "data-later=" in t) for t in trs], [(False, False), (False, True), (True, False)])
-        wanted = re.findall(r'tr\.querySelector\("td\.(\w+)( a)?"\)', script)
-        self.assertEqual(wanted, [("cp", ""), ("pc", ""), ("pw", ""), ("t", " a")])
-        for t in trs:
-            for cls, link in wanted:
-                cell = re.search(rf'<td class="(?:[\w ]* )?{cls}(?: [\w ]*)?"([^>]*)>(.*?)</td>', t, re.S)
-                self.assertTrue(cell, (cls, t))
-                self.assertIn("<a " if link else "data-v=", cell.group(2) if link else cell.group(1))
-        c.at(c.D12 + "/")
-        self.assertNotIn("data-off", b.table_html(rows))
+    def test_a_module_is_no_answer_to_which_battery_to_buy(self):
+        rows = [bat(f"Acme 48V {n}Ah Golf Cart Battery", 10 * n, n, wh=51.2 * n) for n in (60, 100, 150, 200)] + [bat("Acme 48V 30Ah GC2 Golf Cart Battery", 300, 30, wh=1536)]
+        site = next(s for s in b.SITES if s["domain"] == c.D48)
+        c.at(c.D48 + "/golf-cart-batteries/")
+        html = b.verdict_html(site, rows, slug="golf-cart-batteries")
+        self.assertIn("Which one to buy", html)
+        self.assertNotIn("GC2", html)
 
     def test_a_quoted_price_links_to_the_listing_it_was_read_from(self):
         url = next(iter(c.READ_SPECS))
