@@ -4,6 +4,7 @@ Run: python3 -m unittest discover -s pipeline -p "test_*.py"
 """
 import contextlib
 import io
+import json
 import re
 import unittest
 from pathlib import Path
@@ -141,7 +142,7 @@ class SeriesTrueCost(unittest.TestCase):
 
     def test_no_rated_string_means_no_table(self):
         c.POOLS["12v"] = [bat("Acme 12V 100Ah Unrated", 150, 100)]
-        self.assertEqual(c.series_true_cost(), "")
+        self.assertEqual(c.series_true_cost(), c.NO_STOCK)
 
 
 class ChargingCards(unittest.TestCase):
@@ -579,12 +580,67 @@ class DraftFixes(unittest.TestCase):
             table = b.table_html([dict(self.cubix, price=700, price_per_wh=700 / 5120), self.redodo])
             self.assertIn("Best value to order", table)
             self.assertIn('<span class="oos">Preorder</span>', table)
-        with mock.patch.object(c, "_today", lambda: "2027-01-30"):
-            self.assertEqual((c.later(self.cubix), c.ships_later(self.cubix)), ("", ""))
+            self.assertIn("schema.org/PreOrder", self.offer(self.cubix))
+        with mock.patch.object(c, "_today", lambda: "2027-01-30"):  # nobody has read the page since, so it is neither a preorder nor in stock
+            self.assertEqual((c.later(self.cubix), c.ships_later(self.cubix)),
+                             (" (preorder on December 30, so ask the maker when it ships)", "check shipping"))
+            self.assertEqual((c.to_order(self.redodo), c.to_order(self.redodo, self.cubix), c.to_order(None)), ("in stock", "you can order", "in stock"))
+            self.assertNotIn("availability", self.offer(self.cubix))
+            self.assertIn("schema.org/InStock", self.offer(self.redodo))
+            self.assertIn("schema.org/OutOfStock", self.offer(dict(self.cubix, available=False)))
         with mock.patch.dict(c._AT, page=c.D12 + "/deals/"), mock.patch.object(c, "_today", lambda: "2027-01-01"):
             self.assertEqual(c.later(self.cubix), "")               # that site is frozen
         for url, (what, when, last) in c.SHIPS_LATER.items():
             self.assertTrue(what in ("preorder", "backordered") and when and re.fullmatch(r"2027-01-\d\d", last), url)
+
+    def offer(self, p):
+        return json.dumps(b.product_ld(p, b.SITES[0], "x"))
+
+    def test_a_battery_placed_by_its_manual_is_compared_but_never_on_the_12v_site(self):
+        wall = {n: {"title": t, "price": price, "wh": 5120 * n, "price_per_wh": price / 5120 / n, "brand": "SunGoldPower", "available": True, "url": u, "type": "battery"}
+                for (u, _), t, n, price in zip(c.READ_SPECS.items(), ("5.12KWH Wall Mounted LiFePO4 Lithium Battery SG48100M UL1973",
+                                               "2 X 5.12KWH PowerWall LiFePO4 Lithium Battery SG48100M", "4 X 5.12KWH PowerWall LiFePO4 Lithium Battery SG48100M"),
+                                               (1, 2, 4), (1130, 2250, 4480))}
+        self.setup(**{"48v": [self.redodo], "rack": [self.cubix], "all": list(wall.values())})
+        self.assertEqual([(p["voltage"], p["ah"]) for p in c.EXTRA], [(51.2, 100.0), (51.2, 200.0), (51.2, 400.0)])
+        c.at(c.RACK + "/10kwh-battery-bank/")
+        html = c._ten_paths()
+        self.assertIn("$2,260", html)
+        self.assertIn("own 2-pack", html)
+        self.assertIn("$2,250", html)
+        self.assertIn("less than two bought singly", html)
+        self.assertEqual(c._fits(c.EXTRA[0], 63), True)
+        self.assertEqual(c._fits(c.EXTRA[0], 64), False)
+        c.at(c.D12 + "/48v/")
+        self.assertEqual(c.pool("48v"), [self.redodo])
+        c.at("a page")
+        self.setup(**{"48v": [self.redodo], "all": [dict(p, available=False) for p in wall.values()]})
+        self.assertNotIn("SG48100M", c._ten_paths())
+
+    def test_only_the_12v_site_calls_every_listing_in_stock(self):
+        c.at(c.D12 + "/deals/")
+        self.assertIn("Single batteries in stock", c.rule())
+        c.at(c.D48 + "/")
+        self.assertIn("Single batteries you can order", c.rule())
+        self.assertNotIn("multi-packs and", c.RULE_PACKS)
+        c.at("a page")
+
+    def test_a_table_with_no_row_says_that_prices_are_unavailable(self):
+        c.at(c.D48 + "/")
+        self.assertEqual(c.table(["A"], []), c.NO_STOCK)
+        c.at(c.D12 + "/")
+        self.assertIn("<tbody></tbody>", c.table(["A"], []))        # that site is frozen
+        c.at("a page")
+
+    def test_a_pack_that_ships_later_says_so_beside_its_price(self):
+        one = bat("SunGoldPower 48V 100Ah Server Rack Battery SG48100P", 1000, 100, 51.2, brand="SunGoldPower", url=dict(c._TRIO)["SunGoldPower SG48100P"])
+        two = dict(one, title="2 X 48V 100Ah Server Rack Battery SG48100P", price=1900, wh=10240, url="https://sungoldpower.com/products/two")
+        self.setup(rack=[one, two])
+        with mock.patch.dict(c.SHIPS_LATER, {two["url"]: ("preorder", "shipping in January", "2027-01-29")}, clear=True), \
+             mock.patch.object(c, "_today", lambda: "2027-01-02"):
+            html = c._sgp_packs()
+        self.assertIn("$1,900</span> (preorder on December 30, shipping in January)", html)
+        self.assertEqual(html.count("(preorder"), 1)
 
     def test_every_vatrer_rack_model_has_its_makers_limit(self):
         for tail in ("48v-100ah-wifi-bluetooth-server-rack-lithium-solar-battery", "48v-51-2v-100ah-wifi-heated-server-rack-lithium-solar-battery",

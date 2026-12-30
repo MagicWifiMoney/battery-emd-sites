@@ -1173,7 +1173,7 @@ GUIDES = {
         ],
         "faqs": [
             ("What is a good price per kWh for a server rack battery?",
-             "Anything at or below today's median of ${medppw} per watt-hour, which is the middle of the {n} listings we track. The cheapest in stock is ${minppw}. Multiply either by 1,000 for the price per kWh."),
+             "Anything at or below today's median of ${medppw} per watt-hour, which is the middle of the {n} listings we track. The cheapest {cheap_stk} is ${minppw}. Multiply either by 1,000 for the price per kWh."),
             ("Is a pack of two or four cheaper per kWh?",
              "Check the maker table on this page, which shows today's price per kWh for one battery and for the maker's own packs."),
             ("Is $/kWh the same as $/Wh?",
@@ -2921,10 +2921,10 @@ else{h+="<p class='note'>Add the miles your lead-acid set gave, or a watt-hours-
 if(amps>0){h+="<p><b>Discharge rating to look for:</b> a pack (or a parallel set of one model) whose <b>continuous</b> rating is at least <b>"+Math.round(amps)+"A</b>, your controller's limit. A short peak rating does not count. If the pack you want is rated lower, set the controller's current limit down to the pack's continuous rating, or choose a bigger pack."+(amps>=300?" At "+Math.round(amps)+"A you are in upgraded-controller territory, where 100A packs trip.":"")+"</p>";}
 else{h+="<p class='note'>Add your controller's amp limit to see the discharge rating to look for. Forum figure for a stock cart: up to about 150 to 160A on a hard start, about 60A cruising.</p>";}
 var ps=packs().filter(function(p){return p.ah>=target-0.5;}).sort(function(a,b){return a.price-b.price;}).slice(0,3),old=stale();
-if(ps.length){h+="<p><b>Cheapest in-stock 48V golf packs with at least "+Math.round(target)+"Ah</b> (from the live table below"+(old?"; prices hidden because the data is over 72 hours old":"")+"):</p><table><thead><tr><th>Pack</th><th>Ah</th>"+(old?"":"<th>Price</th><th>$/Wh</th>")+(whpm>0?"<th>Range</th>":"")+"</tr></thead><tbody>";
+if(ps.length){h+="<p><b>Cheapest 48V golf packs you can order with at least "+Math.round(target)+"Ah</b> (from the live table below"+(old?"; prices hidden because the data is over 72 hours old":"")+"):</p><table><thead><tr><th>Pack</th><th>Ah</th>"+(old?"":"<th>Price</th><th>$/Wh</th>")+(whpm>0?"<th>Range</th>":"")+"</tr></thead><tbody>";
 for(var i=0;i<ps.length;i++){var p=ps[i];h+="<tr><td><a href='"+esc(p.href)+"'>"+esc(p.title)+"</a></td><td class='num'>"+Math.round(p.ah)+"</td>"+(old?"":"<td class='num'>"+(isFinite(p.price)?usd(p.price):"")+"</td><td class='num'>"+(isFinite(p.ppw)?"$"+p.ppw.toFixed(3):"")+"</td>")+(whpm>0?"<td class='num'>about "+Math.round(p.ah*usableLi/whpm)+" mi</td>":"")+"</tr>";}
 h+="</tbody></table><p class='note'>Check each pack's continuous discharge rating and low-temperature charge protection on its product page; this table does not track them.</p>";}
-else{h+="<p class='note'>No single in-stock pack in the table below reaches "+Math.round(target)+"Ah. Look at a parallel set of one model, or lower the miles.</p>";}
+else{h+="<p class='note'>No single pack you can order in the table below reaches "+Math.round(target)+"Ah. Look at a parallel set of one model, or lower the miles.</p>";}
 h+="<p class='note'>Planning estimate on the method below. Lead-acid capacity falls with age and heavy current, so a tired set gave less than its label; your own range on the old set is the best input.</p>";
 out.innerHTML=h;}
 f.addEventListener("input",calc);f.addEventListener("change",calc);
@@ -4941,7 +4941,7 @@ GUIDES["48vlifepo4battery.com"] += [
         "desc": "Lithium golf cart batteries compared: {golf_n} LiFePO4 golf cart packs at 48V from {golf_brands}, {golf_lo_price} to {golf_hi_price} at the makers' stores, with price per kWh, discharge ratings, chargers and a cart sizing table. Refreshed {date}.",
         "h1": "Lithium Golf Cart Batteries: 48V Packs Compared by Price per kWh",
         "blurb": "Every 48V lithium golf cart pack in the makers' price feeds, by price per kWh, with discharge ratings, chargers and a sizing table.",
-        "lede": "A 48V lithium golf cart battery replaces the six 8V or four 12V lead-acid batteries in a 48V cart with one pack (or a few matched modules). The makers' own stores list <b>{golf_n} golf cart packs at 48V</b> from {golf_brands} today, from <b>{golf_lo_price} to {golf_hi_price}</b> in stock, or {golf_lo_kwh} to {golf_hi_kwh} per kWh. The 100 to 105Ah size, the one Vatrer's sizing guide calls standard daily use, runs <b>{golf_100_lo} to {golf_100_hi}</b>. Below: every pack by price per kWh with its discharge rating and whether a charger is in the box, a cart sizing table, which packs are sold for Club Car, EZGO and Yamaha carts, and what changes range. Prices refreshed {date}.",
+        "lede": "A 48V lithium golf cart battery replaces the six 8V or four 12V lead-acid batteries in a 48V cart with one pack (or a few matched modules). The makers' own stores list <b>{golf_n} golf cart packs at 48V</b> from {golf_brands} today, from <b>{golf_lo_price} to {golf_hi_price}</b> for the ones you can order, or {golf_lo_kwh} to {golf_hi_kwh} per kWh. The 100 to 105Ah size, the one Vatrer's sizing guide calls standard daily use, runs <b>{golf_100_lo} to {golf_100_hi}</b>. Below: every pack by price per kWh with its discharge rating and whether a charger is in the box, a cart sizing table, which packs are sold for Club Car, EZGO and Yamaha carts, and what changes range. Prices refreshed {date}.",
         "filter": "golf",
         "table_heading": "48V golf cart lithium batteries, ranked by $/Wh",
         "sections": [
@@ -5012,7 +5012,7 @@ GUIDES["48vlifepo4battery.com"] += [
         ],
         "faqs": [
             ("How much is a 48V lithium golf cart battery?",
-             "{golf_lo_price} to {golf_hi_price} for the in-stock 48V golf cart packs at the makers' own stores as of {date}, and {golf_100_lo} to {golf_100_hi} for the 100 to 105Ah size. Some prices include a charger and some don't; the table on this page shows which. The cost page compares them with lead-acid sets."),
+             "{golf_lo_price} to {golf_hi_price} for the 48V golf cart packs you can order at the makers' own stores as of {date}, and {golf_100_lo} to {golf_100_hi} for the 100 to 105Ah size. Some prices include a charger and some don't; the table on this page shows which. The cost page compares them with lead-acid sets."),
             ("What size lithium battery do I need for a 48V golf cart?",
              "Vatrer's planning numbers put a 100Ah pack at about 25 to 40 miles and a 150 to 160Ah pack at 45 to 65 miles, with 60 to 65Ah for light use on flat routes. Your terrain, load and tires move those numbers, and the pack's continuous discharge rating must also cover your controller's current. The golf cart calculator on this site works out both from your old lead-acid set."),
             ("Do lithium golf cart batteries come with a charger?",
@@ -5059,7 +5059,7 @@ GUIDES["48vlifepo4battery.com"] += [
             ("How much are golf cart batteries?",
              "For a 48V cart, a lithium pack costs {golf_lo_price} to {golf_hi_price} at the makers' own stores as of {date} ({golf_100_lo} to {golf_100_hi} for the 100 to 105Ah size), and a set of six 8V lead-acid batteries was listed at {lead_lo} to {lead_hi} at two golf cart retailers on December 18, 2026."),
             ("How much are lithium golf cart batteries?",
-             "{golf_lo_price} to {golf_hi_price} for the in-stock 48V golf cart packs from {golf_brands} at the makers' stores as of {date}, which is {golf_lo_kwh} to {golf_hi_kwh} per kWh of storage. The 100 to 105Ah packs, the size that matches six 8V 170Ah lead-acid batteries by usable energy, run {golf_100_lo} to {golf_100_hi}."),
+             "{golf_lo_price} to {golf_hi_price} for the 48V golf cart packs you can order from {golf_brands} at the makers' stores as of {date}, which is {golf_lo_kwh} to {golf_hi_kwh} per kWh of storage. The 100 to 105Ah packs, the size that matches six 8V 170Ah lead-acid batteries by usable energy, run {golf_100_lo} to {golf_100_hi}."),
             ("Is lithium cheaper than lead-acid for a golf cart?",
              "{golf_vs_lead_line} It is a purchase-price comparison only; it leaves out lifespan, maintenance and installation."),
             ("Does a lithium golf cart battery price include the charger?",

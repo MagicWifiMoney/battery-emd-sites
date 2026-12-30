@@ -353,7 +353,7 @@ def filter_chips(rows, specs=False):
     feats = []
     live = sum(1 for p in rows if p.get("available", True))
     if 2 <= live < n:
-        feats.append(f'<button type="button" class="fchip" data-g="stock" data-f="1" aria-pressed="false">In stock <i>{live}</i></button>')
+        feats.append(f'<button type="button" class="fchip" data-g="stock" data-f="1" aria-pressed="false">{'In stock' if _stk(*(p for p in rows if p.get("available", True))) == "in stock" else "Open for orders"} <i>{live}</i></button>')
     for key, lab in (("sale", "On sale"), ("bt", "Bluetooth"), ("heat", "Self-heating")):
         c = sum(1 for p in rows if key in _row_feats(p))
         if 2 <= c < n:
@@ -509,7 +509,7 @@ def spread_html(rows, me=None, note="", sizes=False):
         marks = [lw] + ([mid] if .18 < fy(mid) < .82 else []) + [hw]
         ylab = "".join(f'<span class="yl" style="--y:{fy(w):.2f}">{kwh(w)}</span>' for w in marks)
     bx = min(98.5, round(x(ppw(best)) / 97 * 40) / 40 * 97)  # same column as its dot
-    low = (f'<span class="med lowm" style="--x:{bx:.1f};--tx:{x(ppw(best)):.1f}"><span>cheapest in stock ${ppw(best):.3f}</span></span>' if x(med) - bx > 3 else "")
+    low = (f'<span class="med lowm" style="--x:{bx:.1f};--tx:{x(ppw(best)):.1f}"><span>cheapest {'to order' if content_compare.ships_later(best) else 'in stock'} ${ppw(best):.3f}</span></span>' if x(med) - bx > 3 else "")
     return (f'<figure class="spread pricedata{" two-v" if sizes else ""}" style="--rows:{max(bins.values())}"><figcaption><span>{key}</span>'
             f'{ctl}</figcaption>'
             f'<div class="dots" role="img" aria-label="{alt}">{ylab}{low}<span class="med" style="--x:{x(med):.1f}"><span>median ${med:.3f}</span></span>'
@@ -612,8 +612,9 @@ def movers_html(rows, n=6):
                     f'<path d="{d}" fill="none" stroke="var(--accs)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'
                     f'<span class="mvn"><b class="{cls}">{word} {abs(pct):.0f}%</b><span>{money(a)} to {money(p["price"])}</span></span></li>')
     since = _parse_ts(snaps[0]["ts"]).strftime("%B %d").replace(" 0", " ")
+    now_ = "in stock" if _stk(*(p for _, _, p, _ in mv)) == "in stock" else "open for orders"
     return (f'<figure class="movers pricedata"><figcaption><b>Biggest price moves since {since}</b>'
-            '<span>The maker\'s own price, in stock now. Each chart has its own scale.</span></figcaption>'
+            f'<span>The maker\'s own price, {now_} now. Each chart has its own scale.</span></figcaption>'
             f'<ul>{"".join(out_)}</ul></figure>')
 
 def voltage_curve(block):
@@ -650,11 +651,11 @@ def stats_html(rows):
     live = in_stock(rows)
     prices = [p["price"] for p in live]; ppws = [ppw(p) for p in rows]
     cheap = min(live, key=ppw)
-    stk = " in stock" if len(live) < len(rows) else ""
+    stk = lambda *ps: ("" if len(live) == len(rows) else " in stock" if _stk(*ps) == "in stock" else " to order")
     return ('<div class="stats pricedata">'
-            f'<div class="stat"><b>${ppw(cheap):.3f}/Wh</b><span>lowest{stk}, {esc(cheap["brand"])}</span></div>'
+            f'<div class="stat"><b>${ppw(cheap):.3f}/Wh</b><span>lowest{stk(cheap)}, {esc(cheap["brand"])}</span></div>'
             f'<div class="stat"><b>${statistics.median(ppws):.3f}/Wh</b><span>median</span></div>'
-            f'<div class="stat"><b>{money(min(prices))} to {money(max(prices))}</b><span>price range{stk}</span></div>'
+            f'<div class="stat"><b>{money(min(prices))} to {money(max(prices))}</b><span>price range{stk(*live)}</span></div>'
             f'<div class="stat"><b>{len(rows)}</b><span>models tracked</span></div></div>')
 
 def faq_html(faqs):
@@ -728,12 +729,12 @@ def hub_faqs(h, rows, site, date_str):
     ppws = [ppw(p) for p in rows]
     if h["kind"] == "brand":
         first = (f"Which {h['key']} battery is the best value?",
-                 f"By price per watt-hour, the {short_name(cheap['title'], cheap['brand'])} at ${ppw(cheap):.3f}/Wh "
+                 f"By price per watt-hour, the {short_name(cheap['title'], cheap['brand'])}{content_compare.later(cheap)} at ${ppw(cheap):.3f}/Wh "
                  f"({money(cheap['price'])})."
-                 + (f" The median across its {len(rows)} models in stock is ${statistics.median(ppws):.3f}/Wh." if len(rows) > 1 else ""))
+                 + (f" The median across its {len(rows)} models {_stk(*rows)} is ${statistics.median(ppws):.3f}/Wh." if len(rows) > 1 else ""))
     elif h["kind"] == "price":
         first = (f"What is the best-value battery {h['key'].lower()}?",
-                 f"The {short_name(cheap['title'], cheap['brand'])} stores energy cheapest in this "
+                 f"The {short_name(cheap['title'], cheap['brand'])}{content_compare.later(cheap)} stores energy cheapest in this "
                  f"band at ${ppw(cheap):.3f}/Wh ({money(cheap['price'])}); the band median "
                  f"is ${statistics.median(ppws):.3f}/Wh.")
     else:
@@ -1269,11 +1270,11 @@ def guide_ctx(rows, pool, date_str):
     cheap = min(in_stock(base), key=ppw); low = ppw(cheap)
     ctx = {"n": len(base), "minppw": f"{low:.3f}", "medppw": f"{statistics.median(ppws):.3f}",
            "maxppw": f"{max(ppws):.3f}", "minprice": money(min(p["price"] for p in in_stock(base))), "maxprice": money(max(prices)),
-           "date": date_str, "cheap_title": esc(cheap["title"]), "cheap_brand": esc(cheap["brand"]),
+           "date": date_str, "cheap_title": esc(cheap["title"] + content_compare.later(cheap)), "cheap_stk": _stk(cheap), "cheap_brand": esc(cheap["brand"]),
            "cheap_price": money(cheap["price"]), "cheap_ppw": f"{ppw(cheap):.3f}",
            "cheap_cap": cap_label(cheap),
-           "low5k": money(low * 5120), "med5k": money(statistics.median(ppws) * 5120),
-           "low10k": money(low * 10240), "med10k": money(statistics.median(ppws) * 10240)}
+           "low5k": money(cheap["price"] / cheap["wh"] * 5120), "med5k": money(statistics.median(ppws) * 5120),
+           "low10k": money(cheap["price"] / cheap["wh"] * 10240), "med10k": money(statistics.median(ppws) * 10240)}
     for b in sorted({p["brand"] for p in base}):
         brows = [p for p in base if p["brand"] == b]
         bk = re.sub(r"[^a-z0-9]+", "_", b.lower()).strip("_")
@@ -1281,7 +1282,9 @@ def guide_ctx(rows, pool, date_str):
         ctx[f"{bk}_n"] = len(brows)
         ctx[f"{bk}_min_price"] = money(bcheap["price"])
         ctx[f"{bk}_min_ppw"] = f"{ppw(bcheap):.3f}"
-        ctx[f"{bk}_cheap_title"] = esc(bcheap["title"])
+        ctx[f"{bk}_cheap_title"] = esc(bcheap["title"] + content_compare.later(bcheap))
+    # A search result has no room for that note.
+    ctx["meta"] = {"cheap_title": esc(cheap["title"])}
     return ctx
 
 # ---------- golf cart hub + cost page tables (2026-12-18) ----------
@@ -1412,7 +1415,7 @@ def golf_ctx(rows, date_str, year):
         ahs = sorted({round(ah_of(p)) for p in b})
         label = " or ".join(f"{a}Ah" for a in ahs)
         kwhs = sorted({round(p["wh"] / 1000, 2) for p in b})
-        listings = f"{len(b)}" + (f" ({len(bs)} in stock)" if len(bs) != len(b) else "")
+        listings = f"{len(b)}" + (f" ({len(bs)} {'in stock' if _stk(*bs) == 'in stock' else 'open for orders'})" if len(bs) != len(b) else "")
         trs.append(f'<tr><td>{label}</td><td class="num">{" or ".join(f"{k:.2f}" for k in kwhs)}</td>'
                    f'<td class="num">{listings}</td>'
                    f'<td class="num pricedata">{_rng([p["price"] for p in priced], money)}</td>'
@@ -1420,7 +1423,7 @@ def golf_ctx(rows, date_str, year):
     ctx["golf_class_table"] = (
         '<table><thead><tr><th>48V pack size</th><th>kWh</th><th>Listings</th><th>Price range</th>'
         f'<th>$/kWh</th></tr></thead><tbody>{"".join(trs)}</tbody></table>'
-        f'<p class="note">Ranges cover in-stock listings where a size has any. Prices from the makers\' '
+        f'<p class="note">Ranges cover listings {_stk(*stock)}, where a size has any. Prices from the makers\' '
         f'own stores ({esc(ctx["golf_brands"])}), refreshed {esc(date_str)}.</p>')
 
     # Lithium vs lead-acid per usable kWh.
@@ -1445,7 +1448,7 @@ def golf_ctx(rows, date_str, year):
         verdict = ("yes on this count" if li_u < min(lead_u) else
                    "not on this count" if li_u > max(lead_u) else "about level on this count")
         ctx["golf_vs_lead_line"] = (
-            f"Per usable kWh of purchase price, {verdict}: the lowest-cost in-stock 100 to 105Ah lithium "
+            f"Per usable kWh of purchase price, {verdict}: the lowest-cost 100 to 105Ah lithium "
             f"pack works out to ${li_u:,.0f} per usable kWh as of {date_str}, against "
             f"{_rng(lead_u, _kwh_money)} for the two lead-acid sets checked {LEAD_ACID_SETS_CHECKED}. "
             f"Lithium is counted at {LITHIUM_USABLE:.0%} of its label and lead-acid at {LEAD_USABLE:.0%}.")
@@ -1693,10 +1696,10 @@ def same_size_listings(site, c, sub, pool):
         hot = min(p["price"] for p in in_stock(heated))
         if hot - base >= 1:
             notes += (f'<li class="pricedata"><b>What the heater adds:</b> {money(hot - base)} today, or '
-                      f'{(hot - base) / base * 100:.1f}% more, comparing the cheapest in-stock listing of each '
+                      f'{(hot - base) / base * 100:.1f}% more, comparing the cheapest listing {_stk(*in_stock(plain), *in_stock(heated))} of each '
                       "kind. The rated energy is the same.</li>")
             faqs.append(("How much more does a self-heating 24V 230Ah battery cost?",
-                         f"{money(hot - base)} more today. The cheapest in-stock {brand} listing that names "
+                         f"{money(hot - base)} more today. The cheapest {brand} listing {_stk(*in_stock(heated))} that names "
                          f"self-heating is {money(hot)}, against {money(base)} without it. Both are rated at {wh}."))
     body = ("<h2>Truck, RV or self-heating: what changes between these listings</h2>"
             f'<div class="prose"><p>Every battery in the table above is a {esc(brand)} pack rated at 230Ah and {wh}. '
@@ -1783,9 +1786,9 @@ def _pname(p, link=True):
     n = esc(short_name(p["title"], p["brand"]))
     return f'<a href="{esc(_pref(p))}">{n}</a>' if link else n
 
-def _stk(p):
-    """How a page may speak of this one: not "in stock" when its maker says it ships later."""
-    return "you can order" if content_compare.ships_later(p) else "in stock"
+def _stk(*ps):
+    """How a page may speak of this one, or of these: not "in stock" when a maker says it ships later."""
+    return content_compare.to_order(*ps)
 
 def pick_row(why, p, detail=""):
     label = buy_button_label(p, "View deal", True)
@@ -2629,6 +2632,9 @@ def product_ld(p, site, slug):
                       "value": volts(p), "unitText": "V"})
     props.append({"@type": "PropertyValue", "name": "Price per watt-hour",
                   "value": ppw(p), "unitText": "USD/Wh"})
+    # Nothing at all while nobody knows whether it ships now (content_compare.CHECK).
+    state = ("OutOfStock" if not p.get("available", True) else
+             {"": "InStock", "preorder": "PreOrder", "backordered": "BackOrder"}.get(content_compare.ships_later(p)))
     ld = {"@context": "https://schema.org", "@type": "Product",
           "name": p["title"],
           "brand": {"@type": "Brand", "name": p["brand"]},
@@ -2636,9 +2642,7 @@ def product_ld(p, site, slug):
           "additionalProperty": props,
           "offers": {"@type": "Offer", "url": p["url"],
                      "priceCurrency": "USD", "price": p["price"],
-                     "availability": "https://schema.org/" + (
-                         "OutOfStock" if not p.get("available", True) else
-                         {"preorder": "PreOrder", "backordered": "BackOrder"}.get(content_compare.ships_later(p), "InStock")),
+                     **({"availability": "https://schema.org/" + state} if state else {}),
                      "seller": {"@type": "Organization",
                                 "name": f"{p['brand']} (maker's store)"}}}
     return f'<script type="application/ld+json">{json.dumps(ld)}</script>'
@@ -2789,7 +2793,7 @@ def hub_prose(site, hub):
         jobs = {"12vlifepo4battery.com": "fish finders, small trolling motors, portable power and tight battery boxes",
                 "24vlifepo4battery.com": "trolling motors and tight battery boxes"}.get(site["domain"], "mowers, light carts and small off-grid systems")
         return (f"<p>Compact 5-60Ah packs trade a higher $/Wh for portability: {jobs}. {n} models are tracked here; the "
-                f"cheapest in stock is ${ppw(cheap):.3f}/Wh ({esc(cheap['brand'])}), the median "
+                f"cheapest {_stk(cheap)} is ${ppw(cheap):.3f}/Wh ({esc(cheap['brand'])}), the median "
                 f"${med:.3f}/Wh. If your space allows a bigger case, the 100Ah class on the main table "
                 f"usually stores energy for less." + (f" The winter job most of these packs are bought for is ice fishing - pack sizes by sonar load are in the <a href=\"/ice-fishing-battery-guide/\">ice fishing guide</a>." if site["domain"] == "12vlifepo4battery.com" else "") + "</p>")
     if hub["kind"] == "heated":
@@ -3681,7 +3685,8 @@ def build():
                 parts.append(f'<h2>Keep comparing</h2><ul class="links">{"".join(rel)}</ul>')
             parts.append(cross_site_html(site["domain"], g["slug"]))
             gfaqs = g.get("faqs") or site["faqs"][:3]
-            parts.append(faq_html([(q, fmt(a, ctx)) for q, a in gfaqs]))
+            # A question whose answer needs a price that nobody has today is left out.
+            parts.append(faq_html([(q, a) for q, a in ((q, fmt(a, ctx)) for q, a in gfaqs) if a]))
             urls.append(f'/{g["slug"]}/')
             lastmods[f'/{g["slug"]}/'] = updated_iso
             art_ld = {"@context": "https://schema.org", "@type": "Article",
@@ -3695,7 +3700,7 @@ def build():
                 f'<script type="application/ld+json">{json.dumps(art_ld)}</script>'
             gd = root / g["slug"]; gd.mkdir(exist_ok=True)
             (gd / "index.html").write_text(page(
-                site, f'/{g["slug"]}/', fmt(g["title"], ctx), fmt(g["desc"], ctx),
+                site, f'/{g["slug"]}/', fmt(g["title"], {**ctx, **ctx["meta"]}), fmt(g["desc"], {**ctx, **ctx["meta"]}),
                 "".join(parts), extra_head=extra, toc=True))
         # phase 2: clear the dynamic page trees so products/hubs that left
         # the catalog lose their pages on this build (spec section 2).
