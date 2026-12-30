@@ -563,7 +563,7 @@ def pool_buys(rows):
         return ""
     live = [p for p in rows if p.get("available", True)] or rows
     lo, hi = min(live, key=ppw), max(rows, key=ppw)
-    return buys_html([(f'Cheapest in stock<small>{esc(lo["brand"])}</small>', ppw(lo)),
+    return buys_html([(f'Cheapest {_stk(lo)}<small>{esc(lo["brand"])}</small>', ppw(lo)),
                       (f'Median<small>of {len(rows)} models</small>', statistics.median(map(ppw, rows))),
                       (f'Dearest tracked<small>{esc(hi["brand"])}</small>', ppw(hi))])
 
@@ -690,7 +690,7 @@ def product_faqs(p, cc, site, date_str):
         rank_a = (f"It ranks #{cc['rank']} of {cc['n']} in the {cc['label']} class by $/Wh. "
                   f"The class median is ${cc['median']:.3f}/Wh and the cheapest in class is a "
                   f"{cheap['brand']} model at ${ppw(cheap):.3f}/Wh ({money(cheap['price'])}).")
-    avail = ("The maker's store listed it as available" if p.get("available", True)
+    avail = ("The maker's store listed it as available" + content_compare.later(p) if p.get("available", True)
              else "The maker's store did not list it as available")
     return [
         (f"What does this {p['brand']} battery cost per watt-hour?",
@@ -711,7 +711,7 @@ def cluster_faqs(c, sub, site, date_str):
     brands = sorted({p["brand"] for p in rows})
     faqs = [
         ("Which battery on this page is cheapest per watt-hour?",
-         f"Of the ones in stock in this page's price table, the {short_name(cheap['title'], cheap['brand'])}, at ${ppw(cheap):.3f}/Wh "
+         f"Of the ones {_stk(cheap)} in this page's price table, the {short_name(cheap['title'], cheap['brand'])}{content_compare.later(cheap)}, at ${ppw(cheap):.3f}/Wh "
          f"({money(cheap['price'])}) as of {date_str}."),
     ]
     if "100ah" in c["slug"] and site["domain"] == "serverrackbatteries.com":
@@ -738,7 +738,7 @@ def hub_faqs(h, rows, site, date_str):
                  f"is ${statistics.median(ppws):.3f}/Wh.")
     else:
         first = ("Which battery on this page is cheapest per watt-hour?",
-                 f"Of the ones in stock in this page's price table, the {short_name(cheap['title'], cheap['brand'])} at ${ppw(cheap):.3f}/Wh "
+                 f"Of the ones {_stk(cheap)} in this page's price table, the {short_name(cheap['title'], cheap['brand'])}{content_compare.later(cheap)} at ${ppw(cheap):.3f}/Wh "
                  f"({money(cheap['price'])}), as of {date_str}.")
     return [first] + content_compare.extra_faqs(site["domain"], h["slug"])
 
@@ -1673,7 +1673,7 @@ def same_size_listings(site, c, sub, pool):
                else f"{money(min(vals))} to {money(max(vals))}")
         trs += (f'<tr><td>{_pname(p)}</td><td>{"Yes" if HEATED_TEST(p) else "No"}</td>'
                 f'<td class="num pricedata">{money(p["price"])}</td><td class="num">{rec}</td>'
-                f'<td>{"In stock" if p.get("available", True) else "Not in stock"}</td></tr>')
+                f'<td>{(content_compare.ships_later(p).capitalize() or "In stock") if p.get("available", True) else "Not in stock"}</td></tr>')
     notes, faqs, pairs = "", [], []
     for label, group in (("Without a heater", plain), ("Self-heating", heated)):
         t = next((p for p in group if _listing_use(p) == "truck"), None)
@@ -1783,10 +1783,14 @@ def _pname(p, link=True):
     n = esc(short_name(p["title"], p["brand"]))
     return f'<a href="{esc(_pref(p))}">{n}</a>' if link else n
 
+def _stk(p):
+    """How a page may speak of this one: not "in stock" when its maker says it ships later."""
+    return "you can order" if content_compare.ships_later(p) else "in stock"
+
 def pick_row(why, p, detail=""):
     label = buy_button_label(p, "View deal", True)
     return (f'<li><span class="why">{why}</span>'
-            f'<span class="nm"><a href="{esc(_pref(p))}">{name_html(p)}</a></span>'
+            f'<span class="nm"><a href="{esc(_pref(p))}">{name_html(p)}</a>{esc(content_compare.later(p))}</span>'
             f'<span class="fig pricedata"><b>${ppw(p):.3f}/Wh</b><span>{money(p["price"])} for {p["wh"]:,.0f}Wh</span></span>'
             f'<span class="go"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">{esc(label)}</a></span></li>')
 
@@ -1808,7 +1812,7 @@ def verdict_html(site, rows, home=False, slug=None, min_ah=0):
         used.add(p["url"])
         out_.append(pick_row(why, p))
     if not home:
-        add("You want the cheapest stored energy in stock", a)
+        add(f"You want the cheapest stored energy {_stk(a)}", a)
     for f, why in (("heat", "You charge below freezing (its listing names a built-in heater)"),
                    ("bt", "You want charge and health on your phone (its listing names Bluetooth)")):
         cand = [p for p in live if f in _row_feats(p) and p["url"] not in used]
@@ -1959,9 +1963,9 @@ def price_record_html(rows, date_str):
 
 
 def hero_card(p, site):
-    return (f'<div class="buybox"><p class="k">Cheapest in stock right now</p>'
+    return (f'<div class="buybox"><p class="k">Cheapest {_stk(p)} right now</p>'
             f'<p class="big pricedata">${ppw(p):.3f}<small>/Wh</small></p>'
-            f'<p class="nm"><a href="{esc(_pref(p))}">{name_html(p)}</a></p>'
+            f'<p class="nm"><a href="{esc(_pref(p))}">{name_html(p)}</a>{esc(content_compare.later(p))}</p>'
             f'<p class="sub"><span class="pricedata">{money(p["price"])} for </span>{esc(cap_label(p))}</p>'
             f'<p class="ctas"><a class="buy" href="{esc(go_url(p))}" rel="nofollow sponsored noopener" target="_blank">'
             f'{esc(buy_button_label(p, "View deal", True))}</a></p></div>')
@@ -2632,8 +2636,9 @@ def product_ld(p, site, slug):
           "additionalProperty": props,
           "offers": {"@type": "Offer", "url": p["url"],
                      "priceCurrency": "USD", "price": p["price"],
-                     "availability": ("https://schema.org/InStock" if p.get("available", True)
-                                      else "https://schema.org/OutOfStock"),
+                     "availability": "https://schema.org/" + (
+                         "OutOfStock" if not p.get("available", True) else
+                         {"preorder": "PreOrder", "backordered": "BackOrder"}.get(content_compare.ships_later(p), "InStock")),
                      "seller": {"@type": "Organization",
                                 "name": f"{p['brand']} (maker's store)"}}}
     return f'<script type="application/ld+json">{json.dumps(ld)}</script>'
@@ -2770,7 +2775,7 @@ def hub_prose(site, hub):
     if hub["kind"] == "brand":
         return (f"<p>{esc(hub['key'])} lists {n} models in this tracker's {esc(site['phrase'])} pool, "
                 f"from {money(min(p['price'] for p in rows))} to {money(max(p['price'] for p in rows))}. "
-                f"The cheapest {esc(hub['key'])} stored energy in stock is the {esc(short_name(cheap['title'], cheap['brand']))} "
+                f"The cheapest {esc(hub['key'])} stored energy {_stk(cheap)} is the {esc(short_name(cheap['title'], cheap['brand']))}{esc(content_compare.later(cheap))} "
                 f"at ${ppw(cheap):.3f}/Wh; the brand's median is ${med:.3f}/Wh. "
                 f"Nobody pays for a spot here.</p>")
     if hub["kind"] == "price":
@@ -3487,6 +3492,7 @@ def build():
     global LASTMOD_ALL
     LASTMOD_ALL = load_lastmods()
     for site in SITES:
+        content_compare.at(site["domain"])
         pool = []
         for key in site["pool"]:
             pool.extend(pools[key])

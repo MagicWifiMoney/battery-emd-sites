@@ -569,6 +569,7 @@ class DraftFixes(unittest.TestCase):
     def test_a_battery_that_ships_later_is_marked_until_a_while_after_that(self):
         flex = bat("LiTime 48V 100Ah ComFlex Server Rack Battery", 1100, 100, 51.2, brand="LiTime", url=dict(c._TRIO)["LiTime ComFlex"])
         self.setup(**{"48v": [self.redodo], "rack": [self.cubix, flex]})
+        c.at("a page")
         with mock.patch.object(c, "_today", lambda: "2027-01-29"):
             self.assertEqual(c.later(self.cubix), " (preorder on December 30, shipping about January 15)")
             self.assertEqual((c.later(self.redodo), c.ships_later(dict(self.cubix, available=False))), ("", ""))
@@ -580,6 +581,8 @@ class DraftFixes(unittest.TestCase):
             self.assertIn('<span class="oos">Preorder</span>', table)
         with mock.patch.object(c, "_today", lambda: "2027-01-30"):
             self.assertEqual((c.later(self.cubix), c.ships_later(self.cubix)), ("", ""))
+        with mock.patch.dict(c._AT, page=c.D12 + "/deals/"), mock.patch.object(c, "_today", lambda: "2027-01-01"):
+            self.assertEqual(c.later(self.cubix), "")               # that site is frozen
         for url, (what, when, last) in c.SHIPS_LATER.items():
             self.assertTrue(what in ("preorder", "backordered") and when and re.fullmatch(r"2027-01-\d\d", last), url)
 

@@ -187,7 +187,10 @@ def _today():
 
 
 def ships_later(p):
-    """"preorder" or "backordered" when the maker's page said so and that is still recent, else ""."""
+    """"preorder" or "backordered" when the maker's page said so and that is still recent, else "".
+    The 12V site is frozen (docs/playbook-2027.md), so its pages stay as they are."""
+    if _AT["page"].startswith(D12):
+        return ""
     what, _, last = SHIPS_LATER.get(p["url"].split("?")[0], ("", "", ""))
     return what if p.get("available", True) and _today() <= last else ""
 
