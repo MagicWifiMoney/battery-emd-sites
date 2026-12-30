@@ -40,38 +40,40 @@ GUIDES = {
 "48vlifepo4battery.com": [
     {
         "slug": "home-battery-system",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "Home Battery System Cost: DIY 48V vs Installed, Priced per kWh",
         "desc": "What a home battery system actually costs in {date}: a DIY 48V LiFePO4 build priced live per kWh from makers' stores, vs installed-system quotes of $10,000–$25,000.",
         "h1": "Home Battery System Costs: The DIY 48V Build vs the Installed Quote",
         "blurb": "The sleeper comparison: what 10–20kWh of home storage costs built from 48V batteries at live $/kWh, vs a $10K–$25K installed system.",
-        "lede": "A home battery system has two price tags depending on how you buy it. Installed brands (a wall battery fitted by a solar company) are quoted at <b>$10,000–$25,000 installed</b> in current buying guides. The same stored energy built DIY from 48V LiFePO4 batteries tracks at <b>${medppw}/Wh median ({low10k}–{med10k} for 10.24kWh of batteries)</b> across the {n} models below - before inverter and fitting. This page prices both paths honestly, with the live table as the evidence.",
-        "filter": "all",
-        "table_heading": "The batteries a DIY home system is built from - live prices",
+        "lede": "A home battery system has two price tags depending on how you buy it. Installed brands (a wall battery fitted by a solar company) are quoted at <b>$10,000–$25,000 installed</b> in current buying guides. Buy the batteries yourself and the median 48V price is <b>${medppw}/Wh, or about {med10k} for 10.24kWh</b>, before the inverter and fitting. This page prices both paths: what a 5, 10 and 20kWh set of batteries costs today, what the inverter adds, and what an installer's quote covers that a DIY build doesn't.",
+        "filter": "picks:home-battery-system",
+        "ctx_filter": "all",
+        "stats": False,
+        "table_heading": "Each maker's cheapest home battery",
         "sections": [
             ("The two ways to buy the same kWh", [
                 "<p>Every home battery system is three things: battery cells in a box, an inverter that speaks to the grid and your panels, and the labor/permits to connect them. Installed brands bundle all three into one quote, which is why their per-kWh price is high: roundups of installed systems in 2026 cite <b>$10,000–$25,000 all-in</b> for roughly 10–13.5kWh of storage - about $750–$1,900 per kWh installed.</p>",
-                "<p>The DIY path unbundles it. You buy the batteries on this page (at the live $/kWh in the table), add a hybrid inverter (a planning estimate of $900–$2,500 for a 5–8kW unit, not a price we track), plus rack, cable and an electrician's day if you don't self-install. At today's median of ${medppw}/Wh, the battery portion of a 10.24kWh system is {med10k} - the single biggest line item is also the one with the live price on it. The unit behind every figure here is broken down on the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page.</p>",
+                "<p>The DIY path unbundles it. You buy the batteries, add a hybrid inverter (a planning estimate of $900–$2,500 for a 5–8kW unit, not a price we track), plus rack, cable and an electrician's day if you don't self-install. At today's median of ${medppw}/Wh, the battery portion of a 10.24kWh system is {med10k} - the single biggest line item is also the one with the live price on it. The unit behind every figure here is broken down on the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page.</p>",
             ]),
             ("Hardware cost vs installed cost: the two layers, separated", [
-                "<p>Most arguments about home battery pricing are really arguments about which layer a number belongs to, so here are the two layers stated separately. <b>The hardware layer</b> is batteries and nothing else: this site's own 10kWh build path - two 48V 100Ah rack modules, 2 × 5.12kWh = 10.24kWh - priced live from our catalog at <b>{low10k}–{med10k}</b> (snapshot {date}, median ${medppw}/Wh across the models in the table below). That is the entire hardware figure, and it buys stored energy only.</p>",
+                "<p>Most arguments about home battery pricing are really arguments about which layer a number belongs to, so here are the two layers stated separately. <b>The hardware layer</b> is batteries and nothing else. At the median price of ${medppw}/Wh across the {n} 48V models we track ({date}), 10.24kWh costs <b>{med10k}</b>. The table above shows the cheapest set you can order today, which is lower. Either way, the hardware figure buys stored energy only.</p>",
                 "<table><thead><tr><th>Layer</th><th>What it covers</th><th>In the hardware figure?</th></tr></thead><tbody>"
-                "<tr><td>Hardware</td><td>The batteries themselves - the 10.24kWh build path above</td><td class='num'>{low10k}–{med10k}</td></tr>"
+                "<tr><td>Hardware</td><td>10.24kWh of batteries at today's median price</td><td class='num'>{med10k}</td></tr>"
                 "<tr><td>Installed layer</td><td>Hybrid inverter, transfer switch or critical-loads panel, labour, permits and inspection</td><td>Excluded - none of it</td></tr>"
                 "</tbody></table>",
                 "<p><b>The installed layer</b> is everything the hardware figure deliberately excludes: a hybrid inverter (a planning estimate of $900–$2,500 for a 5–8kW unit, not a price we track), the transfer equipment that connects the bank to the house, the labour to fit it, and the permits and inspection a grid-tied system needs. An installed quote bundles both layers into one number - current buying guides cite $10,000–$25,000 all-in for roughly 10–13.5kWh - which is why it cannot be compared against a battery-only price directly. Compare like with like: either strip an installed quote down to its battery line, or add the four installed-layer items to the hardware figure above before judging the gap.</p>",
             ]),
             ("What the extra money buys in an installed system", [
                 "<ul><li><b>Permits and inspection</b> handled by the installer - required for grid-tied systems in most US jurisdictions either way.</li><li><b>One warranty throat to choke</b>: a single 10-year warranty vs separate battery/inverter warranties.</li><li><b>Whole-home automatic transfer</b> with a fitted panel, vs the critical-loads sub-panel most DIY builds use.</li><li><b>No homework</b>: no inverter-compatibility lists, no cable sizing, no settings.</li></ul>",
-                "<p>None of that changes the storage math. A kWh from a rack module at $0.17–$0.23/Wh stores the same energy as a kWh in a $1,000/kWh installed box; the difference is labor, integration and warranty structure. Buyers who are comfortable speccing an inverter pay roughly a third to a half for the same backup.</p>",
+                "<p>None of that changes the storage math. A kWh from a rack module stores the same energy as a kWh in a $1,000/kWh installed box; the difference is labor, integration and warranty structure.</p>",
             ]),
             ("How much system does a house actually need?", [
                 "<table><thead><tr><th>Goal</th><th>Storage</th><th>Battery cost at today's prices</th></tr></thead><tbody>"
-                "<tr><td>Essentials through the night (fridge, lights, internet, phones)</td><td>5.12kWh (1 module)</td><td class='num'>{low5k}–{med5k}</td></tr>"
-                "<tr><td>Essentials + furnace blower + a few outlets, ~24h</td><td>10.24kWh (2 modules)</td><td class='num'>{low10k}–{med10k}</td></tr>"
+                "<tr><td>Essentials through the night (fridge, lights, internet, phones)</td><td>5.12kWh (1 module)</td><td class='num'>about {med5k} at the median</td></tr>"
+                "<tr><td>Essentials + furnace blower + a few outlets, ~15h</td><td>10.24kWh (2 modules)</td><td class='num'>about {med10k} at the median</td></tr>"
                 "<tr><td>Whole-home posture: well pump, mini-split, most circuits</td><td>20.48kWh (4 modules)</td><td class='num'>2× the 10kWh row</td></tr>"
                 "</tbody></table>",
-                "<p>Battery cost is only the storage line - add the inverter estimate above and, for grid-tied work, an electrician. Our <a href=\"/10kwh-battery/\">10kWh battery page</a> breaks the most common target down by build path, and the <a href=\"/home-battery-backup/\">home battery backup table</a> shows every 48V model ranked the same way. The first row of that sizing table - a single 5.12kWh module - is priced on its own on the <a href=\"/5kwh-battery/\">5kWh battery page</a>.</p>",
+                "<p>Battery cost is only the storage line - add the inverter estimate above and, for grid-tied work, an electrician. Our <a href=\"/10kwh-battery/\">10kWh battery page</a> breaks the most common target down by build path, and the <a href=\"/home-battery-backup/\">home battery backup page</a> shows how many hours each bank size runs. The first row of that sizing table - a single 5.12kWh module - is priced on its own on the <a href=\"/5kwh-battery/\">5kWh battery page</a>.</p>",
             ]),
         ],
         "faqs": [
@@ -86,32 +88,34 @@ GUIDES = {
     },
     {
         "slug": "10kwh-battery",
-        "updated": "2026-12-08",
-        "title": "10kWh Battery: Three Ways to Build It, Priced Live by $/Wh",
-        "desc": "Three real ways to get a 10kWh battery - one 48V 200Ah unit, two server rack modules, or a wall-mount - each priced from live maker-store data, refreshed {date}.",
-        "h1": "A 10kWh Battery, Three Ways - Each Priced from Live Listings",
-        "blurb": "One big unit, two rack modules, or a wall battery: what 10kWh actually costs today, path by path.",
-        "lede": "There is no single product called a '10kWh battery' - there are three ways to assemble one, and they price differently. At today's live numbers, 10.24kWh of 48V LiFePO4 storage costs between <b>{low10k}</b> (at the cheapest tracked $/Wh, ${minppw}) and <b>{med10k}</b> at the median across the {n} models in the table below. The paths below use the table on this page as their price source - pick the rows, the math is shown.",
-        "filter": "all",
-        "table_heading": "Every 48V model the three paths are built from",
+        "updated": "2026-12-29",
+        "title": "10kWh Battery: Four Ways to Build It, Priced Live by $/Wh",
+        "desc": "Four ways to get a 10kWh battery: one 48V 200Ah unit, or two 100Ah batteries in a rack, on a wall or in plain sealed cases. Priced from the makers' own stores, refreshed {date}.",
+        "h1": "A 10kWh Battery, Four Ways, Priced from Live Listings",
+        "blurb": "One big unit, or two smaller ones in a rack, on a wall or in plain cases: what 10kWh costs today.",
+        "lede": "There is no single product called a '10kWh battery'. You can buy one 200Ah battery, some of which hang on the wall, or wire two 100Ah batteries together: in a rack, on the wall or in plain sealed cases. The first table prices the ones you can order today. For scale, 10.24kWh at the median 48V price (${medppw}/Wh) would be <b>{med10k}</b>.",
+        "filter": "picks:10kwh-battery",
+        "ctx_filter": "all",
+        "stats": False,
+        "table_heading": "The batteries to choose from, path by path",
         "sections": [
             ("Path 1 - one 48V 200Ah battery (10.24kWh in a single case)", [
-                "<p>A 48V 200Ah battery stores 51.2V × 200Ah = 10,240Wh by itself. It is the simplest install: one box, one set of cables, one BMS. The trade-offs are weight (a 200Ah floor battery is a two-person lift), a single point of failure, and a $/Wh that usually sits above the rack modules - the 200Ah-class rows in the table below show today's spread.</p>",
+                "<p>A 48V 200Ah battery stores 51.2V × 200Ah = 10,240Wh by itself. It is the simplest install: one box, one set of cables, one BMS. The trade-offs are weight, a single point of failure, and very little choice: few makers sell a 200Ah battery on its own, as the <a href=\"/48v-200ah-lifepo4-battery/\">48V 200Ah page</a> explains.</p>",
             ]),
             ("Path 2 - two server rack modules (2 × 5.12kWh)", [
-                "<p>The value path, and the one installers use: two standard 48V 100Ah rack modules in parallel. Rack modules are routinely the cheapest rows in the table (the format is a commodity), they carry CAN/RS485 inverter communications the big floor batteries often lack, and the bank grows one module at a time - start at 10.24kWh, add a third module next year for 15.36kWh. Our sister tracker <a href=\"https://serverrackbatteries.com/10kwh-battery-bank/\">prices this exact build</a> on rack modules only.</p>",
+                "<p>The path built to grow: two standard 48V 100Ah rack modules in parallel. Several makers sell nearly the same module, and most carry a CAN or RS485 link that lets the inverter read the battery. The bank grows one module at a time: start at 10.24kWh, add a third module for 15.36kWh, up to the number the maker allows. Our sister tracker <a href=\"https://serverrackbatteries.com/10kwh-battery-bank/\">prices this exact build</a> on rack modules only.</p>",
             ]),
             ("Path 3 - a wall-mounted 10kWh unit", [
-                "<p>Wall-mount 48V batteries (typically 51.2V 200Ah in a slim case) trade money for tidiness: no rack cabinet, no floor footprint, one clean box. Expect to pay a $/Wh premium over Path 2 for the same stored energy - the table makes the premium visible instead of arguable. This path suits garages and utility rooms where the install has to look finished.</p>",
+                "<p>Wall-mount 48V batteries come as one 200Ah case or as a pair of 100Ah ones. They need no rack cabinet and take no floor space. This path suits garages and utility rooms where the install has to look finished.</p>",
             ]),
             ("Which path should you take?", [
-                "<ul><li><b>Cheapest per kWh, plans to expand:</b> Path 2, rack modules.</li><li><b>Simplest wiring, one-and-done:</b> Path 1, single 200Ah unit.</li><li><b>Cleanest install, space-constrained:</b> Path 3, wall-mount - and price the premium in the table first.</li></ul>",
+                "<ul><li><b>You plan to expand:</b> Path 2, rack modules.</li><li><b>You want the simplest wiring:</b> Path 1, a single 200Ah unit.</li><li><b>You are short on floor space:</b> Path 3, a wall-mount.</li><li><b>You are buying on price:</b> the first table shows what each one costs today, with two plain sealed cases in the running too. Those often have no data link to the inverter.</li></ul>",
                 "<p>Whichever path: the inverter must be a 48V model whose battery list (or voltage-based settings) covers your pick, and 10kWh of backup is a loads question before it is a shopping question - see the runtime framing on our <a href=\"/home-battery-system/\">home battery system page</a>. Every figure on this page is ranked in the unit explained on the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page, and the rung below this one - a single module - is priced on the <a href=\"/5kwh-battery/\">5kWh battery page</a>.</p>",
             ]),
         ],
         "faqs": [
             ("How much does a 10kWh battery cost?",
-             "Built from 48V LiFePO4 batteries at live maker prices, 10.24kWh of storage currently runs {low10k} at the cheapest tracked $/Wh to {med10k} at the median - batteries only. Packaged wall batteries and installed systems cost more per kWh; the table on this page is the live evidence."),
+             "About {med10k} at today's median 48V price of ${medppw}/Wh, for the batteries only. The first table on this page shows cheaper sets you can order now. The inverter, wiring and any installer are extra."),
             ("How many 48V 100Ah batteries make 10kWh?",
              "Two. Each 48V 100Ah module stores 5.12kWh (51.2V × 100Ah), so two in parallel give 10.24kWh. Four give 20.48kWh. Modules must be the same brand and model, and the bank must stay within the model's parallel limit."),
             ("What will a 10kWh battery run?",
@@ -172,14 +176,16 @@ GUIDES = {
     },
     {
         "slug": "5kwh-battery",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "5kWh Battery Cost: The First Step of the Ladder, Priced Live by $/Wh",
-        "desc": "A 5kWh battery in 48V LiFePO4 terms is one 100Ah module (5.12kWh). Live prices for every model in the band, what it runs, and what the next steps up cost. Refreshed {date}.",
+        "desc": "A 5kWh battery in 48V LiFePO4 terms is one 100Ah module (5.12kWh). What it costs by type of case, what it runs, and what the next steps up cost. Prices refreshed {date}.",
         "h1": "The 5kWh Battery: One Module, Priced Live - and the Ladder Above It",
         "blurb": "In 48V terms, 5kWh is a single 100Ah module. What it costs, what it runs, and what 10–20kWh steps cost from the same shelf.",
-        "lede": "Search for a '5kWh battery' and the 48V world answers with a single object: <b>one 48V 100Ah module, storing 5.12kWh</b>. This page tracks every model in that band - <b>{n} listings today, from ${minppw}/Wh</b> - and prices the ladder above it, because 5kWh is rarely the final size: it is the first module of a bank that grows in identical 5.12kWh steps. Start here, and the expansion math is already done.",
-        "filter": "wh4800_5600",
-        "table_heading": "Every 48V battery in the 5kWh band (4.8–5.6kWh), ranked by $/Wh",
+        "lede": "Search for a '5kWh battery' and the 48V world answers with a single object: <b>one 48V 100Ah module, storing 5.12kWh</b>. We track <b>{n} of them today, from ${minppw}/Wh</b>. This page compares the types of case they come in and prices the ladder above them, because 5kWh is rarely the final size: it is the first module of a bank that grows in identical 5.12kWh steps. Start here, and the expansion math is already done.",
+        "filter": "picks:5kwh-battery",
+        "ctx_filter": "wh4800_5600",
+        "stats": False,
+        "table_heading": "The two cheapest 5kWh batteries of each type",
         "sections": [
             ("The ladder: what each step costs", [
                 "<table><thead><tr><th>Bank size</th><th>Build</th><th>Battery cost at today's $/Wh</th></tr></thead><tbody>"
@@ -201,7 +207,7 @@ GUIDES = {
             ]),
             ("'5kWh battery' can mean three different products", [
                 "<ul><li><b>One 48V 100Ah module (this page):</b> bare storage - needs a 48V inverter, wins on $/Wh, expands in matching steps.</li><li><b>A wall-mounted 5kWh unit:</b> the same 5.12kWh in a slim finished case (several are in the table below); tidier, usually a small $/Wh premium.</li><li><b>A ~5kWh portable power station:</b> battery, inverter and outlets in one box. A different purchase - the convenience is priced into its $/Wh, and it does not parallel into a home bank the way modules do. This tracker prices the module class; compare a station's $/Wh against the table before assuming it is the simpler buy.</li></ul>",
-                "<p>Nearly every listing in the table is the 100Ah class wearing different cases - rack, wall and floor formats of the same 5.12kWh. The format decision (our rack-module siblings are tracked in depth at <a href=\"https://serverrackbatteries.com/10kwh-battery-bank/\">serverrackbatteries.com</a>) matters more than the brand decision at this size; the $/Wh column prices whatever is left.</p>",
+                "<p>Nearly every 5kWh battery is a 100Ah battery in a different case, so pick the case before the brand. For every 100Ah model ranked in one list, use the <a href=\"/48v-100ah-lifepo4-battery/\">48V 100Ah page</a>. For rack modules on their own, our sister site prices a <a href=\"https://serverrackbatteries.com/10kwh-battery-bank/\">10kWh bank from two of them</a>.</p>",
             ]),
             ("When 5kWh is enough - and the day it isn't", [
                 "<p><b>Enough:</b> overnight essentials backup, a cabin or workshop on solar, a home office that cannot go down, the first module of a planned bank. <b>Not enough:</b> multi-day outages without recharge, electric heating or cooking as backup loads, or a well pump plus everything else at once - those start at 10kWh and usually land at 20.</p>",
@@ -210,9 +216,9 @@ GUIDES = {
         ],
         "faqs": [
             ("How much does a 5kWh battery cost?",
-             "In the 48V module class, 5.12kWh of storage currently runs {low5k} at the cheapest tracked $/Wh to {med5k} at the median - the {n} listings in the table span {minprice}–{maxprice} per unit. Packaged and installed 5kWh systems cost more per kWh; the table is the live evidence."),
+             "In the 48V module class, 5.12kWh of storage currently runs {low5k} at the cheapest tracked $/Wh to {med5k} at the median. The {n} listings we track at this size run from {minprice} to {maxprice} each, for the battery only."),
             ("Is a 5kWh battery the same as a 48V 100Ah battery?",
-             "Yes, in this class: 51.2V × 100Ah = 5,120Wh = 5.12kWh. '5kWh battery' and '48V 100Ah' are two searches for the same shelf of products, which is why the table on this page and the 100Ah table overlap almost completely."),
+             "Yes, in this class: 51.2V × 100Ah = 5,120Wh = 5.12kWh. The names are used for the same products. This page compares the types of case and what one battery runs. The 100Ah page ranks every model."),
             ("How long will a 5kWh battery power a house?",
              "Essentials only (fridge, lights, internet, ~300W average): roughly 15 hours. Add a furnace blower and it is about 7–8 hours. It will not carry electric heating, cooking or AC for long - those loads need a 10–20kWh bank."),
             ("Can I start with 5kWh and add more later?",
@@ -222,27 +228,22 @@ GUIDES = {
     },
     {
         "slug": "price-per-watt-hour",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "Price per Watt-Hour: The Only Fair Way to Compare Battery Prices",
         "desc": "Why $/Wh beats sticker price and amp-hours when comparing batteries - the method behind every table on this site, with worked examples from live listings.",
         "h1": "Price per Watt-Hour, Explained with Live Numbers",
         "blurb": "The method behind every ranking on this site: why a $449 battery can be cheaper than a $300 one.",
         "lede": "Compare battery prices by dividing the listed price by the rated watt-hours. <b>Price per watt-hour ($/Wh)</b> puts packs of different sizes on the same scale. Across {n} tracked 48V listings, the listed prices currently range from <b>${minppw}/Wh to ${maxppw}/Wh</b>.",
-        "filter": "top15",
+        "filter": "picks:price-per-watt-hour",
         "ctx_filter": "all",
         "stats": False,
-        "table_heading": "The 15 cheapest 48V batteries by $/Wh right now",
+        "table_heading": "The lowest price per Wh at each 48V size",
         "sections": [
             ("The worked example (today's live cheapest)", [
                 "<p>The current $/Wh leader in the table below is the <b>{cheap_title}</b> at {cheap_price}. Its capacity is {cheap_cap}, so the math is {cheap_price} ÷ its watt-hours = <b>${cheap_ppw}/Wh</b>. Do the same division for any battery - price ÷ (volts × amp-hours) - and every product in this category lands on one comparable scale, whatever its size or shape.</p>",
             ]),
             ("Why amp-hours mislead", [
-                "<table><thead><tr><th>Battery</th><th>Sticker</th><th>Energy</th><th>True cost</th></tr></thead><tbody>"
-                "<tr><td>12V 100Ah</td><td>$250</td><td>1,280Wh</td><td class='num'>$0.195/Wh</td></tr>"
-                "<tr><td>48V 100Ah</td><td>$900</td><td>5,120Wh</td><td class='num'>$0.176/Wh</td></tr>"
-                "<tr><td>12V 314Ah</td><td>$450</td><td>4,019Wh</td><td class='num'>$0.112/Wh</td></tr>"
-                "</tbody></table>",
-                "<p>All three are '100Ah-class or bigger' products a shopper might cross-shop, and the biggest sticker hides the cheapest energy. Within one voltage, larger batteries almost always win on $/Wh (one case, one BMS, more cells); across voltages, amp-hours are meaningless until multiplied by volts. (Illustrative stickers - the live table below and on the homepage uses real, refreshed prices.)</p>",
+                "<p>A 12V 100Ah battery and a 48V 100Ah battery share a number and nothing else: the 48V one stores four times the energy. Amp-hours mean little until you multiply them by volts. Within one voltage, larger batteries usually cost less per Wh, because one case and one BMS are shared by more cells.</p>",
             ]),
             ("When $/Wh is not the whole story", [
                 "<ul><li><b>Features cost money:</b> self-heating, Bluetooth monitoring and inverter communications raise $/Wh - sometimes worth it (a frozen battery that can't charge is worth $0/Wh).</li><li><b>Form factor:</b> rack modules are cheap per Wh but need a rack and a 48V inverter; a drop-in 12V costs more per Wh and installs in minutes.</li><li><b>Warranty and support:</b> a premium brand at $0.30/Wh with a 10-year US warranty can be the rational buy over a $0.15/Wh no-name - $/Wh ranks price, not risk.</li></ul>",
@@ -261,37 +262,39 @@ GUIDES = {
     },
     {
         "slug": "whole-home-battery-backup",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "Whole-Home Battery Backup: How Much Storage a House Really Needs",
         "desc": "Whole-home backup is a loads problem, not a product: runtime math for 10, 20 and 30kWh banks, what stays on, and what the batteries cost at live $/Wh.",
         "h1": "Whole-Home Battery Backup, Priced and Sized Honestly",
         "blurb": "What 'whole-home' really takes: the load table, the 20kWh reality, and live battery costs.",
-        "lede": "'Whole-home battery backup' (2,400 searches a month on each of its two phrasings) promises the whole house, but the honest version is a load table and a runtime division. A 10.24kWh bank runs essentials for about a day; genuine whole-home posture - well pump, HVAC blower, most circuits - starts at <b>20kWh and four rack-class modules</b>. The batteries for that bank currently cost <b>{low10k}–{med10k} per 10.24kWh</b> at live prices across the {n} models below. Here is the math before the shopping.",
-        "filter": "all",
-        "table_heading": "The 48V batteries whole-home banks are built from",
+        "lede": "How big a battery backs up a whole house depends on what you refuse to switch off. A 10.24kWh bank runs a fridge, lights and internet for about a day. Adding a furnace blower and a well pump, about 800W on average in all, takes <b>about 22kWh for a full day, or five 100Ah batteries</b>. At the median 48V price that is about {med10k} for every 10.24kWh. Below: hours for each set of loads, then the cheapest batteries that carry each one through a full day.",
+        "filter": "picks:whole-home-battery-backup",
+        "ctx_filter": "all",
+        "stats": False,
+        "table_heading": "The biggest 48V batteries, and the sets priced above",
         "sections": [
             ("The load table nobody shows you", [
                 "<table><thead><tr><th>Load</th><th>Draw</th><th>On 10.24kWh</th><th>On 20.48kWh</th></tr></thead><tbody>"
-                "<tr><td>Fridge + lights + internet + phones</td><td>~300W avg</td><td>~28 hrs</td><td>~56 hrs</td></tr>"
-                "<tr><td>Above + furnace blower (gas heat)</td><td>~600W avg</td><td>~14 hrs</td><td>~28 hrs</td></tr>"
-                "<tr><td>Above + well pump cycling</td><td>~800W avg</td><td>~10 hrs</td><td>~21 hrs</td></tr>"
-                "<tr><td>Above + mini-split AC (cycling)</td><td>~1,400W avg</td><td>~6 hrs</td><td>~12 hrs</td></tr>"
+                "<tr><td>Fridge + lights + internet + phones</td><td>~300W avg</td><td>~30 hrs</td><td>~60 hrs</td></tr>"
+                "<tr><td>Above + furnace blower (gas heat)</td><td>~600W avg</td><td>~15 hrs</td><td>~30 hrs</td></tr>"
+                "<tr><td>Above + well pump cycling</td><td>~800W avg</td><td>~11 hrs</td><td>~23 hrs</td></tr>"
+                "<tr><td>Above + mini-split AC (cycling)</td><td>~1,400W avg</td><td>~6 hrs</td><td>~13 hrs</td></tr>"
                 "<tr><td>Electric range / dryer / EV charging</td><td>3,000W+</td><td>under 3 hrs</td><td>under 6 hrs</td></tr>"
                 "</tbody></table>",
                 "<p>Averages assume typical duty cycles and ~12% inverter losses; your furnace blower and pump will differ. The pattern is the point: each comfort load roughly halves runtime, and cooking/EV loads end the conversation - whole-home systems shed them by design, via a critical-loads panel or smart load management.</p>",
             ]),
             ("Critical loads vs true whole-home", [
-                "<p>Most 'whole-home' installs are actually <b>critical-loads systems with a big bank</b>: a sub-panel carries the circuits that matter, and the 240V luxuries stay dark. True whole-home (a 200A service backed up wholesale) needs a high-power inverter stack and usually 30kWh+ - at live prices the batteries alone pass {med10k} well before that, which is why the honest middle is: 20kWh, a critical-loads panel, and a generator inlet for the multi-day outage.</p>",
-                "<p>Sizing steps: (1) list the loads from the table you refuse to lose; (2) multiply their average watts by your target hours; (3) divide by 5,120Wh per module and round up; (4) check the answer against the table below - the $/Wh column is your storage cost, and our <a href=\"/home-battery-system/\">home battery system page</a> compares the DIY total against installed quotes.</p>",
+                "<p>Most 'whole-home' installs are actually <b>critical-loads systems with a big bank</b>: a sub-panel carries the circuits that matter, and the 240V luxuries stay dark. True whole-home (a 200A service backed up wholesale) needs a high-power inverter stack and usually 30kWh+. For most houses the sensible middle is 20kWh, a critical-loads panel, and a generator inlet for the multi-day outage.</p>",
+                "<p>Sizing steps: (1) list the loads from the table you refuse to lose; (2) multiply their average watts by your target hours; (3) divide by 0.88 for what the inverter loses; (4) divide by 5,120Wh per module and round up; (5) check the answer against the full-day table on this page. Our <a href=\"/home-battery-system/\">home battery system page</a> compares the DIY total against installed quotes.</p>",
             ]),
         ],
         "faqs": [
             ("How many kWh do I need for whole-home battery backup?",
-             "For essentials-plus-comfort (fridge, lights, internet, furnace blower, well pump) through a full day, plan on ~20kWh - four 5.12kWh modules. Ten kWh covers the same loads for roughly half a day. True whole-service backup including electric cooking and AC starts around 30kWh and a much larger inverter."),
+             "For essentials-plus-comfort (fridge, lights, internet, furnace blower, well pump) through a full day, count on about 800W. At an 800W average and 88% inverter efficiency, allow 21.82kWh nameplate, or five 5.12kWh modules. Ten kWh covers the same loads for roughly half a day. True whole-service backup including electric cooking and AC starts around 30kWh and a much larger inverter."),
             ("Can a battery bank run my well pump and furnace?",
              "Yes - both are standard critical loads. A well pump's startup surge (often 2–3× its running watts) is the sizing constraint: the inverter must cover the surge, and the battery's discharge rating must feed it. That is an inverter spec check, not a storage problem."),
             ("What does a 20kWh DIY bank cost in batteries?",
-             "At today's live prices, 10.24kWh of 48V storage runs {low10k} at the cheapest tracked $/Wh to {med10k} at the median - so roughly double that for 20.48kWh, before inverter, rack and electrical work. The table on this page is refreshed several times a day."),
+             "At today's median 48V price, 10.24kWh costs about {med10k}, so 20.48kWh is roughly double that before the inverter, rack and electrical work. The full-day table on this page shows the cheapest set you can order at each size."),
         ],
         "related": ["home-battery-backup", "home-battery-system", "10kwh-battery"],
     },
@@ -332,32 +335,34 @@ GUIDES = {
     },
     {
         "slug": "off-grid-48v-battery-bank",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "Off-Grid 48V Battery Bank Sizing: Daily Cycles, Autonomy Days, Live Costs",
         "desc": "Off-grid banks are sized to daily consumption and cloudy-day autonomy, not outage hours. The method, a sizing table, and live 48V prices - refreshed {date}.",
         "h1": "Building an Off-Grid 48V Battery Bank That Survives November",
         "blurb": "Daily-cycle sizing for cabins and homesteads: consumption first, autonomy second, modules third.",
-        "lede": "An off-grid bank is not a backup battery - it is the power company. Sizing flips accordingly: you start from <b>daily consumption</b> (not outage loads) and multiply by <b>autonomy days</b> (how many sunless days the bank must bridge). A frugal cabin at 5kWh/day with 2 days of autonomy needs 10kWh usable - call it 12kWh of nameplate - while a full homestead at 20kWh/day needs four times that. The {n} batteries below build either, at a live median of <b>${medppw}/Wh</b>.",
-        "filter": "all",
-        "table_heading": "48V batteries for off-grid banks, ranked by $/Wh",
+        "lede": "An off-grid bank is not a backup battery - it is the power company. Sizing flips accordingly: you start from <b>daily consumption</b> (not outage loads) and multiply by <b>autonomy days</b> (how many sunless days the bank must bridge). A frugal cabin that takes 5kWh a day from the battery needs 10kWh usable for 2 days of autonomy, or 12.5kWh of nameplate, while a full homestead at 20kWh/day needs four times that. Below: the sizing table, then what each size costs today with batteries you can order.",
+        "filter": "picks:off-grid-48v-battery-bank",
+        "stats": False,
+        "table_heading": "The batteries priced above, and heated ones for a cold building",
         "sections": [
             ("The sizing table (nameplate, before you shop)", [
-                "<table><thead><tr><th>Lifestyle</th><th>Daily use</th><th>2 days autonomy</th><th>Modules (5.12kWh)</th></tr></thead><tbody>"
+                "<table><thead><tr><th>Lifestyle</th><th>Daily use, at the battery</th><th>2 days autonomy</th><th>Modules (5.12kWh)</th></tr></thead><tbody>"
                 "<tr><td>Weekend cabin (lights, fridge, devices)</td><td>~3kWh</td><td>~7.5kWh nameplate</td><td>2</td></tr>"
                 "<tr><td>Frugal full-time (efficient home, gas heat/cooking)</td><td>~8kWh</td><td>~20kWh nameplate</td><td>4</td></tr>"
                 "<tr><td>Typical homestead (well pump, workshop, laundry)</td><td>~15kWh</td><td>~37kWh nameplate</td><td>8</td></tr>"
-                "<tr><td>Comfort off-grid (mini-splits, EV top-ups)</td><td>25kWh+</td><td>62kWh+ nameplate</td><td>12+</td></tr>"
+                "<tr><td>Comfort off-grid (mini-splits, EV top-ups)</td><td>25kWh+</td><td>62.5kWh+ nameplate</td><td>13+</td></tr>"
                 "</tbody></table>",
+                "<p>Daily use here is what leaves the battery. If your number comes from a plug-in meter or the loads themselves, divide it by 0.88 first, because the inverter loses about 12%.</p>",
                 "<p>Nameplate includes the two off-grid realities: you plan to use ~80% of rated capacity day-to-day (LiFePO4 allows it, but headroom extends life), and autonomy is calculated on usable energy. The other half of the design is generation: the array must refill a day's use in a winter day's sun, or the biggest bank only delays the generator. To run the same rule on your own daily kWh, the <a href=\"/48v-battery-bank-calculator/\">48V battery bank calculator</a> returns the count of 100Ah, 200Ah or 314Ah batteries and a live cost. For a cabin or van-scale system built up from individual appliances, the <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> adds loads one by one and checks the solar needed to refill them.</p>",
             ]),
             ("Why 48V is the off-grid default", [
-                "<ul><li><b>Current stays sane:</b> a 5kW load draws ~100A at 48V vs ~400A at 12V - thinner cables, smaller breakers, less heat.</li><li><b>Inverter selection:</b> the serious off-grid inverter-chargers (and every hybrid worth its warranty) are 48V machines.</li><li><b>Daily cycling economics:</b> at one cycle a day, cycle life is calendar life - a 6,000-cycle bank is a 16-year asset, which is why the $/Wh you pay for it matters more off-grid than anywhere else. The table's sort is the whole argument - the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page shows the calculation behind it.</li></ul>",
+                "<ul><li><b>Current stays sane:</b> a 5kW load draws ~100A at 48V vs ~400A at 12V - thinner cables, smaller breakers, less heat.</li><li><b>Inverter selection:</b> the serious off-grid inverter-chargers (and every hybrid worth its warranty) are 48V machines.</li><li><b>Daily cycling economics:</b> at one cycle a day, 6,000 cycles is about 16 years of use on paper. Batteries also age with time and heat, so read the warranty years too. Daily use is why the $/Wh you pay matters more off-grid than anywhere else. The <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page shows the calculation behind it.</li></ul>",
                 "<p>For the grid-tied cousin of this math - sizing against outages instead of seasons - see the <a href=\"/whole-home-battery-backup/\">whole-home backup guide</a>; for the solar-first framing, the <a href=\"/solar-storage-batteries/\">solar storage table</a>. Far from a service center, it also pays to think about repairs before you buy: the <a href=\"/repairable-48v-lifepo4-battery/\">repairable 48V battery guide</a> covers packs with replaceable cells and BMS, and why a bank of several modules keeps an off-grid home running when one fails.</p>",
             ]),
         ],
         "faqs": [
             ("How big should an off-grid battery bank be?",
-             "Daily consumption × autonomy days ÷ 0.8 (usable share). A home using 10kWh/day that wants 2 sunless days needs ~25kWh nameplate - five 5.12kWh modules. Measure or honestly estimate daily kWh first; it is the number everything else multiplies."),
+             "Daily use × autonomy days ÷ 0.88 (inverter losses) ÷ 0.8 (usable share). A home that uses 10kWh a day and wants 2 sunless days needs about 28.4kWh nameplate, or six 5.12kWh modules. If the 10kWh is already measured at the battery, skip the 0.88: that is 25kWh, or five. Measure daily kWh first, because everything else multiplies it."),
             ("How long does an off-grid LiFePO4 bank last?",
              "At one cycle per day, a bank rated 4,000–6,000 cycles reaches its cycle rating in 11–16 years, and LiFePO4 typically continues at reduced capacity beyond it. Calendar aging, heat and chronic undercharging from an undersized array are the usual real-world limiters."),
             ("Can I add modules to an off-grid bank later?",
@@ -482,7 +487,7 @@ GUIDES = {
                 "<p>Higher-voltage storage does exist, but as a different product category: factory-matched high-voltage stacks with their own inverters, not loose 48V packs wired nose-to-tail. Within this category the rule is simple - <b>if a model's documentation does not explicitly rate it for series use, series is prohibited</b>, and in this catalog that documentation essentially never does. Treat any 'just wire two for 96V' forum advice as a warranty-voiding experiment: the first BMS to trip in a series string absorbs voltage it was never built for.</p>",
             ]),
             ("Parallel bank sizes, priced at today's $/Wh", [
-                "<table><thead><tr><th>Modules in parallel (100Ah each)</th><th>Bank size</th><th>Batteries at the cheapest tracked $/Wh</th><th>Batteries at the median $/Wh</th></tr></thead><tbody>"
+                "<table><thead><tr><th>Modules in parallel (100Ah each)</th><th>Bank size</th><th>That much storage at the cheapest tracked $/Wh</th><th>At the median $/Wh</th></tr></thead><tbody>"
                 "<tr><td>1</td><td>5.12kWh</td><td class='num'>{low5k}</td><td class='num'>{med5k}</td></tr>"
                 "<tr><td>2</td><td>10.24kWh</td><td class='num'>{low10k}</td><td class='num'>{med10k}</td></tr>"
                 "<tr><td>4</td><td>20.48kWh</td><td class='num'>2× the 10.24kWh row</td><td class='num'>2× the 10.24kWh row</td></tr>"
@@ -528,7 +533,7 @@ GUIDES = {
         "sections": [
             ("Mistakes 1–3: the electrical mismatches", [
                 "<p><b>1. Keeping the lead-acid charger.</b> The single most common conversion failure. A 48V lead-acid cart charger is built to push a finishing voltage lead-acid likes and, on many models, to run an automatic equalization stage - voltages a LiFePO4 pack's BMS will (correctly) refuse by disconnecting, mid-charge, every charge. If the old charger has no lithium profile and cannot cap output at <b>58.4V</b> with equalization fully off, it is not a charger for your new pack; it is a recurring fault. Budget the LiFePO4-profile charger as part of the conversion, not as an accessory - the full settings table is in the <a href=\"/how-to-charge-48v-lifepo4-battery/\">48V charging guide</a>.</p>",
-                "<p><b>2. Buying amp-hours and ignoring discharge current.</b> A cart controller does not sip: acceleration and hills ask for short, heavy current draws, and the pack's <i>continuous discharge rating</i> (set by its cells and BMS) is the number that decides whether the cart pulls cleanly or sags and cuts out under load. This is where the table's small rows mislead the unwary: a single 30Ah GC2-format pack is a building block meant to be paralleled into a set, not a whole cart battery, and its current ceiling is a fraction of a 100Ah pack's. Match the pack (or paralleled set) to your controller's rating first; the $/Wh column only gets a vote after the current math passes. The <a href=\"/golf-cart-lithium-battery-calculator/\">golf cart lithium battery calculator</a> works out both numbers from your old lead-acid set and your controller's amp limit.</p>",
+                "<p><b>2. Buying amp-hours and ignoring discharge current.</b> A cart controller does not sip: acceleration and hills ask for short, heavy current draws, and the pack's <i>continuous discharge rating</i> (set by its cells and BMS) is the number that decides whether the cart pulls cleanly or sags and cuts out under load. This is where the table's small rows mislead the unwary: LiTime rates its single 30Ah GC2-format packs at 60A or 80A continuous, with a separate limit of 2,000W or 3,000W for a cart (about 39A or 59A at 51.2V), and a forum figure for a stock cart is up to about 150 to 160A on a hard start, without saying for how long. Match the continuous rating of the pack (or paralleled set) to the most your controller can draw from the battery first, and stay within the pack's power limit as well when its page gives one; the $/Wh column only gets a vote after the current math passes. The <a href=\"/golf-cart-lithium-battery-calculator/\">golf cart lithium battery calculator</a> works out both numbers from your old lead-acid set and the most your controller can draw from the battery.</p>",
                 "<p><b>3. Forgetting the cart's own charge gatekeeper.</b> Some carts - Club Car's onboard computer is the famous case - route charging through electronics programmed around lead-acid behavior, and a lithium pack behind them charges erratically or not at all until the conversion addresses it (a bypass or a kit designed for the cart). It is also why complete conversion kits exist as a category: one row in the table below is a battery-plus-hardware kit priced as a single product. Before ordering any pack, search your exact cart model plus 'OBC' and 'lithium conversion' - ten minutes of reading beats a weekend of troubleshooting.</p>",
             ]),
             ("Mistakes 4–7: the physical and system oversights", [
@@ -540,7 +545,7 @@ GUIDES = {
             ("The pre-flight checklist (run it before you pay)", [
                 "<table><thead><tr><th>Check</th><th>Pass looks like</th></tr></thead><tbody>"
                 "<tr><td>Charger</td><td>LiFePO4 profile, 58.4V cap, equalization off or absent - bought or verified, not assumed</td></tr>"
-                "<tr><td>Discharge rating</td><td>Pack (or paralleled GC2 set) continuous rating covers your controller's draw, hills included</td></tr>"
+                "<tr><td>Discharge rating</td><td>Pack (or paralleled GC2 set) continuous rating covers the most your controller draws from the battery, hills included</td></tr>"
                 "<tr><td>Cart electronics</td><td>Your model's onboard-computer / charging path checked for a lithium path or bypass</td></tr>"
                 "<tr><td>Cables & protection</td><td>Clean lugs, correct gauge, main fuse/breaker fitted, pack physically secured</td></tr>"
                 "<tr><td>One chemistry</td><td>All lead-acid out; bank is a single brand and model</td></tr>"
@@ -553,7 +558,7 @@ GUIDES = {
             ("What is the most common golf cart lithium conversion mistake?",
              "Keeping the lead-acid charger. Its finishing and equalization voltages exceed what a 51.2V LiFePO4 pack accepts (58.4V cap), so the pack's BMS disconnects mid-charge, repeatedly. A LiFePO4-profile 58.4V charger - or an old charger verifiably set to one - is part of the conversion cost."),
             ("How big a lithium battery does a 48V golf cart need?",
-             "Most conversions land on a single 100Ah-class pack (5.12kWh) - the cheapest of them in the live table is the {cheap_title} at {cheap_price}. Smaller GC2-format packs are building blocks to parallel into a set, not standalone cart batteries. Whatever the capacity, the pack's continuous discharge rating must cover the controller's draw; capacity alone does not make a pack suitable."),
+             "Most conversions land on a single 100Ah-class pack (5.12kWh) - the cheapest of them in the live table is the {cheap_title} at {cheap_price}. Smaller GC2-format packs have lower limits: LiTime gives its 30Ah ones 60A or 80A continuous, and separately 2,000W or 3,000W in a cart (about 39A or 59A at 51.2V). One pack or a parallel set has to meet both limits. If a page seems to contradict itself, ask LiTime before you size it. A cart with a higher sustained draw from the battery needs one pack with a higher continuous rating, or several GC2 packs of one model in parallel. Whatever the capacity, the pack's continuous discharge rating must cover the most the controller can draw from the battery; capacity alone does not make a pack suitable."),
             ("Can I mix one lithium battery with my remaining lead-acid batteries?",
              "No. The two chemistries charge and discharge on different curves and at different voltages per unit, so a mixed string unbalances immediately: the lithium unit is overworked, the lead-acid units are undercharged, and both age fast. Convert the whole string at once."),
         ],
@@ -561,14 +566,15 @@ GUIDES = {
     },
     {
         "slug": "48v-vs-12v-for-solar",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "48V vs 12V for Solar: Current, Cable Loss and Inverter Classes Decide It",
-        "desc": "For solar, voltage is a current decision: the same 3,000W inverter draws ~234A at 12V and ~59A at 48V. The cable-loss math, the size thresholds, and live 48V prices - refreshed {date}.",
+        "desc": "For solar, voltage is a current decision: the same 3,000W load draws about 234A at 12.8V and 59A at 51.2V, before losses. The cable-loss math, the size thresholds, and live 48V prices - refreshed {date}.",
         "h1": "48V vs 12V for Solar: The Same Watts, a Quarter of the Current",
         "blurb": "12V wins small and mobile; 48V wins everything stationary above ~2kW. The current table and loss math that draw the line.",
-        "lede": "This is not a chemistry fight - both sides are the same LiFePO4 cells. It is a <b>current</b> fight. Power is volts × amps, so moving a given load at 48V instead of 12V needs <b>one quarter of the amps</b>, and cable losses fall with the <i>square</i> of current. That single fact sorts the solar world: 12V serves small, mobile, low-power systems well, and 48V takes over as soon as an inverter passes roughly <b>2kW</b> or a bank passes roughly <b>5kWh</b>. The 48V side of the argument is priced live below - {n} tracked models from <b>${minppw}/Wh</b> - and our sister tracker prices the 12V side the same way.",
-        "filter": "all",
-        "table_heading": "The 48V batteries this comparison lands on, ranked by $/Wh",
+        "lede": "This is not a chemistry fight - both sides are the same LiFePO4 cells. It is a <b>current</b> fight. Power is volts × amps, so moving a given load at 48V instead of 12V needs <b>one quarter of the amps</b>, and cable losses fall with the <i>square</i> of current. That single fact sorts the solar world: 12V serves small, mobile, low-power systems well, and 48V takes over as soon as an inverter passes roughly <b>2kW</b> or a bank passes roughly <b>5kWh</b>. Below: the current table, then what it costs today to reach the same storage target at each voltage.",
+        "filter": "picks:48v-vs-12v-for-solar",
+        "stats": False,
+        "table_heading": "48V batteries sold for solar, the cheapest from each maker",
         "sections": [
             ("The current table (memorize this, not the marketing)", [
                 "<table><thead><tr><th>Inverter / load</th><th>Draw at 12.8V</th><th>Draw at 51.2V</th><th>What that means for cable</th></tr></thead><tbody>"
@@ -598,7 +604,7 @@ GUIDES = {
             ("Can I series four 12V batteries to make a 48V solar bank?",
              "Some 12V models permit 4-in-series use and some prohibit it - the model's stated series limit decides, and each pack's BMS must be rated for the full string voltage. Even when permitted, a series string balances worse and fails less gracefully than native 48V units, which is why this site prices native 48V batteries for 48V systems."),
             ("Does 48V save money, or just cable?",
-             "Both, past the threshold: the batteries themselves are priced live in the table (currently from ${minppw}/Wh), thinner copper and smaller breakers cut install cost, and the rack format that dominates 48V storage is routinely the cheapest stored energy in either catalog. Under the threshold, a 12V system's cheaper small gear wins the total."),
+             "Mostly the wiring. Large 12V batteries can cost less per kWh than 48V ones, and the table on this page shows which is cheaper today at each size. What 48V cuts is the current, so you buy thinner cable, smaller fuses and one charge controller where a 12V system may need several. The bigger the inverter, the more that matters."),
         ],
         "related": ["solar-storage-batteries", "off-grid-48v-battery-bank", "48v-lifepo4-series-parallel-guide"],
     },
@@ -1105,130 +1111,144 @@ GUIDES = {
 "serverrackbatteries.com": [
     {
         "slug": "eco-worthy-cubix100-vs-litime-comflex",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "Eco-Worthy Cubix100 vs LiTime ComFlex vs SunGoldPower: Rack Prices by $/Wh",
-        "desc": "The three value rack modules compared on live maker prices: Cubix100, SunGoldPower SG48100P and LiTime ComFlex, by price per kWh.",
-        "h1": "Cubix100 vs ComFlex - with SunGoldPower Spoiling the Fight",
-        "blurb": "The two named value modules, plus the third brand priced between them. Live $/Wh decides it.",
-        "lede": "Every 48V 100Ah rack module stores the same 5.12kWh, so this comparison is pure price and packaging. The live table below tracks {n} modules; the three value contenders are the Eco-Worthy Cubix100 at <b>{eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh)</b>, the SunGoldPower SG48100P at <b>{sungoldpower_min_price} (${sungoldpower_min_ppw}/Wh)</b>, and the LiTime ComFlex at <b>{litime_min_price} (${litime_min_ppw}/Wh)</b>. Ranked by $/Wh - the method stated up front - the order is the table's order.",
-        "filter": "brand:Eco-Worthy+LiTime+SunGoldPower",
-        "table_heading": "Eco-Worthy, SunGoldPower and LiTime rack modules, ranked by $/Wh",
+        "desc": "Eco-Worthy Cubix100, SunGoldPower SG48100P and LiTime ComFlex side by side: today's price, warranty, rated cycles, UL paperwork, cold charging and inverter brands.",
+        "h1": "Eco-Worthy Cubix100 vs LiTime ComFlex vs SunGoldPower SG48100P",
+        "blurb": "Three 48V 100Ah rack batteries side by side: price, warranty, cycles, UL paperwork and inverter brands.",
+        # The lede, the side-by-side table and the first FAQ are computed: see
+        # "server rack guides" in content_compare.py.
+        "lede": "All three store 5.12kWh, so the choice comes down to price, warranty and paperwork.",
+        "filter": "brand:Eco-Worthy+LiTime+SunGoldPower@wh4800_5600",
+        "table_heading": "Every single rack battery from these three makers, ranked by $/Wh",
         "sections": [
-            ("What separates three identical-capacity modules?", [
-                "<ul><li><b>Price per Wh:</b> the headline. On today's numbers the spread between the cheapest and priciest of the three is roughly $240 for identical stored energy - money that buys a second module's worth of progress every fourth purchase.</li><li><b>Heating:</b> SunGoldPower's self-heating variant (the SGH48100T row in the table) suits unheated garages and sheds; the Cubix100 and base SG48100P assume a conditioned space or a warm climate.</li><li><b>Communications:</b> all three brands publish inverter compatibility lists (CAN/RS485). The deciding check is your exact inverter model on the maker's list - see our <a href=\"/inverter-compatibility/\">inverter compatibility guide</a>.</li><li><b>Multi-pack rows:</b> SunGoldPower sells 2- and 4-module bundles in the same feed; their per-unit math differs from the single-module rows, so compare singles to singles.</li></ul>",
+            ("The three side by side", []),
+            ("Which one to buy", [
+                "<ul><li><b>You need a permit:</b> for a permitted installation, ask for the UL 9540 listing covering your proposed configuration and confirm it with your building department. Eco-Worthy names the most paperwork for the Cubix100: UL 1973, UL 9540A, the CEC list and UL 9540 testing of the system. SunGoldPower names the first two. LiTime's listing names none of them, so ask LiTime for a certificate before you plan around it. The <a href=\"/server-rack-battery-ul-listing/\">UL guide</a> says which one inspectors ask for.</li>"
+                "<li><b>You'll build a big bank:</b> the SG48100P. SunGoldPower's manual allows up to 63 in parallel, and it sells packs of two and four. Eco-Worthy allows 32, after an update to the battery's software and app, and LiTime 16.</li>"
+                "<li><b>Your inverter is a Schneider:</b> the SG48100P is the only one of the three whose maker names it. All the pairings are on the <a href=\"/inverter-compatibility/\">inverter compatibility</a> page.</li>"
+                "<li><b>The battery will live somewhere that freezes:</b> none of these three. Buy the heated version from Eco-Worthy or SunGoldPower instead. LiTime doesn't list one for a rack.</li></ul>",
+                "<p>That leaves the ComFlex with a shorter warranty than the other two. It makes sense when it's on sale for clearly less, or when you already own ComFlex batteries and are adding to them.</p>",
             ]),
-            ("The verdict, by the stated method", [
-                "<p>Sorted by $/Wh, the cheapest stored energy in this comparison today is the <b>{cheap_title}</b> at {cheap_price} (${cheap_ppw}/Wh). That is the whole verdict - this site does not hands-on test, and it does not crown a 'best' module. If your inverter's closed-loop list favors one brand, or you need self-heating, the table prices that preference precisely: you can see exactly what the feature costs per watt-hour instead of guessing.</p>",
-                "<p>Building a bank? The <a href=\"/10kwh-battery-bank/\">10kWh bank page</a> prices the two-module build, and <a href=\"/how-many-server-rack-batteries/\">the sizing guide</a> works out how many modules your loads actually need.</p>",
+            ("What two testers measured on the Cubix100", [
+                "<p>The Cubix100 is the only one of the three with published capacity results we could match to the listing. <a href=\"https://chargedreviews.com/leaderboard\" rel=\"nofollow noopener\">Charged Reviews</a> measured 98.6Ah at a 20A draw. <a href=\"https://willapproved.com/batteries/48v-ul-certified/\" rel=\"nofollow noopener\">Will Prowse</a> measured 105.99Ah at 100A on the first cycle and about 108Ah after that. Each tested one battery, and they used different methods, so read it as \"about what the label says\", not as a ranking.</p>",
+                "<p>Building a bank? The <a href=\"/10kwh-battery-bank/\">10kWh bank page</a> prices two from each brand, and the <a href=\"/how-many-server-rack-batteries/\">calculator</a> works out how many you need.</p>",
+                "<p class='note'>Specs were read on the makers' product pages and manuals on December 28 and 29, 2026: "
+                "<a href=\"https://www.eco-worthy.com/products/eco-worthy-51-2v-100ah-lifepo4-lithium-battery-5-12kwh-capacity-server-rack-battery\" rel=\"nofollow noopener\">Cubix100</a>, "
+                "<a href=\"https://sungoldpower.com/products/48v-100ah-server-rack-lifepo4-lithium-battery-sg48100p\" rel=\"nofollow noopener\">SG48100P</a> and its "
+                "<a href=\"https://cdn.shopify.com/s/files/1/0323/4090/2025/files/SG48100P_48V100Ah_Lithium_Battery_User_Manual.pdf\" rel=\"nofollow noopener\">manual</a>, and "
+                "<a href=\"https://www.litime.com/products/48v-100ah-lithium-home-storage-battery\" rel=\"nofollow noopener\">ComFlex</a>. Prices are live. We haven't tested any of them.</p>",
             ]),
         ],
         "faqs": [
             ("Which is cheaper, the Eco-Worthy Cubix100 or the LiTime ComFlex?",
-             "On live prices today: the Cubix100 is {eco_worthy_min_price} (${eco_worthy_min_ppw}/Wh) and the ComFlex is {litime_min_price} (${litime_min_ppw}/Wh), with SunGoldPower's SG48100P between them at {sungoldpower_min_price}. All three store 5.12kWh, so $/Wh is the complete price story; features and inverter lists are the tiebreakers."),
+             "The table at the top of this page has today's price for both, straight from the makers' stores."),
             ("Can I parallel a Cubix100 with a ComFlex in one bank?",
-             "Makers advise matching brand, model and age in a parallel bank - different BMS units share current unevenly and closed-loop communication needs one protocol master. Build the bank from one module type; the table's per-module saving compounds with every module you add."),
+             "No. Keep a bank to one brand and model. Different batteries share the load unevenly, and they can't report to the inverter as one."),
             ("Do these rack batteries include the rack cabinet?",
-             "Typically not - the module price is the battery in its rack-mount case; cabinets, busbars and cables are separate line items. Factor them into a bank build (the 10kWh bank page on this site lists what else a build needs)."),
+             "Usually not. The price is for the battery in its rack-mount case. The cabinet, bus bars and cables are extra."),
         ],
         "related": ["48v-100ah-server-rack-battery", "10kwh-battery-bank", "inverter-compatibility"],
     },
     {
         "slug": "server-rack-battery-price-per-kwh",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "Server Rack Battery Price per kWh - From ${minppw}/Wh ({year})",
-        "desc": "What a kWh of server rack storage costs right now, brand by brand - the $/kWh ranking the editorial listicles don't publish, refreshed {date}.",
+        "desc": "What a kWh of server rack battery costs today from each maker: one battery, one with a heater, and the maker's own packs of two or four. Refreshed {date}.",
         "h1": "Server Rack Battery Price per kWh, Ranked Live",
-        "blurb": "The league table for rack storage: every module's true $/kWh, refreshed several times a day.",
-        "lede": "Ranked lists of rack batteries sort by an editor's judgment. This page sorts by the only reproducible metric: <b>price per kWh</b>. Across the {n} modules tracked below, rack storage currently runs from <b>${minppw}/Wh</b> at the low end to a <b>${medppw}/Wh median</b> - multiply by 1,000 for $/kWh. When a listicle tells you a module is 'best value' without showing this column, it is asking you to trust it. Here, the column is the page.",
+        "blurb": "Price per kWh by maker, with what a heater or a pack of two or four does to it.",
+        # The lede, the maker table and two FAQs are computed: see "server rack
+        # guides" in content_compare.py.
+        "lede": "Current rack prices are unavailable: no server rack battery is in stock at the makers' own stores we track. This page compares what a kWh costs from each maker, for one battery, one with a heater, and a pack.",
         "filter": "all",
-        "table_heading": "Every tracked rack module, ranked by $/Wh (=$/kWh ÷ 1,000)",
+        "table_heading": "Every rack battery listing we track, ranked by $/Wh",
         "sections": [
-            ("How to read the spread", [
-                "<ul><li><b>The floor (~$0.17/Wh):</b> value-brand 100Ah modules with standard features. This is close to the commodity price of the format.</li><li><b>The middle (~$0.20–0.23/Wh):</b> self-heating variants, stronger warranty brands, and newer models - features priced visibly.</li><li><b>The tail:</b> multi-pack bundle rows (2× and 4× listings carry bundle prices in the feed, so their per-unit math reads differently) and any premium or low-volume listings. Compare single modules to single modules.</li></ul>",
-                "<p>Per-kWh is also the only honest way to compare a rack module against the alternatives: a packaged wall battery or an installed system quotes storage at several times this page's median per kWh (see the cost breakdown on our sister site's <a href=\"https://48vlifepo4battery.com/home-battery-system/\">home battery system page</a>) - the difference is integration and labor, not stored energy.</p>",
-            ]),
-            ("What moves a module's $/kWh", [
-                "<ul><li><b>Cell format:</b> the industry-standard 100Ah module is the cheapest unit of storage; odd sizes pay a novelty premium.</li><li><b>Heating:</b> a self-heating BMS adds cost per module - worth it only where the bank actually gets cold.</li><li><b>Brand tier:</b> warranty length, US support presence and UL listings are real costs that show up in $/kWh. The metric prices them; it doesn't dismiss them.</li><li><b>Sales:</b> maker-store promotions move individual rows weekly - which is why this table refreshes several times a day instead of freezing a 'checked on' date.</li></ul>",
-                "<p>Ready to act on the numbers? The <a href=\"/eco-worthy-cubix100-vs-litime-comflex/\">three-way value comparison</a> works the cheapest end of this table in detail, and the <a href=\"/how-many-server-rack-batteries/\">sizing guide</a> turns your loads into a module count.</p>",
+            ("Price per kWh by maker", []),
+            ("What the price per kWh leaves out", [
+                "<ul><li><b>Warranty.</b> Eco-Worthy and SunGoldPower's two SG models are covered for 10 years, LiTime and Vatrer for 5. A battery that costs a little more per kWh and is covered twice as long can be the cheaper one. Our 12V site divides price by warranty years in its <a href=\"https://12vlifepo4battery.com/lifepo4-battery-warranty/#warranty-adjusted\">warranty value tables</a>, rack batteries included.</li>"
+                "<li><b>The part you can use.</b> These prices divide by the full 5.12kWh on the label. If you plan on 80% of it and lose 15% in the inverter, you get about 3.5kWh out of each battery, so each kWh you use costs about 1.5 times the figure here.</li>"
+                "<li><b>Everything around the battery.</b> The inverter, rack and electrician can cost more than the batteries do. <a href=\"/server-rack-battery-vs-powerwall-cost/\">Rack bank vs Powerwall</a> adds up the whole bill.</li></ul>",
+                "<p>Down to two or three names? <a href=\"/eco-worthy-cubix100-vs-litime-comflex/\">Cubix100 vs ComFlex vs SG48100P</a> and <a href=\"/vatrer-vs-eco-worthy-server-rack-battery/\">Vatrer vs Eco-Worthy</a> compare the specs behind the price.</p>",
             ]),
         ],
         "faqs": [
             ("What is a good price per kWh for a server rack battery?",
-             "On live maker prices, value-brand 100Ah modules cluster near the bottom of this table (currently from ${minppw}/Wh - the $/kWh column shows the same figure × 1,000), with a tracked median of ${medppw}/Wh. Anything at or below the median is competitively priced for the format; the table shows where each module sits today."),
-            ("Why do some rack batteries cost twice as much per kWh?",
-             "Features (self-heating, premium BMS), brand and warranty tier, certifications, and bundle pricing in store feeds. The $/kWh column separates the energy price from the feature price so you can decide what the extras are worth to you."),
+             "Anything at or below today's median of ${medppw} per watt-hour, which is the middle of the {n} listings we track. The cheapest {cheap_stk} is ${minppw}. Multiply either by 1,000 for the price per kWh."),
+            ("Is a pack of two or four cheaper per kWh?",
+             "Check the maker table on this page, which shows today's price per kWh for one battery and for the maker's own packs."),
             ("Is $/kWh the same as $/Wh?",
-             "Yes - $/kWh is $/Wh × 1,000. A module at $0.192/Wh costs $192 per kWh. This site shows both columns in every table because home-storage shoppers think in kWh and battery shoppers think in Wh."),
+             "Yes. The price per kWh is the price per watt-hour times 1,000, so $0.200 per watt-hour is $200 per kWh."),
         ],
         "related": ["eco-worthy-cubix100-vs-litime-comflex", "48v-100ah-server-rack-battery", "10kwh-battery-bank"],
     },
     {
         "slug": "server-rack-battery-vs-powerwall-cost",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "Server Rack Bank vs Powerwall: A Line-by-Line Cost Breakdown",
-        "desc": "What 15kWh of storage costs as a DIY rack bank vs an installed wall battery - every line item, with the rack side priced live from maker stores.",
-        "h1": "Rack Bank vs Installed Wall Battery: Where the Money Actually Goes",
-        "blurb": "Same 15kWh, two very different invoices - batteries, gateway, labor and permits, itemized.",
-        "lede": "Compare like with like: about <b>15kWh of storage</b>. As an installed wall battery (Powerwall-class), that capacity is commonly quoted at <b>$11,000–$16,000 installed</b> in 2026 market coverage - a figure we cite as context, not a tracked price. As a rack bank, the batteries are three modules from the live table below (the cheapest is <b>{cheap_title}</b> at {cheap_price}), and the rest of the invoice is hardware and labor you can price line by line. This page itemizes both.",
-        "filter": "all",
-        "table_heading": "The rack modules this breakdown prices",
+        "desc": "Three server rack batteries against one installed Powerwall 3: today's parts bill line by line, two published install prices, and what the rack price leaves out.",
+        "h1": "Server Rack Batteries vs a Powerwall: What Each Really Costs",
+        "blurb": "Three rack batteries plus an inverter against one installed Powerwall 3, line by line.",
+        # The lede, the bill and the first FAQ are computed: see "server rack
+        # guides" in content_compare.py.
+        "lede": "Current rack prices are unavailable, so there is no parts bill today. One Powerwall 3 delivers 13.5kWh and costs about $13,473 installed by EnergySage's estimate, or $15,300 to $16,200 by SolarReviews', before incentives. For a rack bank you also supply the inverter, the rack and the electrician.",
+        "filter": "wh4800_5600",
+        "stats": False,
+        "table_heading": "Single rack batteries you could build it from, ranked by $/Wh",
         "sections": [
-            ("The two invoices, side by side", [
-                "<table><thead><tr><th>Line item</th><th>DIY rack bank (~15.36kWh)</th><th>Installed wall battery (~13.5–15kWh)</th></tr></thead><tbody>"
-                "<tr><td>Batteries</td><td>3 modules at the table's live prices</td><td>Included in the unit price</td></tr>"
-                "<tr><td>Inverter / gateway</td><td>Hybrid inverter, est. $900–$2,500</td><td>Included (integrated)</td></tr>"
-                "<tr><td>Rack / mounting</td><td>Cabinet or wall brackets, est. $150–$600</td><td>Included</td></tr>"
-                "<tr><td>Electrical work</td><td>Your time, or an electrician for the transfer panel</td><td>Included in install labor</td></tr>"
-                "<tr><td>Permits & inspection</td><td>Your paperwork (still required grid-tied)</td><td>Handled by installer</td></tr>"
-                "<tr><td>Warranty</td><td>Per-component (battery, inverter separate)</td><td>Single 10-year system warranty</td></tr>"
-                "</tbody></table>",
-                "<p>Estimates are planning figures, labeled as such; the only live-tracked numbers on this page are the module prices in the table. Even taking the high end of every estimate, the rack path lands at roughly half the installed quote - the gap is integration, labor and warranty structure, exactly the lines the table makes visible.</p>",
+            ("The two bills, line by line", []),
+            ("What the rack price leaves out", [
+                "<ul><li><b>The house side.</b> The parts figure has no transfer switch or backup panel, breakers, wiring, permit or labor in it, and a rack bank needs all of them. SolarReviews puts the labor in a Powerwall install at about $6,100. Get that quote before you compare the two prices.</li>"
+                "<li><b>Inverter power.</b> A cheap inverter may run a few circuits where a Powerwall runs most of a house. Compare the continuous watts, not just the price.</li>"
+                "<li><b>One company to call.</b> A Powerwall has one 10-year limited warranty, and <a href=\"https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/General/Warranty/en-us/Powerwall-Warranty-EN.pdf\" rel=\"nofollow noopener\">Tesla's terms</a> promise 70% of its 13.5kWh at ten years, with conditions. One of them: if it stays offline for a long time or isn't registered, Tesla may cover it for only four years. With a rack bank, the battery and the inverter each have their own warranty.</li></ul>",
             ]),
-            ("The honest middle path", [
-                "<p>Most rack-bank owners don't DIY the whole invoice: they buy modules and inverter themselves, then hire an electrician for the grid-side work (transfer panel, permits, inspection). That keeps the battery savings - the largest line - while the regulated work stays professional. What you give up versus the installed route is the single warranty and the app-polished whole-home automation; what you gain, beyond price, is expansion: a fourth module next year costs one module, not a second system.</p>",
-                "<p>Decide with your actual constraint. Cash-constrained and handy: rack. Time-constrained or selling the house soon (a permitted, warrantied system appraises cleaner): installed. Either way, price the storage itself first - the <a href=\"/server-rack-battery-price-per-kwh/\">$/kWh league table</a> is the number both invoices are built on.</p>",
+            ("Who should pick which", [
+                "<p><b>Pick the rack</b> if you can do some of the work or already have an electrician, and you want to add storage later. A fourth battery costs the price of one battery.</p>",
+                "<p><b>Pick the installed battery</b> if you want one quote, one app and someone else to pull the permit.</p>",
+                "<p>Plenty of people land in between: they buy the batteries and inverter themselves and pay an electrician for the house side. Before you do, check <a href=\"/where-to-install-server-rack-battery/\">where a rack battery is allowed to go</a> and <a href=\"/server-rack-battery-ul-listing/\">which UL listing your inspector wants</a>. Want a tidier box without the installed price? See <a href=\"/server-rack-vs-wall-mount-battery/\">rack vs wall mount</a>.</p>",
+                "<p class='note'>Sources, read December 29, 2026: <a href=\"https://www.energysage.com/energy-storage/best-home-batteries/tesla-powerwall-battery-complete-review/\" rel=\"nofollow noopener\">EnergySage's Powerwall 3 review</a>, updated May 15, 2026 ($13,473 typical installed cost before incentives, 13.5kWh), Tesla's US limited warranty, effective May 6, 2026, read December 30, and <a href=\"https://www.solarreviews.com/blog/is-the-tesla-powerwall-the-best-solar-battery-available\" rel=\"nofollow noopener\">SolarReviews</a> ($15,300 to $16,200 before taxes and incentives, about $6,100 of it labor). Rack battery prices are live. The inverter range is our own planning figure.</p>",
             ]),
         ],
         "faqs": [
             ("How much cheaper is a rack bank than a Powerwall?",
-             "On the batteries alone, dramatically: three rack modules (15.36kWh) at live prices cost a fraction of an installed wall battery's $11,000–$16,000 typical installed range. After adding an inverter, rack and electrical work, a DIY or hybrid install usually lands around half the installed quote - with separate warranties instead of one system warranty."),
+             "Current rack prices are unavailable, so there is nothing to compare today. One Powerwall 3 costs about $13,473 installed by EnergySage's estimate, or $15,300 to $16,200 by SolarReviews', before incentives."),
             ("Does a rack bank work with solar like a Powerwall does?",
-             "Yes - paired with a hybrid inverter, a rack bank charges from solar, backs up loads on outage, and time-shifts energy the same way. The differences are packaging, software polish and warranty structure, not the underlying function."),
+             "Yes, with a hybrid inverter. It charges from solar, keeps your chosen circuits on in an outage and saves daytime power for the evening."),
             ("Can a rack bank be permitted and inspected?",
-             "Yes, when built from listed equipment and installed to code - the permit path is the same as any energy storage system; the difference is who shepherds the paperwork (you or your electrician, instead of an installer's office)."),
+             "Often, yes. Most inspectors look for a UL 9540 listing that covers the battery and the inverter together, so ask your building department which listing it accepts before you buy."),
         ],
         "related": ["server-rack-battery-price-per-kwh", "home-energy-storage", "eco-worthy-cubix100-vs-litime-comflex"],
     },
     {
         "slug": "server-rack-battery-for-off-grid-solar",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "Server Rack Batteries for Off-Grid Solar: Sizing from Winter Sun, Priced Live",
         "desc": "Off-grid rack banks are sized from daily use, autonomy days and the worst month's sun - not outage hours. Module counts and live battery costs, refreshed {date}.",
-        "h1": "Server Rack Batteries for Off-Grid Solar: The Bank Is Only Half the System",
-        "blurb": "Daily-cycle sizing for cabins and homesteads: autonomy math, the winter-array rule, and what the modules cost live.",
-        "lede": "A rack bank on an off-grid solar system has a harder job than a backup bank: it is cycled <b>every day</b>, refilled only by whatever sun the worst month offers, and expected to bridge multi-day storms. The sizing therefore starts from daily consumption and autonomy days, not outage loads. The hardware is the easy part - the {n} modules in the live table below all store the same 5.12kWh, run from <b>${minppw}/Wh</b>, and parallel into banks of any size. What follows is the math that decides how many of them an off-grid life actually needs.",
-        "filter": "all",
-        "table_heading": "Every tracked rack module - the off-grid building block, ranked by $/Wh",
+        "h1": "Server Rack Batteries for Off-Grid Solar: Counts, Cost and Winter Sun",
+        "blurb": "Battery counts, winter solar and today's cost for a cabin, a full-time home and a homestead.",
+        "lede": "Counting in 5.12kWh batteries, a small cabin that takes 5kWh a day from the bank needs about <b>three</b>, a full-time home at 10kWh about <b>five</b>, and a homestead at 15kWh about <b>eight</b>. That covers two days without sun. If the 10kWh is what the house itself uses, plan on six, because the inverter loses some. The solar array then has to refill a day's use in your darkest month. Below: what each size costs today, with and without heaters, and how to size the panels that go with it.",
+        "filter": "wh4800_5600",
+        "stats": False,
+        "table_heading": "Single rack batteries for an off-grid bank, ranked by $/Wh",
         "sections": [
-            ("Sizing: daily use × autonomy ÷ usable share", [
-                "<table><thead><tr><th>Off-grid lifestyle</th><th>Daily use</th><th>2 days autonomy (usable)</th><th>Modules to buy*</th><th>Batteries at live floor–median $/Wh</th></tr></thead><tbody>"
-                "<tr><td>Frugal cabin (fridge, lights, devices, no electric heat)</td><td>~5kWh</td><td>10kWh</td><td>3 (15.36kWh nameplate)</td><td class='num'>3 × {low5k}–{med5k}</td></tr>"
-                "<tr><td>Full-time efficient home (gas cooking/heat, well pump)</td><td>~10kWh</td><td>20kWh</td><td>5 (25.6kWh nameplate)</td><td class='num'>5 × {low5k}–{med5k}</td></tr>"
-                "<tr><td>Homestead (workshop, laundry, freezer, pump)</td><td>~15kWh</td><td>30kWh</td><td>8 (40.96kWh nameplate)</td><td class='num'>8 × {low5k}–{med5k}</td></tr>"
-                "</tbody></table>",
-                "<p>*Module counts round nameplate up so the bank cycles around 80% depth on a normal day - LiFePO4 allows deeper, but daily 100% cycling spends the cycle life you bought the bank for. Battery costs are computed per module from the live table's floor and median $/Wh (one module = 5.12kWh); inverter, array and rack are separate lines. For the grid-tied version of this math - sizing against outages instead of seasons - see <a href=\"/home-energy-storage/\">rack batteries for home storage</a>.</p>",
+            # the priced bank table is computed: _offgrid_banks in content_compare.py
+            ("What each size costs today", [
+                "<p>The count is your daily use times two days, divided by 0.8 so a normal day never empties the bank, then by what one battery stores and rounded up. Most of these store 5.12kWh. The inverter, panels and rack are extra. On the grid and only planning for outages? <a href=\"/home-energy-storage/\">Rack batteries for home storage</a> covers that.</p>",
             ]),
             ("The winter rule: the array must refill a day, in the worst month", [
-                "<p>A bank sized perfectly still fails in December if the array cannot replace a day's use in a short winter day. The planning rule: <b>array kW ≈ daily kWh ÷ worst-month peak sun hours</b>. A 10kWh/day home under 2.5 winter sun-hours needs roughly a 4kW array just to break even on an average December day - before storm reserves. That is why off-grid systems are designed array-first and bank-second, and why the autonomy column above stops at two days: beyond that, a small generator run a few hours per storm is almost always cheaper than the extra modules and panels that would replace it. Size the bank for weather, the array for the season, and let the generator cover the tail. The <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> runs this check for you: set it to 48V, list your loads and enter your panel watts and winter sun hours.</p>",
-                "<ul><li><b>Daily cycling is the economic case for this format:</b> at one cycle a day, a module rated in the thousands of cycles is a decade-plus asset, and its $/Wh - the table's sort - is the price of every one of those days.</li><li><b>Closed-loop communications matter more off-grid:</b> with no grid to fall back on, the inverter must charge exactly as the BMS directs; every module class in the table offers CAN/RS485 pairing - verify your inverter on the maker's list via our <a href=\"/inverter-compatibility/\">compatibility guide</a>.</li><li><b>Cold sheds need heat:</b> a bank in an unheated outbuilding cannot charge below freezing, and two of the tracked module lines are self-heating variants (SunGoldPower's SGH48100T and Vatrer's heated rows in the table). In a heated space, that premium buys nothing - the $/Wh column prices the choice either way.</li></ul>",
+                "<p>A bank sized perfectly still fails in December if the array cannot replace a day's use in a short winter day. The planning rule: <b>array kW ≈ daily kWh ÷ worst-month peak sun hours</b>. A home that uses 10kWh a day under 2.5 winter sun hours needs at least a 4kW array to break even on an average December day, and that is with nothing lost on the way. With 12% lost in the inverter and 15% in the panels, wiring and charging, it is about 5.35kW (10 ÷ 0.88 ÷ 0.85 ÷ 2.5), before any reserve for storms. That is why off-grid systems are designed array-first and bank-second, and why the table above stops at two days: beyond that, a small generator run a few hours per storm is almost always cheaper than the extra modules and panels that would replace it. Size the bank for weather, the array for the season, and let the generator cover the tail. The <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> runs this check for you: set it to 48V, list your loads and enter your panel watts and winter sun hours.</p>",
+                "<ul><li><b>Daily cycling is the economic case for this format:</b> at one cycle a day, 4,000 rated cycles is about 11 years of use on paper. Batteries also age with time and heat, so read the warranty years next to the $/Wh the table sorts by.</li><li><b>Closed-loop communications matter more off-grid:</b> with no grid to fall back on, the inverter must charge exactly as the BMS directs; check your inverter on our <a href=\"/inverter-compatibility/\">compatibility guide</a> before you order.</li><li><b>Cold sheds need heat:</b> a bank in an unheated outbuilding cannot charge below freezing. Eco-Worthy, SunGoldPower and Vatrer each sell a self-heating version, and every battery in the bank needs it. In a heated space you'd be paying for nothing.</li></ul>",
             ]),
-            ("Reading the table like an off-grid buyer", [
-                "<p>Two cautions before you multiply a row by eight. First, the SunGoldPower 2-pack and 4-pack bundle rows carry bundle prices against single-module watt-hours in the feed, so their $/Wh reads artificially high - price a bank from the <b>single-module rows</b>. Second, a bank is one model repeated: pick the module whose inverter list, heating and parallel limit fit, then hold that choice for every expansion - mixing models in a parallel bank is the classic off-grid own-goal. The <a href=\"/how-many-server-rack-batteries/\">module-count guide</a> cross-checks the sizing table against specific loads, and the <a href=\"/server-rack-battery-price-per-kwh/\">$/kWh league table</a> tracks how the module prices themselves move.</p>",
+            ("Before you order a bank", [
+                "<ul><li><b>Check the parallel limit.</b> LiTime allows 16 ComFlex batteries in one bank. SunGoldPower's manuals allow 63 of the SG48100P and 32 of the heated SGH48100T. Vatrer's pages allow 10 of any of its four rack models. Eco-Worthy's pages allow 32 of the Cubix100, after an update to its battery software and app, and 32 of the heated Cubix100 Pro V3.</li>"
+                "<li><b>Price the packs.</b> SunGoldPower sells the same two models in twos and fours. The <a href=\"/server-rack-battery-price-per-kwh/\">price per kWh</a> page shows whether a pack saves you anything today.</li>"
+                "<li><b>Buy one model, all at once.</b> A bank should be the same battery repeated. A different brand added later won't share the load evenly.</li>"
+                "<li><b>Check the room.</b> Eight 5.12kWh batteries hold 40.96kWh, just over the 40kWh the model building code allows in a basement or utility room. A garage or outbuilding gets 80kWh. See <a href=\"/where-to-install-server-rack-battery/\">where a rack battery can go</a>.</li></ul>",
+                "<p>Know your loads in watts instead of kWh a day? The <a href=\"/how-many-server-rack-batteries/\">rack battery calculator</a> starts from those.</p>",
             ]),
         ],
         "faqs": [
             ("How many server rack batteries do I need for off-grid solar?",
-             "From your daily use: modules = daily kWh × autonomy days ÷ 0.8 usable share ÷ 5.12kWh per module, rounded up. A 10kWh/day home wanting two sunless days needs five modules (25.6kWh nameplate). Measure daily consumption first - it is the number everything else multiplies."),
+             "Batteries = daily kWh × days without sun ÷ 0.88 for the inverter ÷ 0.8 usable share ÷ 5.12kWh each, rounded up. A home that uses 10kWh a day and wants two sunless days needs six. If the 10kWh is already measured at the battery, skip the 0.88 and it is five. Measure your daily use first, because everything else multiplies it."),
             ("Can server rack batteries run a home completely off-grid?",
              "Yes - that is a standard use of the format: rack modules plus an off-grid or hybrid inverter and a correctly sized array. The constraints are system design, not the batteries: the array must replace a day's use in the worst month's sun, and the inverter must be an off-grid-capable model paired (ideally closed-loop) with the modules."),
             ("Do I need self-heating rack batteries for an off-grid cabin?",
@@ -1289,7 +1309,7 @@ GUIDES = {
         "table_heading": "The live 24V table - every model priced per watt-hour",
         "sections": [
             ("The arithmetic, on real rows", [
-                "<p>Take the two ends of today's table. The cheapest stored energy is the <b>{cheap_title}</b> at {cheap_price} - {cheap_cap}, which is ${cheap_ppw}/Wh. A compact 50Ah trolling pack stores 1,280Wh; even at a lower sticker it routinely lands above $0.25/Wh, because small cases carry the same BMS, terminals and shipping as big ones spread over fewer watt-hours. The 230Ah class stores 5,888Wh in one case and prices that energy near the bottom of the table. Same chemistry, same voltage - the $/Wh column is the difference between buying a battery and buying energy.</p>",
+                "<p>Take the two ends of today's table. The cheapest stored energy is the <b>{cheap_title}</b> at {cheap_price} - {cheap_cap}, which is ${cheap_ppw}/Wh. A compact 50Ah trolling pack stores 1,280Wh. Its sticker is lower, but it usually costs more per watt-hour, because small cases carry the same BMS, terminals and shipping as big ones spread over fewer watt-hours. The table below shows how much more at each size today. Same chemistry, same voltage - the $/Wh column is the difference between buying a battery and buying energy.</p>",
                 "<p>The conversion is always the same: watt-hours = volts × amp-hours, using nominal LiFePO4 voltage (25.6V for a '24V' battery). A 100Ah pack is 2,560Wh whether the listing shouts the Ah or hides it. $/kWh, used on our sister trackers for home storage, is the identical number × 1,000 - ${minppw}/Wh is the same fact as the cheapest row's $/kWh column.</p>",
             ]),
             ("Where $/Wh settles the argument - and where it doesn't", [
@@ -1304,7 +1324,7 @@ GUIDES = {
             ("How do I calculate price per watt-hour?",
              "Divide the price by the battery's watt-hours. Watt-hours = nominal volts × amp-hours: a 24V (25.6V nominal) 100Ah battery stores 2,560Wh, so a $520 price is $520 ÷ 2,560 = $0.203/Wh. Every row on this site has the math already done."),
             ("What is a good $/Wh for a 24V LiFePO4 battery?",
-             "It moves with maker pricing, so this page quotes the live range instead of a fixed benchmark: currently ${minppw}/Wh at the low end and a ${medppw}/Wh median across {n} tracked models. In general the 100Ah and 230Ah classes price energy lowest; compact 50–60Ah packs cost more per watt-hour."),
+             "It moves with maker pricing, so this page quotes the live range instead of a fixed benchmark: currently ${minppw}/Wh at the low end and a ${medppw}/Wh median across {n} tracked models. In general the 100Ah to 230Ah classes price energy lowest; compact 50–60Ah packs cost more per watt-hour."),
             ("Is $/Wh the same as $/kWh?",
              "Yes - $/kWh is $/Wh × 1,000. Home-storage shoppers usually see $/kWh (a 5.12kWh module at $0.170/Wh is $170/kWh); smaller batteries are easier to compare in $/Wh. Both columns are shown in every table here."),
         ],
@@ -1317,19 +1337,19 @@ GUIDES = {
         "desc": "A decision-order guide to buying a 24V LiFePO4 battery: confirm 24V is your voltage, size in watt-hours, check the BMS rating, then let $/Wh rank the survivors.",
         "h1": "How to Choose a 24V LiFePO4 Battery",
         "blurb": "Four decisions in the right order: voltage fit, watt-hour sizing, BMS discharge rating, cold-weather features - then price per watt-hour ranks what's left.",
-        "lede": "Most bad battery purchases are order-of-operations errors: shoppers compare prices before confirming the battery fits the system. Work these four checks in order and the field narrows fast - the table below shows the 15 cheapest-by-$/Wh 24V models still standing after the method is applied, currently from <b>${minppw}/Wh</b> up. Prices refreshed {date}.",
+        "lede": "Most bad battery purchases are order-of-operations errors: shoppers compare prices before confirming the battery fits the system. Work these four checks in order and the field narrows fast. Step 3 names the cheapest battery that can carry each common load, and the last table ranks the 15 cheapest 24V models, currently from <b>${minppw}/Wh</b> up. Prices refreshed {date}.",
         "filter": "top15",
         "table_heading": "The 15 cheapest 24V batteries per watt-hour right now",
         "sections": [
             ("Step 1 - confirm 24V is actually your voltage", [
-                "<p>24V is a means to an end: it halves the current (and cable size) of a 12V system at the same wattage, which is why it owns three niches - <b>24V trolling motors</b> (70 lb thrust and up), <b>mid-size inverters</b> (roughly 1,500–3,000W, where 12V currents get unwieldy), and <b>24V vehicle systems</b> (trucks, some RVs and military/commercial platforms). If your motor is a 12V or 36V model, or your inverter is a 48V hybrid, no 24V battery belongs in the cart - our sister trackers cover <a href=\"https://12vlifepo4battery.com/\">12V</a> and <a href=\"https://48vlifepo4battery.com/\">48V</a> instead. If you already own 12V packs, the <a href=\"/series-vs-native-24v/\">series vs native 24V guide</a> covers building 24V from pairs.</p>",
+                "<p>24V is a means to an end: it halves the current of a 12V system at the same wattage, so the cable can be thinner, which is why it owns three niches - <b>24V trolling motors</b> (the 70 and 80 lb class; 101 and 112 lb motors <a href=\"/24v-vs-36v-trolling-motor-battery/\">need 36V</a>), <b>mid-size inverters</b> (roughly 1,500–3,000W, where 12V currents get unwieldy), and <b>24V vehicle systems</b> (trucks, some RVs and military/commercial platforms). If your motor is a 12V or 36V model, or your inverter is a 48V hybrid, no 24V battery belongs in the cart - our sister trackers cover <a href=\"https://12vlifepo4battery.com/\">12V</a> and <a href=\"https://48vlifepo4battery.com/\">48V</a> instead. If you already own 12V packs, the <a href=\"/series-vs-native-24v/\">series vs native 24V guide</a> covers building 24V from pairs.</p>",
             ]),
             ("Step 2 - size in watt-hours, not amp-hours", [
-                "<p>Watt-hours are what your loads consume: watts × hours. A 24V trolling motor at a 45A cruise draw pulls about 1,150W - a 100Ah pack (2,560Wh) is roughly two hours at that draw, a day at mixed speeds (the <a href=\"/24v-trolling-motor-battery-runtime-calculator/\">trolling motor runtime calculator</a> works it for your motor). An RV running lights, fans, a fridge and device charging might use 1,500–2,500Wh a day, which is why the 230Ah class (5,888Wh) exists. For CPAP, verify equipment compatibility and backup power separately using the <a href=\"/24v-battery-for-cpap/\">24V CPAP battery page</a>. LiFePO4 can use 80–100% of its rating (unlike lead-acid's ~50%), so size to your real daily number plus a weather margin, not to double it. To size a 24V bank from a whole list of loads, with the solar to refill it, use the <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> and set it to 24V.</p>",
-                "<ul><li><b>50–60Ah (1,280–1,536Wh):</b> a morning of trolling, portable power, tight battery boxes.</li><li><b>100Ah (2,560Wh):</b> the default - full-day trolling, weekend RV loads, small solar banks.</li><li><b>230Ah (5,888Wh):</b> multi-day off-grid, trucks and cabins, one-case banks.</li></ul>",
+                "<p>Watt-hours are what your loads consume: watts × hours. A 70 lb 24V trolling motor flat out pulls 42A, about 1,075W - a 100Ah pack (2,560Wh) is roughly two hours at that draw, and far longer at the slower speeds most fishing is done at (the <a href=\"/24v-trolling-motor-battery-runtime-calculator/\">trolling motor runtime calculator</a> works it for your motor). An RV running lights, fans, a fridge and device charging might use 1,500–2,500Wh a day, which is why the 230Ah class (5,888Wh) exists. For CPAP, verify equipment compatibility and backup power separately using the <a href=\"/24v-battery-for-cpap/\">24V CPAP battery page</a>. LiFePO4 can use 80–100% of its rating (unlike lead-acid's ~50%), so size to your real daily number plus a weather margin, not to double it. To size a 24V bank from a whole list of loads, with the solar to refill it, use the <a href=\"https://12vlifepo4battery.com/battery-runtime-calculator/\">LiFePO4 runtime and sizing calculator</a> and set it to 24V.</p>",
+                "<ul><li><b>50–60Ah (1,280–1,536Wh):</b> a morning of trolling, portable power, tight battery boxes.</li><li><b>100Ah (2,560Wh):</b> the default - full-day trolling, weekend RV loads, small solar banks.</li><li><b>200–230Ah (5,120–5,888Wh):</b> multi-day off-grid, trucks and cabins, one-case banks.</li></ul>",
             ]),
             ("Step 3 - the BMS rating is a hard gate, not a feature", [
-                "<p>Every LiFePO4 battery's BMS caps its continuous discharge current. Your biggest load must fit under it: a 112 lb-thrust motor at full draw (~55A) or a 2,000W inverter on 24V (~85A plus surge) will trip a 50A BMS no matter how good the battery's $/Wh is. Check the continuous rating on the product page of any row you shortlist - makers state it there - and leave surge headroom for inverter startup loads. This is the one spec where the cheapest row in the table can simply be wrong for your system.</p>",
+                "<p>Every LiFePO4 battery's BMS caps its continuous discharge current. Your biggest load must fit under it: an 80 lb trolling motor flat out (56A) or a 2,000W inverter at full output (about 107A with its own losses, once the battery runs low) can trip a 50A BMS no matter how good the battery's $/Wh is. Leave extra room for start-up surges. This is the one spec where the cheapest row in the table can simply be wrong for your system, so the next table matches the load to the rating for you. For other inverter sizes, see <a href=\"/what-size-inverter-for-24v-lifepo4-battery/\">what size inverter a 24V battery can run</a>.</p>",
             ]),
             ("Step 4 - cold weather and monitoring, then $/Wh", [
                 "<p>Two features separate otherwise-identical rows. <b>Low-temperature charge protection</b> (a BMS cutoff that refuses charging below freezing) is the minimum for any battery that will charge outdoors in winter; <b>self-heating</b> goes further and warms the cells so charging can proceed - the heated rows in the table name it in their titles. <b>Bluetooth monitoring</b> ends state-of-charge guesswork, the most common complaint about budget packs. With voltage, size, BMS and weather features settled, rank the survivors by $/Wh and buy the top row - that is exactly the order the table below is sorted in.</p>",
@@ -1337,7 +1357,7 @@ GUIDES = {
         ],
         "faqs": [
             ("What size 24V LiFePO4 battery do I need?",
-             "Work in watt-hours: add up watts × hours for everything the battery must run. The classes tracked here are 50–60Ah (1,280–1,536Wh) for a morning of trolling or portable use, 100Ah (2,560Wh) as the full-day default, and 230Ah (5,888Wh) for multi-day off-grid and truck/RV banks."),
+             "Work in watt-hours: add up watts × hours for everything the battery must run. The classes tracked here are 50–60Ah (1,280–1,536Wh) for a morning of trolling or portable use, 100Ah (2,560Wh) as the full-day default, and 200–230Ah (5,120–5,888Wh) for multi-day off-grid and truck/RV banks."),
             ("Can I use a 24V battery with a 12V trolling motor or inverter?",
              "No. Voltage classes must match: a 24V battery needs a 24V motor, charger and inverter. Feeding 24V into 12V equipment damages it, and a 12V charger cannot charge a 24V battery."),
             ("Do I need a heated 24V battery?",
@@ -1391,8 +1411,8 @@ GUIDES = {
         "desc": "One 25.6V pack with one BMS, or two 12.8V packs wired in series? Balance, charging, cost and failure modes compared - with live prices for the native 100Ah class.",
         "h1": "24V Two Ways: One Native Battery, or Two 12V Batteries in Series?",
         "blurb": "The same 25.6V from one case or two. What actually differs: balancing, charging, cost per Wh and what happens when one half ages faster.",
-        "lede": "Every 24V system starts with this fork: buy a <b>native 24V battery</b> (eight cells, one BMS, one case) or wire <b>two 12V batteries in series</b> (the amp-hours stay the same, the voltage doubles). Both are legitimate; they differ in balance management, charging discipline and failure behavior. The table below prices the native side of the argument - the 24V 100Ah class, currently from <b>${minppw}/Wh</b> - and our 12V sister tracker prices the pairs. Prices refreshed {date}.",
-        "filter": "ah90_115",
+        "lede": "Every 24V system starts with this fork: buy a <b>native 24V battery</b> (eight cells, one BMS, one case) or wire <b>two 12V batteries in series</b> (the amp-hours stay the same, the voltage doubles). Both are legitimate; they differ in balance management, charging discipline and failure behavior. The first table adds up what each route costs today, parts included. The last one lists every native 24V 100Ah battery we track, currently from <b>${minppw}/Wh</b>. Prices refreshed {date}.",
+        "filter": "picks:series-vs-native-24v",
         "table_heading": "Native 24V 100Ah batteries - the one-case option, priced live",
         "sections": [
             ("What series wiring actually does", [
@@ -1409,8 +1429,8 @@ GUIDES = {
                 "</tbody></table>",
             ]),
             ("The cost comparison, and a verdict by situation", [
-                "<p>Price the two paths in $/Wh, not stickers. The native 100Ah class above currently starts at ${minppw}/Wh ({cheap_brand}); the 12V 100Ah class on <a href=\"https://12vlifepo4battery.com/12v-100ah-lifepo4-battery/\">12vlifepo4battery.com</a> usually prices a little lower per Wh because it is the highest-volume class in the industry - two of them plus a balancer can undercut the native pack, or not, depending on the week's prices. Run both tables before deciding; the gap moves.</p>",
-                "<ul><li><b>New 24V trolling or inverter install, nothing owned yet:</b> native. One BMS, one charger, no balancer, no drift - the simple system wins.</li><li><b>You already own one good 12V battery:</b> series, with a matched twin (same brand, model and age) and a balancer. Reusing a paid-for battery beats any $/Wh gap.</li><li><b>Weight or space is split across two lockers:</b> series - two 25 lb cases go where one 50 lb case cannot.</li><li><b>Planning to grow to 48V later:</b> neither is a dead end, but price the jump now - four 12V in series is a common path, while native 24V packs do not series into most 48V systems.</li></ul>",
+                "<p>Price is only half of it, and it moves with every sale. For more 12V choices than the one priced above, see every <a href=\"https://12vlifepo4battery.com/12v-100ah-lifepo4-battery/\">12V 100Ah battery by $/Wh</a>, and check that the maker allows series wiring before you buy two.</p>",
+                "<ul><li><b>New 24V trolling or inverter install, nothing owned yet:</b> native. One BMS, one charger, no balancer, no drift - the simple system wins.</li><li><b>You already own one good 12V battery:</b> series, with a matched twin (same brand, model and age) and a balancer. The first table shows what reusing it saves today.</li><li><b>Weight or space is split across two lockers:</b> series - two 25 lb cases go where one 50 lb case cannot.</li><li><b>Planning to grow to 48V later:</b> neither is a dead end. Four 12V batteries in series is one path. The LiTime and Redodo 24V models whose pages we read on December 29, 2026 are also rated for two in series (makers write it as 4P2S). Check your exact model, and buy the matching battery early, because makers want both halves alike.</li></ul>",
             ]),
         ],
         "faqs": [
@@ -1734,26 +1754,28 @@ GUIDES["24vlifepo4battery.com"] += [
     },
     {
         "slug": "what-size-inverter-for-24v-lifepo4-battery",
-        "updated": "2026-12-08",
-        "title": "What Size Inverter for a 24V LiFePO4 Battery? The BMS Amp Rule at 25.6V",
-        "desc": "How to size an inverter for a 24V LiFePO4 battery: BMS continuous amps times 25.6V sets the ceiling, plus series pairs, surge, cable and when to step up to 48V. Live 24V prices refreshed {date}.",
+        "updated": "2026-12-30",
+        "title": "What Size Inverter for a 24V LiFePO4 Battery? The BMS Amp Rule",
+        "desc": "How to size an inverter for a 24V LiFePO4 battery: BMS continuous amps times volts, worked for a battery that is nearly empty, plus series pairs, surge, cable and when to step up to 48V.",
         "h1": "What Size Inverter Can a 24V LiFePO4 Battery Run?",
-        "blurb": "BMS amps times 25.6V is the ceiling. Worked for common ratings, series pairs and the step up to 48V.",
-        "lede": "A 24V LiFePO4 battery's inverter ceiling is its <b>BMS continuous current rating times 25.6V</b>, less the inverter's own losses. A battery whose spec sheet says 100A continuous can supply about <b>2,560W</b>, which runs roughly a <b>2,200W</b> inverter at full output: twice what the same current buys at 12V. Below is that math for common ratings, what changes with two 12V batteries in series, and where 48V takes over; every 24V battery we track ({n} today) is ranked by price per watt-hour in the live table.",
+        "blurb": "BMS amps times volts is the ceiling. Worked for common ratings, series pairs and the step up to 48V.",
+        "lede": "A 24V LiFePO4 battery's inverter ceiling is its <b>BMS continuous current rating times its voltage</b>, less the inverter's own losses. A battery whose spec sheet says 100A continuous supplies about 2,560W at its nominal 25.6V, but only about <b>2,200W</b> when it is nearly empty, at 22V. Size for the low figure: at 22V, after about 15% in losses, that battery still runs an inverter of about <b>1,800W</b> at full output, twice what the same current buys at 12V. Below 22V it supplies less. Below is that math for common ratings, what changes with two 12V batteries in series, and where 48V takes over; every 24V battery we track ({n} today) is ranked by price per watt-hour in the live table.",
         "filter": "all",
         "table_heading": "Every 24V LiFePO4 battery we track, ranked by $/Wh",
         "sections": [
-            ("The rule: BMS amps times 25.6V", [
-                "<table><thead><tr><th>BMS continuous rating</th><th>Most it can supply (x 25.6V)</th><th>Inverter it runs at full output (after ~10 to 15% losses)</th></tr></thead><tbody>"
-                "<tr><td>50A</td><td class='num'>1,280W</td><td class='num'>about 1,100W</td></tr>"
-                "<tr><td>100A</td><td class='num'>2,560W</td><td class='num'>about 2,200W</td></tr>"
-                "<tr><td>150A</td><td class='num'>3,840W</td><td class='num'>about 3,300W</td></tr>"
-                "<tr><td>200A</td><td class='num'>5,120W</td><td class='num'>about 4,400W</td></tr>"
+            ("The rule: BMS amps times volts, for a battery that is nearly empty", [
+                "<table><thead><tr><th>BMS continuous rating</th><th>Supplies at the nominal 25.6V</th><th>Supplies nearly empty, at 22V</th><th>Inverter it runs at full output (after 15% losses at 22V)</th></tr></thead><tbody>"
+                "<tr><td>50A</td><td class='num'>1,280W</td><td class='num'>1,100W</td><td class='num'>about 900W</td></tr>"
+                "<tr><td>100A</td><td class='num'>2,560W</td><td class='num'>2,200W</td><td class='num'>about 1,800W</td></tr>"
+                "<tr><td>150A</td><td class='num'>3,840W</td><td class='num'>3,300W</td><td class='num'>about 2,800W</td></tr>"
+                "<tr><td>200A</td><td class='num'>5,120W</td><td class='num'>4,400W</td><td class='num'>about 3,700W</td></tr>"
                 "</tbody></table>",
+                "<p>An inverter holds its watts steady, so it pulls more amps as the battery's voltage drops. That is why the last column uses 22V, about where a 24V battery is nearly empty. Below 22V the same amps give fewer watts, so set the inverter's low-voltage cutoff at 22V or higher if you plan to run it flat out. "
+                "These are planning figures: your inverter's own low-voltage cutoff and losses are in its manual.</p>",
                 "<p>The continuous discharge rating is on each maker's spec sheet and varies by model, even between two 24V 100Ah batteries, so check the exact battery. Amp-hours set how long the inverter runs; BMS amps set how big it can be. Identical batteries in parallel share current, so two 100A packs can feed about 200A together within the maker's parallel rules.</p>",
             ]),
             ("Two 12V batteries in series: the weaker BMS sets the limit", [
-                "<p>Series wiring adds voltage, not current. Two 12V batteries rated 100A each make a 24V string that is still limited to 100A, so about 2,560W, the same as one native 24V battery with a 100A BMS. If the two batteries carry different ratings, the lower one is the string's ceiling. The other trade-offs of the series route are on our <a href=\"/series-vs-native-24v/\">native 24V vs series page</a>.</p>",
+                "<p>Series wiring adds voltage, not current. Two 12V batteries rated 100A each make a 24V string that is still limited to 100A, so about 2,560W at 25.6V, the same as one native 24V battery with a 100A BMS. If the two batteries carry different ratings, the lower one is the string's ceiling. The other trade-offs of the series route are on our <a href=\"/series-vs-native-24v/\">native 24V vs series page</a>.</p>",
             ]),
             ("Surge, cable and the low-voltage alarm", [
                 "<p>Motors, pumps and compressors pull several times their running power at start-up. Inverters carry a surge rating for that moment, and many BMS spec sheets list a short peak current; with no peak figure listed, keep start-up surges inside the continuous rating. A battery that drops out the moment a load starts is usually the BMS tripping on surge.</p>",
@@ -1765,7 +1787,7 @@ GUIDES["24vlifepo4battery.com"] += [
         ],
         "faqs": [
             ("What size inverter can a 24V 100Ah LiFePO4 battery run?",
-             "It depends on the BMS rating. A model rated 100A continuous can supply about 2,560W, so it runs roughly a 2,200W inverter at full output. The 100Ah sets runtime: its 2,560Wh runs a 1,000W load for a little over two hours."),
+             "It depends on the BMS rating. A model rated 100A continuous supplies about 2,200W when it is nearly empty, at 22V, so at 22V it runs an inverter of about 1,800W at full output, after about 15% in losses. Below 22V it supplies less. The 100Ah sets runtime: it runs a 1,000W load for a bit under two hours, using 85% of the battery and allowing 15% for the inverter."),
             ("Is a 24V inverter better than a 12V one?",
              "For the same watts it draws half the current, so it needs lighter cable, loses less to heat and gets twice the inverter size from the same BMS rating. Below about 1,000W the difference matters little; from 1,500W up, 24V is usually the better system."),
             ("Why does my inverter alarm low voltage when the battery still has charge?",
@@ -1783,9 +1805,10 @@ GUIDES["48vlifepo4battery.com"] += [
         "desc": "A 48V (51.2V) LiFePO4 voltage chart: full charge 58.4V on the charger, absorption 56.8–58.4V, float 54.0–54.4V, and rested voltage at every 10% of charge for a 16-cell pack - plus why 48V on the meter means nearly empty. Prices refreshed {date}.",
         "h1": "48V LiFePO4 Voltage Chart: Full Charge, Absorption and Float",
         "blurb": "Rested voltage at every 10% of charge for a 16-cell, 51.2V pack, and why a reading of 48V means the battery is nearly empty.",
-        "lede": "A rested 48V LiFePO4 battery reads about <b>54.4V when full</b>, about <b>52.2V at half</b> and <b>40.0V when empty</b>, per Renogy's published chart for a 16-cell pack. Two things surprise people: the middle of the curve is flat (70% to 30% spans only 1.3V), and a reading of <b>48V means about 10% left</b>, not a healthy nominal battery. On the charger the numbers are different: <b>full charge is 58.4V</b> (3.65V per cell), absorption sits at 56.8–58.4V and float at 54.0–54.4V. The state-of-charge chart is below, then the charging voltages, then how to read both, then every 48V model we track ({n} today), ranked by price per watt-hour.",
-        "filter": "all",
-        "table_heading": "Every 48V LiFePO4 battery we track, ranked by $/Wh",
+        "lede": "A rested 48V LiFePO4 battery reads about <b>54.4V when full</b>, about <b>52.2V at half</b> and <b>40.0V when empty</b>, per Renogy's published chart for a 16-cell pack. Two things surprise people: the middle of the curve is flat (70% to 30% spans only 1.3V), and a reading of <b>48V means about 10% left</b>, not a healthy nominal battery. On the charger the numbers are different: <b>full charge is 58.4V</b> (3.65V per cell), absorption sits at 56.8–58.4V and float at 54.0–54.4V. The state-of-charge chart is below, then the charging voltages, then how to read both.",
+        "filter": "picks:48v-lifepo4-voltage-chart",
+        "stats": False,
+        "table_heading": "48V batteries that show their charge on your phone",
         "sections": [
             ("The chart: rested voltage for a 48V (16-cell, 51.2V) pack", [
                 "<table><thead><tr><th>State of charge</th><th>48V pack</th><th>Per cell</th></tr></thead><tbody>"
@@ -1846,28 +1869,30 @@ GUIDES["48vlifepo4battery.com"] += [
     },
     {
         "slug": "what-size-inverter-for-48v-battery-bank",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "What Size Inverter for a 48V Battery Bank? Matching Inverter kW to Modules",
-        "desc": "How many 48V LiFePO4 modules a 3kW to 12kW inverter needs: BMS continuous amps times 51.2V per module, the energy vs power split, and the discharge-current setting. Live 48V prices refreshed {date}.",
+        "desc": "How many 48V LiFePO4 modules a 3kW to 12kW inverter needs: BMS continuous amps times the voltage of a nearly empty battery, the energy vs power split, and the discharge-current setting. Live 48V prices refreshed {date}.",
         "h1": "What Size Inverter Can a 48V Battery Bank Run?",
-        "blurb": "Inverter kW against module count: the BMS amp math that decides whether a 10kW inverter needs two modules or three.",
-        "lede": "A 48V bank's inverter ceiling is the <b>combined BMS continuous current of its modules times 51.2V</b>, less inverter losses. A module rated 100A continuous can supply about <b>5,120W</b>, so a 5kW inverter at full output already wants two of them, and a 10kW inverter wants three. That is a power limit, separate from how many kWh you need for runtime; size for whichever is bigger. The table below works it through from 3kW to 12kW, with every 48V model we track ({n} today) priced per watt-hour underneath.",
-        "filter": "all",
-        "table_heading": "The 48V batteries a bank is built from, ranked by $/Wh",
+        "blurb": "Inverter kW against module count: the BMS amp math that decides whether an 8kW inverter needs two modules or three.",
+        "lede": "A 48V bank's inverter ceiling is the <b>combined BMS continuous current of its modules times the battery's voltage</b>, less inverter losses. A module rated 100A continuous supplies about 5,120W at its nominal 51.2V, but only about <b>4,300W</b> when it is nearly empty, at 43.2V. So a 5kW inverter at full output wants two of them, and an 8kW or 10kW inverter wants three. That is a power limit, separate from how many kWh you need for runtime; size for whichever is bigger. The table below works it through from 3kW to 12kW.",
+        "filter": "picks:what-size-inverter-for-48v-battery-bank",
+        "stats": False,
+        "table_heading": "Each maker's cheapest 48V rack battery",
         "sections": [
             ("Inverter size to module count", [
-                "<table><thead><tr><th>Inverter continuous output</th><th>Battery current at 51.2V (incl. ~10% losses)</th><th>Modules needed if each is rated 100A continuous</th></tr></thead><tbody>"
-                "<tr><td>3kW</td><td class='num'>about 65A</td><td class='num'>1</td></tr>"
-                "<tr><td>5kW</td><td class='num'>about 109A</td><td class='num'>2</td></tr>"
-                "<tr><td>6kW</td><td class='num'>about 130A</td><td class='num'>2</td></tr>"
-                "<tr><td>8kW</td><td class='num'>about 174A</td><td class='num'>2</td></tr>"
-                "<tr><td>10kW</td><td class='num'>about 217A</td><td class='num'>3</td></tr>"
-                "<tr><td>12kW</td><td class='num'>about 260A</td><td class='num'>3</td></tr>"
+                "<table><thead><tr><th>Inverter continuous output</th><th>Battery current when nearly empty, at 43.2V (incl. ~10% losses)</th><th>Modules needed if each is rated 100A continuous</th></tr></thead><tbody>"
+                "<tr><td>3kW</td><td class='num'>about 77A</td><td class='num'>1</td></tr>"
+                "<tr><td>5kW</td><td class='num'>about 129A</td><td class='num'>2</td></tr>"
+                "<tr><td>6kW</td><td class='num'>about 154A</td><td class='num'>2</td></tr>"
+                "<tr><td>8kW</td><td class='num'>about 206A</td><td class='num'>3</td></tr>"
+                "<tr><td>10kW</td><td class='num'>about 257A</td><td class='num'>3</td></tr>"
+                "<tr><td>12kW</td><td class='num'>about 309A</td><td class='num'>4</td></tr>"
                 "</tbody></table>",
+                "<p>An inverter holds its watts steady, so it pulls more amps as the battery's voltage drops. The table uses 43.2V, where SunGoldPower's <a href=\"https://cdn.shopify.com/s/files/1/0323/4090/2025/files/SG48100P_48V100Ah_Lithium_Battery_User_Manual.pdf\" rel=\"nofollow noopener\">manual for its SG48100P</a> ends a discharge. If your inverter stops higher than that, it pulls fewer amps at the end.</p>",
                 "<p>The 100A figure is an example input, not a claim about any model: use the continuous discharge rating on your module's spec sheet, and if the maker lists a lower <i>recommended</i> continuous current alongside the maximum, size to the recommended one. Modules in parallel share current, so the bank's ceiling is roughly the per-module rating times the module count, within the maker's parallel limit (see our <a href=\"/48v-lifepo4-series-parallel-guide/\">series and parallel guide</a>).</p>",
             ]),
             ("Power vs energy: two different reasons to add a module", [
-                "<p>The table answers <i>how big an inverter</i>. Runtime is a separate question: one 5.12kWh module can feed a 5kW load, but only for about an hour. Work out both numbers, the modules your inverter's current needs and the modules your overnight or backup kWh needs, and buy the larger count. For most home systems the energy number wins; for small banks behind big inverters, the power number does. Runtime by load is worked on our <a href=\"/home-battery-system/\">home battery system page</a> and the <a href=\"/10kwh-battery/\">10kWh battery page</a>.</p>",
+                "<p>The table answers <i>how big an inverter</i>. Runtime is a separate question: at 4kW, 5.12kWh lasts a little over an hour, whether it sits in one module or is shared by more. Whether one module can supply 4kW is the current question above. Work out both numbers, the modules your inverter's current needs and the modules your overnight or backup kWh needs, and buy the larger count. For most home systems the energy number wins; for small banks behind big inverters, the power number does. Runtime by load is worked on our <a href=\"/home-battery-system/\">home battery system page</a> and the <a href=\"/10kwh-battery/\">10kWh battery page</a>.</p>",
             ]),
             ("Set the inverter's current limits to the bank", [
                 "<p>Hybrid inverters have settings for maximum battery discharge and charge current. With closed-loop communication (CAN or RS485 between the bank's master module and the inverter), the BMS sends those limits itself. Without it, set them by hand to the bank's combined rating, and set the charge current no higher than the modules' recommended charge rate. A bank that trips its BMS under heavy load is usually a bank whose limits were never set, not a faulty battery.</p>",
@@ -1876,9 +1901,9 @@ GUIDES["48vlifepo4battery.com"] += [
         ],
         "faqs": [
             ("What size inverter can a 48V 100Ah battery run?",
-             "It depends on the BMS rating. A module rated 100A continuous can supply about 5,120W, so it runs up to about a 4.5kW inverter at full output after losses. Its 5.12kWh runs a 4kW load for a little over an hour."),
+             "It depends on the BMS rating. A module rated 100A continuous supplies about 4,300W when it is nearly empty, at 43.2V, so it runs an inverter of about 3.8kW at full output after about 10% in losses. Runtime is separate: its 5.12kWh runs a 3kW load for about an hour and a half."),
             ("How many 48V batteries does a 10kW inverter need?",
-             "For power, a 10kW inverter at full output draws about 217A at 51.2V, so three modules rated 100A continuous each. For runtime, count kWh separately: three 5.12kWh modules hold 15.36kWh. Use whichever count is larger."),
+             "For power, a 10kW inverter at full output draws about 257A from a nearly empty battery, at 43.2V, so it needs three modules rated 100A continuous each. For runtime, count kWh separately: three 5.12kWh modules hold 15.36kWh. Use whichever count is larger."),
             ("Can a bigger inverter damage a smaller battery bank?",
              "The BMS protects the cells by cutting off when the current is too high, so the usual result is shutdowns rather than damage. Set the inverter's maximum discharge current to the bank's rating, or use closed-loop communication so the BMS sets it, and the shutdowns stop."),
         ],
@@ -2264,7 +2289,7 @@ GUIDES["serverrackbatteries.com"] += [
             ("What is the cheapest server rack battery right now?",
              "The {cheap_title} at {cheap_price} (${cheap_ppw}/Wh) in the maker's own store as of {date}. The table above ranks the whole class live."),
             ("How much does a 10kWh rack bank cost at today's prices?",
-             "Two 5.12kWh modules: {low10k} at the cheapest tracked $/Wh, {med10k} at the class median - batteries only, before rack, inverter and electrical work."),
+             "10.24kWh, the energy of two 100Ah modules, comes to {low10k} at the cheapest tracked $/Wh and {med10k} at the class median. That is for batteries only, before rack, inverter and electrical work."),
             ("Are all server rack batteries the same size?",
              "The standard module is a 3U or 4U 19-inch rack case at 51.2V 100Ah (5.12kWh). Depth and weight vary by maker, and a few models are sold as wall-mount/rack hybrids - check the product page's dimensions against your rack before ordering."),
         ],
@@ -2331,28 +2356,30 @@ GUIDES["serverrackbatteries.com"] += [
 GUIDES["48vlifepo4battery.com"] += [
     {
         "slug": "wholesale-48v-lifepo4-batteries",
-        "updated": "2026-12-08",
+        "updated": "2026-12-29",
         "title": "Wholesale 48V LiFePO4 Batteries from ${minppw}/Wh ({year})",
         "desc": "What a fair wholesale price for a 48V LiFePO4 battery looks like: the live maker-direct floor (${minppw}/Wh) and median (${medppw}/Wh) across {n} models, a bulk ladder from 5kWh to 51kWh, and how to check a vendor quote. Refreshed {date}.",
         "h1": "Wholesale 48V LiFePO4 Batteries: Bulk Prices per kWh and the Vendor Math",
         "blurb": "Most 48V brands sell maker-direct, so the maker-store $/Wh is the wholesale benchmark: the live floor, a bulk ladder to 51kWh, and how to check any vendor's quote.",
-        "lede": "For 48V LiFePO4 batteries, &quot;wholesale&quot; mostly means the maker's own price: the brands tracked here sell direct from their own stores, so there is usually no distributor markup to strip out. That makes the live maker-store price per watt-hour the benchmark any bulk or vendor quote has to beat. Today it runs from <b>${minppw}/Wh</b> at the floor to <b>${medppw}/Wh</b> at the median across the {n} models below, so a 10.24kWh pair costs {low10k} at the floor and {med10k} at the median. The bulk ladder, the vendor checklist and the cases where a quote beats the store follow.",
-        "filter": "all",
-        "table_heading": "Every 48V LiFePO4 battery we track - the wholesale benchmark, ranked by $/Wh",
+        "lede": "For 48V LiFePO4 batteries, &quot;wholesale&quot; mostly means the maker's own price: the brands tracked here sell direct from their own stores, so there is usually no distributor markup to strip out. That makes the live maker-store price per watt-hour the benchmark any bulk or vendor quote has to beat. Today it runs from <b>${minppw}/Wh</b> at the floor to <b>${medppw}/Wh</b> at the median across the {n} 48V models we track. The bulk ladder, what makers charge for their own 2-packs and 4-packs, the vendor checklist and the cases where a quote beats the store follow.",
+        "filter": "picks:wholesale-48v-lifepo4-batteries",
+        "ctx_filter": "all",
+        "stats": False,
+        "table_heading": "Home storage batteries to check a quote against: each maker's cheapest, and the multi-packs",
         "sections": [
             ('What "wholesale" actually means for 48V LiFePO4', [
                 "<p>In most product categories a wholesale price is the distributor's price, a step below retail. For 48V LiFePO4 batteries the chain is shorter: the brands in this tracker build or source the packs and sell them from their own web stores, often with free shipping and the same price an installer pays for a single unit. The maker-store price is already close to the bottom of the chain.</p>",
-                "<p>So the honest wholesale benchmark is this page's live table, read in $/Wh. The floor today is <b>${minppw}/Wh</b> (the {cheap_title} at {cheap_price}) and the median across {n} models is <b>${medppw}/Wh</b>, every figure read from the makers' own stores on {date}. A supplier offering &quot;wholesale&quot; pricing above the median is offering retail with a different label; one beating the floor by a wide margin deserves the checks further down. Why $/Wh is the unit is shown step by step on the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page.</p>",
+                "<p>So the wholesale benchmark is the maker's own price, read in $/Wh. The floor today is <b>${minppw}/Wh</b> (the {cheap_title} at {cheap_price}) and the median across {n} models is <b>${medppw}/Wh</b>, every figure read from the makers' own stores on {date}. A supplier offering &quot;wholesale&quot; pricing above the median is offering retail with a different label; one beating the floor by a wide margin deserves the checks further down. Why $/Wh is the unit is shown step by step on the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page.</p>",
             ]),
             ("The bulk ladder: 5kWh to 51kWh at floor vs median", [
-                "<p>Bulk buying for 48V storage is usually counted in 5.12kWh steps, the energy of one 48V 100Ah module. Here is what each rung costs at the live floor and median $/Wh, batteries only:</p>",
+                "<p>Bulk buying for 48V storage is usually counted in 5.12kWh steps, the energy of one 48V 100Ah module. Each rung below is that much storage times the live floor and median $/Wh, batteries only. The floor can belong to a bigger battery, so a single 100Ah module may cost more than the first row says:</p>",
                 "<table><thead><tr><th>Bank size</th><th>Modules (48V 100Ah)</th><th>At the floor (${minppw}/Wh)</th><th>At the median (${medppw}/Wh)</th></tr></thead><tbody>"
                 "<tr><td>5.12kWh</td><td class='num'>1</td><td class='num'>{low5k}</td><td class='num'>{med5k}</td></tr>"
                 "<tr><td>10.24kWh</td><td class='num'>2</td><td class='num'>{low10k}</td><td class='num'>{med10k}</td></tr>"
                 "<tr><td>20.48kWh</td><td class='num'>4</td><td class='num'>2× the 10.24kWh row</td><td class='num'>2× the 10.24kWh row</td></tr>"
                 "<tr><td>51.2kWh</td><td class='num'>10</td><td class='num'>5× the 10.24kWh row</td><td class='num'>5× the 10.24kWh row</td></tr>"
                 "</tbody></table>",
-                "<p>The gap between the two columns is the money at stake when choosing a supplier. On a single module it is a few hundred dollars; at 51.2kWh it is five times the 10.24kWh gap, often the price of extra modules. The ladder uses one $/Wh across every rung on purpose: a maker-store price does not fall with quantity unless someone gives you a quote that says so. The single-module step is priced on its own on the <a href=\"/48v-100ah-lifepo4-battery/\">48V 100Ah page</a>.</p>",
+                "<p>The gap between the two columns is the money at stake when choosing a supplier. On a single module it is a few hundred dollars; at 51.2kWh it is five times the 10.24kWh gap, often the price of extra modules. The ladder uses one $/Wh across every rung on purpose: most maker stores charge the same for the tenth battery as the first. The next section checks the makers that do sell packs. The single-module step is priced on its own on the <a href=\"/48v-100ah-lifepo4-battery/\">48V 100Ah page</a>.</p>",
             ]),
             ("Comparing a vendor or supplier quote against this table", [
                 "<p>Whether the quote comes from a distributor, a factory-direct seller or an installer, convert it to the same unit before judging it.</p>",
@@ -2374,7 +2401,7 @@ GUIDES["48vlifepo4battery.com"] += [
         ],
         "faqs": [
             ("What is a fair wholesale price for a 48V LiFePO4 battery?",
-             "Measure it in price per watt-hour. Across the {n} maker-direct models we track, the floor today is ${minppw}/Wh and the median is ${medppw}/Wh, so a 48V 100Ah (5.12kWh) module runs about {low5k} at the floor and {med5k} at the median. A quote near the floor after freight is a fair wholesale price; one above the median is retail pricing."),
+             "Measure it in price per watt-hour. Across the {n} maker-direct models we track, the floor today is ${minppw}/Wh and the median is ${medppw}/Wh, so 5.12kWh of storage, the energy of one 48V 100Ah module, comes to about {low5k} at the floor and {med5k} at the median. The floor can belong to a bigger battery, so a single module may cost more than that. A quote near the floor after freight is a fair wholesale price; one above the median is retail pricing."),
             ("Where do installers buy 48V LiFePO4 batteries?",
              "From three places: the makers' own stores (the same listings in this table), distributor or dealer trade accounts (the only route for dealer-only brands such as EG4), and system bundles that include the inverter. Which is cheapest depends on the quote; convert each to $/Wh, add freight, and compare against this page's floor and median."),
             ("How many 48V batteries are on a pallet?",
@@ -2398,8 +2425,8 @@ GUIDES["serverrackbatteries.com"] += [
         "h1": "What Is a Server Rack Battery?",
         "blurb": "The 48V LiFePO4 module in a 19-inch rack case: what it is, what it powers, how it differs from wall batteries and golf cart packs, and how to size a bank.",
         "lede": "A server rack battery is a <b>48V (51.2V nominal) LiFePO4 battery module built into a 19-inch rack-mount case</b>, usually 3U or 4U tall, with a battery management system (BMS) that can talk to a solar inverter over CAN or RS485. The standard module is 100Ah, or <b>5.12kWh</b>, and modules stack in a rack and connect in parallel to build bigger banks. They are used for home solar storage, backup power and off-grid systems, and they are often the cheapest way to buy lithium storage: the {n} modules we track start at ${minppw}/Wh today, with a median of ${medppw}/Wh.",
-        "filter": "all",
-        "table_heading": "Every server rack battery we track, ranked by $/Wh",
+        # No ranked table: this page used to repeat the homepage's. A short one,
+        # each maker's cheapest, is computed in content_compare.py.
         "sections": [
             ("What a server rack battery is", [
                 "<p>The name comes from the case, not the use. The module is built to the same 19-inch width as networking and server equipment, so it slides into a standard equipment rack or a purpose-built battery cabinet. Inside are 16 LiFePO4 cells in series (16 × 3.2V = 51.2V) and a BMS that protects the cells from over-charge, over-discharge, over-current and, on many models, charging in the cold.</p>",
@@ -2422,7 +2449,7 @@ GUIDES["serverrackbatteries.com"] += [
                 "<p>The installed-system comparison is worked out with live prices on the <a href=\"/server-rack-battery-vs-powerwall-cost/\">rack battery vs Powerwall cost</a> page.</p>",
             ]),
             ("Sizing basics: 5.12kWh per 100Ah module", [
-                "<p>Every 48V 100Ah module holds 51.2V × 100Ah = 5,120Wh. Bank size is a multiple of that: two modules make 10.24kWh, four make 20.48kWh. At today's prices one module costs {low5k} at the lowest tracked $/Wh and {med5k} at the median; two cost {low10k}–{med10k}, batteries only.</p>",
+                "<p>Every 48V 100Ah module holds 51.2V × 100Ah = 5,120Wh. Bank size is a multiple of that: two modules make 10.24kWh, four make 20.48kWh. At today's prices 5.12kWh comes to {low5k} at the lowest tracked $/Wh and {med5k} at the median, and 10.24kWh to {low10k} and {med10k}, batteries only.</p>",
                 "<p>To size a bank, add up the watts of what must stay on, multiply by the hours you need, and divide by 5,120Wh. The full worksheet is on the <a href=\"/how-many-server-rack-batteries/\">how many server rack batteries</a> page, the cost of each size is on the <a href=\"/server-rack-battery-price-per-kwh/\">server rack battery price per kWh</a> page, and the lowest-priced module today is on the <a href=\"/cheapest-server-rack-battery/\">cheapest server rack battery</a> page. Wiring a bank up is covered in the <a href=\"/server-rack-battery-setup-guide/\">setup guide</a>.</p>",
             ]),
             ("Can you split a 48V server rack battery into 12V or 24V?", [
@@ -2454,7 +2481,7 @@ GUIDES["serverrackbatteries.com"] += [
             ("Why is it called a server rack battery?",
              "Because the case is built to the 19-inch standard used for server and network racks, so modules mount in a standard equipment rack or battery cabinet. The batteries are mostly used for home solar and backup, not for servers."),
             ("How much does a server rack battery cost?",
-             "Priced by energy, the {n} modules we track run from ${minppw}/Wh to a median of ${medppw}/Wh today, so a 5.12kWh module costs about {low5k} at the low end and {med5k} at the median, from the makers' own stores as of {date}."),
+             "Priced by energy, the {n} modules we track run from ${minppw}/Wh to a median of ${medppw}/Wh today, so 5.12kWh, the energy of one 100Ah module, comes to about {low5k} at the low end and {med5k} at the median, from the makers' own stores as of {date}."),
             ("Can you turn a 48V server rack battery into a 12V battery?",
              "Only by rebuilding it: 16 cells split into four groups of four, each with its own BMS, wired in parallel. It is realistic only if the busbars are bolted, and opening the case can void the warranty. For small 12V loads, use a 48V-to-12V converter instead."),
             ("Can I take 12V from part of a 48V battery?",
@@ -2464,14 +2491,16 @@ GUIDES["serverrackbatteries.com"] += [
     },
     {
         "slug": "used-server-rack-batteries",
-        "updated": "2026-12-22",
+        "updated": "2026-12-29",
         "title": "Used Server Rack Batteries: Risks, Pre-Buy Checklist and the Price Rule vs New",
-        "desc": "Buying a used server rack battery: the risks (unknown cycles, no warranty, BMS mismatch, swollen cells), a pre-buy test checklist, and our price rule against the cheapest new module - today {cheap_title} at {cheap_price} (${cheap_ppw}/Wh), {date}.",
+        "desc": "Buying a used server rack battery: the risks (unknown cycles, no warranty, BMS mismatch, swollen cells), a pre-buy test checklist, and our price rule against the cheapest new module, refreshed {date}.",
         "h1": "Used Server Rack Batteries: When They Are Worth It, and When New Wins",
         "blurb": "Unknown cycle history, no warranty, comms mismatches: the risks, the tests to run before paying, and a price rule anchored to the cheapest new module.",
-        "lede": "A used server rack battery can be a bargain or a dead module with a nice case, and from the outside they look the same. The risks are unknown cycle history, no transferable warranty, a BMS that does not talk to your inverter, and cells that have swollen. The price has to cover those risks, and the comparison is live: the cheapest <b>new</b> rack module today is the <b>{cheap_title}</b> at <b>{cheap_price} (${cheap_ppw}/Wh)</b>, with a floor of ${minppw}/Wh across the {n} new modules we track. Our rule of thumb follows, after the checklist.",
-        "filter": "all",
-        "table_heading": "New server rack batteries - the price a used module has to beat",
+        "lede": "A used server rack battery can be a bargain or a dead module with a nice case, and from the outside they look the same. The risks are unknown cycle history, no transferable warranty, a BMS that does not talk to your inverter, and cells that have swollen. The price has to cover those risks, and the thing to beat is a new battery with a warranty. New-battery prices are unavailable right now: no single rack battery is in stock at the makers' own stores we track. Our rule of thumb follows, after the checklist.",
+        "filter": "wh4800_5600",
+        "ctx_filter": "all",
+        "stats": False,
+        "table_heading": "The new batteries a used one has to beat",
         "sections": [
             ("The risks of buying used", [
                 "<ul><li><b>Unknown cycle history.</b> A LiFePO4 module's life is counted in cycles, and a used one may have spent years cycling daily in a hot garage. Without the BMS's logs, you are buying unknown remaining capacity.</li>"
@@ -2491,7 +2520,8 @@ GUIDES["serverrackbatteries.com"] += [
                 "</tbody></table>",
             ]),
             ("The price rule: well below the new floor, or buy new", [
-                "<p>Our stated rule of thumb, not a market statistic: <b>a used rack module priced above about 70% of the cheapest new module's $/Wh is rarely worth it.</b> Today the cheapest new module is ${cheap_ppw}/Wh ({cheap_title} at {cheap_price}), so work out 70% of that figure and compare a used module's price per watt-hour against it, using its tested capacity rather than the nameplate.</p>",
+                "<p>Our stated rule of thumb, not a market statistic: <b>a used rack module priced above about 70% of the cheapest new module's $/Wh is rarely worth it.</b> Use the capacity it tested at, not the number on the label. The table does the sum from today's cheapest new battery.</p>",
+                # the ceiling table goes here: _used_ceiling in content_compare.py
                 "<p>The reasoning: a new module comes with a multi-year warranty, full cycle life, current firmware and a seller who will take it back. A used one has none of those. The discount has to pay for that missing warranty and the capacity already used up, and at prices close to new it does not. New-module prices move with sales, so recheck the table below on the day you buy. The full price spread is on the <a href=\"/server-rack-battery-price-per-kwh/\">server rack battery price per kWh</a> page and the current floor on the <a href=\"/cheapest-server-rack-battery/\">cheapest server rack battery</a> page.</p>",
             ]),
             ("When used makes sense", [
@@ -2503,7 +2533,7 @@ GUIDES["serverrackbatteries.com"] += [
             ("Is it safe to buy a used server rack battery?",
              "It can be if the module passes a physical inspection (no swelling, damage or corrosion), a capacity test and a BMS check, and comes from a seller who can tell you its history. Without those, you are buying an unknown, and a damaged lithium module is a safety risk, not just a bad deal."),
             ("How much should a used server rack battery cost?",
-             "Our rule of thumb is no more than about 70% of the cheapest new module's price per watt-hour, measured against tested capacity. The cheapest new module today is {cheap_title} at {cheap_price} (${cheap_ppw}/Wh), from the maker's store as of {date}."),
+             "Our rule of thumb is no more than about 70% of the cheapest new module's price per watt-hour, measured against tested capacity. New-battery prices are unavailable right now, so check a maker's store for the price to beat."),
             ("Can I add a used module to my existing rack battery bank?",
              "Only if it is the same brand and model, and ideally similar age. Mixing models or very different ages in a parallel bank makes modules share load unevenly and can cause communication errors. A used module of a different model belongs in a separate bank."),
         ],
@@ -2821,29 +2851,28 @@ GUIDES["48vlifepo4battery.com"] += [
 # answers side by side: the forum's 1/3 rule (quoted, labelled as a rule of
 # thumb) and an energy match (lead-acid at 50% depth vs lithium at the site's
 # 80% usable). No miles-per-Ah constant is printed: range comes from the
-# reader's own Wh per mile or from two cited forum reports. Matching packs are
-# read at run time from the live table rendered under the page (#t), so the
-# picks can never disagree with the table, and prices hide when that table's
-# data is over 72 hours old. The script block has no {placeholders}; fmt()
-# leaves it untouched.
+# reader's own Wh per mile or from two cited forum reports. It names no pack:
+# the feed has no discharge ratings, so it can't tell which ones fit a cart.
+# The script block has no {placeholders}; fmt() leaves it untouched.
 GUIDES["48vlifepo4battery.com"] += [
     {
         "slug": "golf-cart-lithium-battery-calculator",
-        "updated": "2026-12-15",
+        "picks": False,  # the feed has no current limits, so no pack can be named as the one to buy for the cart just entered
+        "updated": "2026-12-30",
         "title": "Golf Cart Lithium Battery Calculator: How Many Ah Replace Your Lead-Acid Set?",
-        "desc": "Free golf cart lithium calculator: enter your lead-acid set, controller amps and daily miles to get the 48V lithium Ah you need, your range, the discharge rating to look for and the cheapest matching packs at live prices. Refreshed {date}.",
+        "desc": "Free golf cart lithium calculator: enter your lead-acid set, battery current and daily miles to get the 48V lithium Ah you need, your range, and the discharge rating to look for. Prices of 48V golf packs refreshed {date}.",
         "h1": "Golf Cart Lithium Battery Calculator: How Many Ah Replace Your Lead-Acid Set?",
-        "blurb": "Old lead-acid set, controller amps and daily miles in; lithium Ah, range, minimum discharge rating and the cheapest matching 48V packs out.",
-        "lede": "Golf cart forums use a rule of thumb: <b>about one third of your lead-acid amp-hours in lithium gives the same range</b> (\"180 ah LA = 60 ah lithium\"). Matching usable energy instead, with lead-acid at half depth and lithium at 80%, lands higher: <b>about 100Ah for a common set of six 8V 170Ah batteries</b>, which is close to what one installer who has converted about 20 carts recommends (\"90aH minimum, 105aH is better\" if you live 2 or more miles from the course). The calculator below works both numbers for your cart, estimates range from your own watt-hours per mile, names the continuous discharge rating to look for, and picks the cheapest in-stock packs from the live table of {n} 48V golf cart models (from <b>${minppw}/Wh</b> today).",
+        "blurb": "Old lead-acid set, battery current and daily miles in; lithium Ah, range and minimum discharge rating out.",
+        "lede": "Golf cart forums use a rule of thumb: <b>about one third of your lead-acid amp-hours in lithium gives the same range</b> (\"180 ah LA = 60 ah lithium\"). Matching usable energy instead, with lead-acid at half depth and lithium at 80%, lands higher: <b>about 100Ah for a common set of six 8V 170Ah batteries</b>, which is close to what one installer who has converted about 20 carts recommends (\"90aH minimum, 105aH is better\" if you live 2 or more miles from the course). The calculator below works both numbers for your cart, estimates range from your own watt-hours per mile, and names the continuous discharge rating to look for.",
         "filter": "golf",
-        "table_heading": "48V golf cart lithium packs the calculator picks from, ranked by $/Wh",
+        "table_heading": "48V golf cart lithium packs, ranked by $/Wh",
         "sections": [
             ("The calculator", [
                 "<form id='gcc' class='calc' action='#' onsubmit='return false'>"
                 "<p><label for='gcc-n'><b>Lead-acid batteries in the cart now</b></label><br><input id='gcc-n' type='number' min='1' step='1' inputmode='numeric' value='6'></p>"
                 "<p><label for='gcc-v'><b>Volts per battery</b></label><br><select id='gcc-v'><option value='6'>6V</option><option value='8' selected>8V</option><option value='12'>12V</option></select></p>"
                 "<p><label for='gcc-ah'><b>Amp-hours per battery</b> (on the label; 20-hour rating)</label><br><input id='gcc-ah' type='number' min='0' step='any' inputmode='decimal' value='170'></p>"
-                "<p><label for='gcc-a'><b>Controller current limit</b> (amps; printed on the controller or in its manual, for example 300 or 500 on an upgraded Alltrax)</label><br><input id='gcc-a' type='number' min='0' step='any' inputmode='decimal' placeholder='for example 300'></p>"
+                "<p><label for='gcc-a'><b>Most amps your controller can draw from the battery</b> (optional). Count every mode that is switched on: a peak or boost mode can go above the battery limit in its settings. The manual or the maker can tell you. The number printed on a controller is often its motor amps, so don't use that one</label><br><input id='gcc-a' type='number' min='0' step='any' inputmode='decimal' placeholder='amps from the battery'></p>"
                 "<p><label for='gcc-mi'><b>Miles you need on one charge</b> (optional; your longest day, round trip)</label><br><input id='gcc-mi' type='number' min='0' step='any' inputmode='decimal' placeholder='for example 12'></p>"
                 "<p><label for='gcc-lam'><b>Miles the lead-acid set gave when it was healthy</b> (optional; the best source for your cart's energy use)</label><br><input id='gcc-lam' type='number' min='0' step='any' inputmode='decimal' placeholder='for example 20'></p>"
                 "<p><label for='gcc-w'><b>Or watt-hours per mile</b> (optional; used only if the box above is empty)</label><br><select id='gcc-w'><option value=''>I don't know</option>"
@@ -2859,18 +2888,10 @@ var f=document.getElementById("gcc"),out=document.getElementById("gcc-out");if(!
 function q(id){return document.getElementById(id);}
 function num(id){var v=parseFloat(q(id).value);return isFinite(v)&&v>0?v:0;}
 function r1(x){return (Math.round(x*10)/10).toString();}
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function usd(x){return "$"+Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");}
-function stale(){var e=q("fetched");if(!e)return true;var t=new Date(e.getAttribute("data-ts")).getTime();return !isFinite(t)||(Date.now()-t)/36e5>72;}
-function packs(){var list=[],t=q("t");if(!t)return list;var trs=t.querySelectorAll("tbody tr");
-for(var i=0;i<trs.length;i++){var tr=trs[i],c=tr.querySelector("td[data-l=Capacity]"),p=tr.querySelector("td[data-l=Price]"),w=tr.querySelector("td[data-l='$/Wh']"),a=tr.querySelector("td[data-l=Product] a");
-if(!c||!a)continue;if(tr.querySelector(".oos"))continue;
-list.push({ah:parseFloat(c.getAttribute("data-v")),price:p?parseFloat(p.getAttribute("data-v")):NaN,ppw:w?parseFloat(w.getAttribute("data-v")):NaN,href:a.getAttribute("href"),title:a.textContent});}
-return list;}
 q("gcc-w").addEventListener("change",function(){q("gcc-wc").style.display=this.value==="custom"?"":"none";});
 function calc(){
 var n=num("gcc-n"),v=parseFloat(q("gcc-v").value),ah=num("gcc-ah"),amps=num("gcc-a"),mi=num("gcc-mi"),lam=num("gcc-lam"),hills=q("gcc-h").checked;
-if(!(n>0)||!(ah>0)){out.innerHTML="<p><b>Result:</b> enter how many lead-acid batteries the cart has and their amp-hours.</p>";return;}
+if(!(n>0)||n%1||!(ah>0)){out.innerHTML="<p><b>Result:</b> enter how many lead-acid batteries the cart has, as a whole number, and their amp-hours.</p>";return;}
 var setV=n*v,laWh=setV*ah,usableLi=51.2*0.8;
 var ruleAh=ah*(setV/48)/3,energyAh=laWh*0.5/usableLi;
 var whpm=0,src="";
@@ -2879,7 +2900,7 @@ else{var sel=q("gcc-w").value;if(sel==="custom"){whpm=num("gcc-wc");src="your fi
 var needAh=(mi>0&&whpm>0)?mi*whpm/usableLi*(hills?1.2:1):0;
 var target=needAh>0?needAh:energyAh;
 var h="";
-if(Math.abs(setV-48)>0.5)h+="<p class='note'>Your set is "+setV+"V. This calculator and the packs under it are 48V; for a "+setV+"V cart, use the Ah figures only as a guide and buy a pack made for "+setV+"V.</p>";
+if(setV!==48)h+="<p class='note'>Your set is "+setV+"V. The Ah figures below are for a 48V pack, so use them only as a guide and buy a pack made for "+setV+"V. The packs in the table on this page are 48V.</p>";
 h+="<p><b>Your lead-acid set:</b> "+n+" × "+v+"V × "+r1(ah)+"Ah = <b>"+setV+"V, "+Math.round(laWh).toLocaleString("en-US")+"Wh</b> on the label, about "+Math.round(laWh*0.5).toLocaleString("en-US")+"Wh usable at half depth.</p>";
 h+="<table><thead><tr><th>Method</th><th>48V lithium Ah</th></tr></thead><tbody>"
 +"<tr><td>Forum rule of thumb (one third of lead-acid Ah)</td><td class='num'>"+Math.round(ruleAh)+"Ah</td></tr>"
@@ -2888,13 +2909,9 @@ h+="<table><thead><tr><th>Method</th><th>48V lithium Ah</th></tr></thead><tbody>
 +"</tbody></table>";
 if(whpm>0){h+="<p><b>Range estimate</b> at "+Math.round(whpm)+" Wh a mile, "+src+". 60Ah about "+Math.round(60*usableLi/whpm)+" miles, 100Ah about "+Math.round(100*usableLi/whpm)+" miles, 150Ah about "+Math.round(150*usableLi/whpm)+" miles, using 80% of the pack.</p>";}
 else{h+="<p class='note'>Add the miles your lead-acid set gave, or a watt-hours-per-mile figure, to see range in miles.</p>";}
-if(amps>0){h+="<p><b>Discharge rating to look for:</b> a pack (or a parallel set of one model) whose <b>continuous</b> rating is at least <b>"+Math.round(amps)+"A</b>, your controller's limit. A short peak rating does not count. If the pack you want is rated lower, set the controller's current limit down to the pack's continuous rating, or choose a bigger pack."+(amps>=300?" At "+Math.round(amps)+"A you are in upgraded-controller territory, where 100A packs trip.":"")+"</p>";}
-else{h+="<p class='note'>Add your controller's amp limit to see the discharge rating to look for. Forum figure for a stock cart: up to about 150 to 160A on a hard start, about 60A cruising.</p>";}
-var ps=packs().filter(function(p){return p.ah>=target-0.5;}).sort(function(a,b){return a.price-b.price;}).slice(0,3),old=stale();
-if(ps.length){h+="<p><b>Cheapest in-stock 48V golf packs with at least "+Math.round(target)+"Ah</b> (from the live table below"+(old?"; prices hidden because the data is over 72 hours old":"")+"):</p><table><thead><tr><th>Pack</th><th>Ah</th>"+(old?"":"<th>Price</th><th>$/Wh</th>")+(whpm>0?"<th>Range</th>":"")+"</tr></thead><tbody>";
-for(var i=0;i<ps.length;i++){var p=ps[i];h+="<tr><td><a href='"+esc(p.href)+"'>"+esc(p.title)+"</a></td><td class='num'>"+Math.round(p.ah)+"</td>"+(old?"":"<td class='num'>"+(isFinite(p.price)?usd(p.price):"")+"</td><td class='num'>"+(isFinite(p.ppw)?"$"+p.ppw.toFixed(3):"")+"</td>")+(whpm>0?"<td class='num'>about "+Math.round(p.ah*usableLi/whpm)+" mi</td>":"")+"</tr>";}
-h+="</tbody></table><p class='note'>Check each pack's continuous discharge rating and low-temperature charge protection on its product page; this table does not track them.</p>";}
-else{h+="<p class='note'>No single in-stock pack in the table below reaches "+Math.round(target)+"Ah. Look at a parallel set of one model, or lower the miles.</p>";}
+if(amps>0){h+="<p><b>Discharge rating to look for:</b> a pack (or a parallel set of one model) whose <b>continuous</b> rating is at least <b>"+Math.ceil(amps)+"A</b>, the most your controller can draw from the battery. A short peak rating does not count. "+(setV===48?"If the pack's page also gives a power limit for carts, the pack has to meet that too. As an estimate, those amps are about "+(Math.ceil(amps*51.2/10)*10).toLocaleString("en-US")+"W at the pack's nominal 51.2V, and more at a higher voltage, so check the most watts your cart draws from the battery over its whole voltage range before you buy. ":"")+"If the pack you want is rated lower, choose a pack or a set with a higher rating. Turning the controller's battery limit down is an option only if the controller's maker confirms that the limit then holds in every mode, a peak mode included.</p>";}
+else{h+="<p class='note'>Add the most amps your controller can draw from the battery to see the discharge rating to look for. Forum figure for a stock cart: up to about 150 to 160A on a hard start, about 60A cruising.</p>";}
+if(setV===48)h+="<p><b>What to look for:</b> one 48V pack of at least <b>"+Math.ceil(target)+"Ah</b>"+(amps>0?" rated for at least <b>"+Math.ceil(amps)+"A continuous</b>":"")+", or a parallel set of one model that adds up to it. The <a href='/golf-cart-batteries/'>golf cart battery guide</a> lists the packs we track with their prices and the continuous ratings we have checked. Confirm both limits, amps and power, on the pack's own page before you order.</p>";
 h+="<p class='note'>Planning estimate on the method below. Lead-acid capacity falls with age and heavy current, so a tired set gave less than its label; your own range on the old set is the best input.</p>";
 out.innerHTML=h;}
 f.addEventListener("input",calc);f.addEventListener("change",calc);
@@ -2913,8 +2930,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
                 "<p>Those two carts differ by more than 1.5 times in energy per mile, which is exactly why the calculator asks for your own number first. Once you have it, range is simple: pack Ah × 51.2V × 0.8 ÷ watt-hours per mile.</p>",
             ]),
             ("The discharge rating matters as much as the Ah", [
-                "<p>Lead-acid never refuses current; it just sags. A lithium pack's BMS cuts off above its rated current, so a pack with plenty of Ah can still shut the cart down on a hill. In a 2022 thread about a 48V 100Ah pack with a 100A BMS, an experienced member answered: <a href='https://www.buggiesgonewild.com/showthread.php?t=187889' rel='nofollow noopener' target='_blank'>\"100 amp BMS that battery will never work in a golf cart. You'll constantly be tripping the BMS and shutting the cart down, especially with a 500A alltrax.\"</a> (CP241, 2022-11-29). The same member's numbers for a stock cart: \"up to about 150-160 amps from a hard heavy accel from a stop. Cruising amperage in the 60 amp range at full speed.\"</p>",
-                "<p>So the check is: the pack's <b>continuous</b> discharge rating should be at least your controller's current limit, the number printed on the controller or in its manual. A short peak rating (\"300A for 1 second\") is not the same thing. If you love a pack that is rated lower, the thread's fix is to lower the controller's current limit to match. Some listings in the table below state the rating in the title (the LiTime 48V 150Ah says 300A, the 60Ah says 120A BMS); for the rest, check the product page before you buy.</p>",
+                "<p>Lead-acid never refuses current; it just sags. A lithium pack's BMS allows more than the continuous rating only for a short time, if at all, and then cuts off (one LiTime pack is rated 100A continuous and 200A for two minutes), so a pack with plenty of Ah can still shut the cart down on a hill. In a 2022 thread about a 48V 100Ah pack with a 100A BMS, an experienced member answered: <a href='https://www.buggiesgonewild.com/showthread.php?t=187889' rel='nofollow noopener' target='_blank'>\"100 amp BMS that battery will never work in a golf cart. You'll constantly be tripping the BMS and shutting the cart down, especially with a 500A alltrax.\"</a> (CP241, 2022-11-29). The same member's numbers for a stock cart: \"up to about 150-160 amps from a hard heavy accel from a stop. Cruising amperage in the 60 amp range at full speed.\"</p>",
+                "<p>So the check is: the pack's <b>continuous</b> discharge rating should be at least the most your controller can draw from the battery, with every mode that is switched on counted. The number printed on the controller can be something else: Alltrax's <a href='https://alltraxinc.com/wp-content/uploads/2018/05/Doc113-002-E_XCT-SRX-Toolkit-Manual-1.pdf' rel='nofollow noopener' target='_blank'>programming manual</a> has one setting for the maximum motor amps and another for the maximum battery amps, plus a Peak Amp Mode that lets the controller pull 15% over its maximum rating whenever it is under 50C. The 300A of its <a href='https://alltraxinc.com/ncx-products/' rel='nofollow noopener' target='_blank'>NCX300 stock replacement</a> is a peak, with 125A as the one-hour rating. If the manual doesn't say how much the controller can take from the battery with such a mode on, ask its maker. On the pack's side, a short peak rating (\"300A for 1 second\") is not a continuous rating. The thread's fix for a pack that is rated lower is to turn the controller's current limit down. Do that only if the controller's maker confirms that the battery limit then holds in every mode.</p>",
+                "<p>Read the pack's page for a power limit as well. LiTime rates its 60Ah pack at 120A, but the same page gives 4,000W as the most for an electric cart, which is about 78A at 51.2V. "
+                "The <a href='/golf-cart-batteries/'>golf cart battery guide</a> shows both limits for each pack we have checked. The pack, or the parallel set, has to meet both.</p>",
             ]),
             ("Before you order", [
                 "<p>The Ah and the discharge rating pick the pack; the charger decides whether the conversion works. A lead-acid charger without a LiFePO4 profile will fight the pack's BMS at every charge, which is mistake number one in the <a href='/golf-cart-lithium-conversion-mistakes/'>golf cart lithium conversion mistakes</a> guide, and the settings a 48V lithium pack needs (58.4V cap, no equalization) are in the <a href='/how-to-charge-48v-lifepo4-battery/'>48V LiFePO4 charging guide</a>. For the full list of golf packs and their buying notes, see the <a href='/golf-cart-batteries/'>48V LiFePO4 golf cart batteries</a> page; if the cart will charge in a cold garage, confirm low-temperature charge protection on the product page, and read the <a href='/golf-cart-lithium-winter-storage/'>winter storage guide</a> before the first cold season.</p>",
@@ -2924,11 +2943,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
             ("How many amp-hours of lithium do I need to replace my golf cart's lead-acid batteries?",
              "Golf cart forums use a rule of thumb of about one third of the lead-acid amp-hours (180Ah lead-acid to about 60Ah lithium). Matching usable energy, with lead-acid at half depth and lithium at 80%, gives more: about 100Ah of 48V lithium for six 8V 170Ah batteries. Installers often buy toward the higher number if the cart travels a few miles each way."),
             ("Is a 100Ah lithium battery enough for a 48V golf cart?",
-             "For most stock carts used for golf and neighbourhood driving, a 48V 100Ah pack matches or beats a six-battery lead-acid set on usable energy. Range still depends on speed, hills and tires, so work it from your cart's watt-hours per mile, and check that the pack's continuous discharge rating covers your controller's current limit."),
+             "For most stock carts used for golf and neighbourhood driving, a 48V 100Ah pack matches or beats a six-battery lead-acid set on usable energy. Range still depends on speed, hills and tires, so work it from your cart's watt-hours per mile, and check that the pack's continuous discharge rating covers the most your controller draws from the battery."),
             ("How far will a 48V 100Ah lithium battery go in a golf cart?",
              "Divide its usable energy, about 4,100Wh at 80% of 5,120Wh, by your cart's watt-hours per mile. Two forum reports put carts at roughly 128 to 220Wh a mile, which would mean about 19 to 32 miles, but carts vary that much, so your own lead-acid range is the better input."),
             ("What BMS or discharge rating does a golf cart lithium battery need?",
-             "At least your controller's current limit as a continuous rating, not a short peak. A forum member measured a stock cart at up to about 150 to 160A on hard acceleration and about 60A cruising, and warned that a 100A BMS will trip in a cart, especially one with an upgraded 500A controller."),
+             "At least the most your controller can draw from the battery, as a continuous rating and not a short peak. Count every mode that is switched on, because a peak mode can go above the battery limit in the settings, and don't use the motor amps printed on the controller. If the battery's maker also gives a power limit for carts, it has to cover the same draw. One forum member puts a stock cart at up to about 150 to 160A on hard acceleration and about 60A cruising, and warns that a 100A BMS will keep tripping in a cart."),
             ("Can I use the calculator for a 36V cart?",
              "The Ah methods work at any voltage, but the packs in the table are 48V. For a 36V cart, use the Ah figures as a guide and buy a pack built for 36V."),
         ],
@@ -2982,9 +3001,8 @@ GUIDES["serverrackbatteries.com"] += [
         "desc": "Where US residential code lets a server rack battery bank go: garages and outdoors up to 80kWh, basements and utility rooms up to 40kWh, never a bedroom. The 3-foot rules, the heat alarm and what to ask your inspector. Live rack prices refreshed {date}.",
         "h1": "Where to Put a Server Rack Battery: The Room-by-Room Code Rules",
         "blurb": "Garage, basement, utility room, outside wall or shed: what the model residential code allows, the kWh caps per location, and the 3-foot rules.",
-        "lede": "Under the model US residential rules (the 2021 International Residential Code, section R328, and NFPA 855 chapter 15), a home battery bank can go in <b>a garage, an accessory building, on an exterior wall or outdoors (up to 80kWh in aggregate), or in a basement, utility room or storage space (up to 40kWh)</b>. It <b>cannot</b> go in a bedroom, in a closet or space that opens into a bedroom, or in ordinary living space. Each unit is capped at 20kWh and units sit 3 feet apart unless the maker's UL 9540A test shows they can be closer. A typical 48V 100Ah rack module stores 5.12kWh, so the 40kWh indoor cap is about seven modules and the 80kWh garage cap about fifteen. Your city may have adopted a different edition or amended it, so treat this as the question list for your inspector, not the final answer. The table below prices the {n} rack listings we track from ${minppw}/Wh.",
-        "filter": "all",
-        "table_heading": "Every server rack battery we track, ranked by $/Wh",
+        "lede": "Under the model US residential rules (the 2021 International Residential Code, section R328, and NFPA 855 chapter 15), a home battery bank can go in <b>a garage, an accessory building, on an exterior wall or outdoors (up to 80kWh in aggregate), or in a basement, utility room or storage space (up to 40kWh)</b>. It <b>cannot</b> go in a bedroom, in a closet or space that opens into a bedroom, or in ordinary living space. Each unit is capped at 20kWh and units sit 3 feet apart unless the maker's UL 9540A test shows they can be closer. A typical 48V 100Ah rack module stores 5.12kWh, so the 40kWh indoor cap is about seven modules and the 80kWh garage cap about fifteen. Your city may have adopted a different edition or amended it, so treat this as the question list for your inspector, not the final answer.",
+        # No ranked table, same reason as the guide above on what these are.
         "sections": [
             ("Location by location: what the model code allows", [
                 "<table><thead><tr><th>Location</th><th>Allowed?</th><th>Aggregate cap (model code)</th><th>What else applies</th></tr></thead><tbody>"
@@ -2995,10 +3013,10 @@ GUIDES["serverrackbatteries.com"] += [
                 "<tr><td>Bedroom, or a closet or space opening into one</td><td><b>No</b></td><td>None</td><td>Prohibited outright</td></tr>"
                 "<tr><td>Living room, office, other habitable space</td><td><b>No</b></td><td>None</td><td>Not on the allowed list</td></tr>"
                 "</tbody></table>",
-                "<p>The caps are per area, not per house. A 30kWh bank in the basement and a 60kWh bank in the garage are two compliant installs, as long as each room stays under its own limit. Some jurisdictions go further in either direction: San Francisco's fire department, for example, allows more energy outdoors and in detached buildings set well back from property lines, while others add rules of their own. Ask before you buy, because the location decides how many modules you can actually use.</p>",
+                "<p>The caps are per area, not per house. A 30kWh bank in the basement and a 60kWh bank in the garage each fit the total for their own area. The code also covers the listing, the size of each unit and the space between units, so each bank has to meet those too. Some jurisdictions go further in either direction: San Francisco's fire department, for example, allows more energy outdoors and in detached buildings set well back from property lines, while others add rules of their own. Ask before you buy, because the location decides how many modules you can actually use.</p>",
             ]),
             ("The 20kWh unit cap and the 3-foot spacing, for rack banks", [
-                "<p>The model code caps an individual energy storage unit at 20kWh and wants units 3 feet apart, both unless the manufacturer's UL 9540A fire test report documents larger units or closer spacing. Rack banks make this the confusing part: four 5.12kWh modules in one cabinet total 20.48kWh, just over the line, and whether your inspector treats the cabinet or each module as the unit is a local call. Two practical moves: ask the battery maker whether it has a UL 9540A report covering your module count and spacing, and ask the inspector how they count a rack before you fill one.</p>",
+                "<p>The model code caps an individual energy storage unit at 20kWh and wants units 3 feet apart. A maker's UL 9540A fire test report can support closer spacing. It doesn't raise the 20kWh cap: a bigger unit, or a bank over the limits above, goes by section 1207 of the International Fire Code instead. Rack banks make this the confusing part: four 5.12kWh modules in one cabinet total 20.48kWh, just over the line, and whether your inspector treats the cabinet or each module as the unit is a local call. Two practical moves: ask the battery maker whether it has a UL 9540A report covering your module count and spacing, and ask the inspector how they count a rack before you fill one.</p>",
                 "<p>The same listing question runs underneath all of this: residential code generally expects the system to be listed to UL 9540, not only the module to UL 1973. What each of those standards covers is on our <a href=\"/server-rack-battery-ul-listing/\">UL listing guide</a>.</p>",
             ]),
             ("Garage installs: barriers and the heat alarm", [
@@ -3239,7 +3257,7 @@ GUIDES["24vlifepo4battery.com"] += [
                 "<tr><td>Handling</td><td>One heavy two-hand lift</td><td>Two lighter lifts</td></tr>"
                 "<tr><td>If one pack fails</td><td>The bank is down</td><td>Half the capacity remains</td></tr>"
                 "</tbody></table>",
-                "<p>The single pack wins on simplicity and the pair wins on redundancy and handling. Price decides most of the rest, so compare this table with the <a href=\"/24v-100ah-lifepo4-battery/\">24V 100Ah table</a> on the same day. If you are building a 24V bank from 12V batteries instead, the <a href=\"/series-vs-native-24v/\">series vs native 24V page</a> covers that trade-off.</p>",
+                "<p>The single pack wins on simplicity and the pair wins on redundancy and handling. Price decides most of the rest: the next table adds it up both ways, and the <a href=\"/24v-100ah-lifepo4-battery/\">24V 100Ah page</a> lists every smaller pack. If you are building a 24V bank from 12V batteries instead, the <a href=\"/series-vs-native-24v/\">series vs native 24V page</a> covers that trade-off.</p>",
             ]),
         ],
         "faqs": [
@@ -3396,7 +3414,7 @@ GUIDES["48vlifepo4battery.com"] += [
         "desc": "Which 48V LiFePO4 batteries can actually be repaired: bolted busbars, standard prismatic cells, a swappable BMS and DIY kits like the Seplos Mason, vs sealed packs where a fault is a warranty claim. Live 48V prices refreshed {date}.",
         "h1": "Repairable 48V LiFePO4 Batteries: What Can Be Fixed, and What Can Only Be Replaced",
         "blurb": "Bolted busbars, standard cells and a swappable BMS: the short list of 48V packs you can open and fix, and the modular way to get repairability from sealed batteries.",
-        "lede": "Most finished 48V LiFePO4 batteries are <b>sealed products</b>: the cells are welded or glued in, the BMS is wired to them, and a failed cell or BMS is handled as a warranty swap, not a repair. A <b>repairable</b> 48V battery is a different build: 16 standard prismatic cells joined with <b>bolted busbars</b>, a <b>BMS on its own board</b> that unplugs, and a case held with screws. Today that mostly means DIY kits (the Seplos Mason is the common one) or makers who ship replacement parts. The other route is modular: a bank of several 5kWh rack modules, where the repair is pulling one module. The {n} tracked 48V models below start at <b>${minppw}/Wh</b>, and a 10.24kWh modular bank costs {low10k}–{med10k} in batteries.",
+        "lede": "Most finished 48V LiFePO4 batteries are <b>sealed products</b>: the cells are welded or glued in, the BMS is wired to them, and a failed cell or BMS is handled as a warranty swap, not a repair. A <b>repairable</b> 48V battery is a different build: 16 standard prismatic cells joined with <b>bolted busbars</b>, a <b>BMS on its own board</b> that unplugs, and a case held with screws. Today that mostly means DIY kits (the Seplos Mason is the common one) or makers who ship replacement parts. The other route is modular: a bank of several 5kWh rack modules, where the repair is pulling one module. The {n} tracked 48V models below start at <b>${minppw}/Wh</b>, and at the lowest and the median price per watt-hour 10.24kWh works out to {low10k} and {med10k}. That is an estimate, not the price of a pair of modules.",
         "filter": "all",
         "table_heading": "48V LiFePO4 batteries tracked today - live prices for the modular route",
         "sections": [
@@ -3425,7 +3443,7 @@ GUIDES["48vlifepo4battery.com"] += [
                 "<tr><td>280Ah</td><td>14.34kWh</td></tr>"
                 "<tr><td>314Ah</td><td>16.08kWh</td></tr>"
                 "</tbody></table>",
-                "<ul><li><b>Build around 200Ah cells.</b> 16 cells of 200Ah make 10.24kWh. Check that the kit's case and busbars fit the cell's size and terminal spacing before you order; kits are usually designed around one cell family.</li><li><b>Go modular instead.</b> Two 5.12kWh rack modules in parallel give the same 10.24kWh ({low10k}–{med10k} in batteries today). Each module is sealed, but if one fails you disconnect it, keep running on the other, and send one module back. The <a href=\"/48v-lifepo4-series-parallel-guide/\">parallel guide</a> covers adding and removing modules safely, and the <a href=\"/48v-battery-bank-calculator/\">bank calculator</a> sizes the bank.</li></ul>",
+                "<ul><li><b>Build around 200Ah cells.</b> 16 cells of 200Ah make 10.24kWh. Check that the kit's case and busbars fit the cell's size and terminal spacing before you order; kits are usually designed around one cell family.</li><li><b>Go modular instead.</b> Two 5.12kWh rack modules in parallel give the same 10.24kWh. As an estimate, 10.24kWh comes to {low10k} at the lowest price per watt-hour we track, whatever the battery's size, and {med10k} at the median. Neither is the price of a pair you can buy: add up two of the same module in the table below. Each module is sealed, but if one fails you disconnect it, keep running on the other, and send one module back. The <a href=\"/48v-lifepo4-series-parallel-guide/\">parallel guide</a> covers adding and removing modules safely, and the <a href=\"/48v-battery-bank-calculator/\">bank calculator</a> sizes the bank.</li></ul>",
             ]),
             ("Before you open any pack", [
                 "<ol><li><b>Read the warranty first.</b> Opening a sealed pack almost always ends its warranty. On a pack still under warranty, the claim is the repair.</li><li><b>Isolate it.</b> Switch off the breaker, disconnect inverter and charger cables, and remove rings and watches. A 48V pack can deliver hundreds of amps into a dropped tool.</li><li><b>Diagnose with the BMS app before tools.</b> Most faults show up as one cell drifting high or low. A cell that will not hold voltage is a cell swap; a BMS that will not wake with healthy cells is a BMS swap.</li><li><b>Match the replacement.</b> Same cell model and grade, charged to within about a tenth of a volt of the others before it goes in. The <a href=\"/how-to-charge-48v-lifepo4-battery/\">charging guide</a> has the voltages.</li><li><b>Re-torque and re-test.</b> Loose busbar nuts are a known cause of heat at terminals; torque to the cell maker's figure and check every cell voltage under load before closing the case.</li></ol>",
@@ -4870,7 +4888,7 @@ GUIDES["24vlifepo4battery.com"] += [
 # 1,900, "golf cart battery cost" 880. The hub entry replaces the short
 # /golf-cart-batteries/ cluster page (same slug; the cluster entry stays for
 # the homepage card, so "card": False). Its title is the one PR #50 set.
-# Live numbers come from golf_ctx() in build_sites.py ("golf_ctx": True):
+# Live numbers, and the sentences around them, come from golf_ctx() in build_sites.py ("golf_ctx": True):
 # prices only from the catalog rows on the page; specs and lead-acid prices
 # are dated constants there. The cart-model fit section (Club Car / EZGO /
 # Yamaha, added 2026-12-22) holds what PR #49 drafted as a separate page; the
@@ -4880,7 +4898,7 @@ _GOLF_HUB_SRC = ("<p class='note'>Sources, checked December 18, 2026: LiTime, "
                  "(dated December 4, 2026; battery configurations, lead-acid range for new batteries, range factors); "
                  "Vatrer, <a href=\"https://www.vatrerpower.com/blogs/news/how-many-ah-batteries-do-i-need-for-a-golf-cart\" rel=\"nofollow noopener\" target=\"_blank\">How Many Ah Batteries Do I Need for a Golf Cart?</a> "
                  "(updated September 16, 2026; capacity-to-range planning numbers, 120 to 160Wh a mile); "
-                 "the product pages of each pack in the table (continuous discharge, charger in the box, warranty). "
+                 "the product pages of each pack in the table (charger in the box, warranty; their continuous discharge and output power were read December 30, 2026). "
                  "Both guides are published by companies that sell golf cart batteries.</p>")
 
 _GOLF_FIT_SRC = ("<p class='note'>Fit sources, read December 18 to 22, 2026: Epoch, "
@@ -4894,11 +4912,11 @@ _GOLF_FIT_SRC = ("<p class='note'>Fit sources, read December 18 to 22, 2026: Epo
                  "We have not test-fitted any of these packs.</p>")
 
 _GOLF_COST_SRC = ("<p class='note'>Sources: lithium prices from the makers' own stores, refreshed {date}. "
-                  "Lead-acid set prices checked December 18, 2026: Golf Cart Tire Supply, "
+                  "Lead-acid set prices checked December 30, 2026: Golf Cart Tire Supply, "
                   "<a href=\"https://www.golfcarttiresupply.com/8-volt-golf-cart-batteries-trojan-battery-8v-170ah-t-875-6-pack-48v/\" rel=\"nofollow noopener\" target=\"_blank\">Trojan T-875 8V 170Ah, 6 pack</a> "
                   "($1,988.95, free LTL freight shipping in the continental US); Golf Cart Garage, "
-                  "<a href=\"https://golfcartgarage.com/8-volt-golf-cart-batteries-powertron-p8000-8v-160ah-6-pack-48v\" rel=\"nofollow noopener\" target=\"_blank\">Powertron P8000 8V 160Ah, 6 pack</a> "
-                  "($1,649.99, listed in stock, ships by freight in 2 to 3 weeks). Neither page mentions a core charge or installation. "
+                  "<a href=\"https://www.golfcartgarage.com/8-volt-golf-cart-batteries-trojan-battery-t-875-8v-170ah-6-pack-48v/\" rel=\"nofollow noopener\" target=\"_blank\">Trojan T-875 8V 170Ah, 6 pack</a> "
+                  "($1,649.99, listed in stock, delivered free by freight in 2 to 3 weeks). Neither listing says that its price includes installation or the return of old batteries. "
                   "Kit contents: LiTime's <a href=\"https://www.litime.com/products/48v-100ah-golf-cart-battery-kit\" rel=\"nofollow noopener\" target=\"_blank\">48V 100Ah golf cart kit</a> page "
                   "and Renogy's <a href=\"https://www.renogy.com/products/48v-105ah-golf-cart-lithium-iron-phosphate-battery\" rel=\"nofollow noopener\" target=\"_blank\">48V 105Ah golf cart battery</a> page, checked December 18, 2026.</p>")
 
@@ -4907,29 +4925,29 @@ GUIDES["48vlifepo4battery.com"] += [
         "slug": "golf-cart-batteries",
         "card": False,
         "golf_ctx": True,
-        "updated": "2026-12-22",
+        "updated": "2026-12-30",
         "title": "48V Golf Cart Lithium Batteries: LiFePO4 Packs Ranked by $/Wh",
-        "desc": "Lithium golf cart batteries compared: {golf_n} LiFePO4 golf cart packs at 48V from {golf_brands}, {golf_lo_price} to {golf_hi_price} at the makers' stores, with price per kWh, discharge ratings, chargers and a cart sizing table. Refreshed {date}.",
+        "desc": "Lithium golf cart batteries compared: {golf_desc}discharge ratings, chargers and a cart sizing table. Refreshed {date}.",
         "h1": "Lithium Golf Cart Batteries: 48V Packs Compared by Price per kWh",
         "blurb": "Every 48V lithium golf cart pack in the makers' price feeds, by price per kWh, with discharge ratings, chargers and a sizing table.",
-        "lede": "A 48V lithium golf cart battery replaces the six 8V or four 12V lead-acid batteries in a 48V cart with one pack (or a few matched modules). The makers' own stores list <b>{golf_n} golf cart packs at 48V</b> from {golf_brands} today, from <b>{golf_lo_price} to {golf_hi_price}</b> in stock, or {golf_lo_kwh} to {golf_hi_kwh} per kWh. The 100 to 105Ah size, the one Vatrer's sizing guide calls standard daily use, runs <b>{golf_100_lo} to {golf_100_hi}</b>. Below: every pack by price per kWh with its discharge rating and whether a charger is in the box, a cart sizing table, which packs are sold for Club Car, EZGO and Yamaha carts, and what changes range. Prices refreshed {date}.",
+        "lede": "A 48V lithium golf cart battery replaces the six 8V or four 12V lead-acid batteries in a 48V cart with one pack (or a few matching batteries in parallel). {golf_lede} Below: {golf_below}a cart sizing table, which packs are sold for Club Car, EZGO and Yamaha carts, and what changes range. Prices refreshed {date}.",
         "filter": "golf",
         "table_heading": "48V golf cart lithium batteries, ranked by $/Wh",
         "sections": [
             ("48V golf cart packs compared by price per kWh", [
                 "<p>Price per kWh is the fair way to compare packs of different sizes: it is the price of one kilowatt-hour of storage, whatever the case. The table adds the two things the price doesn't show, the continuous discharge rating and whether a charger comes in the box.</p>",
                 "{golf_pack_table}",
-                "<p>Two things to read before the cheapest row wins. First, <b>a pack with a charger in the box is not like-for-like with a bare battery</b>: LiTime's 100Ah kit ships with a 58.4V 18A charger, shunt monitor and hold-down bracket, and Renogy's 105Ah with a 20A charger, while LiTime's single packs don't include one. Second, <b>the continuous discharge rating has to cover your controller's current</b>, hills included: the ratings run from 60A and 80A on LiTime's 30Ah GC2 modules and 100A on its 100Ah golf cart packs to 210A on Renogy's 105Ah and 300A on LiTime's 150Ah. One LiTime 100Ah listing states both 1C and 200A on the same page, so confirm with the maker before relying on the higher figure. The <a href=\"/golf-cart-lithium-battery-calculator/\">golf cart lithium battery calculator</a> turns your old lead-acid set and controller amps into the Ah and discharge rating to look for. Renogy's own page showed the 105Ah as backordered on December 18, 2026, so check stock before planning around it.</p>",
+                "<p>Two things to read before the cheapest row wins. First, <b>a pack with a charger in the box is not like-for-like with a bare battery</b>: LiTime's 100Ah kit ships with a 58.4V 18A charger, shunt monitor and hold-down bracket, and Renogy's 105Ah with a 20A charger, while LiTime's single packs don't include one. Second, <b>the continuous discharge rating has to cover the most your controller can draw from the battery</b>, hills included: the ratings run from 60A and 80A on LiTime's 30Ah GC2 packs and 100A on its 100Ah golf cart packs to 210A on Renogy's 105Ah and 300A on LiTime's 150Ah. One LiTime 100Ah listing gives 1C continuous, about 100A, in its product description and 200A in a picture, so size by 100A unless LiTime confirms the higher continuous rating for the exact variant. LiTime's pages also give a power limit, and for an electric cart it is lower than the amps suggest: 2,000W and 3,000W on the 30Ah GC2 packs, 4,000W on the 60Ah and 5,000W on two of the 100Ah listings, or about 39A, 59A, 78A and 98A at 51.2V. The 150Ah's page gives 300A and an output of 7,680, which would be 150A if it means watts. One pack or a parallel set has to meet both limits. If a page seems to contradict itself, ask LiTime before you size it. The <a href=\"/golf-cart-lithium-battery-calculator/\">golf cart lithium battery calculator</a> turns your old lead-acid set and the most your controller can draw from the battery into the Ah and discharge rating to look for. Renogy's own page showed the 105Ah as backordered on December 18, 2026, so check stock before planning around it.</p>",
             ]),
             ("Price range by pack size", [
                 "{golf_class_table}",
-                "<p>The small 30Ah GC2-format packs are modules, not a whole cart battery on their own: LiTime's page for its 30Ah GC2 says it connects in parallel only, up to 8 batteries. For what a full conversion costs against a new lead-acid set, per usable kWh, see <a href=\"/golf-cart-battery-cost/\">golf cart battery cost: 48V lithium vs lead-acid</a>.</p>",
+                "<p>The small 30Ah GC2-format packs are complete 51.2V batteries with the lowest limits in the table above: 60A or 80A continuous, and 2,000W or 3,000W in a cart (about 39A or 59A at 51.2V). One pack or a parallel set has to meet both limits. If a page seems to contradict itself, ask LiTime before you size it. If your cart's sustained draw from the battery is higher than that, look at one pack with a higher continuous rating, or at several GC2 packs of one model in parallel. LiTime's page for its 30Ah GC2 allows up to 8 in parallel and none in series. Most of the packs in this table are LiTime's. For what a full conversion costs against a new lead-acid set, per usable kWh, see <a href=\"/golf-cart-battery-cost/\">golf cart battery cost: 48V lithium vs lead-acid</a>.</p>",
             ]),
             ("Which size fits your cart: voltage first, then amp-hours", [
                 "<p>Start with the cart's voltage: count the batteries in the tray and multiply by the volts printed on one. LiTime's golf cart battery guide lists these common sets:</p>",
                 "<table><thead><tr><th>Cart system</th><th>Lead-acid set it usually came with</th><th>Lithium to look for</th></tr></thead><tbody>"
                 "<tr><td>36V</td><td>Six 6V (also three 12V)</td><td>A 36V pack. This site tracks 48V packs only</td></tr>"
-                "<tr><td>48V</td><td>Six 8V, four 12V or eight 6V</td><td>One 48V (51.2V) pack, or matched modules of one model in parallel</td></tr>"
+                "<tr><td>48V</td><td>Six 8V, four 12V or eight 6V</td><td>One 48V (51.2V) pack, or several of one model in parallel</td></tr>"
                 "<tr><td>72V</td><td>Twelve 6V, nine 8V or six 12V</td><td>A 72V pack, not tracked here</td></tr>"
                 "</tbody></table>",
                 "<p>Then pick amp-hours for the miles you drive. Vatrer, which sells golf cart packs, publishes these as planning numbers for 48V lithium:</p>",
@@ -4977,15 +4995,15 @@ GUIDES["48vlifepo4battery.com"] += [
                 "<p>The math behind any range figure is usable watt-hours divided by watt-hours per mile. Vatrer says many 48V lithium carts use 120 to 160Wh a mile. Using 80% of a 100Ah pack (4,096Wh), the depth this site uses for every 48V sizing page, that is about 26 to 34 miles. If you know what your old lead-acid set gave on a full charge, the calculator uses that instead, which is the most accurate input for your own cart.</p>",
             ]),
             ("Brands this table doesn't rank", [
-                "<p>This page only shows prices it can refresh from a maker's own store several times a day, which today means {golf_brands} for golf cart packs. Other makers sell 48V golf cart lithium too, Vatrer among them, but their golf cart packs aren't in a price feed this site reads, so they aren't ranked here rather than shown with a price that could go stale.</p>",
+                "<p>This page only shows prices it can refresh from a maker's own store several times a day, {golf_feeds}. Other makers sell 48V golf cart lithium too, Vatrer among them, but their golf cart packs aren't in a price feed this site reads, so they aren't ranked here rather than shown with a price that could go stale.</p>",
                 _GOLF_HUB_SRC,
             ]),
         ],
         "faqs": [
             ("How much is a 48V lithium golf cart battery?",
-             "{golf_lo_price} to {golf_hi_price} for the in-stock 48V golf cart packs at the makers' own stores as of {date}, and {golf_100_lo} to {golf_100_hi} for the 100 to 105Ah size. Some prices include a charger and some don't; the table on this page shows which. The cost page compares them with lead-acid sets."),
+             "{golf_faq}"),
             ("What size lithium battery do I need for a 48V golf cart?",
-             "Vatrer's planning numbers put a 100Ah pack at about 25 to 40 miles and a 150 to 160Ah pack at 45 to 65 miles, with 60 to 65Ah for light use on flat routes. Your terrain, load and tires move those numbers, and the pack's continuous discharge rating must also cover your controller's current. The golf cart calculator on this site works out both from your old lead-acid set."),
+             "Vatrer's planning numbers put a 100Ah pack at about 25 to 40 miles and a 150 to 160Ah pack at 45 to 65 miles, with 60 to 65Ah for light use on flat routes. Your terrain, load and tires move those numbers, and the pack's continuous discharge rating must also cover the most your controller draws from the battery. The golf cart calculator on this site works out the amp-hours from your old lead-acid set and the rating from your controller's battery current limit."),
             ("Do lithium golf cart batteries come with a charger?",
              "Some do. When checked on December 18, 2026, LiTime's 48V 100Ah kit included a 58.4V 18A charger and Renogy's 48V 105Ah included a 20A charger, while LiTime's single packs did not. A lead-acid charger is not a substitute: a 48V LiFePO4 pack needs a lithium charge profile that tops out at 58.4V."),
             ("What lithium battery fits a Club Car Precedent or DS?",
@@ -4999,18 +5017,18 @@ GUIDES["48vlifepo4battery.com"] += [
     {
         "slug": "golf-cart-battery-cost",
         "golf_ctx": True,
-        "updated": "2026-12-18",
+        "updated": "2026-12-30",
         "title": "How Much Are Golf Cart Batteries? 48V Lithium vs Lead-Acid Cost ({year})",
-        "desc": "Golf cart battery cost today: 48V lithium packs {golf_lo_price} to {golf_hi_price} at the makers' stores, 100 to 105Ah packs {golf_100_lo} to {golf_100_hi}, and six 8V lead-acid sets {lead_lo} to {lead_hi} at two retailers, compared per usable kWh. Refreshed {date}.",
+        "desc": "Golf cart battery cost as of {date}: {golf_cost_desc} six 8V lead-acid sets {lead_lo} to {lead_hi} at two retailers, compared per usable kWh. Refreshed {date}.",
         "h1": "Golf Cart Battery Cost: 48V Lithium vs Lead-Acid, Priced Today",
         "blurb": "What 48V lithium golf cart batteries cost at the makers' stores today, by size, against two retailers' lead-acid set prices per usable kWh.",
-        "lede": "A 48V lithium golf cart battery costs <b>{golf_lo_price} to {golf_hi_price}</b> at the makers' own stores as of {date}, and the 100 to 105Ah packs, the size that matches the usable energy of six 8V 170Ah lead-acid batteries, run <b>{golf_100_lo} to {golf_100_hi}</b>. A new set of six 8V lead-acid batteries was listed at <b>{lead_lo} to {lead_hi}</b> at two golf cart retailers when we checked on December 18, 2026. Lithium prices on this page refresh several times a day; the lead-acid prices are dated and don't.",
+        "lede": "{golf_cost_lede} A new set of six 8V lead-acid batteries was listed at <b>{lead_lo} to {lead_hi}</b> at two golf cart retailers when we checked on {lead_checked}. Lithium prices on this page refresh several times a day; the lead-acid prices are dated and don't.",
         "filter": "golf",
         "table_heading": "Every 48V lithium golf cart pack in the makers' stores, ranked by $/Wh",
         "sections": [
             ("Lithium golf cart battery prices by size", [
                 "{golf_class_table}",
-                "<p>The sizes that replace a whole lead-acid set are 60Ah and up; the 30Ah GC2-format packs are modules meant to be paralleled into a set of one model. Each pack's discharge rating, warranty and whether a charger is in the box are on the <a href=\"/golf-cart-batteries/\">48V lithium golf cart batteries</a> page.</p>",
+                "<p>For six 8V 170Ah lead-acid batteries, the forum rule of one third points to about 60Ah of lithium and the energy match to about 100Ah. The 30Ah GC2-format packs hold less and have the lowest limits: 60A or 80A continuous, and 2,000W or 3,000W in a cart (about 39A or 59A at 51.2V) on LiTime's pages. One pack or a parallel set has to meet both limits. If a page seems to contradict itself, ask LiTime before you size it. A cart whose sustained draw from the battery is higher than one can give needs a single pack with a higher continuous rating, or several GC2 packs of one model in parallel. Each pack's discharge rating, warranty and whether a charger is in the box are on the <a href=\"/golf-cart-batteries/\">48V lithium golf cart batteries</a> page.</p>",
             ]),
             ("Lithium vs lead-acid: cost per usable kWh", [
                 "<p>The sticker prices aren't comparable on their own, because the two chemistries give up different shares of their label capacity. Deep-cycle lead-acid is normally run to about half depth to protect its life, while a LiFePO4 pack is counted here at 80%, the same assumptions the <a href=\"/golf-cart-lithium-battery-calculator/\">golf cart lithium battery calculator</a> uses. Dividing price by usable energy:</p>",
@@ -5028,11 +5046,11 @@ GUIDES["48vlifepo4battery.com"] += [
         ],
         "faqs": [
             ("How much are golf cart batteries?",
-             "For a 48V cart, a lithium pack costs {golf_lo_price} to {golf_hi_price} at the makers' own stores as of {date} ({golf_100_lo} to {golf_100_hi} for the 100 to 105Ah size), and a set of six 8V lead-acid batteries was listed at {lead_lo} to {lead_hi} at two golf cart retailers on December 18, 2026."),
+             "{golf_cost_faq}"),
             ("How much are lithium golf cart batteries?",
-             "{golf_lo_price} to {golf_hi_price} for the in-stock 48V golf cart packs from {golf_brands} at the makers' stores as of {date}, which is {golf_lo_kwh} to {golf_hi_kwh} per kWh of storage. The 100 to 105Ah packs, the size that matches six 8V 170Ah lead-acid batteries by usable energy, run {golf_100_lo} to {golf_100_hi}."),
+             "{golf_cost_li_faq}"),
             ("Is lithium cheaper than lead-acid for a golf cart?",
-             "{golf_vs_lead_line} It is a purchase-price comparison only; it leaves out lifespan, maintenance and installation."),
+             "{golf_vs_lead_faq}"),
             ("Does a lithium golf cart battery price include the charger?",
              "Sometimes. When checked on December 18, 2026, LiTime's 48V 100Ah kit included a 58.4V 18A charger, a shunt monitor and a hold-down bracket, and Renogy's 48V 105Ah included a 20A charger. LiTime's single packs did not, so add a LiFePO4 charger to those prices."),
         ],
