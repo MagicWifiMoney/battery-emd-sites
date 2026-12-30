@@ -1312,10 +1312,10 @@ GOLF_SPECS = {
         ("300A", "No; LiTime recommends its 58.4V 18A charger", "5 years"),
     "https://www.litime.com/products/48v-100ah-bluetooth-golf-cart-lithium-battery":
         ("100A (200A for 2 minutes)", "No; LiTime suggests its 58.4V 18A charger", "5 years"),
-    # This listing's page contradicts itself on the warranty (5 and 3 years), so
+    # This listing's page contradicts itself (1C and 200A; 5 and 3 years), so
     # both figures are shown rather than one picked.
     "https://www.litime.com/products/48v-lithium-lawn-mower-battery":
-        ("1C continuous (about 100A); 200A for 30 seconds", "Not with the base option; a charger option is sold",
+        ("1C (about 100A) in the description, 200A in a picture", "Not with the base option; a charger option is sold",
          "Page shows both 5 and 3 years"),
     "https://www.litime.com/products/48v-30ah-lithium-golf-cart-battery-gc2":
         ("80A", "No; the Essential Kit adds one", "5 years"),
