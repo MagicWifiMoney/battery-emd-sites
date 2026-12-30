@@ -674,12 +674,58 @@ class DraftFixes(unittest.TestCase):
     def test_golf_pages_say_when_no_pack_can_be_ordered(self):
         rows = [dict(p, available=False) for p in self.golf()]
         ctx, text = self.golf_texts(rows)
-        self.assertIn("none of them can be ordered right now", ctx["golf_lede"])
-        self.assertIn("no current lithium price", ctx["golf_cost_lede"])
-        self.assertIn("No 48V lithium pack can be ordered", ctx["golf_cost_faq"])
-        self.assertEqual((ctx["golf_faq"], ctx["golf_cost_li_faq"], ctx["golf_vs_lead_faq"]), ("", "", ""))
+        for key in ("golf_lede", "golf_cost_lede", "golf_faq", "golf_cost_faq", "golf_cost_li_faq"):
+            self.assertIn("No 48V lithium pack that runs a cart by itself can be ordered", ctx[key], key)
+        self.assertIn("no lithium price to compare", ctx["golf_vs_lead_faq"])
         self.assertNotIn("yes on this count", text)
         self.assertNotIn("$1,000", text.replace(ctx["golf_pack_table"], ""))
+
+    def test_golf_prices_are_those_of_the_size_they_name(self):
+        rows = [bat("Acme 48V 120Ah Golf Cart Battery", 700, 120, wh=6144), bat("Acme 48V 30Ah GC2 Golf Cart Battery", 300, 30, wh=1536),
+                bat("Acme 48V 60Ah Golf Cart Battery", 800, 60, wh=3072)]
+        ctx, text = self.golf_texts(rows)
+        self.assertIn("so the table has only the two lead-acid sets", ctx["golf_vs_lead_line"])
+        self.assertIn("None of the 100 to 105Ah packs", ctx["golf_cost_lede"])
+        self.assertNotIn("Acme", ctx["golf_vs_lead_table"])
+        for key in ("golf_lede", "golf_cost_lede", "golf_faq", "golf_cost_faq", "golf_cost_li_faq"):
+            self.assertIn("$700 to $800", ctx[key], key)  # the 30Ah module is no cart battery on its own
+        self.assertIn("30Ah GC2 packs, which are modules for a set wired in parallel, start at", ctx["golf_lede"])
+
+    def test_golf_pages_stay_whole_when_no_golf_pack_is_in_the_feed(self):
+        ctx, text = self.golf_texts([])
+        self.assertNotRegex(re.sub("<[^>]+>", "", text), r"  |\bfrom today|\bmeans for\b| ,|\bfrom \.")
+        self.assertIn("None of the makers' stores we track lists a 48V golf cart pack today. Below: a cart sizing table", text)
+        self.assertIn("no 48V golf cart pack is in those feeds today", text)
+        self.assertEqual(text.count("so there is no table to show"), 3)
+
+    def test_a_page_on_which_nothing_can_be_ordered_says_so_first(self):
+        rows = [bat(f"Acme 48V {n}00Ah Battery", 700 * n, 100 * n, wh=5120 * n, available=False) for n in (1, 2)]
+        c.at(c.D48 + "/wholesale-48v-lifepo4-batteries/")
+        self.assertIn("None of the 2 lithium batteries behind this page could be ordered", b.none_to_order(rows, "December 30, 2026"))
+        self.assertEqual(b.stats_html(rows).count("last recorded"), 3)
+        self.assertEqual(b.none_to_order(rows + self.golf(), "December 30, 2026"), "")
+        c.at(c.D12 + "/")
+        self.assertEqual((b.none_to_order(rows, "December 30, 2026"), b.stats_html(rows).count("last recorded")), ("", 0))
+
+    def test_a_price_in_the_text_is_marked_so_that_it_can_be_hidden(self):
+        c.at(c.D48 + "/wholesale-48v-lifepo4-batteries/")
+        ctx = b.live_ctx(b.guide_ctx(self.golf(), self.golf(), "December 30, 2026"))
+        got = b.live_text(b.fmt("<p data-lo='{minppw}'>From <b>${minppw}/Wh</b> or {low5k} for {n}</p><script>var a='{medppw}';</script>", ctx))
+        self.assertRegex(got, r"^<p data-lo='[\d.]+'>From <b><span class=\"lp\">\$[\d.]+/Wh</span></b> or <span class=\"lp\">\$[\d,]+</span> for 3</p><script>var a='[\d.]+';</script>$")
+        plain = b.guide_ctx(self.golf(), self.golf(), "December 30, 2026")
+        c.at(c.D12 + "/")
+        self.assertIs(b.live_ctx(plain), plain)
+        self.assertNotIn("still shows in the text", b.disclosure([], "2026-12-30T00:00:00Z", "December 30, 2026"))
+        c.at(c.D48 + "/")
+        self.assertIn("still shows in the text was read on December 30, 2026", b.disclosure([], "2026-12-30T00:00:00Z", "December 30, 2026"))
+
+    def test_the_golf_calculator_suggests_only_what_it_can_stand_behind(self):
+        guide = next(g for g in b.GUIDES[c.D48] if g["slug"] == "golf-cart-lithium-battery-calculator")
+        script = next(x for _, xs in guide["sections"] for x in xs if "function packs()" in x)
+        self.assertIn(r'/\bGC2\b/i.test(tr.getAttribute("data-s")', script)
+        self.assertLess(script.index("if(Math.abs(setV-48)<=0.5){"), script.index("if(stale())"))
+        self.assertLess(script.index("if(stale())"), script.index("var all=packs()"))
+        self.assertNotIn("{", guide["lede"])
 
     def test_the_golf_calculator_reads_the_table_as_it_is_built(self):
         rows = self.golf()

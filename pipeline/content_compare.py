@@ -4452,7 +4452,7 @@ def same_battery_listings(domain, p):
     when = "today" if p.get("available", True) and twin.get("available", True) else "at the last recorded prices"
     today = (f"The two cost the same{each} {when}." if abs(gap) < .005 else
              f'This one costs {_costx(gap)} {"more" if gap > 0 else "less"}{each} {when}.')
-    notes = [f"<b>Most similar listing title:</b> {link(twin)}. {today}"]
+    notes = [f"<b>Most similar listing title:</b> {link(twin)}{later(twin)}. {today}"]
     live = [q for q in group if q.get("available", True)]
     if live:
         low = min(live, key=lambda q: (_each(q), _pack_n(q), q["title"]))
