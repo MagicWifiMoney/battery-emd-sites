@@ -675,7 +675,7 @@ class DraftFixes(unittest.TestCase):
         rows = [dict(p, available=False) for p in self.golf()]
         ctx, text = self.golf_texts(rows)
         for key in ("golf_lede", "golf_cost_lede", "golf_faq", "golf_cost_faq", "golf_cost_li_faq"):
-            self.assertIn("No 48V lithium pack that runs a cart by itself can be ordered", ctx[key], key)
+            self.assertIn("No 48V lithium golf cart pack can be ordered", ctx[key], key)
         self.assertIn("no lithium price to compare", ctx["golf_vs_lead_faq"])
         self.assertNotIn("yes on this count", text)
         self.assertNotIn("$1,000", text.replace(ctx["golf_pack_table"], ""))
@@ -688,8 +688,15 @@ class DraftFixes(unittest.TestCase):
         self.assertIn("None of the 100 to 105Ah packs", ctx["golf_cost_lede"])
         self.assertNotIn("Acme", ctx["golf_vs_lead_table"])
         for key in ("golf_lede", "golf_cost_lede", "golf_faq", "golf_cost_faq", "golf_cost_li_faq"):
-            self.assertIn("$700 to $800", ctx[key], key)  # the 30Ah module is no cart battery on its own
-        self.assertIn("30Ah GC2 packs, which are modules for a set wired in parallel, start at", ctx["golf_lede"])
+            self.assertRegex(ctx[key], r"\$700 to \$800[\w </>]* \(GC2 size not counted\)", key)
+        self.assertIn("The 30Ah GC2 packs start at $300 each.", ctx["golf_lede"])
+        self.assertIn("Whether one is enough depends on your controller's current limit", ctx["golf_lede"])
+        self.assertNotRegex(text, "by itself|building block|GC2 modules|modules, not")
+        ctx, text = self.golf_texts(rows[1:2])  # only that size is left
+        self.assertIn("No 48V lithium golf cart pack apart from the GC2 size can be ordered", ctx["golf_lede"])
+        self.assertIn("The 30Ah GC2 packs start at $300 each.", ctx["golf_faq"])
+        ctx, text = self.golf_texts(rows[::2])
+        self.assertNotIn("GC2 size", " ".join(map(str, ctx.values())))
 
     def test_golf_pages_stay_whole_when_no_golf_pack_is_in_the_feed(self):
         ctx, text = self.golf_texts([])
@@ -715,7 +722,9 @@ class DraftFixes(unittest.TestCase):
         self.assertNotIn(b.STALE_JS, b.page(site(c.D48), "about", "t", "d", "<p>No prices.</p>"))
         c.at(c.D12 + "/")
         self.assertNotIn("location.reload", b.page(site(c.D12), "about", "t", "d", body()))
-        self.assertIn(r"/\$\s?\d/", b.STALE_JS)
+        self.assertIn(r"replace(/\$\s?\d[\d,]*(\.\d+)?/g", b.STALE_JS)  # only the figure goes, so links and advice stay
+        self.assertNotIn("textContent", b.STALE_JS)
+        self.assertIn(",a,h1,h2,h3,.why", b.STALE_JS)  # the figures there are price brackets
 
     def test_the_golf_calculator_names_no_pack(self):
         """The feed has no discharge ratings, so nothing here can tell which pack fits a cart."""
@@ -724,6 +733,8 @@ class DraftFixes(unittest.TestCase):
         for word in ('q("t")', "querySelector", "$", "data-v"):
             self.assertNotIn(word, script, word)
         self.assertIn("n%1", script)
+        self.assertNotIn("Math.round(amps)", script)  # a limit of 100.4A needs 101A, in every sentence
+        self.assertIs(guide["picks"], False)
         self.assertNotRegex(" ".join([guide["desc"], guide["lede"], guide["blurb"], guide["table_heading"]]), "match|picks|lowest-priced")
 
     def test_a_module_is_no_answer_to_which_battery_to_buy(self):

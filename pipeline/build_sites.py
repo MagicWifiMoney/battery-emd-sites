@@ -1343,7 +1343,7 @@ def _golf_bucket(a):
 
 
 def _golf_part(p):
-    """A GC2 module: it is wired in parallel with others, and is no cart battery on its own."""
+    """A GC2-size pack. It has the lowest current limit and the least energy, so its price is not what most carts have to pay, and it is given by itself."""
     return bool(re.search(r"\bGC2\b", p["title"], re.I))
 
 
@@ -1369,7 +1369,7 @@ def golf_ctx(rows, date_str, year):
     ctx = {"year": str(year), "golf_checked": GOLF_SPECS_CHECKED, "lead_checked": LEAD_ACID_SETS_CHECKED}
     lead_prices = [s[4] for s in LEAD_ACID_SETS]
     ctx["lead_lo"], ctx["lead_hi"] = money(min(lead_prices)), money(max(lead_prices))
-    # Every price range and verdict below is for packs a reader can order and that can run a cart by themselves.
+    # Every price range and verdict below is for packs a reader can order. The GC2 size is left out of them and named apart.
     stock = [p for p in rows if p.get("available", True) and not _golf_part(p)]
     parts = [p for p in rows if p.get("available", True) and _golf_part(p)]
     mid = [p for p in stock if 100 <= round(ah_of(p)) <= 105]
@@ -1381,33 +1381,34 @@ def golf_ctx(rows, date_str, year):
     match = "the size that matches the usable energy of six 8V 170Ah lead-acid batteries"
     lead = (f"a set of six 8V lead-acid batteries was listed at {ctx['lead_lo']} to {ctx['lead_hi']} "
             f"at two golf cart retailers on {LEAD_ACID_SETS_CHECKED}")
-    gc2 = (f" The {' and '.join(f'{a}Ah' for a in sorted({round(ah_of(p)) for p in parts}))} GC2 packs, which are modules for a set wired in parallel, "
-           f"start at {money(min(p['price'] for p in parts))} each." if parts else "")
-    none = f"No 48V lithium pack that runs a cart by itself can be ordered from the makers' stores we track as of {date_str}."
-    full = f"{every} for a full pack as of {date_str}, " if stock else ""
+    gc2 = (f" The {' and '.join(f'{a}Ah' for a in sorted({round(ah_of(p)) for p in parts}))} GC2 packs start at {money(min(p['price'] for p in parts))} each." if parts else "")
+    but, apart = (" (GC2 size not counted)", " apart from the GC2 size") if parts else ("", "")
+    none = f"No 48V lithium golf cart pack{apart} can be ordered from the makers' stores we track as of {date_str}."
+    full = f"{every}{but} as of {date_str}, " if stock else ""
     ctx["golf_desc"] = f"{len(rows)} LiFePO4 packs at 48V from {brands}, {full}with price per kWh, " if rows else ""
     ctx["golf_lede"] = (
         f"No 48V golf cart pack is in the price feeds this site reads as of {date_str}." if not rows else
         f"The makers' own stores list <b>{len(rows)} golf cart packs at 48V</b> from {brands}. "
-        + (f"One pack that runs a cart by itself costs <b>{every}</b>, or {kwh} per kWh, at those stores as of {date_str}. The 100 to 105Ah size, the one "
+        + (f"A pack costs <b>{every}</b>{but}, or {kwh} per kWh, at those stores as of {date_str}. Whether one is enough depends on your controller's current "
+           "limit and the miles you want. The 100 to 105Ah size, the one "
            f"Vatrer's sizing guide calls standard daily use, {f'runs <b>{hundred}</b>' if mid else 'has no pack you can order right now'}." if stock else none) + gc2)
     ctx["golf_below"] = "every pack by price per kWh with its discharge rating and whether a charger is in the box, " if rows else ""
     ctx["golf_feeds"] = f"which today means {brands} for golf cart packs" if rows else f"and no 48V golf cart pack is in those feeds as of {date_str}"
-    ctx["golf_cost_desc"] = (f"48V lithium packs {every} at the makers' stores, {f'100 to 105Ah packs {hundred}, ' if mid else ''}and" if stock
-                             else "no full 48V lithium pack to order at the makers' stores we track, and")
+    ctx["golf_cost_desc"] = (f"48V lithium packs {every}{but} at the makers' stores, {f'100 to 105Ah packs {hundred}, ' if mid else ''}and" if stock
+                             else f"no 48V lithium golf cart pack{apart} to order at the makers' stores we track, and")
     ctx["golf_cost_lede"] = (
         none + gc2 if not stock else
-        f"A 48V lithium golf cart battery costs <b>{every}</b> at the makers' own stores as of {date_str}"
+        f"A 48V lithium golf cart battery costs <b>{every}</b>{but} at the makers' own stores as of {date_str}"
         + (f", and the 100 to 105Ah packs, {match}, run <b>{hundred}</b>." if mid else f". None of the 100 to 105Ah packs, {match}, can be ordered right now.") + gc2)
     ctx["golf_cost_faq"] = (
-        f"For a 48V cart, a lithium pack costs {every} at the makers' own stores as of {date_str}{f' ({hundred} for the 100 to 105Ah size)' if mid else ''}, and {lead}." if stock else
+        f"For a 48V cart, a lithium pack costs {every}{but} at the makers' own stores as of {date_str}{f' ({hundred} for the 100 to 105Ah size)' if mid else ''}, and {lead}." if stock else
         f"For a 48V cart, {lead}. {none}")
     ctx["golf_faq"] = (
-        f"{every} for one 48V pack that runs a cart by itself, at the makers' own stores as of {date_str}"
+        f"{every} for one 48V pack{but}, at the makers' own stores as of {date_str}"
         f"{f', and {hundred} for the 100 to 105Ah size' if mid else ''}.{gc2} Some prices include a charger and some don't; "
         "the table on this page shows which. The cost page compares them with lead-acid sets.") if stock else none + gc2
     ctx["golf_cost_li_faq"] = (
-        f"{every} for one 48V pack that runs a cart by itself, from {join(sorted({p['brand'] for p in stock}))} at the makers' stores "
+        f"{every} for one 48V pack{but}, from {join(sorted({p['brand'] for p in stock}))} at the makers' stores "
         f"as of {date_str}, which is {kwh} per kWh of storage."
         + (f" The 100 to 105Ah packs, the size that matches six 8V 170Ah lead-acid batteries by usable energy, run {hundred}." if mid else "") if stock else none) + gc2
     no_table = "<p class='note'>No 48V golf cart pack is in the makers' price feeds today, so there is no table to show.</p>"
@@ -1494,15 +1495,15 @@ def golf_ctx(rows, date_str, year):
 
 VOLT_PPW_CTX = {}  # filled in build(); see the runtime calculator
 
-# site.js hides the price cells of a page once the data is over 72 hours old. Outside the frozen 12V site this also hides every paragraph,
-# list item and table cell that still holds a dollar figure, whole, so that no sentence is left with half of its reasons. A tab that is
-# open when the 72 hours end loads the page again, which also brings newer prices if there are any.
+# site.js hides the price cells of a page once the data is over 72 hours old. Outside the frozen 12V site this also takes every dollar figure
+# out of the text, and nothing else, so that links and advice stay. In a link, a heading or a budget line a figure is a price bracket of the
+# site, as in "under $1,000", and no reading. A tab that is open when the 72 hours end loads the page again, which also
+# brings newer prices if there are any.
 STALE_JS = """<script>(function(){var f=document.getElementById("fetched"),left=Date.parse(f.dataset.ts)+2592e5-Date.now();
 if(left>0){if(left<=2592e5)setTimeout(function(){location.reload();},left+1000);return;}
-document.querySelectorAll("main p,main li,main dd,main td,main blockquote").forEach(function(e){
-if(e.closest("#stale,nav,form")||e.querySelector("p,li,table"))return;
-var c=e.cloneNode(true);c.querySelectorAll(".pricedata").forEach(function(x){x.remove();});
-if(/\\$\\s?\\d/.test(c.textContent))e.textContent=e.tagName==="TD"?"hidden":"(Hidden until prices refresh: this part quotes a dollar figure, and our last reading is more than 72 hours old.)";});})()</script>"""
+var w=document.createTreeWalker(document.querySelector("main"),4),n;
+while(n=w.nextNode())if(!n.parentNode.closest("#stale,nav,form,script,style,.pricedata,a,h1,h2,h3,.why"))
+n.data=n.data.replace(/\\$\\s?\\d[\\d,]*(\\.\\d+)?/g,"(price hidden)");})()</script>"""
 
 def fmt(s, ctx):
     if callable(s):  # content_compare.py: text computed from the live catalog
@@ -1863,7 +1864,7 @@ def verdict_html(site, rows, home=False, slug=None, min_ah=0):
     distinct in-stock product chosen by the numbers or by a feature its
     maker names. On the homepage the overall cheapest is in the hero, so
     the list starts with the next question."""
-    # A 48V GC2 module runs no cart by itself, so its price is no answer to what one battery costs. The 12V site is frozen.
+    # A GC2-size pack has a current limit that many carts pass, so it is no general answer to which battery to buy. The 12V site is frozen.
     live = sorted((p for p in rows if p.get("available", True) and p.get("wh") and (ah_of(p) or 0) >= min_ah
                    and (content_compare.frozen() or not _golf_part(p))), key=ppw)
     if len(live) < 3:
@@ -2144,7 +2145,7 @@ ABOUT_BODY = """
 
 
 # ---------- cluster definitions ----------
-def about_html(site, pool):
+def about_html(site, pool, date_str):
     """The method page. The four sites share one method, so what differs is
     what each one covers: makers, sizes, and which prices are read by hand."""
     n, v = len(pool), site["phrase"].replace("batteries", "battery")
@@ -2160,9 +2161,11 @@ def about_html(site, pool):
            "<h2>Why price per watt-hour</h2>")
     live = [p for p in in_stock(pool) if not _multipack(p)]
     small, best = min(live, key=lambda p: p["price"]), min(live, key=ppw)
-    ex = (f"Today the lowest sticker here is {money(small['price'])}, for the {esc(content_compare.label(small))}, which works out to ${ppw(small):.3f} per watt-hour. "
-          + (f"The {esc(content_compare.label(best))} costs {money(best['price'])} but only ${ppw(best):.3f} per watt-hour, so its energy is cheaper."
-             if best["url"] != small["url"] else "It's also the cheapest per watt-hour."))
+    # This page has no notice of old data, so its example is dated. The 12V site is frozen.
+    when, is_, costs, its = ("Today", "is", "costs", "It's") if content_compare.frozen() else (f"On {esc(date_str)}", "was", "cost", "It was")
+    ex = (f"{when} the lowest sticker here {is_} {money(small['price'])}, for the {esc(content_compare.label(small))}, which works out to ${ppw(small):.3f} per watt-hour. "
+          + (f"The {esc(content_compare.label(best))} {costs} {money(best['price'])} but only ${ppw(best):.3f} per watt-hour, so its energy is cheaper."
+             if best["url"] != small["url"] else f"{its} also the cheapest per watt-hour."))
     return ABOUT_BODY.replace("{example}", ex).replace("{h1}", f"How this site tracks {esc(v)} prices").replace("{coverage}", cov)
 
 
@@ -3716,7 +3719,8 @@ def build():
                 parts.append(runtime_model_table(g["runtime"], rows))
             if rows:
                 if not editorial_only:
-                    parts.append(verdict_html(site, rows, slug=g["slug"], min_ah=g.get("pick_min_ah", 0)))
+                    if g.get("picks", True):
+                        parts.append(verdict_html(site, rows, slug=g["slug"], min_ah=g.get("pick_min_ah", 0)))
                 parts.append(f'<h2>{esc(g.get("table_heading") or "Prices, ranked by $/Wh")}</h2>')
                 if site["domain"] == "24vlifepo4battery.com" and g["slug"] == "eco-worthy-alternatives":
                     parts.append(SHOPPING_DISCLOSURE)
@@ -4027,7 +4031,7 @@ def build():
         adir = root / "about"; adir.mkdir(exist_ok=True)
         (adir / "index.html").write_text(page(site, "/about/", f'How We Track {site["display"].replace("Batteries", "Battery")} Prices',
                                               f'Where the {site["phrase"].replace("batteries", "battery")} prices on {site["domain"]} come from, which makers and sizes are covered, and how price per watt-hour is worked out.',
-                                              about_html(site, pool)))
+                                              about_html(site, pool, date_str)))
         # site index (indexing fix, 2026-12-18): one crawlable page that
         # links every sitemap URL in plain <a href>, linked from every
         # page's header and footer, so no page is more than two clicks deep.
