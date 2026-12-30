@@ -3379,6 +3379,7 @@ def deals_body(site, pool, fetched, date_str):
         table = ('<p>No tracked model currently qualifies - no listing in this pool has fallen '
                  '5% and $25 or more against the baseline snapshot. That is a result too: '
                  'prices in this category are holding.</p>')
+    content_compare.at(f'{site["domain"]}/deals/')
     body = (f'<h1>{esc(site["display"])} Price Drops - Biggest Falls in $/Wh</h1>'
             f'<p class="lede">The biggest price drops in the makers\' own stores since '
             f'{esc(base_date)}, ranked by percentage. A model qualifies at a drop of at least 5% '
@@ -3567,6 +3568,7 @@ def build():
             # for homepage cards and sibling links.
             if c["slug"] in guide_owned:
                 continue
+            content_compare.at(f'{site["domain"]}/{c["slug"]}/')
             sub = FILTERS[c["filter"]](pool)
             sub = sorted(sub, key=ppw)[:30]
             if not sub:
@@ -3609,6 +3611,7 @@ def build():
         for g in guides:
             by_slug[g["slug"]] = g
         for g in guides:
+            content_compare.at(f'{site["domain"]}/{g["slug"]}/')
             rows = resolve_rows(g.get("filter"), pool)[:40]
             ctx = guide_ctx(resolve_rows(g.get("ctx_filter") or g.get("filter"), pool), pool, date_str)
             ctx.update(VOLT_PPW_CTX)
@@ -3693,6 +3696,7 @@ def build():
             shutil.rmtree(root / "brand", ignore_errors=True)
         # phase 2: facet hubs
         for h in hubs:
+            content_compare.at(f'{site["domain"]}/{h["slug"]}/')
             urls.append(f'/{h["slug"]}/')
             rows = h["rows"]
             ppws_h = [ppw(p) for p in rows]
@@ -3843,6 +3847,7 @@ def build():
                         prod_guides.append((f"/{gs}/", re.sub(r"<[^>]+>", "", o["h1"]), o.get("blurb", "")))
                 prod_guides = prod_guides[:5]
                 _sale = p.get("compare_at") and p["compare_at"] > p["price"]
+                content_compare.at(f'{site["domain"]}: {short_name(p["title"], p["brand"])}')
                 pbody = (f'<h1>{esc(short_name(p["title"], p["brand"]))}</h1>'
                          f'<p class="lede">{lede_p}</p>'
                          + '<!--side--><div class="buybox">'

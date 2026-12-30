@@ -539,6 +539,11 @@ ROUTES = [("12V batteries in parallel", "12v", 12.8), ("24V batteries in paralle
 # Brand-level parallel limits from the Dec 28 mixing matrix (each maker's own
 # manual or wiring guide). A per-model figure in COLD_SPECS["wiring"] wins.
 BRAND_PARALLEL = {"Redodo": (4, "Redodo's wiring guide: up to 4P4S")}
+# A limit read on the maker's page for a model without a COLD_SPECS row.
+URL_PARALLEL = {
+    "https://www.eco-worthy.com/products/eco-worthy-51-2v-100ah-lifepo4-lithium-battery-5-12kwh-capacity-server-rack-battery":
+        (32, "Eco-Worthy's product page, read Dec 30, 2026: up to 32, after a software and app update"),
+}
 PARALLEL_LOAD_W = 3000
 
 
@@ -546,6 +551,8 @@ def _par_limit(p):
     s = cold_spec(p) or {}
     if s.get("par"):
         return s["par"], f'maker: {s["wiring"]}'
+    if p["url"] in URL_PARALLEL:
+        return URL_PARALLEL[p["url"]]
     if p["brand"] in BRAND_PARALLEL:
         return BRAND_PARALLEL[p["brand"]]
     return None, "no published parallel limit on record"
@@ -828,25 +835,26 @@ def ppw_by_size():
 
 def one_or_two_24():
     """One 200Ah or 230Ah pack against two 100Ah packs in parallel."""
-    cab, ps, opts = _cable(), C.rows("24v"), []
+    ps, opts = C.rows("24v"), []
     for lab, lo, hi in (("One 200Ah", 195, 205), ("One 230Ah", 220, 240)):
         p = C._low([p for p in ps if lo <= C._size(p) <= hi and _spec_amps(p)])
         if p:
-            opts.append((lab, p, 1, 0))
+            opts.append((lab, p, 1))
     p = C._low([p for p in ps if 95 <= C._size(p) <= 105 and _spec_amps(p) and ((cold_spec(p) or {}).get("par") or 0) >= 2])
     if not p or not opts:
         return ""
-    opts.append(("Two 100Ah in parallel", p, 2, cab[1]))
-    tot = [n * p["price"] + c for _, p, n, c in opts]
-    per = [t / (n * p["wh"]) for t, (_, p, n, _) in zip(tot, opts)]
+    opts.append(("Two 100Ah in parallel", p, 2))
+    tot = [n * p["price"] for _, p, n in opts]
+    per = [t / (n * p["wh"]) for t, (_, p, n) in zip(tot, opts)]
     win = per.index(min(per))
-    body = [[f"<b>{lab}</b>", name(p) + (" &times; 2" if n == 2 else ""), _span(m(c)) if c else "None needed", _span(f"<b>{m(t)}</b>"),
-             f'{n * p["wh"]:,.0f}Wh', _span(f"${w:.3f}"), f"{n * _spec_amps(p)}A" + (" between them" if n == 2 else "")]
-            for (lab, p, n, c), t, w in zip(opts, tot, per)]
-    return (table(["Option", "Cheapest in stock", "Parallel cables", "Total", "Stores", "$/Wh", "Most current"], body, (2, 3, 4, 5), win=win)
-            + f"<p><b>What the table says today.</b> {opts[win][0]} has the lowest price per watt-hour of these, at "
+    body = [[f"<b>{lab}</b>", name(p) + (" &times; 2" if n == 2 else ""), _span(f"<b>{m(t)}</b>"),
+             f'{n * p["wh"]:,.0f}Wh', _span(f"${w:.3f}"), f"{n * _spec_amps(p)}A" + (" between them. Wiring sized separately for the load" if n == 2 else "")]
+            for (lab, p, n), t, w in zip(opts, tot, per)]
+    return (table(["Option", "Cheapest in stock", "Batteries cost", "Stores", "$/Wh", "Most current"], body, (2, 3, 4), win=win)
+            + f"<p><b>What the table says today.</b> {opts[win][0]} has the lowest battery price per watt-hour of these, at "
             f"{_span(m(tot[win]))} for {opts[win][2] * opts[win][1]['wh']:,.0f}Wh.</p>"
-            f"<p class='muted'>Cables: one <a href=\"{cab[3]}\" rel=\"nofollow noopener\">{cab[0]}</a>, {m(cab[1])} on LiTime's store, read {C.SERIES_CHECKED}. "
+            f"<p class='muted'>Prices are for the batteries only. The pair also needs parallel cables, bought to suit the load: LiTime rates each of its "
+            f"<a href=\"{C.SERIES_PARTS['cables'][3]}\" rel=\"nofollow noopener\">4AWG cables</a> for 125A, so one set can't carry 200A. "
             f"The pair is only priced when the maker allows parallel wiring. {RATED_NOTE}</p>")
 
 

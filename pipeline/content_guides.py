@@ -275,22 +275,22 @@ GUIDES = {
         "sections": [
             ("The load table nobody shows you", [
                 "<table><thead><tr><th>Load</th><th>Draw</th><th>On 10.24kWh</th><th>On 20.48kWh</th></tr></thead><tbody>"
-                "<tr><td>Fridge + lights + internet + phones</td><td>~300W avg</td><td>~28 hrs</td><td>~56 hrs</td></tr>"
-                "<tr><td>Above + furnace blower (gas heat)</td><td>~600W avg</td><td>~14 hrs</td><td>~28 hrs</td></tr>"
-                "<tr><td>Above + well pump cycling</td><td>~800W avg</td><td>~10 hrs</td><td>~21 hrs</td></tr>"
-                "<tr><td>Above + mini-split AC (cycling)</td><td>~1,400W avg</td><td>~6 hrs</td><td>~12 hrs</td></tr>"
+                "<tr><td>Fridge + lights + internet + phones</td><td>~300W avg</td><td>~30 hrs</td><td>~60 hrs</td></tr>"
+                "<tr><td>Above + furnace blower (gas heat)</td><td>~600W avg</td><td>~15 hrs</td><td>~30 hrs</td></tr>"
+                "<tr><td>Above + well pump cycling</td><td>~800W avg</td><td>~11 hrs</td><td>~23 hrs</td></tr>"
+                "<tr><td>Above + mini-split AC (cycling)</td><td>~1,400W avg</td><td>~6 hrs</td><td>~13 hrs</td></tr>"
                 "<tr><td>Electric range / dryer / EV charging</td><td>3,000W+</td><td>under 3 hrs</td><td>under 6 hrs</td></tr>"
                 "</tbody></table>",
                 "<p>Averages assume typical duty cycles and ~12% inverter losses; your furnace blower and pump will differ. The pattern is the point: each comfort load roughly halves runtime, and cooking/EV loads end the conversation - whole-home systems shed them by design, via a critical-loads panel or smart load management.</p>",
             ]),
             ("Critical loads vs true whole-home", [
                 "<p>Most 'whole-home' installs are actually <b>critical-loads systems with a big bank</b>: a sub-panel carries the circuits that matter, and the 240V luxuries stay dark. True whole-home (a 200A service backed up wholesale) needs a high-power inverter stack and usually 30kWh+. For most houses the sensible middle is 20kWh, a critical-loads panel, and a generator inlet for the multi-day outage.</p>",
-                "<p>Sizing steps: (1) list the loads from the table you refuse to lose; (2) multiply their average watts by your target hours; (3) divide by 5,120Wh per module and round up; (4) check the answer against the full-day table on this page. Our <a href=\"/home-battery-system/\">home battery system page</a> compares the DIY total against installed quotes.</p>",
+                "<p>Sizing steps: (1) list the loads from the table you refuse to lose; (2) multiply their average watts by your target hours; (3) divide by 0.88 for what the inverter loses; (4) divide by 5,120Wh per module and round up; (5) check the answer against the full-day table on this page. Our <a href=\"/home-battery-system/\">home battery system page</a> compares the DIY total against installed quotes.</p>",
             ]),
         ],
         "faqs": [
             ("How many kWh do I need for whole-home battery backup?",
-             "For essentials-plus-comfort (fridge, lights, internet, furnace blower, well pump) through a full day, plan on ~20kWh - four 5.12kWh modules. Ten kWh covers the same loads for roughly half a day. True whole-service backup including electric cooking and AC starts around 30kWh and a much larger inverter."),
+             "For essentials-plus-comfort (fridge, lights, internet, furnace blower, well pump) through a full day, count on about 800W. At an 800W average and 88% inverter efficiency, allow 21.82kWh nameplate, or five 5.12kWh modules. Ten kWh covers the same loads for roughly half a day. True whole-service backup including electric cooking and AC starts around 30kWh and a much larger inverter."),
             ("Can a battery bank run my well pump and furnace?",
              "Yes - both are standard critical loads. A well pump's startup surge (often 2–3× its running watts) is the sizing constraint: the inverter must cover the surge, and the battery's discharge rating must feed it. That is an inverter spec check, not a storage problem."),
             ("What does a 20kWh DIY bank cost in batteries?",
@@ -1123,8 +1123,8 @@ GUIDES = {
         "sections": [
             ("The three side by side", []),
             ("Which one to buy", [
-                "<ul><li><b>You need a permit:</b> the Cubix100. It names UL 1973, UL 9540A and the CEC list, and Eco-Worthy says the system went through UL 9540 testing. SunGoldPower names the first two. LiTime's listing names none of them, so ask LiTime for a certificate before you plan around it. The <a href=\"/server-rack-battery-ul-listing/\">UL guide</a> says which one inspectors ask for.</li>"
-                "<li><b>You'll build a big bank:</b> the SG48100P. SunGoldPower's manual allows up to 63 in parallel, and it sells packs of two and four. LiTime stops at 16.</li>"
+                "<ul><li><b>You need a permit:</b> for a permitted installation, ask for the UL 9540 listing covering your proposed configuration and confirm it with your building department. Eco-Worthy names the most paperwork for the Cubix100: UL 1973, UL 9540A, the CEC list and UL 9540 testing of the system. SunGoldPower names the first two. LiTime's listing names none of them, so ask LiTime for a certificate before you plan around it. The <a href=\"/server-rack-battery-ul-listing/\">UL guide</a> says which one inspectors ask for.</li>"
+                "<li><b>You'll build a big bank:</b> the SG48100P. SunGoldPower's manual allows up to 63 in parallel, and it sells packs of two and four. Eco-Worthy allows 32 and LiTime 16.</li>"
                 "<li><b>Your inverter is a Schneider:</b> the SG48100P is the only one of the three whose maker names it. All the pairings are on the <a href=\"/inverter-compatibility/\">inverter compatibility</a> page.</li>"
                 "<li><b>The battery will live somewhere that freezes:</b> none of these three. Buy the heated version from Eco-Worthy or SunGoldPower instead. LiTime doesn't list one for a rack.</li></ul>",
                 "<p>That leaves the ComFlex with a shorter warranty than the other two. It makes sense when it's on sale for clearly less, or when you already own ComFlex batteries and are adding to them.</p>",
@@ -1158,7 +1158,7 @@ GUIDES = {
         "blurb": "Price per kWh by maker, with what a heater or a pack of two or four does to it.",
         # The lede, the maker table and two FAQs are computed: see "server rack
         # guides" in content_compare.py.
-        "lede": "What a kWh of server rack battery costs today at each maker's own store, for one battery, one with a heater, and a pack.",
+        "lede": "Current rack prices are unavailable: no server rack battery is in stock at the makers' own stores we track. This page compares what a kWh costs from each maker, for one battery, one with a heater, and a pack.",
         "filter": "all",
         "table_heading": "Every rack battery listing we track, ranked by $/Wh",
         "sections": [
@@ -1189,7 +1189,7 @@ GUIDES = {
         "blurb": "Three rack batteries plus an inverter against one installed Powerwall 3, line by line.",
         # The lede, the bill and the first FAQ are computed: see "server rack
         # guides" in content_compare.py.
-        "lede": "A Powerwall 3 stores 13.5kWh and comes installed. Three server rack batteries store 15.36kWh, and you supply the inverter, the rack and the electrician.",
+        "lede": "Current rack prices are unavailable, so there is no parts bill today. One Powerwall 3 delivers 13.5kWh and costs about $13,473 installed by EnergySage's estimate, or $15,300 to $16,200 by SolarReviews', before incentives. Three server rack batteries hold 15.36kWh on the label, and you supply the inverter, the rack and the electrician.",
         "filter": "wh4800_5600",
         "stats": False,
         "table_heading": "Single rack batteries you could build it from, ranked by $/Wh",
@@ -1209,7 +1209,7 @@ GUIDES = {
         ],
         "faqs": [
             ("How much cheaper is a rack bank than a Powerwall?",
-             "The bill at the top of this page adds it up from today's battery prices. The parts cost well under half of an installed Powerwall 3, but an electrician and a permit are extra."),
+             "Current rack prices are unavailable, so we can't work out the saving today. One Powerwall 3 costs about $13,473 installed by EnergySage's estimate, or $15,300 to $16,200 by SolarReviews', before incentives."),
             ("Does a rack bank work with solar like a Powerwall does?",
              "Yes, with a hybrid inverter. It charges from solar, keeps your chosen circuits on in an outage and saves daytime power for the evening."),
             ("Can a rack bank be permitted and inspected?",
@@ -1238,7 +1238,7 @@ GUIDES = {
                 "<ul><li><b>Daily cycling is the economic case for this format:</b> at one cycle a day, a module rated in the thousands of cycles is a decade-plus asset, and its $/Wh - the table's sort - is the price of every one of those days.</li><li><b>Closed-loop communications matter more off-grid:</b> with no grid to fall back on, the inverter must charge exactly as the BMS directs; check your inverter on our <a href=\"/inverter-compatibility/\">compatibility guide</a> before you order.</li><li><b>Cold sheds need heat:</b> a bank in an unheated outbuilding cannot charge below freezing. Eco-Worthy, SunGoldPower and Vatrer each sell a self-heating version, and every battery in the bank needs it. In a heated space you'd be paying for nothing.</li></ul>",
             ]),
             ("Before you buy five or eight of anything", [
-                "<ul><li><b>Check the parallel limit.</b> LiTime allows 16 ComFlex batteries in one bank. SunGoldPower's manuals allow 63 of the SG48100P and 32 of the heated SGH48100T. Vatrer allows 10 of its WiFi models. We don't have a figure for Eco-Worthy's or for Vatrer's models without WiFi, so ask first.</li>"
+                "<ul><li><b>Check the parallel limit.</b> LiTime allows 16 ComFlex batteries in one bank. SunGoldPower's manuals allow 63 of the SG48100P and 32 of the heated SGH48100T. Vatrer allows 10 of its WiFi models. Eco-Worthy's page allows 32 of the Cubix100, after an update to its battery software and app. We don't have a figure for Vatrer's models without WiFi or for Eco-Worthy's heated Pro V3, so ask first.</li>"
                 "<li><b>Price the packs.</b> SunGoldPower sells the same two models in twos and fours. The <a href=\"/server-rack-battery-price-per-kwh/\">price per kWh</a> page shows whether a pack saves you anything today.</li>"
                 "<li><b>Buy one model, all at once.</b> A bank should be the same battery repeated. A different brand added later won't share the load evenly.</li>"
                 "<li><b>Check the room.</b> Eight batteries hold 40.96kWh, just over the 40kWh the model building code allows in a basement or utility room. A garage or outbuilding gets 80kWh. See <a href=\"/where-to-install-server-rack-battery/\">where a rack battery can go</a>.</li></ul>",
@@ -1411,7 +1411,7 @@ GUIDES = {
         "h1": "24V Two Ways: One Native Battery, or Two 12V Batteries in Series?",
         "blurb": "The same 25.6V from one case or two. What actually differs: balancing, charging, cost per Wh and what happens when one half ages faster.",
         "lede": "Every 24V system starts with this fork: buy a <b>native 24V battery</b> (eight cells, one BMS, one case) or wire <b>two 12V batteries in series</b> (the amp-hours stay the same, the voltage doubles). Both are legitimate; they differ in balance management, charging discipline and failure behavior. The first table adds up what each route costs today, parts included. The last one lists every native 24V 100Ah battery we track, currently from <b>${minppw}/Wh</b>. Prices refreshed {date}.",
-        "filter": "ah90_115",
+        "filter": "picks:series-vs-native-24v",
         "table_heading": "Native 24V 100Ah batteries - the one-case option, priced live",
         "sections": [
             ("What series wiring actually does", [
@@ -3023,7 +3023,7 @@ GUIDES["serverrackbatteries.com"] += [
                 "<p>The caps are per area, not per house. A 30kWh bank in the basement and a 60kWh bank in the garage are two compliant installs, as long as each room stays under its own limit. Some jurisdictions go further in either direction: San Francisco's fire department, for example, allows more energy outdoors and in detached buildings set well back from property lines, while others add rules of their own. Ask before you buy, because the location decides how many modules you can actually use.</p>",
             ]),
             ("The 20kWh unit cap and the 3-foot spacing, for rack banks", [
-                "<p>The model code caps an individual energy storage unit at 20kWh and wants units 3 feet apart, both unless the manufacturer's UL 9540A fire test report documents larger units or closer spacing. Rack banks make this the confusing part: four 5.12kWh modules in one cabinet total 20.48kWh, just over the line, and whether your inspector treats the cabinet or each module as the unit is a local call. Two practical moves: ask the battery maker whether it has a UL 9540A report covering your module count and spacing, and ask the inspector how they count a rack before you fill one.</p>",
+                "<p>The model code caps an individual energy storage unit at 20kWh and wants units 3 feet apart. A maker's UL 9540A fire test report can support closer spacing. It doesn't raise the 20kWh cap: a bigger unit, or a bank over the limits above, goes by section 1207 of the International Fire Code instead. Rack banks make this the confusing part: four 5.12kWh modules in one cabinet total 20.48kWh, just over the line, and whether your inspector treats the cabinet or each module as the unit is a local call. Two practical moves: ask the battery maker whether it has a UL 9540A report covering your module count and spacing, and ask the inspector how they count a rack before you fill one.</p>",
                 "<p>The same listing question runs underneath all of this: residential code generally expects the system to be listed to UL 9540, not only the module to UL 1973. What each of those standards covers is on our <a href=\"/server-rack-battery-ul-listing/\">UL listing guide</a>.</p>",
             ]),
             ("Garage installs: barriers and the heat alarm", [
