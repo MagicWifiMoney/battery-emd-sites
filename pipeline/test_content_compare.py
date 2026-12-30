@@ -739,8 +739,11 @@ class DraftFixes(unittest.TestCase):
         self.assertIs(guide["picks"], False)
         # The number on a controller is often its motor amps or a peak, so only the battery side is asked for and answered.
         form = next(x for _, xs in guide["sections"] for x in xs if "id='gcc-a'" in x)
-        self.assertIn("Battery current limit of the controller", form)
-        self.assertIn("draws from the battery", script)
+        self.assertIn("Most amps your controller can draw from the battery", form)
+        self.assertIn("a peak or boost mode can go above the battery limit", form)
+        self.assertIn("can draw from the battery", script)
+        self.assertIn("only if the controller's maker confirms that the limit then holds in every mode", script)
+        self.assertIn("setV===48?\"If the pack's maker also prints a power limit", script)
         for word in ("upgraded", "Alltrax", ">=300", "for example 300"):
             self.assertNotIn(word, script + form, word)
         self.assertNotRegex(" ".join([guide["desc"], guide["lede"], guide["blurb"], guide["table_heading"]]), "match|picks|lowest-priced")
@@ -755,6 +758,36 @@ class DraftFixes(unittest.TestCase):
         self.assertIn("In our December 30, 2026 snapshot, the lowest price of a battery open for orders was $270 (read on December 28, 2026)", text)
         self.assertIn("cost $423 but only", text)
         self.assertNotIn("$90", text)
+
+    def test_the_about_page_has_no_example_when_no_single_battery_can_be_ordered(self):
+        gone, bundle = bat("Acme 24V 50Ah Battery", 270, 50, wh=1280, available=False), bat("Acme 24V 100Ah Battery, 4 Pack", 1600, 400, wh=10240)
+        self.assertTrue(b._multipack(bundle))
+        site = lambda d: next(s for s in b.SITES if s["domain"] == d)
+        for rows in ([gone], [gone, bundle]):
+            c.at(c.D24 + "/about/")
+            html = b.about_html(site(c.D24), rows, "December 30, 2026")
+            self.assertIn("In our December 30, 2026 snapshot no single battery was open for orders", html)
+            self.assertNotIn("$270", html)
+            self.assertNotIn("$1,600", html)
+        c.at(c.D12 + "/about/")  # that site is frozen
+        self.assertIn("Today the lowest sticker here is $270", b.about_html(site(c.D12), [gone], "December 30, 2026"))
+
+    def test_the_golf_table_prints_both_limits_a_maker_gives(self):
+        """LiTime gives a cart less power than amps times volts, and doesn't say which of the two rules."""
+        self.assertLessEqual(set(b.GOLF_POWER), set(b.GOLF_SPECS))
+        gc2 = "https://www.litime.com/products/48v-30ah-lithium-golf-cart-battery-gc2"
+        renogy = "https://www.renogy.com/products/48v-105ah-golf-cart-lithium-iron-phosphate-battery"
+        rows = [bat("LiTime 48V 30Ah GC2 Golf Cart Battery", 400, 30, wh=1536, url=gc2), bat("Renogy 48V 105Ah Golf Cart Battery", 1500, 105, wh=5376, url=renogy),
+                bat("Acme 48V 100Ah Golf Cart Battery", 900, 100, wh=5120, url="https://acme.example/x")]
+        c.at(c.D48 + "/golf-cart-batteries/")
+        table = b.golf_ctx(rows, "December 30, 2026", 2026)["golf_pack_table"]
+        cells = [re.findall(r"<td[^>]*>(.*?)</td>", r) for r in re.findall(r"<tr>(.*?)</tr>", table)]
+        got = {x[2]: (x[6], x[7]) for x in cells if x}
+        self.assertEqual(got, {"30Ah": ("80A", "Cart 3,000W; energy storage 4,096W"), "105Ah": ("210A", "none found"), "100Ah": ("not checked", "not checked")})
+        text = " ".join(x for g in b.GUIDES[c.D48] for _, xs in g["sections"] for x in xs if isinstance(x, str))
+        self.assertIn("60A or 80A", text)
+        for near in re.findall(r"60A or 80A.{0,160}", text):
+            self.assertIn("2,000W or 3,000W", near)
 
     def test_a_module_is_no_answer_to_which_battery_to_buy(self):
         rows = [bat(f"Acme 48V {n}Ah Golf Cart Battery", 10 * n, n, wh=51.2 * n) for n in (60, 100, 150, 200)] + [bat("Acme 48V 30Ah GC2 Golf Cart Battery", 300, 30, wh=1536)]

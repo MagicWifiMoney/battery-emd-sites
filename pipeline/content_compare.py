@@ -1513,7 +1513,7 @@ def series_bms_note():
             "Four 100A batteries make a 100A string at 48V, not a 400A one, and when any one BMS trips, the cart stops. "
             "A typical 12V 100Ah battery is rated about 100A continuous, as the one in the table is; check your exact model's page. "
             f"{s} By the forum figure the calculator above uses, a stock cart can pull about 150 to 160A on a hard start, for how long it doesn't say. "
-            "Compare the pack's continuous rating with your controller's battery current limit, and turn that limit down if the pack is rated lower.</p>")
+            "Compare the pack's continuous rating with the most your controller can draw from the battery, a peak mode included. For a pack that is rated lower, turn the controller's battery limit down only if its maker confirms that the limit then holds in every mode.</p>")
 
 
 SERIES_SECTIONS = [
@@ -4253,7 +4253,7 @@ DESC_META = {
     (D24, "24v-lifepo4-voltage-chart"): "24V LiFePO4 voltage chart: what a resting battery should read at every 10% of charge, from 27.2V full to 20V empty, and how to read two 12V in series.",
     (D48, "48v-battery-bank-calculator"): "Free 48V battery bank calculator. Enter your daily kWh and the days the bank has to last, and get the size in kWh and how many 48V 100Ah batteries that takes.",
     (D48, "golf-cart-lithium-conversion-mistakes"): "Seven mistakes that make 48V golf cart lithium conversions fail, from the wrong charger to a controller that pulls more amps than the battery allows.",
-    (D48, "golf-cart-lithium-battery-calculator"): "Free golf cart lithium calculator. Enter your lead-acid set, battery current limit and daily miles to get the 48V lithium Ah to buy and the range to expect.",
+    (D48, "golf-cart-lithium-battery-calculator"): "Free golf cart lithium calculator. Enter your lead-acid set, battery current and daily miles to get the 48V lithium Ah to buy and the range to expect.",
     (D48, "48v-200ah-lifepo4-battery"): "48V 200Ah LiFePO4 batteries store about 10kWh in one case. Live prices, and when two 100Ah batteries in parallel cost less.",
     (D48, "home-battery-system"): "What a home battery system costs: a DIY 48V LiFePO4 build priced live per kWh from the makers' stores, against typical installed quotes.",
     (D48, "off-grid-48v-battery-bank"): "How big an off-grid 48V battery bank should be: daily use times the cloudy days you need to cover, with battery counts and what each size costs today.",

@@ -1300,6 +1300,7 @@ def guide_ctx(rows, pool, date_str):
 # Prices never come from here: every price on these tables is the live
 # catalog row's price.
 GOLF_SPECS_CHECKED = "December 18, 2026"
+GOLF_LIMITS_CHECKED = "December 30, 2026"   # the discharge ratings and GOLF_POWER
 GOLF_SPECS = {
     "https://www.litime.com/products/48v-100ah-lithium-golf-cart-bluetooth-battery":
         ("100A", "No; LiTime's Essential Kit adds one", "5 years"),
@@ -1314,7 +1315,7 @@ GOLF_SPECS = {
     # This listing's page contradicts itself (1C and 200A; 5 and 3 years), so
     # both figures are shown rather than one picked.
     "https://www.litime.com/products/48v-lithium-lawn-mower-battery":
-        ("Page states both 1C (about 100A) and 200A", "Not with the base option; a charger option is sold",
+        ("Page states both 1C (about 100A) and 200A for 30 seconds", "Not with the base option; a charger option is sold",
          "Page shows both 5 and 3 years"),
     "https://www.litime.com/products/48v-30ah-lithium-golf-cart-battery-gc2":
         ("80A", "No; the Essential Kit adds one", "5 years"),
@@ -1322,6 +1323,18 @@ GOLF_SPECS = {
         ("60A", "No; the kit adds an 18A charger", "5 years"),
     "https://www.renogy.com/products/48v-105ah-golf-cart-lithium-iron-phosphate-battery":
         ("210A", "Yes: 20A charger", "5 years, prorated"),
+}
+# "Max. continuous output power" on the same pages. LiTime gives a cart less than
+# its amps times 51.2V on most packs, and doesn't say which of the two rules, so
+# both limits are printed. A pack that isn't here has no such figure on its page.
+GOLF_POWER = {
+    "https://www.litime.com/products/48v-100ah-lithium-golf-cart-bluetooth-battery": "Cart 5,000W; energy storage 5,120W",
+    "https://www.litime.com/products/48v-100ah-golf-cart-battery-kit": "Cart 5,000W; energy storage 5,120W",
+    "https://www.litime.com/products/48v-60ah-golf-cart-lithium-rs485-battery": "Cart 4,000W; energy storage 6,144W",
+    "https://www.litime.com/products/48v-150ah-lithium-golf-cart-utv-battery": "7,680, printed without a unit",
+    "https://www.litime.com/products/48v-100ah-bluetooth-golf-cart-lithium-battery": "5,120W",
+    "https://www.litime.com/products/48v-30ah-lithium-golf-cart-battery-gc2": "Cart 3,000W; energy storage 4,096W",
+    "https://www.litime.com/products/48v-30ah-gc2-golf-cart-battery": "Cart 2,000W; energy storage 3,072W",
 }
 # Lead-acid sets for the cost comparison. The catalog tracks lithium only,
 # so these are two golf cart retailers' listed prices for the same set, read
@@ -1418,18 +1431,19 @@ def golf_ctx(rows, date_str, year):
     for p in rows:
         spec = GOLF_SPECS.get(p["url"].split("?")[0])
         cont, chg, war = spec if spec else ("not checked", "not checked", "not checked")
+        power = GOLF_POWER.get(p["url"].split("?")[0], "none found" if spec else "not checked")
         oos = "" if p.get("available", True) else ' <span class="oos">check stock</span>'
         trs.append(f'<tr><td>{_golf_link(p)}{oos}</td><td>{esc(p["brand"])}</td>'
                    f'<td class="num">{ah_of(p):,.0f}Ah</td><td class="num">{p["wh"] / 1000:.2f}</td>'
                    f'<td class="num pricedata">{money(p["price"])}</td>'
                    f'<td class="num pricedata">${ppw(p) * 1000:,.0f}</td>'
-                   f'<td class="num">{esc(cont)}</td><td>{esc(chg)}</td><td>{esc(war)}</td></tr>')
+                   f'<td class="num">{esc(cont)}</td><td>{esc(power)}</td><td>{esc(chg)}</td><td>{esc(war)}</td></tr>')
     ctx["golf_pack_table"] = no_table if not rows else (
         '<table><thead><tr><th>Pack</th><th>Brand</th><th>Capacity</th><th>kWh</th><th>Price</th>'
-        '<th>$/kWh</th><th>Continuous discharge</th><th>Charger in the box</th><th>Warranty</th></tr></thead>'
+        '<th>$/kWh</th><th>Continuous discharge</th><th>Continuous output power</th><th>Charger in the box</th><th>Warranty</th></tr></thead>'
         f'<tbody>{"".join(trs)}</tbody></table>'
         f'<p class="note">Prices and $/kWh: the makers\' own stores, refreshed {esc(date_str)}. '
-        f'Discharge, charger and warranty: each maker\'s product page, checked {GOLF_SPECS_CHECKED}.</p>')
+        f'Discharge and output power: each maker\'s product page, checked {GOLF_LIMITS_CHECKED}. Charger and warranty: checked {GOLF_SPECS_CHECKED}.</p>')
 
     # Price range by capacity class.
     trs = []
@@ -2159,9 +2173,12 @@ def about_html(site, pool, date_str):
     cov = (f"<h2>What this site covers</h2><p>{ABOUT_SCOPE[site['domain']]} We track {n} listings from {len(makers)} makers.</p>"
            f"<table><thead><tr><th>Maker</th><th>Listings</th><th>Sizes</th><th>How the price is read</th></tr></thead><tbody>{body}</tbody></table>"
            "<h2>Why price per watt-hour</h2>")
-    live = [p for p in in_stock(pool) if not _multipack(p)]
-    small, best = min(live, key=lambda p: p["price"]), min(live, key=ppw)
-    if content_compare.frozen():
+    live = [p for p in (in_stock(pool) if content_compare.frozen() else [p for p in pool if p.get("available", True)]) if not _multipack(p)]
+    if live:
+        small, best = min(live, key=lambda p: p["price"]), min(live, key=ppw)
+    if not live:
+        ex = f"In our {esc(date_str)} snapshot no single battery was open for orders, so there is no price to use as an example."
+    elif content_compare.frozen():
         ex = (f"Today the lowest sticker here is {money(small['price'])}, for the {esc(content_compare.label(small))}, which works out to ${ppw(small):.3f} per watt-hour. "
               + (f"The {esc(content_compare.label(best))} costs {money(best['price'])} but only ${ppw(best):.3f} per watt-hour, so its energy is cheaper."
                  if best["url"] != small["url"] else "It's also the cheapest per watt-hour."))
@@ -2241,7 +2258,7 @@ SITES = [
               "Drop-in 48V lithium conversions for golf carts, ranked by $/Wh.",
               "golf",
               ["A 48V golf cart lithium conversion replaces six or eight lead-acid batteries with one pack that weighs a third as much and charges in a few hours. The models above are the 48V LiFePO4 packs marketed for golf carts, ranked by price per watt-hour.",
-               "Check your cart's controller and charger before ordering: most conversions need a LiFePO4-profile 58.4V charger, and the pack's continuous discharge rating must cover what your controller draws from the battery on hills. Most failed conversions repeat the same handful of avoidable errors - the <a href=\"/golf-cart-lithium-conversion-mistakes/\">golf cart lithium conversion mistakes</a> guide covers them before you order. Not sure how many amp-hours replace your old set? The <a href=\"/golf-cart-lithium-battery-calculator/\">golf cart lithium battery calculator</a> turns your lead-acid batteries, battery current limit and daily miles into the Ah, range and discharge rating to look for. Parking the cart for the season? The <a href=\"/golf-cart-lithium-winter-storage/\">lithium golf cart winter storage</a> guide sets out what each maker says about charge level, leaving the charger on and disconnecting."]),
+               "Check your cart's controller and charger before ordering: most conversions need a LiFePO4-profile 58.4V charger, and the pack's continuous discharge rating must cover the most your controller can draw from the battery, hills included. Most failed conversions repeat the same handful of avoidable errors - the <a href=\"/golf-cart-lithium-conversion-mistakes/\">golf cart lithium conversion mistakes</a> guide covers them before you order. Not sure how many amp-hours replace your old set? The <a href=\"/golf-cart-lithium-battery-calculator/\">golf cart lithium battery calculator</a> turns your lead-acid batteries, battery current and daily miles into the Ah, range and discharge rating to look for. Parking the cart for the season? The <a href=\"/golf-cart-lithium-winter-storage/\">lithium golf cart winter storage</a> guide sets out what each maker says about charge level, leaving the charger on and disconnecting."]),
             C("solar-storage-batteries", "Solar storage", "48V LiFePO4 Batteries for Solar Storage",
               "48V batteries sold for solar, with the panels and charge controller each size needs.",
               "solar_kw",
