@@ -5,7 +5,7 @@
    "https://ecoflow.com/products/delta-2-max-portable-power-station",
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator"
   ],
-  "fetched_at": "2026-12-30T13:50:51Z",
+  "fetched_at": "2026-12-30T18:23:10Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -122,16 +122,9 @@
     "pct": 11.1,
     "title": "LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing Electronics \u2014 1 Pack 16V 30Ah Bluetooth",
     "url": "https://www.litime.com/products/16v-30ah-lifepo4-lithium-fish-finder-battery"
-   },
-   {
-    "new": 1029.0,
-    "old": 389.0,
-    "pct": 164.5,
-    "title": "EcoFlow DELTA 3 Series Smart Extra Battery \u2014 DELTA 3+DELTA 3 Series Smart Extra Battery",
-    "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
    }
   ],
-  "moves_7d_since": "2026-12-23T12:25:34Z",
+  "moves_7d_since": "2026-12-23T18:23:02Z",
   "products": 412,
   "unavailable": [
    {
