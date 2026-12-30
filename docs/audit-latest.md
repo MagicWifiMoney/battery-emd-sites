@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-29T19:50:37Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-30T00:37:25Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -26,12 +26,12 @@ Snapshot: 2026-12-29T19:50:37Z. Written by `pipeline/site_audit.py` after each r
 - -19.3%: LiTime LiHeat® 12V 460Ah Mini Dual-Mode Self Heating Lithium Battery for RV, Tru ($1,425 to $1,150)
 - -10.0%: ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetoot ($500 to $450)
 - -5.2%: LiTime 36V 50Ah Marine Trolling Motor Lithium Bluetooth Battery — 1 Pack ($496 to $470)
-- +5.1%: EcoFlow DELTA 3 Series Smart Extra Battery ($389 to $409)
 - +5.3%: LiTime 36V 100Ah Compact Bluetooth Lithium Battery for Trolling Motors & Electri ($883 to $930)
+- +5.4%: EcoFlow RIVER 2 Pro Portable Power Station ($369 to $389)
 
 ## Biggest price moves, last 24 hours (5% or more)
 
-- -60.3%: EcoFlow DELTA 3 Series Smart Extra Battery ($1,029 to $409)
+- None.
 
 ## Outbound routing (/go/ redirects)
 

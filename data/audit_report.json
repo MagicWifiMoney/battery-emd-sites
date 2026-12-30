@@ -4,18 +4,10 @@
   "dropped_from_feed_7d": [
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator"
   ],
-  "fetched_at": "2026-12-29T19:50:37Z",
+  "fetched_at": "2026-12-30T00:37:25Z",
   "hours_since_fetch": 0.0,
-  "moves_24h": [
-   {
-    "new": 409.0,
-    "old": 1029.0,
-    "pct": -60.3,
-    "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
-    "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
-   }
-  ],
-  "moves_24h_since": "2026-12-28T18:23:00Z",
+  "moves_24h": [],
+  "moves_24h_since": "2026-12-28T19:50:40Z",
   "moves_7d": [
    {
     "new": 1219.99,
@@ -74,13 +66,6 @@
     "url": "https://www.litime.com/products/36v-50ah-trolling-motor-bluetooth-battery"
    },
    {
-    "new": 409.0,
-    "old": 389.0,
-    "pct": 5.1,
-    "title": "EcoFlow DELTA 3 Series Smart Extra Battery",
-    "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
-   },
-   {
     "new": 929.99,
     "old": 883.49,
     "pct": 5.3,
@@ -93,13 +78,6 @@
     "pct": 5.4,
     "title": "EcoFlow RIVER 2 Pro Portable Power Station",
     "url": "https://ecoflow.com/products/river-2-pro-portable-power-station"
-   },
-   {
-    "new": 1097.99,
-    "old": 999.99,
-    "pct": 9.8,
-    "title": "LiTime 48V 100Ah LiFePO4 Lithium Battery \u2013 Golf Cart / Lawn Mower / Off-Grid Energy Storage | Smart Bluetooth BMS \u2014 48V 100Ah Bluetooth Battery(Metal Case)",
-    "url": "https://www.litime.com/products/48v-lithium-lawn-mower-battery"
    },
    {
     "new": 539.99,
@@ -121,9 +99,23 @@
     "pct": 11.1,
     "title": "LiTime 48V(51.2V) 100Ah Smart ComFlex Lithium Battery with Bluetooth & Victron Communication \u2014 1 Pack 51.2V 100 COM",
     "url": "https://www.litime.com/products/litime-48v-100ah-smart-comflex-lithium-battery"
+   },
+   {
+    "new": 334.99,
+    "old": 301.48,
+    "pct": 11.1,
+    "title": "LiTime 16V 70Ah Deep Cycle Bluetooth LiFePO4 Lithium Battery For Fish Finder, Fishing Electronics \u2014 1 Pack 16V 70A Bluetooth",
+    "url": "https://www.litime.com/products/16v-70ah-lithium-fish-finder-battery"
+   },
+   {
+    "new": 219.99,
+    "old": 197.98,
+    "pct": 11.1,
+    "title": "LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing Electronics \u2014 1 Pack 16V 30Ah Bluetooth",
+    "url": "https://www.litime.com/products/16v-30ah-lifepo4-lithium-fish-finder-battery"
    }
   ],
-  "moves_7d_since": "2026-12-22T18:22:51Z",
+  "moves_7d_since": "2026-12-23T00:37:18Z",
   "products": 412,
   "unavailable": [
    {
