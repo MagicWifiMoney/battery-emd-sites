@@ -5,7 +5,7 @@
    "https://ecoflow.com/products/delta-2-max-portable-power-station",
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator"
   ],
-  "fetched_at": "2026-12-30T10:13:26Z",
+  "fetched_at": "2026-12-30T12:25:57Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -30,7 +30,7 @@
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
    }
   ],
-  "moves_24h_since": "2026-12-29T07:57:13Z",
+  "moves_24h_since": "2026-12-29T12:25:17Z",
   "moves_7d": [
    {
     "new": 1219.99,
@@ -38,27 +38,6 @@
     "pct": -31.0,
     "title": "LiTime 48V 100Ah Victron-Ready Marine LiFePO4 Battery \u2014 51.2V 100Ah ComFlex",
     "url": "https://www.litime.com/products/48v-100ah-bluetooth-marine-lithium-battery"
-   },
-   {
-    "new": 299.0,
-    "old": 419.0,
-    "pct": -28.6,
-    "title": "Jackery Solar Generator  300 v2 \u2014 Explorer 300 v2 Portable Power Station",
-    "url": "https://www.jackery.com/products/jackery-solar-generator-300-v2"
-   },
-   {
-    "new": 299.0,
-    "old": 419.0,
-    "pct": -28.6,
-    "title": "Jackery Portable Power Station  Explorer 300 v2 \u2014 Explorer 300 v2 Portable Power Station",
-    "url": "https://www.jackery.com/products/jackery-explorer-300-v2-portable-power-station"
-   },
-   {
-    "new": 719.0,
-    "old": 919.0,
-    "pct": -21.8,
-    "title": "EcoFlow DELTA 3 Plus Portable Power Station",
-    "url": "https://ecoflow.com/products/delta-3-plus-portable-power-station"
    },
    {
     "new": 119.0,
@@ -82,6 +61,13 @@
     "url": "https://www.litime.com/products/36v-50ah-trolling-motor-bluetooth-battery"
    },
    {
+    "new": 2460.0,
+    "old": 2340.0,
+    "pct": 5.1,
+    "title": "ECO-WORTHY PowerMega 314 | 51.2V 314AH Lithium Battery 16kWh | Active Balance | UL1973 \u2014 1 Pack",
+    "url": "https://www.eco-worthy.com/products/eco-worthy-48v-314ah-lifepo4-battery-solar-battery-backup-for-home-wall-mount"
+   },
+   {
     "new": 929.99,
     "old": 883.49,
     "pct": 5.3,
@@ -94,6 +80,13 @@
     "pct": 5.4,
     "title": "EcoFlow RIVER 2 Pro Portable Power Station",
     "url": "https://ecoflow.com/products/river-2-pro-portable-power-station"
+   },
+   {
+    "new": 500.0,
+    "old": 450.0,
+    "pct": 11.1,
+    "title": "ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetooth | Safety Switch | Low-Temp Protection \u2014 1 Pack",
+    "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-metal-case-lifepo4-lithium-battery-with-bluetooth-and-low-temp-protection"
    },
    {
     "new": 539.99,
@@ -138,7 +131,7 @@
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
    }
   ],
-  "moves_7d_since": "2026-12-23T07:50:41Z",
+  "moves_7d_since": "2026-12-23T12:25:34Z",
   "products": 412,
   "unavailable": [
    {
