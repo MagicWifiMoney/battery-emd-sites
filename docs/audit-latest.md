@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-30T00:37:25Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-30T01:50:24Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
