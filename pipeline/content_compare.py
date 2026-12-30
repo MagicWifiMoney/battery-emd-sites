@@ -71,7 +71,7 @@ def render(fn):
     can't be computed is left out and named in the build log with its page."""
     try:
         return fn() or ""
-    except (TypeError, IndexError, KeyError, ValueError, ZeroDivisionError) as e:
+    except (TypeError, AttributeError, IndexError, KeyError, ValueError, ZeroDivisionError) as e:
         code = getattr(fn, "__code__", None)
         print(f"[compare] {_AT['page']}: skipped {getattr(fn, '__name__', fn)}"
               f"{f' (line {code.co_firstlineno})' if code else ''}: {type(e).__name__}: {e}")
@@ -243,9 +243,7 @@ def to_order(*ps):
 
 
 def name(p):
-    href = H["_pref"](p)
-    ours = href.startswith("/") or href.split("/")[2] in SITE_SEGS
-    return f'<a href="{H["esc"](href)}"{"" if ours else " rel=\"nofollow sponsored noopener\""}>{H["esc"](label(p))}</a>{later(p)}'
+    return H["_plink"](p, H["esc"](label(p))) + later(p)
 
 
 def pr(p):
@@ -761,7 +759,7 @@ GUIDES[D24] += [
         "desc": "Which 24V lithium battery can run an 80 lb thrust trolling motor: Minn Kota and MotorGuide's 56A maximum draw against each battery's continuous discharge rating, with runtimes and live $/Wh prices.",
         "h1": "Which 24V Battery Can Run an 80 lb Thrust Trolling Motor?",
         "blurb": "The motor makers' 56A draw figure against each battery's continuous rating, then runtime and $/Wh.",
-        "lede": "An 80 lb thrust 24V trolling motor draws up to <b>56A</b>, according to both Minn Kota and MotorGuide, so the battery's continuous discharge rating needs to be at least 56A. The 24V 50Ah packs we checked fall short: they are rated 50A continuous, or 60A for 30 minutes, even though their makers list them for motors up to 100 lb. A 60Ah pack rated 60A clears it by 4A, and the 24V 100Ah packs, rated 100A, clear it easily and run about twice as long. The live table below ranks the trolling and marine listings we track ({n} today) by price per watt-hour, from ${minppw}/Wh in stock.",
+        "lede": "An 80 lb thrust 24V trolling motor draws up to <b>56A</b>, according to both Minn Kota and MotorGuide, so the battery's continuous discharge rating needs to be at least 56A. The 24V 50Ah packs we checked fall short: they are rated 50A continuous, or 60A for 30 minutes, even though their makers list them for motors up to 100 lb. A 60Ah pack rated 60A clears it by 4A, and the 24V 100Ah packs, rated 100A, clear it easily and run about twice as long. The live table below ranks the trolling and marine listings we track ({n} today) by price per watt-hour. The cheapest {cheap_stk} is ${minppw}/Wh.",
         "filter": "marine", "pick_min_ah": 60,
         "table_heading": "24V trolling motor and marine batteries, live from the makers' stores, ranked by $/Wh",
         "sections": [
@@ -843,7 +841,7 @@ GUIDES[RACK] += [
         "desc": "EG4 LifePower4 V2 and LL-S vs SOK SK48V100N vs Ruixu RX-LFP48100 vs Eco-Worthy Cubix100: price per kWh, warranty, discharge, heating, inverter communication and UL listings, from each maker's page on December 29, 2026.",
         "h1": "EG4 vs SOK vs Ruixu vs Eco-Worthy Server Rack Batteries",
         "blurb": "Four 48V 100Ah rack modules side by side: $/kWh, warranty, heating, comms and UL status, checked December 2026.",
-        "lede": "All four make the same thing, a 51.2V 100Ah (5.12kWh) rack module rated 100A, so the choice comes down to price, warranty, heating and paperwork. On December 29, 2026, <b>Eco-Worthy's Cubix100 was the cheapest for a single module at $890 ($174/kWh), with a 10-year warranty and UL 1973 and 9540A</b>; SOK's heated SK48V100N was $899 each with a minimum of four, a 5-year warranty and no UL 1973 certification; Ruixu's RX-LFP48100 was $1,059 on pre-order with a 10-year warranty and a long list of named inverter protocols; and EG4's LifePower4 V2 and LL-S showed no price on EG4's site and \"Currently unavailable\" at Signature Solar. The live table below ranks the {n} rack battery listings we track from the makers' stores, from ${minppw}/Wh in stock.",
+        "lede": "All four make the same thing, a 51.2V 100Ah (5.12kWh) rack module rated 100A, so the choice comes down to price, warranty, heating and paperwork. On December 29, 2026, <b>Eco-Worthy's Cubix100 was the cheapest for a single module at $890 ($174/kWh), with a 10-year warranty and UL 1973 and 9540A</b>; SOK's heated SK48V100N was $899 each with a minimum of four, a 5-year warranty and no UL 1973 certification; Ruixu's RX-LFP48100 was $1,059 on pre-order with a 10-year warranty and a long list of named inverter protocols; and EG4's LifePower4 V2 and LL-S showed no price on EG4's site and \"Currently unavailable\" at Signature Solar. The live table below ranks the {n} rack battery listings we track from the makers' stores. The cheapest {cheap_stk} is ${minppw}/Wh.",
         "filter": "all",
         "table_heading": "Server rack batteries we track live from the makers' stores, ranked by $/Wh",
         "sections": [
@@ -3971,8 +3969,8 @@ def _ten_paths():
     none = [small(lab) for lab, _, p in every if not p]
     gone = f" No listing we track qualifies today for {' or '.join(none)}." if none else ""
     packs = [(small(lab), q) for lab, n, p in got if n > 1 and (q := _own_pack(n, p))]
-    sold = "".join(f'<p>The {lab} also come as {H["esc"](q["brand"])}\'s own {_pack_n(q)}-pack, <a href="{H["esc"](H["_pref"](q))}" rel="nofollow sponsored noopener">'
-                   f'{H["esc"](_model_no(q))}</a>{later(q)}, for {_costx(q["price"])}. '
+    sold = "".join(f'<p>The {lab} also come as {H["esc"](q["brand"])}\'s own {_pack_n(q)}-pack, '
+                   f'{H["_plink"](q, H["esc"](_model_no(q)))}{later(q)}, for {_costx(q["price"])}. '
                    + ("That is less than any row above.</p>" if q["price"] < cost[best] else "That is less than two bought singly.</p>") for lab, q in packs)
     return (f"<p>Each row is the cheapest way to build it from single batteries you can order today. A pair is listed only when its maker says two can run in parallel. "
             f"{'Cheapest right now' if len(got) > 1 else 'The only one you can buy today'}: {low}{', at the same price' if cost.count(cost[best]) > 1 else ''}.{gone}</p>"
@@ -4095,7 +4093,7 @@ def _pack_prices():
         each = p["price"] / n
         d = one["price"] - each
         cut.append(100 * d / one["price"] if abs(d) >= .005 else 0)
-        body.append([f'<a href="{H["esc"](H["_pref"](p))}">{n} × {H["esc"](label(one))}</a>{later(p)}', _costx(p["price"]), _costx(each), _costx(one["price"]),
+        body.append([f'{H["_plink"](p, f"{n} × " + H["esc"](label(one)))}{later(p)}', _costx(p["price"]), _costx(each), _costx(one["price"]),
                      f'<span class="pricedata">{_exact(d)} {"less" if d > 0 else "more"}</span>' if abs(d) >= .005 else "Same price"])
     top = max(cut)
     lead = ("Not today, among the packs we track. None costs less per battery than buying singles." if top <= 0 else
@@ -4439,7 +4437,7 @@ def same_battery_listings(domain, p):
         return ""
     esc, brand, size = H["esc"], H["esc"](p["brand"]), f"24V {_size(p)}Ah"
     title = lambda q: esc(H["PROD_TITLE"].get(("24v", q["url"])) or label(q))
-    link = lambda q: f'<a href="{esc(H["_pref"](q))}">{title(q)}</a>'
+    link = lambda q: H["_plink"](q, title(q))
     bits = {q["url"]: _title_bits(q) for q in group}
     mine = bits[p["url"]]
     packs = any(_pack_n(q) > 1 for q in group)

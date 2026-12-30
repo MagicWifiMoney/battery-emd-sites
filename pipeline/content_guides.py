@@ -487,7 +487,7 @@ GUIDES = {
                 "<p>Higher-voltage storage does exist, but as a different product category: factory-matched high-voltage stacks with their own inverters, not loose 48V packs wired nose-to-tail. Within this category the rule is simple - <b>if a model's documentation does not explicitly rate it for series use, series is prohibited</b>, and in this catalog that documentation essentially never does. Treat any 'just wire two for 96V' forum advice as a warranty-voiding experiment: the first BMS to trip in a series string absorbs voltage it was never built for.</p>",
             ]),
             ("Parallel bank sizes, priced at today's $/Wh", [
-                "<table><thead><tr><th>Modules in parallel (100Ah each)</th><th>Bank size</th><th>Batteries at the cheapest tracked $/Wh</th><th>Batteries at the median $/Wh</th></tr></thead><tbody>"
+                "<table><thead><tr><th>Modules in parallel (100Ah each)</th><th>Bank size</th><th>That much storage at the cheapest tracked $/Wh</th><th>At the median $/Wh</th></tr></thead><tbody>"
                 "<tr><td>1</td><td>5.12kWh</td><td class='num'>{low5k}</td><td class='num'>{med5k}</td></tr>"
                 "<tr><td>2</td><td>10.24kWh</td><td class='num'>{low10k}</td><td class='num'>{med10k}</td></tr>"
                 "<tr><td>4</td><td>20.48kWh</td><td class='num'>2× the 10.24kWh row</td><td class='num'>2× the 10.24kWh row</td></tr>"
@@ -2289,7 +2289,7 @@ GUIDES["serverrackbatteries.com"] += [
             ("What is the cheapest server rack battery right now?",
              "The {cheap_title} at {cheap_price} (${cheap_ppw}/Wh) in the maker's own store as of {date}. The table above ranks the whole class live."),
             ("How much does a 10kWh rack bank cost at today's prices?",
-             "Two 5.12kWh modules: {low10k} at the cheapest tracked $/Wh, {med10k} at the class median - batteries only, before rack, inverter and electrical work."),
+             "10.24kWh, the energy of two 100Ah modules, comes to {low10k} at the cheapest tracked $/Wh and {med10k} at the class median. That is for batteries only, before rack, inverter and electrical work."),
             ("Are all server rack batteries the same size?",
              "The standard module is a 3U or 4U 19-inch rack case at 51.2V 100Ah (5.12kWh). Depth and weight vary by maker, and a few models are sold as wall-mount/rack hybrids - check the product page's dimensions against your rack before ordering."),
         ],
@@ -2372,7 +2372,7 @@ GUIDES["48vlifepo4battery.com"] += [
                 "<p>So the wholesale benchmark is the maker's own price, read in $/Wh. The floor today is <b>${minppw}/Wh</b> (the {cheap_title} at {cheap_price}) and the median across {n} models is <b>${medppw}/Wh</b>, every figure read from the makers' own stores on {date}. A supplier offering &quot;wholesale&quot; pricing above the median is offering retail with a different label; one beating the floor by a wide margin deserves the checks further down. Why $/Wh is the unit is shown step by step on the <a href=\"/price-per-watt-hour/\">price per watt-hour</a> page.</p>",
             ]),
             ("The bulk ladder: 5kWh to 51kWh at floor vs median", [
-                "<p>Bulk buying for 48V storage is usually counted in 5.12kWh steps, the energy of one 48V 100Ah module. Here is what each rung costs at the live floor and median $/Wh, batteries only:</p>",
+                "<p>Bulk buying for 48V storage is usually counted in 5.12kWh steps, the energy of one 48V 100Ah module. Each rung below is that much storage times the live floor and median $/Wh, batteries only. The floor can belong to a bigger battery, so a single 100Ah module may cost more than the first row says:</p>",
                 "<table><thead><tr><th>Bank size</th><th>Modules (48V 100Ah)</th><th>At the floor (${minppw}/Wh)</th><th>At the median (${medppw}/Wh)</th></tr></thead><tbody>"
                 "<tr><td>5.12kWh</td><td class='num'>1</td><td class='num'>{low5k}</td><td class='num'>{med5k}</td></tr>"
                 "<tr><td>10.24kWh</td><td class='num'>2</td><td class='num'>{low10k}</td><td class='num'>{med10k}</td></tr>"
@@ -2401,7 +2401,7 @@ GUIDES["48vlifepo4battery.com"] += [
         ],
         "faqs": [
             ("What is a fair wholesale price for a 48V LiFePO4 battery?",
-             "Measure it in price per watt-hour. Across the {n} maker-direct models we track, the floor today is ${minppw}/Wh and the median is ${medppw}/Wh, so a 48V 100Ah (5.12kWh) module runs about {low5k} at the floor and {med5k} at the median. A quote near the floor after freight is a fair wholesale price; one above the median is retail pricing."),
+             "Measure it in price per watt-hour. Across the {n} maker-direct models we track, the floor today is ${minppw}/Wh and the median is ${medppw}/Wh, so 5.12kWh of storage, the energy of one 48V 100Ah module, comes to about {low5k} at the floor and {med5k} at the median. The floor can belong to a bigger battery, so a single module may cost more than that. A quote near the floor after freight is a fair wholesale price; one above the median is retail pricing."),
             ("Where do installers buy 48V LiFePO4 batteries?",
              "From three places: the makers' own stores (the same listings in this table), distributor or dealer trade accounts (the only route for dealer-only brands such as EG4), and system bundles that include the inverter. Which is cheapest depends on the quote; convert each to $/Wh, add freight, and compare against this page's floor and median."),
             ("How many 48V batteries are on a pallet?",
@@ -2449,7 +2449,7 @@ GUIDES["serverrackbatteries.com"] += [
                 "<p>The installed-system comparison is worked out with live prices on the <a href=\"/server-rack-battery-vs-powerwall-cost/\">rack battery vs Powerwall cost</a> page.</p>",
             ]),
             ("Sizing basics: 5.12kWh per 100Ah module", [
-                "<p>Every 48V 100Ah module holds 51.2V × 100Ah = 5,120Wh. Bank size is a multiple of that: two modules make 10.24kWh, four make 20.48kWh. At today's prices one module costs {low5k} at the lowest tracked $/Wh and {med5k} at the median; two cost {low10k}–{med10k}, batteries only.</p>",
+                "<p>Every 48V 100Ah module holds 51.2V × 100Ah = 5,120Wh. Bank size is a multiple of that: two modules make 10.24kWh, four make 20.48kWh. At today's prices 5.12kWh comes to {low5k} at the lowest tracked $/Wh and {med5k} at the median, and 10.24kWh to {low10k} and {med10k}, batteries only.</p>",
                 "<p>To size a bank, add up the watts of what must stay on, multiply by the hours you need, and divide by 5,120Wh. The full worksheet is on the <a href=\"/how-many-server-rack-batteries/\">how many server rack batteries</a> page, the cost of each size is on the <a href=\"/server-rack-battery-price-per-kwh/\">server rack battery price per kWh</a> page, and the lowest-priced module today is on the <a href=\"/cheapest-server-rack-battery/\">cheapest server rack battery</a> page. Wiring a bank up is covered in the <a href=\"/server-rack-battery-setup-guide/\">setup guide</a>.</p>",
             ]),
             ("Can you split a 48V server rack battery into 12V or 24V?", [
@@ -2481,7 +2481,7 @@ GUIDES["serverrackbatteries.com"] += [
             ("Why is it called a server rack battery?",
              "Because the case is built to the 19-inch standard used for server and network racks, so modules mount in a standard equipment rack or battery cabinet. The batteries are mostly used for home solar and backup, not for servers."),
             ("How much does a server rack battery cost?",
-             "Priced by energy, the {n} modules we track run from ${minppw}/Wh to a median of ${medppw}/Wh today, so a 5.12kWh module costs about {low5k} at the low end and {med5k} at the median, from the makers' own stores as of {date}."),
+             "Priced by energy, the {n} modules we track run from ${minppw}/Wh to a median of ${medppw}/Wh today, so 5.12kWh, the energy of one 100Ah module, comes to about {low5k} at the low end and {med5k} at the median, from the makers' own stores as of {date}."),
             ("Can you turn a 48V server rack battery into a 12V battery?",
              "Only by rebuilding it: 16 cells split into four groups of four, each with its own BMS, wired in parallel. It is realistic only if the busbars are bolted, and opening the case can void the warranty. For small 12V loads, use a 48V-to-12V converter instead."),
             ("Can I take 12V from part of a 48V battery?",
@@ -2893,9 +2893,9 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 function usd(x){return "$"+Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");}
 function stale(){var e=q("fetched");if(!e)return true;var t=new Date(e.getAttribute("data-ts")).getTime();return !isFinite(t)||(Date.now()-t)/36e5>72;}
 function packs(){var list=[],t=q("t");if(!t)return list;var trs=t.querySelectorAll("tbody tr");
-for(var i=0;i<trs.length;i++){var tr=trs[i],c=tr.querySelector("td[data-l=Capacity]"),p=tr.querySelector("td[data-l=Price]"),w=tr.querySelector("td[data-l='$/Wh']"),a=tr.querySelector("td[data-l=Product] a");
-if(!c||!a)continue;if(tr.querySelector(".oos"))continue;
-list.push({ah:parseFloat(c.getAttribute("data-v")),price:p?parseFloat(p.getAttribute("data-v")):NaN,ppw:w?parseFloat(w.getAttribute("data-v")):NaN,href:a.getAttribute("href"),title:a.textContent});}
+for(var i=0;i<trs.length;i++){var tr=trs[i],c=tr.querySelector("td.cp"),p=tr.querySelector("td.pc"),w=tr.querySelector("td.pw"),a=tr.querySelector("td.t a");
+if(!c||!a||tr.getAttribute("data-off"))continue;
+list.push({ah:parseFloat(c.getAttribute("data-v")),price:p?parseFloat(p.getAttribute("data-v")):NaN,ppw:w?parseFloat(w.getAttribute("data-v")):NaN,href:a.getAttribute("href"),rel:a.getAttribute("rel"),title:a.textContent,later:tr.getAttribute("data-later")});}
 return list;}
 q("gcc-w").addEventListener("change",function(){q("gcc-wc").style.display=this.value==="custom"?"":"none";});
 function calc(){
@@ -2920,10 +2920,11 @@ if(whpm>0){h+="<p><b>Range estimate</b> at "+Math.round(whpm)+" Wh a mile, "+src
 else{h+="<p class='note'>Add the miles your lead-acid set gave, or a watt-hours-per-mile figure, to see range in miles.</p>";}
 if(amps>0){h+="<p><b>Discharge rating to look for:</b> a pack (or a parallel set of one model) whose <b>continuous</b> rating is at least <b>"+Math.round(amps)+"A</b>, your controller's limit. A short peak rating does not count. If the pack you want is rated lower, set the controller's current limit down to the pack's continuous rating, or choose a bigger pack."+(amps>=300?" At "+Math.round(amps)+"A you are in upgraded-controller territory, where 100A packs trip.":"")+"</p>";}
 else{h+="<p class='note'>Add your controller's amp limit to see the discharge rating to look for. Forum figure for a stock cart: up to about 150 to 160A on a hard start, about 60A cruising.</p>";}
-var ps=packs().filter(function(p){return p.ah>=target-0.5;}).sort(function(a,b){return a.price-b.price;}).slice(0,3),old=stale();
+var all=packs(),ps=all.filter(function(p){return p.ah>=target-0.5;}).sort(function(a,b){return a.price-b.price;}).slice(0,3),old=stale();
 if(ps.length){h+="<p><b>Cheapest 48V golf packs you can order with at least "+Math.round(target)+"Ah</b> (from the live table below"+(old?"; prices hidden because the data is over 72 hours old":"")+"):</p><table><thead><tr><th>Pack</th><th>Ah</th>"+(old?"":"<th>Price</th><th>$/Wh</th>")+(whpm>0?"<th>Range</th>":"")+"</tr></thead><tbody>";
-for(var i=0;i<ps.length;i++){var p=ps[i];h+="<tr><td><a href='"+esc(p.href)+"'>"+esc(p.title)+"</a></td><td class='num'>"+Math.round(p.ah)+"</td>"+(old?"":"<td class='num'>"+(isFinite(p.price)?usd(p.price):"")+"</td><td class='num'>"+(isFinite(p.ppw)?"$"+p.ppw.toFixed(3):"")+"</td>")+(whpm>0?"<td class='num'>about "+Math.round(p.ah*usableLi/whpm)+" mi</td>":"")+"</tr>";}
+for(var i=0;i<ps.length;i++){var p=ps[i];h+="<tr><td><a href='"+esc(p.href)+"'"+(p.rel?" rel='"+esc(p.rel)+"'":"")+">"+esc(p.title)+"</a>"+(p.later?" "+esc(p.later):"")+"</td><td class='num'>"+Math.round(p.ah)+"</td>"+(old?"":"<td class='num'>"+(isFinite(p.price)?usd(p.price):"")+"</td><td class='num'>"+(isFinite(p.ppw)?"$"+p.ppw.toFixed(3):"")+"</td>")+(whpm>0?"<td class='num'>about "+Math.round(p.ah*usableLi/whpm)+" mi</td>":"")+"</tr>";}
 h+="</tbody></table><p class='note'>Check each pack's continuous discharge rating and low-temperature charge protection on its product page; this table does not track them.</p>";}
+else if(!all.length){h+="<p class='note'>None of the packs in the table below can be ordered right now, so there is none to suggest.</p>";}
 else{h+="<p class='note'>No single pack you can order in the table below reaches "+Math.round(target)+"Ah. Look at a parallel set of one model, or lower the miles.</p>";}
 h+="<p class='note'>Planning estimate on the method below. Lead-acid capacity falls with age and heavy current, so a tired set gave less than its label; your own range on the old set is the best input.</p>";
 out.innerHTML=h;}
@@ -4899,7 +4900,7 @@ GUIDES["24vlifepo4battery.com"] += [
 # 1,900, "golf cart battery cost" 880. The hub entry replaces the short
 # /golf-cart-batteries/ cluster page (same slug; the cluster entry stays for
 # the homepage card, so "card": False). Its title is the one PR #50 set.
-# Live numbers come from golf_ctx() in build_sites.py ("golf_ctx": True):
+# Live numbers, and the sentences around them, come from golf_ctx() in build_sites.py ("golf_ctx": True):
 # prices only from the catalog rows on the page; specs and lead-acid prices
 # are dated constants there. The cart-model fit section (Club Car / EZGO /
 # Yamaha, added 2026-12-22) holds what PR #49 drafted as a separate page; the
@@ -4938,10 +4939,10 @@ GUIDES["48vlifepo4battery.com"] += [
         "golf_ctx": True,
         "updated": "2026-12-22",
         "title": "48V Golf Cart Lithium Batteries: LiFePO4 Packs Ranked by $/Wh",
-        "desc": "Lithium golf cart batteries compared: {golf_n} LiFePO4 golf cart packs at 48V from {golf_brands}, {golf_lo_price} to {golf_hi_price} at the makers' stores, with price per kWh, discharge ratings, chargers and a cart sizing table. Refreshed {date}.",
+        "desc": "Lithium golf cart batteries compared: {golf_n} LiFePO4 golf cart packs at 48V from {golf_brands}, {golf_desc}with price per kWh, discharge ratings, chargers and a cart sizing table. Refreshed {date}.",
         "h1": "Lithium Golf Cart Batteries: 48V Packs Compared by Price per kWh",
         "blurb": "Every 48V lithium golf cart pack in the makers' price feeds, by price per kWh, with discharge ratings, chargers and a sizing table.",
-        "lede": "A 48V lithium golf cart battery replaces the six 8V or four 12V lead-acid batteries in a 48V cart with one pack (or a few matched modules). The makers' own stores list <b>{golf_n} golf cart packs at 48V</b> from {golf_brands} today, from <b>{golf_lo_price} to {golf_hi_price}</b> for the ones you can order, or {golf_lo_kwh} to {golf_hi_kwh} per kWh. The 100 to 105Ah size, the one Vatrer's sizing guide calls standard daily use, runs <b>{golf_100_lo} to {golf_100_hi}</b>. Below: every pack by price per kWh with its discharge rating and whether a charger is in the box, a cart sizing table, which packs are sold for Club Car, EZGO and Yamaha carts, and what changes range. Prices refreshed {date}.",
+        "lede": "A 48V lithium golf cart battery replaces the six 8V or four 12V lead-acid batteries in a 48V cart with one pack (or a few matched modules). The makers' own stores list <b>{golf_n} golf cart packs at 48V</b> from {golf_brands} today, {golf_lede}. The 100 to 105Ah size, the one Vatrer's sizing guide calls standard daily use, {golf_100_lede}. Below: every pack by price per kWh with its discharge rating and whether a charger is in the box, a cart sizing table, which packs are sold for Club Car, EZGO and Yamaha carts, and what changes range. Prices refreshed {date}.",
         "filter": "golf",
         "table_heading": "48V golf cart lithium batteries, ranked by $/Wh",
         "sections": [
@@ -5012,7 +5013,7 @@ GUIDES["48vlifepo4battery.com"] += [
         ],
         "faqs": [
             ("How much is a 48V lithium golf cart battery?",
-             "{golf_lo_price} to {golf_hi_price} for the 48V golf cart packs you can order at the makers' own stores as of {date}, and {golf_100_lo} to {golf_100_hi} for the 100 to 105Ah size. Some prices include a charger and some don't; the table on this page shows which. The cost page compares them with lead-acid sets."),
+             "{golf_faq}"),
             ("What size lithium battery do I need for a 48V golf cart?",
              "Vatrer's planning numbers put a 100Ah pack at about 25 to 40 miles and a 150 to 160Ah pack at 45 to 65 miles, with 60 to 65Ah for light use on flat routes. Your terrain, load and tires move those numbers, and the pack's continuous discharge rating must also cover your controller's current. The golf cart calculator on this site works out both from your old lead-acid set."),
             ("Do lithium golf cart batteries come with a charger?",
@@ -5030,10 +5031,10 @@ GUIDES["48vlifepo4battery.com"] += [
         "golf_ctx": True,
         "updated": "2026-12-18",
         "title": "How Much Are Golf Cart Batteries? 48V Lithium vs Lead-Acid Cost ({year})",
-        "desc": "Golf cart battery cost today: 48V lithium packs {golf_lo_price} to {golf_hi_price} at the makers' stores, 100 to 105Ah packs {golf_100_lo} to {golf_100_hi}, and six 8V lead-acid sets {lead_lo} to {lead_hi} at two retailers, compared per usable kWh. Refreshed {date}.",
+        "desc": "Golf cart battery cost today: {golf_cost_desc} six 8V lead-acid sets {lead_lo} to {lead_hi} at two retailers, compared per usable kWh. Refreshed {date}.",
         "h1": "Golf Cart Battery Cost: 48V Lithium vs Lead-Acid, Priced Today",
         "blurb": "What 48V lithium golf cart batteries cost at the makers' stores today, by size, against two retailers' lead-acid set prices per usable kWh.",
-        "lede": "A 48V lithium golf cart battery costs <b>{golf_lo_price} to {golf_hi_price}</b> at the makers' own stores as of {date}, and the 100 to 105Ah packs, the size that matches the usable energy of six 8V 170Ah lead-acid batteries, run <b>{golf_100_lo} to {golf_100_hi}</b>. A new set of six 8V lead-acid batteries was listed at <b>{lead_lo} to {lead_hi}</b> at two golf cart retailers when we checked on December 18, 2026. Lithium prices on this page refresh several times a day; the lead-acid prices are dated and don't.",
+        "lede": "{golf_cost_lede} A new set of six 8V lead-acid batteries was listed at <b>{lead_lo} to {lead_hi}</b> at two golf cart retailers when we checked on December 18, 2026. Lithium prices on this page refresh several times a day; the lead-acid prices are dated and don't.",
         "filter": "golf",
         "table_heading": "Every 48V lithium golf cart pack in the makers' stores, ranked by $/Wh",
         "sections": [
@@ -5057,11 +5058,11 @@ GUIDES["48vlifepo4battery.com"] += [
         ],
         "faqs": [
             ("How much are golf cart batteries?",
-             "For a 48V cart, a lithium pack costs {golf_lo_price} to {golf_hi_price} at the makers' own stores as of {date} ({golf_100_lo} to {golf_100_hi} for the 100 to 105Ah size), and a set of six 8V lead-acid batteries was listed at {lead_lo} to {lead_hi} at two golf cart retailers on December 18, 2026."),
+             "{golf_cost_faq}"),
             ("How much are lithium golf cart batteries?",
-             "{golf_lo_price} to {golf_hi_price} for the 48V golf cart packs you can order from {golf_brands} at the makers' stores as of {date}, which is {golf_lo_kwh} to {golf_hi_kwh} per kWh of storage. The 100 to 105Ah packs, the size that matches six 8V 170Ah lead-acid batteries by usable energy, run {golf_100_lo} to {golf_100_hi}."),
+             "{golf_cost_li_faq}"),
             ("Is lithium cheaper than lead-acid for a golf cart?",
-             "{golf_vs_lead_line} It is a purchase-price comparison only; it leaves out lifespan, maintenance and installation."),
+             "{golf_vs_lead_faq}"),
             ("Does a lithium golf cart battery price include the charger?",
              "Sometimes. When checked on December 18, 2026, LiTime's 48V 100Ah kit included a 58.4V 18A charger, a shunt monitor and a hold-down bracket, and Renogy's 48V 105Ah included a 20A charger. LiTime's single packs did not, so add a LiFePO4 charger to those prices."),
         ],

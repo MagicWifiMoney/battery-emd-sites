@@ -642,6 +642,94 @@ class DraftFixes(unittest.TestCase):
         self.assertIn("$1,900</span> (preorder on December 30, shipping in January)", html)
         self.assertEqual(html.count("(preorder"), 1)
 
+    def golf(self, **renogy):
+        rows = [bat("LiTime 48V 100Ah Golf Cart Battery", 1000, 100, 51.2, url="https://www.litime.com/products/a"),
+                bat("Renogy Golf Cart 48V 105Ah Battery", 1584, 105, 51.2, brand="Renogy", url="https://www.renogy.com/products/b", **renogy),
+                bat("LiTime 48V 150Ah Golf Cart Battery", 900, 150, 51.2, url="https://www.litime.com/products/c", available=False)]
+        self.setup(**{"48v": rows})
+        c.at(c.D48 + "/golf-cart-batteries/")
+        return rows
+
+    def golf_texts(self, rows):
+        ctx = b.golf_ctx(rows, "December 30, 2026", 2026)
+        pages = [g for g in b.GUIDES[c.D48] if g.get("golf_ctx")]
+        self.assertEqual(len(pages), 2)
+        text = " ".join(b.fmt(s, dict(ctx, date="December 30, 2026")) for g in pages for s in
+                        [g["title"], g["desc"], g["lede"]] + [x for _, xs in g["sections"] for x in xs] + [a for _, a in g["faqs"]])
+        self.assertNotIn("{", text)
+        return ctx, text
+
+    def test_golf_prices_cover_only_packs_that_can_be_ordered(self):
+        rows = self.golf()
+        with mock.patch.dict(c.SHIPS_LATER, {rows[1]["url"]: ("backordered", "no date given", "2027-01-29")}, clear=True), \
+             mock.patch.object(c, "_today", lambda: "2027-01-02"):
+            ctx, text = self.golf_texts(rows)
+        self.assertIn("$1,000 to $1,584", ctx["golf_faq"])
+        self.assertNotIn("$900", ctx["golf_faq"] + ctx["golf_lede"] + ctx["golf_class_table"] + ctx["golf_vs_lead_table"])
+        self.assertIn("(none to order)", ctx["golf_class_table"])
+        self.assertIn("No current price", ctx["golf_class_table"])
+        for table in ("golf_pack_table", "golf_vs_lead_table"):
+            self.assertEqual(ctx[table].count("(backordered on December 30"), 1, table)
+
+    def test_golf_pages_say_when_no_pack_can_be_ordered(self):
+        rows = [dict(p, available=False) for p in self.golf()]
+        ctx, text = self.golf_texts(rows)
+        self.assertIn("none of them can be ordered right now", ctx["golf_lede"])
+        self.assertIn("no current lithium price", ctx["golf_cost_lede"])
+        self.assertIn("No 48V lithium pack can be ordered", ctx["golf_cost_faq"])
+        self.assertEqual((ctx["golf_faq"], ctx["golf_cost_li_faq"], ctx["golf_vs_lead_faq"]), ("", "", ""))
+        self.assertNotIn("yes on this count", text)
+        self.assertNotIn("$1,000", text.replace(ctx["golf_pack_table"], ""))
+
+    def test_the_golf_calculator_reads_the_table_as_it_is_built(self):
+        rows = self.golf()
+        guide = next(g for g in b.GUIDES[c.D48] if g["slug"] == "golf-cart-lithium-battery-calculator")
+        script = next(x for _, xs in guide["sections"] for x in xs if "function packs()" in x)
+        with mock.patch.dict(c.SHIPS_LATER, {rows[1]["url"]: ("backordered", "no date given", "2027-01-29")}, clear=True), \
+             mock.patch.object(c, "_today", lambda: "2027-01-02"):
+            trs = re.findall(r"<tr data-i.*?</tr>", b.table_html(rows), re.S)
+        self.assertEqual([('data-off="1"' in t, "data-later=" in t) for t in trs], [(False, False), (False, True), (True, False)])
+        wanted = re.findall(r'tr\.querySelector\("td\.(\w+)( a)?"\)', script)
+        self.assertEqual(wanted, [("cp", ""), ("pc", ""), ("pw", ""), ("t", " a")])
+        for t in trs:
+            for cls, link in wanted:
+                cell = re.search(rf'<td class="(?:[\w ]* )?{cls}(?: [\w ]*)?"([^>]*)>(.*?)</td>', t, re.S)
+                self.assertTrue(cell, (cls, t))
+                self.assertIn("<a " if link else "data-v=", cell.group(2) if link else cell.group(1))
+        c.at(c.D12 + "/")
+        self.assertNotIn("data-off", b.table_html(rows))
+
+    def test_a_quoted_price_links_to_the_listing_it_was_read_from(self):
+        url = next(iter(c.READ_SPECS))
+        self.setup(**{"48v": [self.redodo], "all": [{"title": "5.12KWH Wall Mounted Battery SG48100M", "price": 700, "wh": 5120, "price_per_wh": 700 / 5120,
+                                                     "brand": "SunGoldPower", "available": True, "url": url, "type": "battery"}]})
+        c.at(c.D48 + "/5kwh-battery/")
+        p = c.EXTRA[0]
+        for html in (c.name(p), b._pname(p), b.table_html([p]).split('<td class="t">')[1].split("</td>")[0], b.pick_row("why", p).split('class="go"')[0]):
+            self.assertIn(f'href="{url}" rel="nofollow sponsored noopener"', html)
+            self.assertNotIn("amazon", html)
+        self.assertIn("amazon", b.table_html([p]).split('class="num by"')[1])       # the button there says "Search Amazon"
+        self.assertIn("Search Amazon", b.table_html([p], show_buy_destination=True))
+
+    def test_nothing_is_called_the_best_in_stock_when_all_is_sold_out(self):
+        gone = [dict(p, available=False) for p in (self.redodo, self.cubix)]
+        self.setup(**{"48v": gone})
+        c.at(c.D48 + "/")
+        self.assertNotIn("besttag", b.table_html(gone))
+        self.assertEqual(b._stk(*gone), "listed")
+        self.assertIn("not in stock at our last check", b.guide_ctx(gone, gone, "today")["cheap_title"])
+        self.assertIn("besttag", b.table_html([self.redodo, gone[1]]))
+        c.at(c.D12 + "/")                                            # that site is frozen
+        self.assertIn("Best value in stock", b.table_html(gone))
+        self.assertEqual(b._stk(*gone), "in stock")
+        self.assertNotIn("last check", b.guide_ctx(gone, gone, "today")["cheap_title"])
+
+    def test_a_share_of_the_floor_price_is_never_called_the_price_of_a_module(self):
+        for dom in (c.D48, c.RACK):
+            for g in b.GUIDES[dom]:
+                text = json.dumps([g["lede"] if isinstance(g["lede"], str) else "", g["sections"], g["faqs"]], default=str)
+                self.assertNotRegex(text, r"(module|battery) (costs|runs)( about)? \{low(5|10)k\}", g["slug"])
+
     def test_every_vatrer_rack_model_has_its_makers_limit(self):
         for tail in ("48v-100ah-wifi-bluetooth-server-rack-lithium-solar-battery", "48v-51-2v-100ah-wifi-heated-server-rack-lithium-solar-battery",
                      "48v-100ah-self-heating-lifepo4-lithium-solar-battery", "51-2v-100ah-lifepo4-lithium-solar-battery-built-in-100a-bms-max-5120w-load-power"):
