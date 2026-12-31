@@ -1,11 +1,8 @@
 {
  "broken_internal_links": {},
  "catalog": {
-  "dropped_from_feed_7d": [
-   "https://ecoflow.com/products/delta-2-max-portable-power-station",
-   "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator"
-  ],
-  "fetched_at": "2026-12-31T12:25:17Z",
+  "dropped_from_feed_7d": [],
+  "fetched_at": "2026-12-31T13:50:35Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -16,7 +13,7 @@
     "url": "https://ecoflow.com/products/delta-pro-ultra-x-solar-generator"
    }
   ],
-  "moves_24h_since": "2026-12-30T10:13:26Z",
+  "moves_24h_since": "2026-12-30T12:25:57Z",
   "moves_7d": [
    {
     "new": 119.0,
@@ -54,25 +51,11 @@
     "url": "https://ecoflow.com/products/river-2-pro-portable-power-station"
    },
    {
-    "new": 660.0,
-    "old": 612.0,
-    "pct": 7.8,
-    "title": "ECO-WORTHY EnergyRock 12V 392AH Metal Case LiFePO4 Lithium Battery with Bluetooth and Low-Temp Protection",
-    "url": "https://www.eco-worthy.com/products/eco-worthy12v-392ah-metal-case-lifepo4-lithium-battery-with-bluetooth-built-in-250a-bms-low-temp-protection-5120wh-max-for-rv-camper-travel-trailer-off-grid"
-   },
-   {
     "new": 500.0,
     "old": 450.0,
     "pct": 11.1,
     "title": "ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetooth | Safety Switch | Low-Temp Protection \u2014 1 Pack",
     "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-metal-case-lifepo4-lithium-battery-with-bluetooth-and-low-temp-protection"
-   },
-   {
-    "new": 539.99,
-    "old": 485.99,
-    "pct": 11.1,
-    "title": "LiTime 24V 100Ah Bluetooth Lithium Battery with Low-Temp Cut-Off Protection, for Trolling Motors, RVs, Marine and Off-Grid \u2014 1 Pack 24V 100Ah Bluetooth",
-    "url": "https://www.litime.com/products/litime-24v-100ah-lifepo4-rv-marine-battery-with-bluetooth"
    },
    {
     "new": 1219.99,
@@ -89,20 +72,6 @@
     "url": "https://www.litime.com/products/litime-48v-100ah-smart-comflex-lithium-battery"
    },
    {
-    "new": 334.99,
-    "old": 301.48,
-    "pct": 11.1,
-    "title": "LiTime 16V 70Ah Deep Cycle Bluetooth LiFePO4 Lithium Battery For Fish Finder, Fishing Electronics \u2014 1 Pack 16V 70A Bluetooth",
-    "url": "https://www.litime.com/products/16v-70ah-lithium-fish-finder-battery"
-   },
-   {
-    "new": 219.99,
-    "old": 197.98,
-    "pct": 11.1,
-    "title": "LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing Electronics \u2014 1 Pack 16V 30Ah Bluetooth",
-    "url": "https://www.litime.com/products/16v-30ah-lifepo4-lithium-fish-finder-battery"
-   },
-   {
     "new": 10599.0,
     "old": 9199.0,
     "pct": 15.2,
@@ -110,7 +79,7 @@
     "url": "https://ecoflow.com/products/delta-pro-ultra-x-solar-generator"
    }
   ],
-  "moves_7d_since": "2026-12-24T07:50:37Z",
+  "moves_7d_since": "2026-12-24T13:50:27Z",
   "products": 412,
   "unavailable": [
    {

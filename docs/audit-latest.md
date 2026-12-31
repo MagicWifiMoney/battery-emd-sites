@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-31T12:25:17Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-31T13:50:35Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -14,7 +14,7 @@ Snapshot: 2026-12-31T12:25:17Z. Written by `pipeline/site_audit.py` after each r
 
 - Products in feed: 412
 - Listed as unavailable at the maker: 175
-- Dropped out of the feed in the last 7 days: 2
+- Dropped out of the feed in the last 7 days: 0
 
 ## Biggest price moves, last 7 days (5% or more)
 
@@ -23,11 +23,10 @@ Snapshot: 2026-12-31T12:25:17Z. Written by `pipeline/site_audit.py` after each r
 - +5.1%: ECO-WORTHY PowerMega 314 | 51.2V 314AH Lithium Battery 16kWh | Active Balance |  ($2,340 to $2,460)
 - +5.3%: LiTime 36V 100Ah Compact Bluetooth Lithium Battery for Trolling Motors & Electri ($883 to $930)
 - +5.4%: EcoFlow RIVER 2 Pro Portable Power Station ($369 to $389)
-- +7.8%: ECO-WORTHY EnergyRock 12V 392AH Metal Case LiFePO4 Lithium Battery with Bluetoot ($612 to $660)
 - +11.1%: ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetoot ($450 to $500)
-- +11.1%: LiTime 24V 100Ah Bluetooth Lithium Battery with Low-Temp Cut-Off Protection, for ($486 to $540)
 - +11.1%: LiTime 48V(51.2V) 100Ah Bluetooth Golf Cart & Lawn Mower Lithium Battery — 1 Pac ($1,098 to $1,220)
 - +11.1%: LiTime 48V(51.2V) 100Ah Smart ComFlex Lithium Battery with Bluetooth & Victron C ($1,098 to $1,220)
+- +15.2%: EcoFlow DELTA Pro Ultra X Solar Generator — With 4 × 400W Solar Panel ($9,199 to $10,599)
 
 ## Biggest price moves, last 24 hours (5% or more)
 
