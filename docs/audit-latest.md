@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-31T13:50:35Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-31T18:22:11Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -18,6 +18,7 @@ Snapshot: 2026-12-31T13:50:35Z. Written by `pipeline/site_audit.py` after each r
 
 ## Biggest price moves, last 7 days (5% or more)
 
+- -28.6%: EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) ($2,099 to $1,499)
 - -20.1%: EcoFlow TRAIL Series DC Portable Power Station — TRAIL 200 DC (192Wh) ($149 to $119)
 - -5.2%: LiTime 36V 50Ah Marine Trolling Motor Lithium Bluetooth Battery — 1 Pack ($496 to $470)
 - +5.1%: ECO-WORTHY PowerMega 314 | 51.2V 314AH Lithium Battery 16kWh | Active Balance |  ($2,340 to $2,460)
