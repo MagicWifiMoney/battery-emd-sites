@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-31T00:36:09Z",
+  "fetched_at": "2026-12-31T01:50:42Z",
   "total_kept": 465,
   "stores": [
     {
@@ -141,9 +141,9 @@
       "base_url": "https://www.eco-worthy.com",
       "enabled": true,
       "pages": 1,
-      "raw_products": 57,
+      "raw_products": 59,
       "kept": 13,
-      "skipped_irrelevant": 41,
+      "skipped_irrelevant": 43,
       "skipped_refurb": 0,
       "skipped_unparsed": 2,
       "dropped_guard": 2,

@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2026-12-31T00:36:09Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2026-12-31T01:50:42Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -33,7 +33,6 @@ Snapshot: 2026-12-31T00:36:09Z. Written by `pipeline/site_audit.py` after each r
 
 - +5.1%: ECO-WORTHY PowerMega 314 | 51.2V 314AH Lithium Battery 16kWh | Active Balance |  ($2,340 to $2,460)
 - +11.1%: ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetoot ($450 to $500)
-- +151.6%: EcoFlow DELTA 3 Series Smart Extra Battery — DELTA 3+DELTA 3 Series Smart Extra  ($409 to $1,029)
 
 ## Outbound routing (/go/ redirects)
 
