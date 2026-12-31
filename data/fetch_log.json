@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-31T06:30:56Z",
+  "fetched_at": "2026-12-31T07:50:32Z",
   "total_kept": 465,
   "stores": [
     {
@@ -123,9 +123,9 @@
       "base_url": "https://www.litime.com",
       "enabled": true,
       "pages": 2,
-      "raw_products": 251,
+      "raw_products": 253,
       "kept": 98,
-      "skipped_irrelevant": 80,
+      "skipped_irrelevant": 82,
       "skipped_refurb": 85,
       "skipped_unparsed": 2,
       "dropped_guard": 0,

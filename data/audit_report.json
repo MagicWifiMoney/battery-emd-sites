@@ -5,7 +5,7 @@
    "https://ecoflow.com/products/delta-2-max-portable-power-station",
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator"
   ],
-  "fetched_at": "2026-12-31T06:30:56Z",
+  "fetched_at": "2026-12-31T07:50:32Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -718,11 +718,6 @@
    },
    {
     "brand": "BLUETTI",
-    "title": "BLUETTI Elite 10 Mini Power Station | 200W 128Wh \u2014 Gray",
-    "url": "https://www.bluettipower.com/products/elite-10-mini-portable-power-station"
-   },
-   {
-    "brand": "BLUETTI",
     "title": "BLUETTI Elite 30 V2 Portable Power Station | 600W 288Wh  (Meadow Green) \u2014 Elite 30 V2 Meadow Green",
     "url": "https://www.bluettipower.com/products/bluetti-elite-30-v2-portable-power-station-600w-288wh-meadow-green"
    },
@@ -865,11 +860,6 @@
     "brand": "EcoFlow",
     "title": "EcoFlow RIVER 2 (240) Portable Power Station \u2014 River 2 (240)",
     "url": "https://ecoflow.com/products/river-2-240-portable-power-station"
-   },
-   {
-    "brand": "BLUETTI",
-    "title": "Elite 10 +60W \u2014 Gray",
-    "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-grey"
    },
    {
     "brand": "BLUETTI",

@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-31T06:30:56Z",
+  "fetched_at": "2026-12-31T07:50:32Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -7053,6 +7053,23 @@
       "wh_method": "override-curated"
     },
     {
+      "brand": "EcoFlow",
+      "title": "EcoFlow RIVER 3 Portable Power Station",
+      "type": "station",
+      "wh": 245,
+      "voltage": null,
+      "ah": null,
+      "price": 239.0,
+      "compare_at": null,
+      "available": true,
+      "price_per_wh": 0.976,
+      "url": "https://ecoflow.com/products/river-3-portable-power-station",
+      "variant_id": 41636504305737,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "body-wh-before-capacity-label"
+    },
+    {
       "brand": "BLUETTI",
       "title": "BLUETTI AC300+B300K+3*200W Solar | Home Battery Backup \u2014 AC300+B300K+3*200W Solar | 3000W, 2764.8Wh, 600W Solar Kit",
       "type": "station",
@@ -7204,23 +7221,6 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
-    },
-    {
-      "brand": "EcoFlow",
-      "title": "EcoFlow RIVER 3 Portable Power Station",
-      "type": "station",
-      "wh": 245,
-      "voltage": null,
-      "ah": null,
-      "price": 249.0,
-      "compare_at": null,
-      "available": true,
-      "price_per_wh": 1.016,
-      "url": "https://ecoflow.com/products/river-3-portable-power-station",
-      "variant_id": 41636504305737,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "body-wh-before-capacity-label"
     },
     {
       "brand": "Jackery",
@@ -7571,7 +7571,7 @@
       "ah": null,
       "price": 149.99,
       "compare_at": 149.99,
-      "available": false,
+      "available": true,
       "price_per_wh": 1.172,
       "url": "https://www.bluettipower.com/products/elite-10-mini-portable-power-station",
       "variant_id": 47915127439579,
@@ -7928,7 +7928,7 @@
       "ah": null,
       "price": 259.99,
       "compare_at": 259.99,
-      "available": false,
+      "available": true,
       "price_per_wh": 2.031,
       "url": "https://www.bluettipower.com/products/bluetti-elite-10-mini-power-station-200w-128wh-grey",
       "variant_id": 47917122617563,
