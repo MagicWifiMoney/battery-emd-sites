@@ -5,7 +5,7 @@
    "https://ecoflow.com/products/delta-2-max-portable-power-station",
    "https://ecoflow.com/products/ecoflow-delta-2-max-solar-generator"
   ],
-  "fetched_at": "2026-12-31T01:50:42Z",
+  "fetched_at": "2026-12-31T06:30:56Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -21,9 +21,16 @@
     "pct": 11.1,
     "title": "ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetooth | Safety Switch | Low-Temp Protection \u2014 1 Pack",
     "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-metal-case-lifepo4-lithium-battery-with-bluetooth-and-low-temp-protection"
+   },
+   {
+    "new": 10599.0,
+    "old": 9199.0,
+    "pct": 15.2,
+    "title": "EcoFlow DELTA Pro Ultra X Solar Generator \u2014 With 4 \u00d7 400W Solar Panel",
+    "url": "https://ecoflow.com/products/delta-pro-ultra-x-solar-generator"
    }
   ],
-  "moves_24h_since": "2026-12-30T01:50:24Z",
+  "moves_24h_since": "2026-12-30T06:29:25Z",
   "moves_7d": [
    {
     "new": 1219.99,
@@ -75,6 +82,13 @@
     "url": "https://ecoflow.com/products/river-2-pro-portable-power-station"
    },
    {
+    "new": 660.0,
+    "old": 612.0,
+    "pct": 7.8,
+    "title": "ECO-WORTHY EnergyRock 12V 392AH Metal Case LiFePO4 Lithium Battery with Bluetooth and Low-Temp Protection",
+    "url": "https://www.eco-worthy.com/products/eco-worthy12v-392ah-metal-case-lifepo4-lithium-battery-with-bluetooth-built-in-250a-bms-low-temp-protection-5120wh-max-for-rv-camper-travel-trailer-off-grid"
+   },
+   {
     "new": 500.0,
     "old": 450.0,
     "pct": 11.1,
@@ -115,9 +129,16 @@
     "pct": 11.1,
     "title": "LiTime 16V 30Ah Deep Cycle Bluetooth Lithium Kayak Fish Finder Battery, Fishing Electronics \u2014 1 Pack 16V 30Ah Bluetooth",
     "url": "https://www.litime.com/products/16v-30ah-lifepo4-lithium-fish-finder-battery"
+   },
+   {
+    "new": 10599.0,
+    "old": 9199.0,
+    "pct": 15.2,
+    "title": "EcoFlow DELTA Pro Ultra X Solar Generator \u2014 With 4 \u00d7 400W Solar Panel",
+    "url": "https://ecoflow.com/products/delta-pro-ultra-x-solar-generator"
    }
   ],
-  "moves_7d_since": "2026-12-24T00:36:55Z",
+  "moves_7d_since": "2026-12-24T06:28:41Z",
   "products": 412,
   "unavailable": [
    {
@@ -712,11 +733,6 @@
    },
    {
     "brand": "BLUETTI",
-    "title": "BLUETTI Elite 400 Portable Power Station | 3,840Wh, 2,600W",
-    "url": "https://www.bluettipower.com/products/elite-400-portable-power-station"
-   },
-   {
-    "brand": "BLUETTI",
     "title": "BLUETTI PS72 Portable Power Station | 700W 716Wh \u2014 PS72 | 700W,718Wh Power Station",
     "url": "https://www.bluettipower.com/products/bluetti-ps72-portable-power-station-700w-716wh"
    },
@@ -847,11 +863,6 @@
    },
    {
     "brand": "EcoFlow",
-    "title": "EcoFlow DELTA Pro Ultra X Solar Generator \u2014 DELTA Pro Ultra X  (1 \u00d7 Inverter + 2 \u00d7 Batteries) + 4 \u00d7 400W Rigid Solar Panel",
-    "url": "https://ecoflow.com/products/delta-pro-ultra-x-solar-generator"
-   },
-   {
-    "brand": "EcoFlow",
     "title": "EcoFlow RIVER 2 (240) Portable Power Station \u2014 River 2 (240)",
     "url": "https://ecoflow.com/products/river-2-240-portable-power-station"
    },
@@ -972,11 +983,6 @@
    },
    {
     "brand": "LiTime",
-    "title": "LiTime 48V 30Ah Compact Marine LiFePO4 Battery \u2014 1 Pack 48V 30Ah",
-    "url": "https://www.litime.com/products/48v-30ah-lithium-marine-battery"
-   },
-   {
-    "brand": "LiTime",
     "title": "LiTime 48V 30Ah GC2 Metal Case RS485 Monitor Lithium Battery for Golf Cart & Lawn Mower \u2014 1 Pack 51.2V 30Ah COM",
     "url": "https://www.litime.com/products/48v-30ah-gc2-golf-cart-battery"
    },
@@ -1022,7 +1028,7 @@
    }
   ]
  },
- "internal_links_checked": 21944,
+ "internal_links_checked": 21947,
  "outbound_check": {
   "awin_links_checked": 101,
   "flagged": [],

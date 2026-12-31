@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-31T01:50:42Z",
+  "fetched_at": "2026-12-31T06:30:56Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -118,23 +118,6 @@
     },
     {
       "brand": "Eco-Worthy",
-      "title": "ECO-WORTHY EnergyRock 12V 392AH Metal Case LiFePO4 Lithium Battery with Bluetooth and Low-Temp Protection",
-      "type": "bare-battery",
-      "wh": 5018,
-      "voltage": 12.8,
-      "ah": 392.0,
-      "price": 630.0,
-      "compare_at": 799.99,
-      "available": true,
-      "price_per_wh": 0.126,
-      "url": "https://www.eco-worthy.com/products/eco-worthy12v-392ah-metal-case-lifepo4-lithium-battery-with-bluetooth-built-in-250a-bms-low-temp-protection-5120wh-max-for-rv-camper-travel-trailer-off-grid",
-      "variant_id": 48538954301689,
-      "source_store": "https://www.eco-worthy.com",
-      "image": null,
-      "wh_method": "v-times-ah"
-    },
-    {
-      "brand": "Eco-Worthy",
       "title": "ECO-WORTHY EnergyTrek 12V 314Ah LiFePO4 Lithium Battery with SOC LEDs and Low-temp Protection",
       "type": "bare-battery",
       "wh": 4019,
@@ -146,6 +129,23 @@
       "price_per_wh": 0.129,
       "url": "https://www.eco-worthy.com/products/eco-worthy-12v-314ah-lifepo4-lithium-battery-bluetooth-with-soc-leds-and-low-temp-protection",
       "variant_id": 47134639063289,
+      "source_store": "https://www.eco-worthy.com",
+      "image": null,
+      "wh_method": "v-times-ah"
+    },
+    {
+      "brand": "Eco-Worthy",
+      "title": "ECO-WORTHY EnergyRock 12V 392AH Metal Case LiFePO4 Lithium Battery with Bluetooth and Low-Temp Protection",
+      "type": "bare-battery",
+      "wh": 5018,
+      "voltage": 12.8,
+      "ah": 392.0,
+      "price": 660.0,
+      "compare_at": 799.99,
+      "available": true,
+      "price_per_wh": 0.132,
+      "url": "https://www.eco-worthy.com/products/eco-worthy12v-392ah-metal-case-lifepo4-lithium-battery-with-bluetooth-built-in-250a-bms-low-temp-protection-5120wh-max-for-rv-camper-travel-trailer-off-grid",
+      "variant_id": 48538954301689,
       "source_store": "https://www.eco-worthy.com",
       "image": null,
       "wh_method": "v-times-ah"
@@ -1995,7 +1995,7 @@
       "ah": 30.0,
       "price": 409.99,
       "compare_at": 999.99,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.267,
       "url": "https://www.litime.com/products/48v-30ah-lithium-marine-battery",
       "variant_id": 50629088379100,
@@ -3202,7 +3202,7 @@
       "ah": null,
       "price": 1599.0,
       "compare_at": 1599.0,
-      "available": false,
+      "available": true,
       "price_per_wh": 0.416,
       "url": "https://www.bluettipower.com/products/elite-400-portable-power-station",
       "variant_id": 47915195498715,
@@ -7767,23 +7767,6 @@
       "wh_method": "explicit-wh"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA Pro Ultra X Solar Generator \u2014 DELTA Pro Ultra X  (1 \u00d7 Inverter + 2 \u00d7 Batteries) + 4 \u00d7 400W Rigid Solar Panel",
-      "type": "station",
-      "wh": 6144,
-      "voltage": null,
-      "ah": null,
-      "price": 9199.0,
-      "compare_at": null,
-      "available": false,
-      "price_per_wh": 1.497,
-      "url": "https://ecoflow.com/products/delta-pro-ultra-x-solar-generator",
-      "variant_id": 54732699107401,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "override-curated"
-    },
-    {
       "brand": "Jackery",
       "title": "Explorer 100 Plus",
       "type": "station",
@@ -7850,6 +7833,23 @@
       "source_store": "https://www.bluettipower.com",
       "image": null,
       "wh_method": "explicit-wh-variant-bundle-sum"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA Pro Ultra X Solar Generator \u2014 With 4 \u00d7 400W Solar Panel",
+      "type": "station",
+      "wh": 6144,
+      "voltage": null,
+      "ah": null,
+      "price": 10599.0,
+      "compare_at": null,
+      "available": true,
+      "price_per_wh": 1.725,
+      "url": "https://ecoflow.com/products/delta-pro-ultra-x-solar-generator",
+      "variant_id": 54732699140169,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "override-curated"
     },
     {
       "brand": "EcoFlow",
