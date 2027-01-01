@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2027-01-01T16:07:09Z",
+  "fetched_at": "2027-01-01T23:39:10Z",
   "stores": [
     {
       "store": "EcoFlow",
@@ -4503,23 +4503,6 @@
       "wh_method": "explicit-wh-variant-bundle-sum"
     },
     {
-      "brand": "EcoFlow",
-      "title": "EcoFlow DELTA 3 Ultra Plus Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra Plus (3072Wh)",
-      "type": "station",
-      "wh": 3072,
-      "voltage": null,
-      "ah": null,
-      "price": 1699.0,
-      "compare_at": 2199.0,
-      "available": true,
-      "price_per_wh": 0.553,
-      "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-plus-portable-power-station-3072wh",
-      "variant_id": 55612118532169,
-      "source_store": "https://ecoflow.com",
-      "image": null,
-      "wh_method": "explicit-wh"
-    },
-    {
       "brand": "BLUETTI",
       "title": "BLUETTI EP800 + B500 Home Battery Backup \u2014 EP800+2*B500 | 7600W , 9920Wh Off-grid Home Power",
       "type": "station",
@@ -6201,6 +6184,23 @@
       "source_store": "https://www.jackery.com",
       "image": null,
       "wh_method": "body-mode-wh"
+    },
+    {
+      "brand": "EcoFlow",
+      "title": "EcoFlow DELTA 3 Ultra Plus Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra Plus (3072Wh) + 500W Solar Panel",
+      "type": "station",
+      "wh": 3072,
+      "voltage": null,
+      "ah": null,
+      "price": 2399.0,
+      "compare_at": 2799.0,
+      "available": true,
+      "price_per_wh": 0.781,
+      "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-plus-portable-power-station-3072wh",
+      "variant_id": 55612118564937,
+      "source_store": "https://ecoflow.com",
+      "image": null,
+      "wh_method": "explicit-wh-variant-bundle-sum"
     },
     {
       "brand": "EcoFlow",

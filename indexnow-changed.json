@@ -1,86 +1,20 @@
 {
  "key": "bc6f8735fbff4ded8c2d59d70508943f",
- "generated_at": "2027-01-01T16:07:09Z",
+ "generated_at": "2027-01-01T23:39:10Z",
  "sites": {
-  "48vlifepo4battery.com": [
-   "https://48vlifepo4battery.com/",
-   "https://48vlifepo4battery.com/about/",
-   "https://48vlifepo4battery.com/best-48v-lifepo4-battery/",
-   "https://48vlifepo4battery.com/brand/litime/",
-   "https://48vlifepo4battery.com/cheapest-48v-lifepo4-battery/",
-   "https://48vlifepo4battery.com/compact-batteries/",
-   "https://48vlifepo4battery.com/deals/",
-   "https://48vlifepo4battery.com/eco-worthy-vs-litime-48v/",
-   "https://48vlifepo4battery.com/eg4-lifepower4-alternatives/",
-   "https://48vlifepo4battery.com/price-per-watt-hour/",
-   "https://48vlifepo4battery.com/repairable-48v-lifepo4-battery/",
-   "https://48vlifepo4battery.com/server-rack-batteries/",
-   "https://48vlifepo4battery.com/under-1000/"
-  ],
+  "48vlifepo4battery.com": [],
   "12vlifepo4battery.com": [
-   "https://12vlifepo4battery.com/",
-   "https://12vlifepo4battery.com/12v-400ah-lifepo4-battery/",
-   "https://12vlifepo4battery.com/12v-lifepo4-voltage-chart/",
-   "https://12vlifepo4battery.com/battle-born-alternatives/",
-   "https://12vlifepo4battery.com/bluetooth-batteries/",
-   "https://12vlifepo4battery.com/brand/eco-worthy/",
-   "https://12vlifepo4battery.com/brand/redodo/",
-   "https://12vlifepo4battery.com/cheapest-12v-lifepo4-battery/",
-   "https://12vlifepo4battery.com/cheapest-way-to-buy-kwh/",
-   "https://12vlifepo4battery.com/eco-worthy-vs-litime-12v/",
-   "https://12vlifepo4battery.com/how-to-choose/",
-   "https://12vlifepo4battery.com/lifepo4-battery-warranty/",
-   "https://12vlifepo4battery.com/lifepo4-price-index/",
-   "https://12vlifepo4battery.com/lifepo4-vs-lithium-ion/",
-   "https://12vlifepo4battery.com/product/eco-worthy-12v-392ah-bluetooth-low-temp/",
-   "https://12vlifepo4battery.com/rv-batteries/",
-   "https://12vlifepo4battery.com/under-500/",
-   "https://12vlifepo4battery.com/what-size-inverter-for-12v-lifepo4-battery/"
+   "https://12vlifepo4battery.com/lifepo4-price-index/"
   ],
-  "24vlifepo4battery.com": [
-   "https://24vlifepo4battery.com/rv-batteries/"
-  ],
+  "24vlifepo4battery.com": [],
   "serverrackbatteries.com": []
  },
  "changed_at": {
-  "48vlifepo4battery.com": {
-   "https://48vlifepo4battery.com/": "2026-12-31T06:30:56Z",
-   "https://48vlifepo4battery.com/about/": "2026-12-31T06:30:56Z",
-   "https://48vlifepo4battery.com/best-48v-lifepo4-battery/": "2026-12-31T06:30:56Z",
-   "https://48vlifepo4battery.com/brand/litime/": "2026-12-31T06:30:56Z",
-   "https://48vlifepo4battery.com/cheapest-48v-lifepo4-battery/": "2026-12-31T06:30:56Z",
-   "https://48vlifepo4battery.com/compact-batteries/": "2026-12-31T06:30:56Z",
-   "https://48vlifepo4battery.com/deals/": "2026-12-31T06:30:56Z",
-   "https://48vlifepo4battery.com/eco-worthy-vs-litime-48v/": "2026-12-31T06:30:56Z",
-   "https://48vlifepo4battery.com/eg4-lifepower4-alternatives/": "2026-12-31T06:30:56Z",
-   "https://48vlifepo4battery.com/price-per-watt-hour/": "2026-12-31T06:30:56Z",
-   "https://48vlifepo4battery.com/repairable-48v-lifepo4-battery/": "2026-12-31T06:30:56Z",
-   "https://48vlifepo4battery.com/server-rack-batteries/": "2026-12-31T06:30:56Z",
-   "https://48vlifepo4battery.com/under-1000/": "2026-12-31T06:30:56Z"
-  },
+  "48vlifepo4battery.com": {},
   "12vlifepo4battery.com": {
-   "https://12vlifepo4battery.com/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/12v-400ah-lifepo4-battery/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/12v-lifepo4-voltage-chart/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/battle-born-alternatives/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/bluetooth-batteries/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/brand/eco-worthy/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/brand/redodo/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/cheapest-12v-lifepo4-battery/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/cheapest-way-to-buy-kwh/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/eco-worthy-vs-litime-12v/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/how-to-choose/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/lifepo4-battery-warranty/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/lifepo4-price-index/": "2027-01-01T00:41:27Z",
-   "https://12vlifepo4battery.com/lifepo4-vs-lithium-ion/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/product/eco-worthy-12v-392ah-bluetooth-low-temp/": "2026-12-31T07:50:32Z",
-   "https://12vlifepo4battery.com/rv-batteries/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/under-500/": "2026-12-31T06:30:56Z",
-   "https://12vlifepo4battery.com/what-size-inverter-for-12v-lifepo4-battery/": "2026-12-31T06:30:56Z"
+   "https://12vlifepo4battery.com/lifepo4-price-index/": "2027-01-01T00:41:27Z"
   },
-  "24vlifepo4battery.com": {
-   "https://24vlifepo4battery.com/rv-batteries/": "2026-12-31T06:30:56Z"
-  },
+  "24vlifepo4battery.com": {},
   "serverrackbatteries.com": {}
  }
 }

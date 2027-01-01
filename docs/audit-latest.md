@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2027-01-01T16:07:09Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2027-01-01T23:39:10Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -24,6 +24,7 @@ Snapshot: 2027-01-01T16:07:09Z. Written by `pipeline/site_audit.py` after each r
 - +11.1%: ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetoot ($450 to $500)
 - +13.6%: EcoFlow RIVER 2 Pro Portable Power Station ($369 to $419)
 - +15.2%: EcoFlow DELTA Pro Ultra X Solar Generator — With 4 × 400W Solar Panel ($9,199 to $10,599)
+- +41.2%: EcoFlow DELTA 3 Ultra Plus Portable Power Station (3072Wh) — DELTA 3 Ultra Plus  ($1,699 to $2,399)
 - +164.5%: EcoFlow DELTA 3 Series Smart Extra Battery — DELTA 3+DELTA 3 Series Smart Extra  ($389 to $1,029)
 
 ## Biggest price moves, last 24 hours (5% or more)
@@ -31,6 +32,7 @@ Snapshot: 2027-01-01T16:07:09Z. Written by `pipeline/site_audit.py` after each r
 - -8.4%: EcoFlow TRAIL Series DC Portable Power Station — TRAIL 200 DC (192Wh) ($119 to $109)
 - +6.7%: EcoFlow RIVER 3 Plus Smart Extra Battery — 300EB ($149 to $159)
 - +7.7%: EcoFlow RIVER 2 Pro Portable Power Station ($389 to $419)
+- +41.2%: EcoFlow DELTA 3 Ultra Plus Portable Power Station (3072Wh) — DELTA 3 Ultra Plus  ($1,699 to $2,399)
 
 ## Outbound routing (/go/ redirects)
 

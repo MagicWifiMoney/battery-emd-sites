@@ -2,7 +2,7 @@
  "broken_internal_links": {},
  "catalog": {
   "dropped_from_feed_7d": [],
-  "fetched_at": "2027-01-01T16:07:09Z",
+  "fetched_at": "2027-01-01T23:39:10Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -25,9 +25,16 @@
     "pct": 7.7,
     "title": "EcoFlow RIVER 2 Pro Portable Power Station",
     "url": "https://ecoflow.com/products/river-2-pro-portable-power-station"
+   },
+   {
+    "new": 2399.0,
+    "old": 1699.0,
+    "pct": 41.2,
+    "title": "EcoFlow DELTA 3 Ultra Plus Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra Plus (3072Wh) + 500W Solar Panel",
+    "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-plus-portable-power-station-3072wh"
    }
   ],
-  "moves_24h_since": "2026-12-31T13:50:35Z",
+  "moves_24h_since": "2026-12-31T19:50:27Z",
   "moves_7d": [
    {
     "new": 109.0,
@@ -72,6 +79,13 @@
     "url": "https://ecoflow.com/products/delta-pro-ultra-x-solar-generator"
    },
    {
+    "new": 2399.0,
+    "old": 1699.0,
+    "pct": 41.2,
+    "title": "EcoFlow DELTA 3 Ultra Plus Portable Power Station (3072Wh) \u2014 DELTA 3 Ultra Plus (3072Wh) + 500W Solar Panel",
+    "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-plus-portable-power-station-3072wh"
+   },
+   {
     "new": 1029.0,
     "old": 389.0,
     "pct": 164.5,
@@ -79,7 +93,7 @@
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
    }
   ],
-  "moves_7d_since": "2026-12-25T13:50:32Z",
+  "moves_7d_since": "2026-12-25T19:50:42Z",
   "products": 412,
   "unavailable": [
    {
