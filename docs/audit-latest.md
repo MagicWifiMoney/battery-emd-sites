@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2027-01-01T01:50:24Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2027-01-01T14:58:25Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -18,20 +18,19 @@ Snapshot: 2027-01-01T01:50:24Z. Written by `pipeline/site_audit.py` after each r
 
 ## Biggest price moves, last 7 days (5% or more)
 
-- -28.6%: EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh) ($2,099 to $1,499)
-- -25.0%: EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) — EcoFlow ($5,599 to $4,199)
-- -20.1%: EcoFlow TRAIL Series DC Portable Power Station — TRAIL 200 DC (192Wh) ($149 to $119)
-- -5.2%: LiTime 36V 50Ah Marine Trolling Motor Lithium Bluetooth Battery — 1 Pack ($496 to $470)
+- -26.8%: EcoFlow TRAIL Series DC Portable Power Station — TRAIL 200 DC (192Wh) ($149 to $109)
 - +5.1%: ECO-WORTHY PowerMega 314 | 51.2V 314AH Lithium Battery 16kWh | Active Balance |  ($2,340 to $2,460)
-- +5.3%: LiTime 36V 100Ah Compact Bluetooth Lithium Battery for Trolling Motors & Electri ($883 to $930)
-- +5.4%: EcoFlow RIVER 2 Pro Portable Power Station ($369 to $389)
+- +6.7%: EcoFlow RIVER 3 Plus Smart Extra Battery — 300EB ($149 to $159)
 - +11.1%: ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetoot ($450 to $500)
-- +11.1%: LiTime 48V(51.2V) 100Ah Bluetooth Golf Cart & Lawn Mower Lithium Battery — 1 Pac ($1,098 to $1,220)
-- +11.1%: LiTime 48V(51.2V) 100Ah Smart ComFlex Lithium Battery with Bluetooth & Victron C ($1,098 to $1,220)
+- +13.6%: EcoFlow RIVER 2 Pro Portable Power Station ($369 to $419)
+- +15.2%: EcoFlow DELTA Pro Ultra X Solar Generator — With 4 × 400W Solar Panel ($9,199 to $10,599)
+- +164.5%: EcoFlow DELTA 3 Series Smart Extra Battery — DELTA 3+DELTA 3 Series Smart Extra  ($389 to $1,029)
 
 ## Biggest price moves, last 24 hours (5% or more)
 
-- +15.2%: EcoFlow DELTA Pro Ultra X Solar Generator — With 4 × 400W Solar Panel ($9,199 to $10,599)
+- -8.4%: EcoFlow TRAIL Series DC Portable Power Station — TRAIL 200 DC (192Wh) ($119 to $109)
+- +6.7%: EcoFlow RIVER 3 Plus Smart Extra Battery — 300EB ($149 to $159)
+- +7.7%: EcoFlow RIVER 2 Pro Portable Power Station ($389 to $419)
 
 ## Outbound routing (/go/ redirects)
 
