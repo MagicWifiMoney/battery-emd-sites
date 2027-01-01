@@ -2,7 +2,7 @@
  "broken_internal_links": {},
  "catalog": {
   "dropped_from_feed_7d": [],
-  "fetched_at": "2026-12-31T19:50:27Z",
+  "fetched_at": "2027-01-01T00:41:27Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -13,7 +13,7 @@
     "url": "https://ecoflow.com/products/delta-pro-ultra-x-solar-generator"
    }
   ],
-  "moves_24h_since": "2026-12-30T18:23:10Z",
+  "moves_24h_since": "2026-12-31T00:36:09Z",
   "moves_7d": [
    {
     "new": 1499.0,
@@ -21,6 +21,13 @@
     "pct": -28.6,
     "title": "EcoFlow DELTA 3 Ultra Portable Power Station (3072Wh)",
     "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-portable-power-station-3072wh"
+   },
+   {
+    "new": 4199.0,
+    "old": 5599.0,
+    "pct": -25.0,
+    "title": "EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) \u2014 EcoFlow DELTA Pro Ultra + EcoFlow Power Pulse EV Charger (9.6kW) - Flash Sale",
+    "url": "https://ecoflow.com/products/delta-pro-ultra"
    },
    {
     "new": 119.0,
@@ -86,7 +93,7 @@
     "url": "https://ecoflow.com/products/delta-pro-ultra-x-solar-generator"
    }
   ],
-  "moves_7d_since": "2026-12-24T18:22:04Z",
+  "moves_7d_since": "2026-12-25T00:37:16Z",
   "products": 412,
   "unavailable": [
    {
