@@ -2,7 +2,7 @@
  "broken_internal_links": {},
  "catalog": {
   "dropped_from_feed_7d": [],
-  "fetched_at": "2027-01-01T23:39:10Z",
+  "fetched_at": "2027-01-02T00:56:48Z",
   "hours_since_fetch": 0.0,
   "moves_24h": [
    {
@@ -34,7 +34,7 @@
     "url": "https://ecoflow.com/products/ecoflow-delta-3-ultra-plus-portable-power-station-3072wh"
    }
   ],
-  "moves_24h_since": "2026-12-31T19:50:27Z",
+  "moves_24h_since": "2027-01-01T00:41:27Z",
   "moves_7d": [
    {
     "new": 109.0,
@@ -42,6 +42,13 @@
     "pct": -26.8,
     "title": "EcoFlow TRAIL Series DC Portable Power Station \u2014 TRAIL 200 DC (192Wh)",
     "url": "https://ecoflow.com/products/trail-series"
+   },
+   {
+    "new": 4199.0,
+    "old": 5599.0,
+    "pct": -25.0,
+    "title": "EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) \u2014 EcoFlow DELTA Pro Ultra + EcoFlow Power Pulse EV Charger (9.6kW) - Flash Sale",
+    "url": "https://ecoflow.com/products/delta-pro-ultra"
    },
    {
     "new": 2460.0,
@@ -93,7 +100,7 @@
     "url": "https://ecoflow.com/products/delta-3-series-smart-extra-battery"
    }
   ],
-  "moves_7d_since": "2026-12-25T19:50:42Z",
+  "moves_7d_since": "2026-12-26T00:37:01Z",
   "products": 412,
   "unavailable": [
    {

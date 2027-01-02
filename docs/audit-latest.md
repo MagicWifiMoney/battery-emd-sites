@@ -1,6 +1,6 @@
 # Site audit (automated)
 
-Snapshot: 2027-01-01T23:39:10Z. Written by `pipeline/site_audit.py` after each refresh build.
+Snapshot: 2027-01-02T00:56:48Z. Written by `pipeline/site_audit.py` after each refresh build.
 
 ## Needs attention
 
@@ -19,6 +19,7 @@ Snapshot: 2027-01-01T23:39:10Z. Written by `pipeline/site_audit.py` after each r
 ## Biggest price moves, last 7 days (5% or more)
 
 - -26.8%: EcoFlow TRAIL Series DC Portable Power Station — TRAIL 200 DC (192Wh) ($149 to $109)
+- -25.0%: EcoFlow DELTA Pro Ultra Whole-Home Backup Power (UL 9540 Certificated) — EcoFlow ($5,599 to $4,199)
 - +5.1%: ECO-WORTHY PowerMega 314 | 51.2V 314AH Lithium Battery 16kWh | Active Balance |  ($2,340 to $2,460)
 - +6.7%: EcoFlow RIVER 3 Plus Smart Extra Battery — 300EB ($149 to $159)
 - +11.1%: ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Lithium Battery with Bluetoot ($450 to $500)
